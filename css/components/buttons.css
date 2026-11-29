@@ -36,12 +36,33 @@
   }
 }
 
+/* Llamar: único elemento naranja de acción. Degradado con brillo superior */
 .btn--primary {
-  --btn-bg: var(--orange-700);
+  --btn-bg: var(--grad-cta);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 14px 28px -14px rgb(194 65 12 / 0.75);
 }
 
 .btn--primary:hover {
-  --btn-bg: var(--orange-800);
+  filter: brightness(1.08) saturate(1.05);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 18px 34px -14px rgb(194 65 12 / 0.9);
+}
+
+/* Botón de vidrio para fondos oscuros */
+.btn--glass {
+  --btn-bg: var(--glass-bg);
+  --btn-fg: #fff;
+  --btn-border: var(--glass-line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn--glass:hover {
+  --btn-border: rgb(255 255 255 / 0.55);
+  filter: brightness(1.12);
 }
 
 .btn--secondary {
@@ -54,8 +75,13 @@
   --btn-bg: var(--blue-50);
 }
 
+.btn--dark {
+  --btn-bg: linear-gradient(135deg, var(--night-900), var(--navy-900));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
 .btn--dark:hover {
-  --btn-bg: var(--navy-800);
+  filter: brightness(1.25);
 }
 
 .btn--whatsapp {

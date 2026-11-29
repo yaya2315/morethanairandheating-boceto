@@ -16,6 +16,21 @@ export const SITE = {
   quoteEndpoint: '',
 };
 
+// Clima en vivo del hero (Open-Meteo: gratis, sin clave). Para ubicar al
+// visitante se consulta ipwho.is (solo envía su IP, devuelve ciudad y
+// coordenadas). Pon ipLookup en false para no usar ningún servicio externo
+// de ubicación: entonces se muestra el clima de la zona de servicio.
+export const WEATHER = {
+  ipLookup: true,
+  ipLookupUrl: 'https://ipwho.is/?fields=success,city,region_code,country_code,latitude,longitude',
+  forecastUrl: 'https://api.open-meteo.com/v1/forecast',
+  reverseUrl: 'https://api.bigdatacloud.net/data/reverse-geocode-client',
+  // Zona de servicio usada si falla la ubicación del visitante
+  fallback: { city: 'Phoenix', region: 'AZ', latitude: 33.4484, longitude: -112.074 },
+  // A partir de esta temperatura (°F) el hero abre en modo aire acondicionado
+  coolFrom: 70,
+};
+
 // [FIREBASE_CONFIG] Se copia desde Firebase Console > Configuración del
 // proyecto > Tus apps > App web. Estos datos son públicos por diseño: la
 // seguridad la dan las reglas de firebase/firestore.rules.

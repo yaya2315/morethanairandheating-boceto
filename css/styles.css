@@ -18,6 +18,7 @@
 @import url("components/stars.css") layer(components);
 @import url("components/header.css") layer(components);
 @import url("components/mobile-bar.css") layer(components);
+@import url("components/photo-slot.css") layer(components);
 
 @import url("sections/hero.css") layer(sections);
 @import url("sections/credentials.css") layer(sections);

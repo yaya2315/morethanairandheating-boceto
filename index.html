@@ -128,16 +128,23 @@
   <main id="main">
     <!-- ============================== HERO ============================== -->
     <section class="hero" id="top" data-mode="cool" data-hero aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__layer hero__layer--cool"></span>
+        <span class="hero__layer hero__layer--heat"></span>
+        <span class="hero__grain"></span>
+      </div>
+
       <div class="container hero__grid">
         <div class="hero__copy">
-          <h1 class="display hero__title" id="hero-title">Air conditioning and heating for Arizona homes, since 1994.</h1>
+          <p class="eyebrow eyebrow--light">Heating &amp; air conditioning</p>
+          <h1 class="display hero__title" id="hero-title">Air conditioning and heating for Arizona homes, <span class="accent">since 1994.</span></h1>
           <p class="lead">Installation, repair and service from an insured and bonded local team. Call for a quote, or send a few details and we'll get back to you.</p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="tel:+16029192703">
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
               Call (602) 919-2703
             </a>
-            <a class="btn btn--secondary btn--lg" href="#contact" data-quote-service="">Request a quote</a>
+            <a class="btn btn--glass btn--lg" href="#contact" data-quote-service="">Request a quote</a>
           </div>
           <!-- Se muestra solo cuando hay al menos 3 reseñas aprobadas (datos reales de Firebase) -->
           <p class="hero__rating" data-hero-rating hidden>
@@ -146,48 +153,78 @@
           </p>
         </div>
 
-        <!-- Termostato interactivo -->
-        <div class="thermo" data-thermo>
-          <div class="thermo__modes" role="group" aria-label="Season">
-            <button class="thermo__mode" type="button" aria-pressed="true" data-mode-btn="cool">
-              <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-snow"/></svg>
-              Summer
-            </button>
-            <button class="thermo__mode" type="button" aria-pressed="false" data-mode-btn="heat">
-              <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-sun"/></svg>
-              Winter
-            </button>
-          </div>
+        <div class="hero__visual">
+          <!-- FOTO: reemplazar por una foto real (técnico, equipo instalado, camioneta). Ver css/components/photo-slot.css -->
+          <figure class="photo-slot hero__photo photo-slot--ring" aria-hidden="true">
+            <svg class="icon photo-slot__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-camera"/></svg>
+            <span class="ph photo-slot__ph">[FOTO REAL]</span>
+          </figure>
 
-          <div class="thermo__dial">
-            <svg class="thermo__ring" viewBox="0 0 200 200" aria-hidden="true">
-              <circle class="thermo__track" cx="100" cy="100" r="88" pathLength="100"/>
-              <circle class="thermo__arc" cx="100" cy="100" r="88" pathLength="100" data-thermo-arc/>
-            </svg>
-            <p class="thermo__reading">
-              <span class="thermo__label">Inside</span>
-              <span class="thermo__value">
-                <span class="thermo__temp" data-thermo-inside>76</span>
-                <span class="thermo__unit" aria-hidden="true">°F</span>
-                <span class="visually-hidden">degrees Fahrenheit</span>
-              </span>
-            </p>
-          </div>
+          <!-- Termostato interactivo con el clima real del visitante -->
+          <div class="thermo" data-thermo>
+            <div class="thermo__modes" role="group" aria-label="Season">
+              <button class="thermo__mode" type="button" aria-pressed="true" data-mode-btn="cool">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-snow"/></svg>
+                Summer
+              </button>
+              <button class="thermo__mode" type="button" aria-pressed="false" data-mode-btn="heat">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-sun"/></svg>
+                Winter
+              </button>
+            </div>
 
-          <p class="thermo__outside">
-            <svg class="icon only-cool" aria-hidden="true"><use href="assets/icons/sprite.svg#i-sun"/></svg>
-            <svg class="icon only-heat" aria-hidden="true"><use href="assets/icons/sprite.svg#i-snow"/></svg>
-            Outside <strong data-thermo-outside>115°F</strong>
-          </p>
-          <p class="thermo__caption" aria-live="polite" data-thermo-caption>Air conditioning installation, repair and service.</p>
+            <div class="thermo__dial">
+              <svg class="thermo__ring" viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <linearGradient id="thermo-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop class="thermo__stop-a" offset="0"/>
+                    <stop class="thermo__stop-b" offset="1"/>
+                  </linearGradient>
+                </defs>
+                <circle class="thermo__ticks" cx="100" cy="100" r="99" pathLength="100"/>
+                <circle class="thermo__track" cx="100" cy="100" r="88" pathLength="100"/>
+                <circle class="thermo__arc" cx="100" cy="100" r="88" pathLength="100" data-thermo-arc/>
+              </svg>
+              <p class="thermo__reading">
+                <span class="thermo__label">Inside your home</span>
+                <span class="thermo__value">
+                  <span class="thermo__temp" data-thermo-inside>76</span>
+                  <span class="thermo__unit" aria-hidden="true">°F</span>
+                  <span class="visually-hidden">degrees Fahrenheit</span>
+                </span>
+              </p>
+            </div>
+
+            <!-- Clima real: temperatura de afuera donde está la persona -->
+            <div class="thermo__live" data-live data-state="loading" role="status" aria-live="polite">
+              <p class="thermo__live-loading">Checking the weather near you…</p>
+              <p class="thermo__live-main">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Outside right now</span>
+                <strong data-live-temp></strong>
+              </p>
+              <p class="thermo__live-meta"><span data-live-place></span> · <span data-live-cond></span></p>
+              <button class="thermo__locate" type="button" data-locate>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-locate"/></svg>
+                Use my exact location
+              </button>
+            </div>
+
+            <p class="thermo__caption" aria-live="polite" data-thermo-caption>Air conditioning installation, repair and service.</p>
+          </div>
         </div>
       </div>
+
+      <div class="hero__wave" aria-hidden="true"></div>
     </section>
 
     <!-- ========================== CREDENCIALES ========================== -->
     <section class="creds-band" aria-labelledby="creds-title">
       <div class="container">
-        <h2 class="h3 creds-band__title" id="creds-title">Licensed, insured and bonded. Here's what that means for you.</h2>
+        <div class="creds-band__head">
+          <p class="eyebrow">Trust</p>
+          <h2 class="h2" id="creds-title">Licensed, insured and bonded. Here's what that means for you.</h2>
+        </div>
         <ul class="creds-band__list" role="list">
           <li class="creds-band__item">
             <span class="creds-band__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shield"/></svg></span>
@@ -210,18 +247,29 @@
     </section>
 
     <!-- ============================ SERVICIOS ============================ -->
-    <section class="section" id="services" aria-labelledby="services-title">
+    <section class="section services" id="services" aria-labelledby="services-title">
       <div class="container split">
-        <div class="split__aside">
+        <div class="split__aside services__aside">
           <div class="section__head">
+            <p class="eyebrow">Services</p>
             <h2 class="h2" id="services-title">What we do</h2>
             <p class="lead">Heating and cooling work for homes, from a single repair to a full new system.</p>
           </div>
+
+          <!-- FOTO: reemplazar por una foto real del trabajo. Ver css/components/photo-slot.css -->
+          <figure class="services__figure" aria-hidden="true">
+            <div class="photo-slot photo-slot--heat">
+              <svg class="icon photo-slot__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-camera"/></svg>
+              <span class="ph photo-slot__ph">[FOTO REAL: trabajo terminado]</span>
+            </div>
+            <p class="services__badge"><strong>1994</strong>In the industry since</p>
+          </figure>
         </div>
 
         <div>
           <ul class="service-list" role="list">
             <li class="service">
+              <span class="service__num" aria-hidden="true">01</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-install"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Installation</h3>
@@ -230,6 +278,7 @@
               </div>
             </li>
             <li class="service">
+              <span class="service__num" aria-hidden="true">02</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-wrench"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Repairs</h3>
@@ -238,6 +287,7 @@
               </div>
             </li>
             <li class="service">
+              <span class="service__num" aria-hidden="true">03</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-gauge"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Service</h3>
@@ -246,6 +296,7 @@
               </div>
             </li>
             <li class="service">
+              <span class="service__num" aria-hidden="true">04</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-tag"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Sales</h3>
@@ -254,6 +305,7 @@
               </div>
             </li>
             <li class="service">
+              <span class="service__num" aria-hidden="true">05</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-house"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">New construction</h3>
@@ -262,6 +314,7 @@
               </div>
             </li>
             <li class="service">
+              <span class="service__num" aria-hidden="true">06</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-ruler"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Remodels</h3>
@@ -270,6 +323,7 @@
               </div>
             </li>
             <li class="service">
+              <span class="service__num" aria-hidden="true">07</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-refresh"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Retrofits</h3>
@@ -291,10 +345,12 @@
     </section>
 
     <!-- ========================= POR QUÉ ELEGIRNOS ========================= -->
-    <section class="section section--alt" id="why-us" aria-labelledby="why-title">
+    <section class="why-wrap" id="why-us" aria-labelledby="why-title">
+     <div class="why-panel">
       <div class="container why">
         <div class="why__intro">
           <p class="why__year" aria-hidden="true">1994</p>
+          <p class="eyebrow eyebrow--light">Why us</p>
           <h2 class="h2" id="why-title">More than 30 years in heating and cooling.</h2>
           <p class="lead">We've been in the industry since 1994, and the goal hasn't changed: bring comfort to homeowners.</p>
         </div>
@@ -318,17 +374,19 @@
           </li>
         </ul>
       </div>
+     </div>
     </section>
 
     <!-- ========================= ZONA DE SERVICIO ========================= -->
-    <section class="section" id="area" aria-labelledby="area-title">
+    <section class="section section--wash" id="area" aria-labelledby="area-title">
       <div class="container split">
         <div class="section__head">
+          <p class="eyebrow">Service area</p>
           <h2 class="h2" id="area-title">Where we work</h2>
           <p class="lead">We serve homes in these areas. <span class="ph">[CONFIRMAR lista completa de ciudades]</span></p>
         </div>
 
-        <div>
+        <div class="area-card">
           <ul class="area-list" role="list">
             <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>Phoenix</li>
             <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>Avondale</li>
@@ -346,6 +404,7 @@
     <section class="section section--alt" id="reviews" aria-labelledby="reviews-title">
       <div class="container">
         <div class="section__head">
+          <p class="eyebrow">Reviews</p>
           <h2 class="h2" id="reviews-title">Customer reviews</h2>
           <p class="lead">Real reviews from our customers. Every review is checked before it's published.</p>
         </div>
@@ -435,10 +494,11 @@
     </section>
 
     <!-- ======================= CONTACTO Y COTIZACIÓN ======================= -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container split">
         <div class="split__aside">
           <div class="section__head">
+            <p class="eyebrow">Contact</p>
             <h2 class="h2" id="contact-title">Request a quote</h2>
             <p class="lead">Tell us what's going on and how to reach you. For faster help, call us.</p>
           </div>

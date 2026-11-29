@@ -11,7 +11,11 @@
 }
 
 .section--alt {
-  background: var(--surface-alt);
+  background: linear-gradient(180deg, var(--surface-alt) 0%, #fff 100%);
+}
+
+.section--wash {
+  background: var(--grad-wash);
 }
 
 .section__head {

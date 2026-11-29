@@ -98,6 +98,40 @@
   --shadow-md: 0 12px 32px -16px rgb(15 42 74 / 0.35);
   --shadow-lg: 0 30px 60px -28px rgb(15 42 74 / 0.55);
 
+  /* ------------------------------------------------------------------
+     Clima: el sitio vive entre dos temperaturas (frío y calor).
+     Todos los degradados salen de estos tonos; ninguno es un color liso.
+     ------------------------------------------------------------------ */
+  --night-950: #06162B;  /* Fondo más profundo (hero, contacto, pie) */
+  --night-900: #0A2342;
+  --frost-300: #8FD3E8;  /* Brillo de hielo (decorativo y texto sobre oscuro) */
+  --frost-200: #BFE6F2;
+  --frost-100: #E3F4F9;
+  --ember-400: #FF9A4D;  /* Brasa (decorativo y texto sobre oscuro) */
+  --ember-500: #F26B1D;
+  --ember-600: #E2501A;
+  --heat-night: #2A1410; /* Fondo profundo en modo calefacción */
+
+  --grad-cool: linear-gradient(135deg, #1F5FAD 0%, #2BB5B5 100%);
+  --grad-heat: linear-gradient(135deg, #F26B1D 0%, #F5B30B 100%);
+  --grad-climate: linear-gradient(100deg, #2BB5B5 0%, #1F5FAD 38%, #F26B1D 100%);
+  --grad-cta: linear-gradient(135deg, #C8460D 0%, #A93509 100%); /* blanco encima: 4.8:1 en el extremo claro */
+  --grad-surface: linear-gradient(180deg, #FFFFFF 0%, #F3F6FA 100%);
+  --grad-wash: linear-gradient(180deg, #F3F8FC 0%, #FFFFFF 55%, #FEF6EF 100%);
+
+  /* Grano fino: da textura a los fondos oscuros para que no se vean planos */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Vidrio (paneles sobre fondos oscuros) */
+  --glass-bg: linear-gradient(150deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.05) 100%);
+  --glass-line: rgb(255 255 255 / 0.22);
+
+  /* Profundidad extra */
+  --shadow-xl: 0 50px 90px -40px rgb(6 22 43 / 0.7);
+  --shadow-glow-cool: 0 24px 60px -24px rgb(43 181 181 / 0.55);
+  --shadow-glow-heat: 0 24px 60px -24px rgb(242 107 29 / 0.55);
+  --r-xl: 40px;
+
   /* Movimiento */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-1: 150ms;

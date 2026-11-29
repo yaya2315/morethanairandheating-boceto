@@ -138,8 +138,9 @@
 
 input:checked + .choice {
   border-color: var(--navy-900);
-  background: var(--navy-900);
+  background: linear-gradient(135deg, var(--navy-800), var(--night-950));
   color: #fff;
+  box-shadow: 0 10px 22px -12px rgb(6 22 43 / 0.7);
 }
 
 /* La selección no depende solo del color: aparece una marca de check */
@@ -204,12 +205,16 @@ input:focus-visible + .choice {
 
 /* Panel que contiene un formulario */
 .panel {
+  position: relative;
+  overflow: hidden;
   padding: clamp(var(--space-5), 1rem + 2vw, var(--space-7));
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--r-lg);
+  background: var(--grad-surface);
+  box-shadow: var(--shadow-lg);
 }
+
+
 
 .panel__title {
   margin-bottom: var(--space-2);

@@ -89,3 +89,28 @@ a:not([class]) {
 a:not([class]):hover {
   text-decoration-thickness: 2px;
 }
+
+/* Rótulo de sección: número + etiqueta, con una línea de clima (frío a calor) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  font-stretch: 112%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-600);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2.5rem;
+  height: 3px;
+  border-radius: var(--r-pill);
+  background: var(--grad-climate);
+}
+
+.eyebrow--light {
+  color: var(--frost-200);
+}

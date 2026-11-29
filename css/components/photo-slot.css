@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Espacio para fotos reales
+   Mientras no haya fotos del cliente se ve como una pieza de diseño (degradado
+   de clima con textura). Para poner una foto real, dentro del .photo-slot:
+     <img src="assets/img/hero/foto.webp" alt="Descripción real" ...>
+   y borrar el <span class="photo-slot__ph">. La imagen cubre todo el marco.
+   ========================================================================== */
+.photo-slot {
+  --slot-a: #0F4C81;
+  --slot-b: #2BB5B5;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: end start;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(120% 90% at 85% 8%, rgb(255 255 255 / 0.38), transparent 55%),
+    linear-gradient(155deg, var(--slot-a), var(--slot-b));
+  box-shadow: var(--shadow-xl);
+}
+
+.photo-slot--heat {
+  --slot-a: #C2410C;
+  --slot-b: #F5B30B;
+}
+
+.photo-slot--wide { aspect-ratio: 16 / 10; }
+.photo-slot--square { aspect-ratio: 1; }
+
+/* Textura: líneas finas diagonales + grano */
+.photo-slot::before,
+.photo-slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.photo-slot::before {
+  background: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 14px);
+}
+
+.photo-slot::after {
+  background-image: var(--grain);
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+}
+
+.photo-slot > img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-slot__icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3.5rem;
+  height: 3.5rem;
+  translate: -50% -50%;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.photo-slot__ph {
+  margin: var(--space-4);
+  max-width: calc(100% - var(--space-5));
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+/* Marco con borde de color de clima (efecto "escarcha / brasa") */
+.photo-slot--ring {
+  outline: 1px solid rgb(255 255 255 / 0.35);
+  outline-offset: -10px;
+}

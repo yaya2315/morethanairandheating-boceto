@@ -19,7 +19,7 @@
 
 /* Barra superior de credenciales */
 .topbar {
-  background: var(--navy-900);
+  background: linear-gradient(90deg, var(--night-950) 0%, var(--navy-900) 55%, #2A1A26 100%);
   color: #fff;
   font-size: var(--fs-sm);
 }
@@ -90,9 +90,18 @@
     box-shadow var(--dur-2) var(--ease-out);
 }
 
+/* Filo de clima (frío a calor) bajo la barra principal */
+.header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--grad-climate);
+  opacity: 0.85;
+}
+
 .site-header.is-scrolled .header {
-  border-color: var(--line);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 10px 30px -18px rgb(6 22 43 / 0.5);
 }
 
 .header__inner {
@@ -249,7 +258,7 @@
   }
 
   .nav__link.is-active {
-    box-shadow: inset 0 -2px 0 var(--blue-600);
+    box-shadow: inset 0 -3px 0 var(--teal-400);
     border-radius: var(--r-sm) var(--r-sm) 0 0;
   }
 }

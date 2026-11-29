@@ -1,38 +1,108 @@
 /* ==========================================================================
    Hero + termostato
-   El corte diagonal repite la división sol / copo de nieve del logo.
-   El selector Verano / Invierno cambia el tono del fondo y del termostato.
+   Dos atmósferas apiladas (frío y calor). Cambiar de modo las cruza con una
+   transición de opacidad: es un cambio de estado, no una animación de adorno.
+   El modo inicial lo decide la temperatura real del visitante.
    ========================================================================== */
+@property --arc-1 { syntax: "<color>"; inherits: true; initial-value: #2BB5B5; }
+@property --arc-2 { syntax: "<color>"; inherits: true; initial-value: #8FD3E8; }
+
 .hero {
-  --tint: var(--blue-100);
-  --arc: var(--teal-400);
+  --arc-1: #2BB5B5;
+  --arc-2: #8FD3E8;
+  --accent: var(--frost-300);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(3.5rem, 2.5rem + 5vw, 7rem);
+  padding-block: clamp(3rem, 1.5rem + 5vw, 6rem) clamp(7rem, 5rem + 8vw, 11rem);
+  background: var(--night-950);
+  color: #fff;
+  transition: --arc-1 var(--dur-3) var(--ease-out), --arc-2 var(--dur-3) var(--ease-out);
 }
 
 .hero[data-mode="heat"] {
-  --tint: var(--orange-50);
-  --arc: var(--orange-500);
+  --arc-1: #F26B1D;
+  --arc-2: #FFC46B;
+  --accent: var(--ember-400);
 }
 
-.hero::before {
-  content: "";
+/* Fondo: capas ---------------------------------------------------------- */
+.hero__bg {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--tint);
-  clip-path: polygon(0 62%, 100% 44%, 100% 100%, 0 100%);
-  transition: background-color var(--dur-3) var(--ease-out);
 }
 
-@media (min-width: 60em) {
-  .hero::before {
-    clip-path: polygon(64% 0, 100% 0, 100% 100%, 40% 100%);
-  }
+.hero__layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
 }
 
+.hero__layer--cool {
+  background:
+    radial-gradient(55% 70% at 8% 0%, rgb(43 181 181 / 0.55), transparent 62%),
+    radial-gradient(70% 85% at 100% 15%, rgb(31 95 173 / 0.8), transparent 62%),
+    radial-gradient(60% 55% at 62% 112%, rgb(143 211 232 / 0.28), transparent 62%),
+    linear-gradient(160deg, #0B2748 0%, #06162B 72%);
+}
+
+.hero__layer--heat {
+  opacity: 0;
+  background:
+    radial-gradient(55% 70% at 6% 0%, rgb(255 154 77 / 0.34), transparent 62%),
+    radial-gradient(70% 85% at 100% 22%, rgb(226 80 26 / 0.72), transparent 62%),
+    radial-gradient(65% 55% at 58% 114%, rgb(245 179 11 / 0.36), transparent 62%),
+    linear-gradient(160deg, #3B1810 0%, #1D0F15 72%);
+}
+
+.hero[data-mode="heat"] .hero__layer--cool { opacity: 0; }
+.hero[data-mode="heat"] .hero__layer--heat { opacity: 1; }
+
+/* Haz diagonal: recuerda la división sol / copo de nieve del logo */
+.hero__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.07) 49%, transparent 60%);
+}
+
+/* Anillos concéntricos: ondas de aire detrás de la imagen */
+.hero__bg::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -12%;
+  width: min(60rem, 90vw);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 3.2rem, rgb(255 255 255 / 0.07) 3.2rem calc(3.2rem + 1px));
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%);
+  mask: radial-gradient(circle, #000 20%, transparent 70%);
+}
+
+.hero__grain {
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  mix-blend-mode: overlay;
+  opacity: 0.32;
+}
+
+/* Borde inferior ondulado hacia la sección siguiente */
+.hero__wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(3.5rem, 2rem + 7vw, 8rem);
+  background: var(--surface);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V62C190 8 420 -6 700 38s560 62 740-6v88z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V62C190 8 420 -6 700 38s560 62 740-6v88z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Contenido -------------------------------------------------------------- */
 .hero__grid {
   display: grid;
   gap: var(--space-7);
@@ -42,7 +112,7 @@
 @media (min-width: 60em) {
   .hero__grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-8);
+    gap: var(--space-6);
   }
 }
 
@@ -54,6 +124,19 @@
 
 .hero__title {
   max-width: 17ch;
+  font-size: clamp(2.25rem, 1.3rem + 2.9vw, 3.75rem);
+  color: #fff;
+  text-shadow: 0 2px 30px rgb(6 22 43 / 0.35);
+}
+
+/* "since 1994." toma el color de la temperatura activa (azul hielo / brasa) */
+.hero__title .accent {
+  color: var(--accent);
+  transition: color var(--dur-3) var(--ease-out);
+}
+
+.hero__copy .lead {
+  color: rgb(255 255 255 / 0.84);
 }
 
 .hero__actions {
@@ -69,11 +152,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  color: var(--text);
+  color: rgb(255 255 255 / 0.85);
 }
 
+.hero__rating strong { color: #fff; }
+
 .hero__rating a {
-  color: var(--blue-600);
+  color: var(--frost-200);
   text-underline-offset: 0.2em;
 }
 
@@ -84,18 +169,60 @@
   }
 }
 
-/* Termostato */
+/* Composición de la derecha: foto + termostato superpuesto --------------- */
+.hero__visual {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.hero__photo {
+  display: none;
+}
+
+@media (min-width: 60em) {
+  .hero__visual {
+    min-height: 37rem;
+    justify-items: stretch;
+  }
+
+  .hero__photo {
+    display: grid;
+    position: absolute;
+    top: 0;
+    right: 0;
+    place-items: start end;
+    width: 68%;
+    aspect-ratio: 3 / 4;
+    border-radius: 8rem var(--r-lg) var(--r-lg) var(--r-lg);
+  }
+
+  .thermo {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    max-width: 19rem;
+  }
+}
+
+/* Termostato (vidrio) ---------------------------------------------------- */
 .thermo {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
   width: 100%;
-  max-width: 23rem;
-  justify-self: center;
+  max-width: 21.5rem;
   padding: var(--space-5);
+  border: 1px solid var(--glass-line);
   border-radius: var(--r-lg);
-  background: var(--navy-900);
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgb(255 255 255 / 0.14), transparent 70%),
+    linear-gradient(160deg, rgb(15 42 74 / 0.72), rgb(6 22 43 / 0.82));
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    var(--shadow-xl);
   color: #fff;
-  box-shadow: var(--shadow-lg);
 }
 
 .thermo__modes {
@@ -127,6 +254,7 @@
 .thermo__mode[aria-pressed="true"] {
   background: #fff;
   color: var(--navy-900);
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.5);
 }
 
 .thermo__mode:focus-visible {
@@ -138,7 +266,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(100%, 15rem);
+  width: min(100%, 14rem);
   aspect-ratio: 1;
   margin-inline: auto;
 }
@@ -149,6 +277,14 @@
   width: 100%;
   height: 100%;
   transform: rotate(135deg);
+  overflow: visible;
+}
+
+.thermo__ticks {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.28);
+  stroke-width: 3;
+  stroke-dasharray: 0.6 4.1;
 }
 
 .thermo__track,
@@ -164,12 +300,14 @@
 }
 
 .thermo__arc {
-  stroke: var(--arc);
+  stroke: url(#thermo-grad);
   stroke-dasharray: 0 100;
-  transition:
-    stroke-dasharray 900ms var(--ease-out),
-    stroke var(--dur-3) var(--ease-out);
+  filter: drop-shadow(0 0 6px var(--arc-1));
+  transition: stroke-dasharray 900ms var(--ease-out);
 }
+
+.thermo__stop-a { stop-color: var(--arc-1); }
+.thermo__stop-b { stop-color: var(--arc-2); }
 
 .thermo__reading {
   display: grid;
@@ -180,7 +318,7 @@
 
 .thermo__label {
   font-size: var(--fs-sm);
-  color: rgb(255 255 255 / 0.72);
+  color: rgb(255 255 255 / 0.74);
 }
 
 .thermo__value {
@@ -189,7 +327,7 @@
 }
 
 .thermo__temp {
-  font-size: clamp(4rem, 3rem + 4vw, 5.25rem);
+  font-size: clamp(3.75rem, 3rem + 3vw, 5rem);
   font-weight: var(--fw-light);
   font-stretch: 125%;
   letter-spacing: -0.04em;
@@ -200,45 +338,93 @@
   padding-top: 0.5rem;
   font-size: var(--fs-lg);
   font-weight: var(--fw-regular);
-  color: rgb(255 255 255 / 0.72);
+  color: rgb(255 255 255 / 0.74);
 }
 
-.thermo__outside {
+/* Clima real del visitante ------------------------------------------------ */
+.thermo__live {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--r-md);
+  background: rgb(255 255 255 / 0.07);
+  color: rgb(255 255 255 / 0.86);
+  font-size: var(--fs-sm);
+}
+
+.thermo__live[data-state="off"] {
+  display: none;
+}
+
+.thermo__live-main {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--r-md);
-  background: rgb(255 255 255 / 0.06);
-  color: rgb(255 255 255 / 0.85);
 }
 
-.thermo__outside strong {
+.thermo__live-main strong {
+  margin-left: auto;
   color: #fff;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  font-stretch: 110%;
   font-variant-numeric: tabular-nums;
 }
 
-.thermo__outside .icon {
-  color: var(--arc);
-  transition: color var(--dur-3) var(--ease-out);
+.live-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.12), 0 0 12px var(--accent);
 }
+
+.thermo__live-meta {
+  color: rgb(255 255 255 / 0.74);
+}
+
+.thermo__live-loading {
+  color: rgb(255 255 255 / 0.74);
+}
+
+.thermo__live[data-state="loading"] .thermo__live-main,
+.thermo__live[data-state="loading"] .thermo__live-meta,
+.thermo__live[data-state="ready"] .thermo__live-loading {
+  display: none;
+}
+
+.thermo__locate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--frost-200);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.thermo__locate:hover { color: #fff; }
+.thermo__locate:disabled { opacity: 0.6; cursor: progress; }
+.thermo__locate .icon { width: 1.1em; height: 1.1em; }
 
 .thermo__caption {
-  min-height: 3em;
+  min-height: 2.6em;
   font-size: var(--fs-sm);
   text-align: center;
-  color: rgb(255 255 255 / 0.78);
+  color: rgb(255 255 255 / 0.8);
 }
 
-/* Movimiento reducido: el arco cambia sin recorrer, el color se mantiene */
+/* Movimiento reducido: los fundidos de color y opacidad se mantienen
+   (muestran el estado); el arco aparece sin recorrer. */
 @media (prefers-reduced-motion: reduce) {
   .thermo__arc {
-    transition: stroke var(--dur-2) linear;
+    transition: none;
   }
-}
-
-.hero[data-mode="heat"] .only-cool,
-.hero:not([data-mode="heat"]) .only-heat {
-  display: none;
 }
