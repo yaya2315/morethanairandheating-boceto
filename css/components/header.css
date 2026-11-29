@@ -120,8 +120,16 @@
   gap: var(--space-2);
 }
 
-.header__call {
+.header__call,
+.header__quote {
   display: none;
+}
+
+/* Segundo botón (cotizar) solo cuando hay espacio de sobra */
+@media (min-width: 80em) {
+  .header__quote {
+    display: inline-flex;
+  }
 }
 
 @media (min-width: 40em) {

@@ -1,17 +1,32 @@
-/* Formulario de cotización: validación, estado de carga y envío */
+/* Formulario de cotización: validación, preselección de servicio y envío */
 import { SITE } from '../config.js';
 import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam } from './form-utils.js';
 
 const MESSAGES = {
+  service: 'Choose the service you need.',
   name: 'Enter your name.',
   phone: 'Enter a phone number we can call, with area code.',
   email: 'Enter a valid email, or leave it empty.',
-  service: 'Choose the service you need.',
 };
+
+/** El grupo de opciones (radio) se valida aparte: comparte un solo error. */
+function setServiceError(form, message) {
+  const radios = form.querySelectorAll('input[name="service"]');
+  radios.forEach((radio) => {
+    if (message) radio.setAttribute('aria-invalid', 'true');
+    else radio.removeAttribute('aria-invalid');
+  });
+  form.querySelector('#quote-service-error').textContent = message || '';
+}
 
 function validate(form) {
   let valid = true;
-  ['name', 'phone', 'email', 'service'].forEach((name) => {
+
+  const serviceOk = Boolean(form.elements.service.value);
+  setServiceError(form, serviceOk ? '' : MESSAGES.service);
+  if (!serviceOk) valid = false;
+
+  ['name', 'phone', 'email'].forEach((name) => {
     const field = form.elements[name];
     let ok = field.checkValidity();
     if (name === 'name') ok = ok && field.value.trim().length > 1;
@@ -22,17 +37,45 @@ function validate(form) {
   return valid;
 }
 
+/**
+ * Enlaces "Request a quote": llevan al formulario y, si traen un servicio,
+ * lo dejan marcado. El foco va a la opción (no abre el teclado en móvil).
+ */
+function initQuoteLinks(form) {
+  document.querySelectorAll('[data-quote-service]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const value = link.dataset.quoteService;
+      const radios = [...form.querySelectorAll('input[name="service"]')];
+      const target = radios.find((radio) => radio.value === value);
+      if (target) {
+        target.checked = true;
+        setServiceError(form, '');
+      }
+      form.scrollIntoView({ block: 'start' });
+      (target || radios.find((radio) => radio.checked) || radios[0]).focus({ preventScroll: true });
+      history.replaceState(null, '', '#contact');
+    });
+  });
+}
+
 export function initQuoteForm() {
   const form = document.querySelector('[data-quote-form]');
   if (!form) return;
 
   const startedAt = Date.now();
   const button = form.querySelector('[type="submit"]');
+  initQuoteLinks(form);
 
   // Quita el error en cuanto la persona corrige el campo
   form.addEventListener('input', (event) => {
-    if (event.target.getAttribute('aria-invalid') === 'true' && event.target.checkValidity()) {
-      setFieldError(event.target, '');
+    const field = event.target;
+    if (field.name === 'service') {
+      setServiceError(form, '');
+      return;
+    }
+    if (field.getAttribute('aria-invalid') === 'true' && field.checkValidity()) {
+      setFieldError(field, '');
     }
   });
 

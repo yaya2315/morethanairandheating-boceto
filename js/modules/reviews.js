@@ -11,6 +11,7 @@ import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, look
 
 const COLLECTION = 'reviews';
 const MAX_SHOWN = 20;
+const HERO_MIN_REVIEWS = 3;
 const ICON = 'assets/icons/sprite.svg#i-star';
 
 let dbPromise = null;
@@ -105,10 +106,19 @@ async function loadReviews(ui) {
 
     if (reviews.length) {
       const avg = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+      const countText = `${reviews.length} review${reviews.length === 1 ? '' : 's'}`;
       ui.avg.textContent = avg.toFixed(1);
       starsMarkup(ui.stars, avg);
-      ui.count.textContent = `${reviews.length} review${reviews.length === 1 ? '' : 's'}`;
+      ui.count.textContent = countText;
       ui.summary.hidden = false;
+
+      // Prueba social en el hero, solo con datos reales y suficientes
+      if (ui.hero && reviews.length >= HERO_MIN_REVIEWS) {
+        ui.heroAvg.textContent = `${avg.toFixed(1)} out of 5`;
+        ui.heroCount.textContent = `${countText} from customers`;
+        starsMarkup(ui.heroStars, avg);
+        ui.hero.hidden = false;
+      }
     }
   } catch (error) {
     console.error('Reviews:', error);
@@ -207,6 +217,10 @@ export function initReviews() {
     avg: document.querySelector('[data-reviews-avg]'),
     stars: document.querySelector('[data-reviews-stars]'),
     count: document.querySelector('[data-reviews-count]'),
+    hero: document.querySelector('[data-hero-rating]'),
+    heroAvg: document.querySelector('[data-hero-avg]'),
+    heroStars: document.querySelector('[data-hero-stars]'),
+    heroCount: document.querySelector('[data-hero-count]'),
   };
   const form = document.querySelector('[data-review-form]');
   if (!ui.list || !form) return;
@@ -222,15 +236,9 @@ export function initReviews() {
     });
   });
 
-  // Carga las reseñas cuando la sección se acerca a la pantalla
-  const section = document.getElementById('reviews');
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      loadReviews(ui);
-    },
-    { rootMargin: '400px 0px' }
-  );
-  observer.observe(section);
+  // Carga las reseñas cuando el navegador está libre (no compite con la
+  // carga inicial) para poder mostrar la calificación en el hero.
+  if (!isConfigured()) return;
+  const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1500));
+  idle(() => loadReviews(ui), { timeout: 4000 });
 }

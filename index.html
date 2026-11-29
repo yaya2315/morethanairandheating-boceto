@@ -110,6 +110,7 @@
         </nav>
 
         <div class="header__actions">
+          <a class="btn btn--secondary header__quote" href="#contact" data-quote-service="">Request a quote</a>
           <a class="btn btn--primary header__call" href="tel:+16029192703">
             <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
             (602) 919-2703
@@ -136,8 +137,13 @@
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
               Call (602) 919-2703
             </a>
-            <a class="btn btn--secondary btn--lg" href="#contact">Request a quote</a>
+            <a class="btn btn--secondary btn--lg" href="#contact" data-quote-service="">Request a quote</a>
           </div>
+          <!-- Se muestra solo cuando hay al menos 3 reseñas aprobadas (datos reales de Firebase) -->
+          <p class="hero__rating" data-hero-rating hidden>
+            <span class="stars" data-hero-stars aria-hidden="true"></span>
+            <span><strong data-hero-avg></strong> from <a href="#reviews" data-hero-count></a></span>
+          </p>
         </div>
 
         <!-- Termostato interactivo -->
@@ -220,6 +226,7 @@
               <div class="service__body">
                 <h3 class="service__name">Installation</h3>
                 <p class="service__desc"><span class="ph">[DESCRIPCIÓN: instalaciones, equipos que instalan]</span></p>
+                <a class="service__link" href="#contact" data-quote-service="Installation">Request a quote<span class="visually-hidden"> for Installation</span></a>
               </div>
             </li>
             <li class="service">
@@ -227,6 +234,7 @@
               <div class="service__body">
                 <h3 class="service__name">Repairs</h3>
                 <p class="service__desc"><span class="ph">[DESCRIPCIÓN: reparaciones, ¿emergencias?]</span></p>
+                <a class="service__link" href="#contact" data-quote-service="Repairs">Request a quote<span class="visually-hidden"> for Repairs</span></a>
               </div>
             </li>
             <li class="service">
@@ -234,6 +242,7 @@
               <div class="service__body">
                 <h3 class="service__name">Service</h3>
                 <p class="service__desc"><span class="ph">[DESCRIPCIÓN: mantenimiento o servicio, qué incluye]</span></p>
+                <a class="service__link" href="#contact" data-quote-service="Service">Request a quote<span class="visually-hidden"> for Service</span></a>
               </div>
             </li>
             <li class="service">
@@ -241,6 +250,7 @@
               <div class="service__body">
                 <h3 class="service__name">Sales</h3>
                 <p class="service__desc"><span class="ph">[DESCRIPCIÓN: venta de equipos, marcas]</span></p>
+                <a class="service__link" href="#contact" data-quote-service="Sales">Request a quote<span class="visually-hidden"> for Sales</span></a>
               </div>
             </li>
             <li class="service">
@@ -248,6 +258,7 @@
               <div class="service__body">
                 <h3 class="service__name">New construction</h3>
                 <p class="service__desc"><span class="ph">[DESCRIPCIÓN: obra nueva, ¿con constructoras?]</span></p>
+                <a class="service__link" href="#contact" data-quote-service="New construction">Request a quote<span class="visually-hidden"> for New construction</span></a>
               </div>
             </li>
             <li class="service">
@@ -255,6 +266,7 @@
               <div class="service__body">
                 <h3 class="service__name">Remodels</h3>
                 <p class="service__desc"><span class="ph">[DESCRIPCIÓN: remodelaciones]</span></p>
+                <a class="service__link" href="#contact" data-quote-service="Remodels">Request a quote<span class="visually-hidden"> for Remodels</span></a>
               </div>
             </li>
             <li class="service">
@@ -262,6 +274,7 @@
               <div class="service__body">
                 <h3 class="service__name">Retrofits</h3>
                 <p class="service__desc"><span class="ph">[DESCRIPCIÓN: cambio de equipos viejos por nuevos]</span></p>
+                <a class="service__link" href="#contact" data-quote-service="Retrofits">Request a quote<span class="visually-hidden"> for Retrofits</span></a>
               </div>
             </li>
           </ul>
@@ -469,7 +482,36 @@
         </div>
 
         <div class="panel">
-          <form class="form" novalidate data-quote-form aria-labelledby="contact-title">
+          <form class="form" id="quote-form" novalidate data-quote-form aria-labelledby="contact-title">
+            <!-- Primero lo fácil (qué necesita), luego los datos de contacto -->
+            <fieldset class="choice-group">
+              <legend class="field__label">What do you need?</legend>
+              <div class="choice-group__options">
+                <input class="visually-hidden" type="radio" id="svc-repairs" name="service" value="Repairs" required aria-describedby="quote-service-error">
+                <label class="choice" for="svc-repairs">Repairs</label>
+                <input class="visually-hidden" type="radio" id="svc-installation" name="service" value="Installation" aria-describedby="quote-service-error">
+                <label class="choice" for="svc-installation">Installation</label>
+                <input class="visually-hidden" type="radio" id="svc-service" name="service" value="Service" aria-describedby="quote-service-error">
+                <label class="choice" for="svc-service">Service</label>
+                <input class="visually-hidden" type="radio" id="svc-sales" name="service" value="Sales" aria-describedby="quote-service-error">
+                <label class="choice" for="svc-sales">Sales</label>
+                <input class="visually-hidden" type="radio" id="svc-new-construction" name="service" value="New construction" aria-describedby="quote-service-error">
+                <label class="choice" for="svc-new-construction">New construction</label>
+                <input class="visually-hidden" type="radio" id="svc-remodels" name="service" value="Remodels" aria-describedby="quote-service-error">
+                <label class="choice" for="svc-remodels">Remodels</label>
+                <input class="visually-hidden" type="radio" id="svc-retrofits" name="service" value="Retrofits" aria-describedby="quote-service-error">
+                <label class="choice" for="svc-retrofits">Retrofits</label>
+                <input class="visually-hidden" type="radio" id="svc-other" name="service" value="Something else" aria-describedby="quote-service-error">
+                <label class="choice" for="svc-other">Something else</label>
+              </div>
+              <p class="field__error" id="quote-service-error"></p>
+            </fieldset>
+
+            <div class="field">
+              <label class="field__label" for="quote-message">What's going on? <span class="field__optional">(optional)</span></label>
+              <textarea class="textarea" id="quote-message" name="message" maxlength="1500" placeholder="For example: AC is running but not cooling, 2-story home."></textarea>
+            </div>
+
             <div class="form__row form__row--2">
               <div class="field">
                 <label class="field__label" for="quote-name">Name</label>
@@ -489,27 +531,6 @@
               <p class="field__error" id="quote-email-error"></p>
             </div>
 
-            <div class="field">
-              <label class="field__label" for="quote-service">What do you need?</label>
-              <select class="select" id="quote-service" name="service" required aria-describedby="quote-service-error">
-                <option value="">Choose a service</option>
-                <option>Installation</option>
-                <option>Repairs</option>
-                <option>Service</option>
-                <option>Sales</option>
-                <option>New construction</option>
-                <option>Remodels</option>
-                <option>Retrofits</option>
-                <option>Something else</option>
-              </select>
-              <p class="field__error" id="quote-service-error"></p>
-            </div>
-
-            <div class="field">
-              <label class="field__label" for="quote-message">Details <span class="field__optional">(optional)</span></label>
-              <textarea class="textarea" id="quote-message" name="message" maxlength="1500" placeholder="For example: AC is running but not cooling, 2-story home."></textarea>
-            </div>
-
             <div class="hp" aria-hidden="true">
               <label for="quote-company">Company</label>
               <input id="quote-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
@@ -520,7 +541,7 @@
               Send request
             </button>
             <p class="form-status" role="status" aria-live="polite" data-form-status></p>
-            <p class="form__note">We only use your information to answer your request.</p>
+            <p class="form__note">We'll call you back <span class="ph">[TIEMPO DE RESPUESTA, ej.: el mismo día hábil]</span>. We only use your information to answer your request.</p>
           </form>
         </div>
       </div>
@@ -591,7 +612,7 @@
       <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>
       WhatsApp
     </a>
-    <a class="btn btn--dark" href="#contact">
+    <a class="btn btn--dark" href="#contact" data-quote-service="">
       <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-doc"/></svg>
       Quote
     </a>

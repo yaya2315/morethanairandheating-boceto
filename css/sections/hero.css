@@ -63,6 +63,20 @@
   padding-top: var(--space-2);
 }
 
+/* Calificación real (aparece con 3+ reseñas aprobadas) */
+.hero__rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+}
+
+.hero__rating a {
+  color: var(--blue-600);
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 39.99em) {
   .hero__actions,
   .hero__actions .btn {

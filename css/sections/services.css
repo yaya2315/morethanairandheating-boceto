@@ -49,6 +49,21 @@
   color: var(--text-muted);
 }
 
+.service__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 2.75rem;
+  color: var(--blue-600);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+.service__link:hover {
+  color: var(--navy-900);
+}
+
 .services__help {
   display: grid;
   gap: var(--space-4);

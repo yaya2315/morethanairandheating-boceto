@@ -101,6 +101,56 @@
   color: var(--text-muted);
 }
 
+/* Opciones tocables (radio): una pulsación en móvil, sin menú desplegable */
+.choice-group {
+  border: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.choice-group__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
+}
+
+.choice:hover {
+  border-color: var(--text-muted);
+}
+
+input:checked + .choice {
+  border-color: var(--navy-900);
+  background: var(--navy-900);
+  color: #fff;
+}
+
+input:focus-visible + .choice {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.choice-group:has(input[aria-invalid="true"]) .choice {
+  border-color: var(--danger);
+}
+
 /* Mensajes de estado del formulario */
 .form-status {
   padding: var(--space-3) var(--space-4);
