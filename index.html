@@ -43,8 +43,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261129s">
-  <script type="module" src="js/main.js?v=20261129s"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261129t">
+  <script type="module" src="js/main.js?v=20261129t"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -612,6 +612,7 @@
             <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>Cashion</li>
             <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>And nearby cities</li>
           </ul>
+          <p class="area__note area__note--eta">Depending on your area, a technician can arrive in 1 to 4 hours.</p>
           <p class="area__note">Don't see your city? Call <a href="tel:+16029192703">(602) 919-2703</a> and ask.</p>
         </div>
       </div>
@@ -656,10 +657,24 @@
               </div>
             </li>
             <li class="contact-item" data-reveal>
+              <span class="contact-item__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg></span>
+              <div>
+                <p class="contact-item__label">WhatsApp</p>
+                <p class="contact-item__value"><a href="https://wa.me/16029192703" data-whatsapp>(602) 919-2703</a></p>
+              </div>
+            </li>
+            <li class="contact-item" data-reveal>
               <span class="contact-item__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg></span>
               <div>
                 <p class="contact-item__label">Email</p>
                 <p class="contact-item__value"><span class="ph">[NOMBRE]@mtaheat.com</span></p>
+              </div>
+            </li>
+            <li class="contact-item" data-reveal>
+              <span class="contact-item__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-chat"/></svg></span>
+              <div>
+                <p class="contact-item__label">Response time</p>
+                <p class="contact-item__value">Right away, by phone, WhatsApp or email<br>A technician can arrive in 1 to 4 hours, depending on your area</p>
               </div>
             </li>
             <li class="contact-item" data-reveal>
@@ -682,6 +697,10 @@
             <a class="btn btn--dark" href="#contact" data-email>
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg>
               Email us
+            </a>
+            <a class="btn btn--secondary" href="https://wa.me/16029192703" data-whatsapp>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>
+              WhatsApp
             </a>
             <a class="btn btn--secondary" href="https://www.facebook.com/profile.php?id=100092092897661" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-facebook"/></svg>
@@ -750,7 +769,7 @@
               Send request
             </button>
             <p class="form-status" role="status" aria-live="polite" data-form-status></p>
-            <p class="form__note">We'll call you back <span class="ph">[TIEMPO DE RESPUESTA, ej.: el mismo día hábil]</span>. We only use your information to answer your request.</p>
+            <p class="form__note">We answer right away. We only use your information to answer your request.</p>
           </form>
         </div>
       </div>
@@ -801,6 +820,7 @@
           <h2 class="footer__title">Contact</h2>
           <ul class="footer__list" role="list">
             <li><a href="tel:+16029192703">(602) 919-2703</a></li>
+            <li><a class="footer__social" href="https://wa.me/16029192703" data-whatsapp><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg> WhatsApp</a></li>
             <li><span class="ph">[NOMBRE]@mtaheat.com</span></li>
             <li>Mon–Fri: 7:00 AM – 5:00 PM</li>
             <li>Sat: 7:00 AM – 4:00 PM</li>
@@ -828,9 +848,9 @@
       <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
       Call
     </a>
-    <a class="btn btn--secondary" href="#contact" data-email>
-      <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg>
-      Email
+    <a class="btn btn--secondary" href="https://wa.me/16029192703" data-whatsapp>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>
+      WhatsApp
     </a>
     <a class="btn btn--dark" href="#contact" data-quote-service="">
       <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-doc"/></svg>

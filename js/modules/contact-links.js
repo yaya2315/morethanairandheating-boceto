@@ -1,8 +1,18 @@
-/* Enlaces de correo y enlaces marcadores del boceto */
+/* Enlaces de WhatsApp y correo, y enlaces marcadores del boceto */
 import { SITE } from '../config.js';
 
 export function initContactLinks() {
   const emailLinks = document.querySelectorAll('[data-email]');
+  const whatsappLinks = document.querySelectorAll('[data-whatsapp]');
+
+  if (SITE.whatsappNumber) {
+    const url = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(SITE.whatsappMessage)}`;
+    whatsappLinks.forEach((link) => {
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+    });
+  }
 
   if (SITE.email) {
     const url = `mailto:${SITE.email}?subject=${encodeURIComponent(SITE.emailSubject)}`;

@@ -41,6 +41,16 @@
   color: var(--text-muted);
 }
 
+/* Tiempo de llegada: dato confirmado por el cliente */
+.area__note--eta {
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+}
+
+.area__note--eta + .area__note {
+  margin-top: var(--space-2);
+}
+
 /* Área de toque más alta para el teléfono, sin mover el texto */
 .area__note a {
   padding-block: 0.75rem;

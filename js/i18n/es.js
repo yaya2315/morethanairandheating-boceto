@@ -169,6 +169,7 @@ export const ES = {
   'And nearby cities': 'Y ciudades cercanas',
   "Don't see your city? Call": '¿No ves tu ciudad? Llama al',
   'and ask.': 'y pregunta.',
+  'Depending on your area, a technician can arrive in 1 to 4 hours.': 'Según tu zona, un técnico puede llegar en 1 a 4 horas.',
 
   // Contacto y cotización
   "Tell us what's going on and how to reach you. For faster help, call us.":
@@ -182,6 +183,10 @@ export const ES = {
   'Phoenix metro area and surrounding cities': 'Área metropolitana de Phoenix y ciudades cercanas',
   'Location': 'Ubicación',
   'Email us': 'Escríbenos',
+  'Response time': 'Tiempo de respuesta',
+  'Right away, by phone, WhatsApp or email': 'Inmediata, por teléfono, WhatsApp o correo',
+  'A technician can arrive in 1 to 4 hours, depending on your area': 'Un técnico puede llegar en 1 a 4 horas, según tu zona',
+  'We answer right away. We only use your information to answer your request.': 'Respondemos de inmediato. Solo usamos tu información para responder tu solicitud.',
   'What do you need?': '¿Qué necesitas?',
   'Something else': 'Otra cosa',
   "What's going on?": '¿Qué está pasando?',
@@ -189,8 +194,6 @@ export const ES = {
   'Name': 'Nombre',
   'Company': 'Empresa',
   'Send request': 'Enviar solicitud',
-  "We'll call you back": 'Te devolvemos la llamada',
-  '. We only use your information to answer your request.': '. Solo usamos tu información para responder tu solicitud.',
   'Choose the service you need.': 'Elige el servicio que necesitas.',
   'Enter your name.': 'Escribe tu nombre.',
   'Enter a phone number we can call, with area code.': 'Escribe un teléfono al que podamos llamar, con código de área.',

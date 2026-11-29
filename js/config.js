@@ -7,6 +7,10 @@ export const SITE = {
   phoneDisplay: '(602) 919-2703',
   phoneHref: 'tel:+16029192703',
 
+  // WhatsApp: el mismo número del teléfono (solo dígitos, con el 1 de EE. UU.)
+  whatsappNumber: '16029192703',
+  whatsappMessage: 'Hi! I would like a quote for heating or air conditioning.',
+
   // [EMAIL] Correo del negocio (ej.: 'info@mtaheat.com'). Vacío: los botones de
   // correo llevan al formulario de cotización.
   email: '',

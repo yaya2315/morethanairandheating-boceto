@@ -55,7 +55,7 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 │   └── sections/            hero, credenciales, servicios, por qué elegirnos, zona, reseñas, contacto, pie
 ├── js/
 │   ├── main.js              Punto de entrada
-│   ├── config.js            Teléfono, correo, endpoint del formulario y config de Firebase
+│   ├── config.js            Teléfono, WhatsApp, correo, endpoint del formulario y config de Firebase
 │   └── modules/             encabezado, termostato, enlaces de contacto, formularios, reseñas
 ├── assets/
 │   ├── img/logo/            Logo nuevo: isotipo sol y copo + tipografía Archivo convertida a trazos (ver abajo),

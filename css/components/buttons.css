@@ -1,4 +1,5 @@
-/* Botones: área táctil mínima de 48px */
+/* Botones: área táctil mínima de 48px. Todos en píldora, como el termostato,
+   el selector de idioma y las opciones del formulario */
 .btn {
   --btn-bg: var(--navy-900);
   --btn-fg: #fff;
@@ -10,7 +11,7 @@
   min-height: 3rem;
   padding: 0 var(--space-5);
   border: 1.5px solid var(--btn-border);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-size: var(--fs-base);
