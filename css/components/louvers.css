@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Rejilla de ventilación: el recurso gráfico propio del sitio
+   (lo que el papel rasgado es para La Hornilla de Zaid).
+   Aparece en pocos lugares, con función:
+   - Transición entre secciones: ocho listones barren la pantalla en el sentido
+     del movimiento; con la pantalla cubierta se cambia de sección.
+   - Salida de la pantalla de carga (components/loader.css).
+   - Marcos de foto (components/photo-slot.css).
+   - Tira perforada en el pie.
+   La onda se queda como "línea de aire" en hero y banners.
+   ========================================================================== */
+
+/* Listones de la transición (los mueve js/modules/router.js, solo con transform) */
+.louvers {
+  position: fixed;
+  inset: 0;
+  z-index: 3500;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.louvers__slat {
+  --slat-top: color-mix(in srgb, #5A2A18 calc(var(--mix) * 100%), #17406B);
+  --slat-body: color-mix(in srgb, #3B1810 calc(var(--mix) * 100%), #0B2748);
+  flex: 1 0 0;
+  margin-bottom: -1px;
+  background: linear-gradient(180deg, var(--slat-top) 0 3px, var(--slat-body) 3px 100%);
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.3);
+  transform: translateX(101%);
+  will-change: transform;
+}
+
+/* Tira perforada del pie: dos filas de orificios alternados, como el panel de una rejilla */
+.vent-trim {
+  height: 2rem;
+  margin-bottom: var(--space-6);
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.3) 2px, transparent 2.6px),
+    radial-gradient(circle, rgb(255 255 255 / 0.3) 2px, transparent 2.6px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}

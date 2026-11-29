@@ -35,8 +35,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&amp;display=swap">
 
   <link rel="preload" as="image" href="assets/img/logo/logo-360.png">
-  <link rel="stylesheet" href="css/styles.css?v=20261129c">
-  <script type="module" src="js/main.js?v=20261129c"></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261129d">
+  <script type="module" src="js/main.js?v=20261129d"></script>
 
   <!-- Datos estructurados para búsqueda local -->
   <script type="application/ld+json">
@@ -70,6 +70,17 @@
   <!-- Pantalla de carga: sube cuando la página termina de cargar -->
   <div class="loader" data-loader role="status">
     <span class="visually-hidden">Loading…</span>
+    <div class="loader__slats" aria-hidden="true">
+      <span class="loader__slat" style="--i:0"></span>
+      <span class="loader__slat" style="--i:1"></span>
+      <span class="loader__slat" style="--i:2"></span>
+      <span class="loader__slat" style="--i:3"></span>
+      <span class="loader__slat" style="--i:4"></span>
+      <span class="loader__slat" style="--i:5"></span>
+      <span class="loader__slat" style="--i:6"></span>
+      <span class="loader__slat" style="--i:7"></span>
+    </div>
+    <div class="loader__glow" aria-hidden="true"></div>
     <!-- Aire acondicionado de pared con tres líneas de aire; se llena de abajo hacia arriba al cargar -->
     <svg class="loader__ac" viewBox="0 0 220 200" aria-hidden="true" focusable="false">
       <defs>
@@ -97,7 +108,6 @@
         <path class="loader__air" d="M154 106c10 14-10 28 0 42s-10 28 0 42"/>
       </g>
     </svg>
-    <div class="loader__edge" aria-hidden="true"></div>
   </div>
 
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -761,6 +771,7 @@
   <!-- ============================== FOOTER ============================== -->
   <footer class="footer">
     <div class="container">
+      <div class="vent-trim" aria-hidden="true"></div>
       <div class="footer__grid">
         <div class="footer__brand">
           <a class="footer__logo" href="#top" aria-label="More Than Air and Heating LLC, back to top">
@@ -826,5 +837,17 @@
       Quote
     </a>
   </nav>
+
+  <!-- Listones de la transición entre secciones (los mueve js/modules/router.js) -->
+  <div class="louvers" data-louvers hidden aria-hidden="true">
+    <span class="louvers__slat"></span>
+    <span class="louvers__slat"></span>
+    <span class="louvers__slat"></span>
+    <span class="louvers__slat"></span>
+    <span class="louvers__slat"></span>
+    <span class="louvers__slat"></span>
+    <span class="louvers__slat"></span>
+    <span class="louvers__slat"></span>
+  </div>
 </body>
 </html>

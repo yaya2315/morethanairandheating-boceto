@@ -37,8 +37,7 @@ export function initLoader() {
     loader.classList.add('is-done');
     loader.setAttribute('aria-hidden', 'true');
     const remove = () => loader.remove();
-    loader.addEventListener('transitionend', remove, { once: true });
-    setTimeout(remove, 1300);
+    setTimeout(remove, 1200);
   };
 
   // Tope: aunque algo externo (tipografías, red lenta) retrase la carga, la pantalla sale con su animación
