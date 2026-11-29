@@ -44,10 +44,10 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 │   ├── config.js            Teléfono, WhatsApp, endpoint del formulario y config de Firebase
 │   └── modules/             encabezado, termostato, enlaces de contacto, formularios, reseñas
 ├── assets/
-│   ├── img/logo/            logo transparente (360 y 720 px), marca, imagen para redes, original
+│   ├── img/logo/            logo transparente (360 y 720 px), marca, imagen para redes (og-image.png), original
 │   ├── img/hero|services|badges|gallery/   (para fotos reales del cliente)
 │   ├── icons/               sprite.svg, favicons, manifest
-│   └── fonts/               (para alojar la tipografía localmente antes del lanzamiento)
+│   └── fonts/               Archivo variable (latin y latin-ext) y su licencia OFL
 ├── firebase/                Reglas e índices de Firestore + guía de configuración
 └── pages/                   Páginas adicionales futuras
 ```
@@ -77,7 +77,7 @@ Select-String -Path index.html, js\config.js -Pattern "\[[A-ZÁÉÍÓÚ_ ]+"
 4. Borrar `css/components/placeholder.css` y su `@import`.
 5. Cambiar `robots.txt` (instrucciones dentro del archivo) y crear `sitemap.xml`.
 6. Reemplazar `[DOMINIO]` en las etiquetas canonical, Open Graph y Schema.org.
-7. Concatenar y minificar el CSS (quita las peticiones de `@import`) y alojar la fuente en `assets/fonts/`.
+7. Concatenar y minificar el CSS (quita las peticiones de `@import`). La fuente ya se aloja en `assets/fonts/`.
 8. Configurar Firebase (ver `firebase/README.md`) y el servicio del formulario de cotización.
 
 ## Subir cambios

@@ -55,6 +55,9 @@ export const ES = {
   "Real reviews from our customers. Every review is checked before it's published.":
     'Reseñas reales de nuestros clientes. Cada reseña se revisa antes de publicarse.',
   'No reviews yet': 'Aún no hay reseñas',
+  "Reviews didn't load": 'No se cargaron las reseñas',
+  'Check your connection and try again.': 'Revisa tu conexión e inténtalo de nuevo.',
+  'Try again': 'Intentar de nuevo',
   'Had work done with us? Be the first to share how it went.':
     '¿Te hicimos un trabajo? Sé la primera persona en contar cómo te fue.',
   'Write a review': 'Escribir una reseña',

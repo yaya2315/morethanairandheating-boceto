@@ -19,24 +19,29 @@
   <meta property="og:title" content="More Than Air and Heating LLC | AC &amp; Heating">
   <meta property="og:description" content="Air conditioning and heating installation, repair and service. Insured and bonded, ROC 330581. Hablamos español.">
   <meta property="og:url" content="https://[DOMINIO]/">
-  <meta property="og:image" content="https://[DOMINIO]/assets/img/logo/og-image.jpg">
+  <meta property="og:image" content="https://[DOMINIO]/assets/img/logo/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="More Than Air and Heating LLC. Air conditioning and heating. Insured and bonded, ROC 330581.">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_US">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="More Than Air and Heating LLC | AC &amp; Heating">
+  <meta name="twitter:description" content="Air conditioning and heating installation, repair and service. Insured and bonded, ROC 330581. Hablamos español.">
 
   <!-- Íconos -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="assets/icons/site.webmanifest">
   <meta name="theme-color" content="#0F2A4A">
+  <meta name="color-scheme" content="light">
 
-  <!-- Tipografía: Archivo variable (ancho 100–125, peso 300–800) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&amp;display=swap">
+  <!-- Tipografía: Archivo variable alojada en assets/fonts (se precarga el subconjunto principal) -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
 
   <link rel="preload" as="image" href="assets/img/logo/logo-360.png">
-  <link rel="stylesheet" href="css/styles.css?v=20261129i">
-  <script type="module" src="js/main.js?v=20261129i"></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261129j">
+  <script type="module" src="js/main.js?v=20261129j"></script>
 
   <!-- Datos estructurados para búsqueda local -->
   <script type="application/ld+json">
@@ -47,7 +52,7 @@
     "alternateName": "Más que aire y calefacción LLC",
     "url": "https://[DOMINIO]/",
     "logo": "https://[DOMINIO]/assets/img/logo/logo.png",
-    "image": "https://[DOMINIO]/assets/img/logo/og-image.jpg",
+    "image": "https://[DOMINIO]/assets/img/logo/og-image.png",
     "telephone": "+1-602-919-2703",
     "email": "[EMAIL]",
     "priceRange": "$$",
@@ -323,6 +328,13 @@
               <h3 class="h3">No reviews yet</h3>
               <p class="muted">Had work done with us? Be the first to share how it went.</p>
               <a class="btn btn--secondary" href="#review-form">Write a review</a>
+            </div>
+
+            <div class="reviews-empty" data-reviews-error hidden>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-refresh"/></svg>
+              <h3 class="h3">Reviews didn't load</h3>
+              <p class="muted">Check your connection and try again.</p>
+              <button class="btn btn--secondary" type="button" data-reviews-retry>Try again</button>
             </div>
 
             <ul class="review-list" role="list" data-reviews-list></ul>

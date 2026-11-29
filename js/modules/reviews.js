@@ -97,6 +97,7 @@ async function loadReviews(ui) {
   if (!isConfigured()) return;
   ui.loading.hidden = false;
   ui.empty.hidden = true;
+  if (ui.error) ui.error.hidden = true;
 
   try {
     const { db, fs } = await getDb();
@@ -130,7 +131,9 @@ async function loadReviews(ui) {
     }
   } catch (error) {
     console.error('Reviews:', error);
-    ui.empty.hidden = false;
+    // Un fallo de carga no es "sin reseñas": se avisa y se deja reintentar
+    if (ui.error) ui.error.hidden = false;
+    else ui.empty.hidden = false;
   } finally {
     ui.loading.hidden = true;
   }
@@ -230,6 +233,8 @@ export function initReviews() {
   const ui = {
     list: document.querySelector('[data-reviews-list]'),
     empty: document.querySelector('[data-reviews-empty]'),
+    error: document.querySelector('[data-reviews-error]'),
+    retry: document.querySelector('[data-reviews-retry]'),
     loading: document.querySelector('[data-reviews-loading]'),
     summary: document.querySelector('[data-reviews-summary]'),
     avg: document.querySelector('[data-reviews-avg]'),
@@ -244,6 +249,7 @@ export function initReviews() {
   if (!ui.list || !form) return;
 
   initForm(form);
+  ui.retry?.addEventListener('click', () => loadReviews(ui));
 
   // "Write a review" lleva al formulario y deja el cursor en el primer campo
   document.querySelectorAll('a[href="#review-form"]').forEach((link) => {
