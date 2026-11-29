@@ -70,10 +70,6 @@
   }
 }
 
-.hero__creds {
-  padding-top: var(--space-2);
-}
-
 /* Termostato */
 .thermo {
   display: grid;
