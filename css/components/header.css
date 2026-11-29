@@ -5,16 +5,17 @@
    siempre a la vista.
    ========================================================================== */
 .site-header {
-  --topbar-h: 2.5rem;
   position: sticky;
-  top: calc(var(--topbar-h) * -1);
+  top: 0;
   z-index: 50;
+  /* Cambiar "top" no altera el flujo de la página: la barra de credenciales
+     se desliza hacia arriba con suavidad y no empuja el contenido */
+  transition: top 0.7s var(--ease-smooth);
 }
 
-@media (min-width: 64em) {
-  .site-header {
-    top: 0;
-  }
+/* Solo móvil: lo activa header.js al bajar; al subir se quita */
+.site-header.is-compact {
+  top: calc(var(--topbar-h) * -1);
 }
 
 /* Barra superior de credenciales */
@@ -110,6 +111,12 @@
   justify-content: space-between;
   gap: var(--space-4);
   height: var(--header-h);
+  transition: height 0.5s var(--ease-smooth);
+}
+
+/* Al bajar, la barra principal se hace un poco más baja */
+.site-header.is-scrolled .header__inner {
+  height: 3.75rem;
 }
 
 .header__logo {
@@ -121,6 +128,11 @@
 .header__logo img {
   width: auto;
   height: 3.75rem;
+  transition: height 0.5s var(--ease-smooth);
+}
+
+.site-header.is-scrolled .header__logo img {
+  height: 3rem;
 }
 
 .header__actions {
@@ -234,11 +246,38 @@
     border-bottom: 1px solid var(--line);
     border-radius: 0;
   }
+
+  .nav__list li {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition: opacity 0.35s var(--ease-out), translate 0.55s var(--ease-smooth);
+  }
+
+  .nav[data-open="true"] .nav__list li {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .nav[data-open="true"] .nav__list li:nth-child(1) { transition-delay: 80ms; }
+  .nav[data-open="true"] .nav__list li:nth-child(2) { transition-delay: 140ms; }
+  .nav[data-open="true"] .nav__list li:nth-child(3) { transition-delay: 200ms; }
+  .nav[data-open="true"] .nav__list li:nth-child(4) { transition-delay: 260ms; }
+  .nav[data-open="true"] .nav__list li:nth-child(5) { transition-delay: 320ms; }
 }
 
 @media (max-width: 63.99em) and (prefers-reduced-motion: reduce) {
   .nav {
     transform: none;
+  }
+
+  .nav__list li {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
   }
 }
 
@@ -257,8 +296,27 @@
     font-size: 0.9375rem;
   }
 
-  .nav__link.is-active {
-    box-shadow: inset 0 -3px 0 var(--teal-400);
-    border-radius: var(--r-sm) var(--r-sm) 0 0;
+  /* Subrayado de clima que crece desde la izquierda al señalar y en el activo */
+  .nav__link {
+    position: relative;
+  }
+
+  .nav__link::after {
+    content: "";
+    position: absolute;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: 0.3rem;
+    height: 3px;
+    border-radius: var(--r-pill);
+    background: var(--grad-climate);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease-smooth);
+  }
+
+  .nav__link:hover::after,
+  .nav__link.is-active::after {
+    transform: scaleX(1);
   }
 }

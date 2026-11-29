@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Movimiento de la interfaz
+   - Aparecer: fundido + ascenso, escalonado (data-reveal, js/modules/reveal.js).
+   - Pulsar: reducción con rebote al soltar.
+   - Señalar: elevación suave, brillo que cruza el botón.
+   - Elegir: las opciones y estrellas "saltan" al marcarse.
+   - Error / éxito: sacudida corta y mensajes que entran desde arriba.
+   Con "reducir movimiento" se quitan desplazamientos, giros y rebotes; los
+   fundidos de color y opacidad se mantienen porque muestran el estado.
+   ========================================================================== */
+
+/* Aparición al entrar en pantalla (solo si hay JS, para no ocultar nada sin él) */
+.js [data-reveal] {
+  opacity: 0;
+  translate: 0 1.75rem;
+  transition:
+    opacity 0.9s var(--ease-smooth),
+    translate 0.9s var(--ease-smooth);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Elementos que además se elevan al señalarlos: el retraso escalonado solo
+   afecta a la aparición, no al efecto de elevación */
+.js .creds-band__item[data-reveal],
+.js .why__item[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-smooth),
+    translate 0.9s var(--ease-smooth),
+    transform 0.5s var(--ease-smooth),
+    box-shadow 0.5s var(--ease-smooth);
+  transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s;
+}
+
+.js .service[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-smooth),
+    translate 0.9s var(--ease-smooth),
+    background-color var(--dur-2) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s;
+}
+
+/* Tarjetas: se elevan al señalarlas */
+.creds-band__item,
+.why__item,
+.review,
+.area-chip {
+  transition:
+    transform 0.5s var(--ease-smooth),
+    box-shadow 0.5s var(--ease-smooth),
+    border-color var(--dur-2) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .creds-band__item:hover,
+  .review:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .why__item:hover {
+    transform: translateY(-5px);
+    border-color: rgb(255 255 255 / 0.4);
+  }
+
+  .area-chip:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* Servicios: el ícono gira un poco, la flecha avanza, el número se enciende */
+.service__icon {
+  transition: transform 0.55s var(--ease-spring), background-color var(--dur-2) var(--ease-out);
+}
+
+.service__num {
+  transition: color var(--dur-2) var(--ease-out), translate 0.5s var(--ease-smooth);
+}
+
+.service__link::after {
+  transition: translate 0.4s var(--ease-spring);
+}
+
+@media (hover: hover) {
+  .service:hover .service__icon {
+    transform: scale(1.12) rotate(-7deg);
+  }
+
+  .service:hover .service__num {
+    color: var(--blue-600);
+    translate: 4px 0;
+  }
+
+  .service__link:hover::after {
+    translate: 6px 0;
+  }
+}
+
+/* Botones: elevación al señalar, reducción con rebote al pulsar, brillo que cruza */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-smooth),
+    filter var(--dur-2) var(--ease-smooth),
+    transform 0.35s var(--ease-spring);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.32) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.8s var(--ease-smooth);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn:hover::after {
+    transform: translateX(130%);
+  }
+}
+
+.btn:active {
+  transform: scale(0.95);
+  transition-duration: 0.1s;
+}
+
+.btn--secondary::after {
+  display: none;
+}
+
+/* Opciones tocables: saltan al marcarse y la marca de check "se dibuja" */
+.choice {
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-smooth),
+    transform 0.35s var(--ease-spring);
+}
+
+@media (hover: hover) {
+  .choice:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.choice:active {
+  transform: scale(0.94);
+  transition-duration: 0.1s;
+}
+
+input:checked + .choice {
+  animation: chip-pop 0.55s var(--ease-spring);
+}
+
+input:checked + .choice::before {
+  animation: check-in 0.5s var(--ease-spring) both;
+}
+
+@keyframes chip-pop {
+  0% { transform: scale(0.9); }
+  55% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes check-in {
+  from { transform: scale(0) rotate(-45deg); }
+}
+
+/* Estrellas: la elegida salta */
+.stars-input__options input:checked + label {
+  animation: star-pop 0.55s var(--ease-spring);
+}
+
+@keyframes star-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.4) rotate(-10deg); }
+  100% { transform: scale(1); }
+}
+
+/* Campos: sacudida corta cuando hay un error, mensajes que entran desde arriba */
+.input[aria-invalid="true"],
+.textarea[aria-invalid="true"],
+.choice-group:has(input[aria-invalid="true"]) .choice-group__options {
+  animation: shake 0.5s var(--ease-smooth);
+}
+
+@keyframes shake {
+  20% { translate: -7px 0; }
+  40% { translate: 6px 0; }
+  60% { translate: -4px 0; }
+  80% { translate: 2px 0; }
+}
+
+.field__error:not(:empty),
+.form-status:not(:empty) {
+  animation: drop-in 0.45s var(--ease-smooth) both;
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+/* Reseñas nuevas: entran con un ligero acercamiento */
+.review {
+  animation: review-in 0.7s var(--ease-smooth) both;
+}
+
+@keyframes review-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.97);
+  }
+}
+
+/* Barra fija de móvil: sube desde abajo al cargar */
+.mobile-bar {
+  animation: bar-in 0.9s var(--ease-smooth) 0.9s both;
+}
+
+@keyframes bar-in {
+  from { translate: 0 120%; }
+}
+
+/* Movimiento reducido ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    translate: none;
+    transition: opacity 0.5s linear;
+    transition-delay: 0s;
+  }
+
+  .js .creds-band__item[data-reveal],
+  .js .why__item[data-reveal],
+  .js .service[data-reveal] {
+    transition-delay: 0s;
+  }
+
+  .btn::after { display: none; }
+
+  .btn:hover,
+  .btn:active,
+  .choice:hover,
+  .choice:active,
+  .creds-band__item:hover,
+  .review:hover,
+  .why__item:hover,
+  .area-chip:hover,
+  .service:hover .service__icon {
+    transform: none;
+  }
+
+  .service:hover .service__num,
+  .service__link:hover::after {
+    translate: none;
+  }
+
+  input:checked + .choice,
+  input:checked + .choice::before,
+  .stars-input__options input:checked + label,
+  .input[aria-invalid="true"],
+  .textarea[aria-invalid="true"],
+  .choice-group:has(input[aria-invalid="true"]) .choice-group__options,
+  .review,
+  .mobile-bar {
+    animation: none;
+  }
+
+  .field__error:not(:empty),
+  .form-status:not(:empty) {
+    animation: fade-in 0.3s linear both;
+  }
+}

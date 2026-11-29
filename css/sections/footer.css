@@ -12,6 +12,21 @@
   font-size: var(--fs-sm);
 }
 
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: var(--frost-patches), var(--snow-tile);
+  background-size: 640px 640px, 300px 300px;
+  mix-blend-mode: screen;
+  opacity: 0.2;
+  -webkit-mask: radial-gradient(60% 100% at 0% 0%, #000 0%, transparent 70%);
+  mask: radial-gradient(60% 100% at 0% 0%, #000 0%, transparent 70%);
+  pointer-events: none;
+}
+
 .footer::after {
   content: "";
   position: absolute;

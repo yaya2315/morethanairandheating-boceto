@@ -20,6 +20,21 @@
   box-shadow: var(--shadow-xl);
 }
 
+/* Escarcha y copos desde la esquina fría (arriba a la izquierda) */
+.why-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--frost-patches), var(--snow-tile);
+  background-size: 640px 640px, 300px 300px;
+  mix-blend-mode: screen;
+  opacity: 0.22;
+  -webkit-mask: radial-gradient(60% 80% at 0% 0%, #000 0%, transparent 70%);
+  mask: radial-gradient(60% 80% at 0% 0%, #000 0%, transparent 70%);
+  pointer-events: none;
+}
+
 .why-panel::after {
   content: "";
   position: absolute;

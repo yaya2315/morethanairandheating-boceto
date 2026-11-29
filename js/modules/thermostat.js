@@ -1,23 +1,25 @@
 /* Termostato del hero.
-   - La temperatura de afuera es real (clima en vivo del visitante).
-   - El modo (aire acondicionado / calefacción) se elige solo según esa
-     temperatura, y la persona puede cambiarlo con el selector.
-   - "Inside" es la temperatura de confort que programa el termostato. */
+   Dos vistas:
+   - En vivo: el dial marca la temperatura real de afuera donde está la
+     persona. El color es una mezcla continua entre frío (azul hielo) y
+     calor (brasa): con clima templado se ven los dos tonos fundidos.
+   - Muestra: al elegir Summer o Winter se ve el termostato programado
+     dentro de casa (76°F con aire / 70°F con calefacción).
+   Al usar la ubicación exacta el arco hace un barrido y el color se
+   reajusta solo. */
 import { getLiveWeather, getPreciseWeather, coolFrom } from './weather.js';
+import { setAmbientMix } from './ambient.js';
 
-const MODES = {
-  cool: {
-    inside: 76,
-    caption: 'Air conditioning installation, repair and service.',
-  },
-  heat: {
-    inside: 70,
-    caption: 'Heating installation, repair and service.',
-  },
+const SEASONS = {
+  summer: { inside: 76, mix: 1, caption: 'Air conditioning installation, repair and service.' },
+  winter: { inside: 70, mix: 0, caption: 'Heating installation, repair and service.' },
 };
+const BOTH_CAPTION = 'Air conditioning and heating: installation, repair and service.';
 
-// Escala del arco: 50°F = vacío, 90°F = lleno (75 de 100 = arco de 270°)
-const toArc = (temp) => Math.max(0, Math.min(1, (temp - 50) / 40)) * 75;
+const clamp01 = (n) => Math.max(0, Math.min(1, n));
+// Escala del arco: 75 de 100 = arco de 270°
+const toArc = (temp, min, max) => clamp01((temp - min) / (max - min)) * 75;
+const mixFromTemp = (temp) => clamp01((temp - 45) / 50); // 45°F = frío total, 95°F = calor total
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -28,86 +30,152 @@ export function initThermostat() {
 
   const buttons = [...thermo.querySelectorAll('[data-mode-btn]')];
   const arc = thermo.querySelector('[data-thermo-arc]');
-  const inside = thermo.querySelector('[data-thermo-inside]');
+  const value = thermo.querySelector('[data-thermo-inside]');
+  const label = thermo.querySelector('[data-thermo-label]');
   const caption = thermo.querySelector('[data-thermo-caption]');
   const live = thermo.querySelector('[data-live]');
-  const liveTemp = thermo.querySelector('[data-live-temp]');
   const livePlace = thermo.querySelector('[data-live-place]');
   const liveCond = thermo.querySelector('[data-live-cond]');
   const locateBtn = thermo.querySelector('[data-locate]');
-  let frame = 0;
-  let userChoseMode = false;
+  const backBtn = thermo.querySelector('[data-live-back]');
 
-  const countTo = (from, to) => {
+  let frame = 0;
+  let sweepTimer = 0;
+  let weather = null;
+  let view = 'demo';
+  let userChose = false;
+
+  const setClimate = (mix) => {
+    hero.style.setProperty('--mix', mix.toFixed(3));
+    setAmbientMix(mix);
+  };
+
+  const press = (season) => {
+    buttons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.modeBtn === season)));
+    hero.dataset.mode = season === 'summer' ? 'cool' : season === 'winter' ? 'heat' : '';
+  };
+
+  const countTo = (from, to, duration = 800) => {
     cancelAnimationFrame(frame);
     if (reducedMotion() || from === to) {
-      inside.textContent = String(to);
+      value.textContent = String(to);
       return;
     }
     const start = performance.now();
-    const duration = 700;
     const step = (now) => {
       // t entre 0 y 1: el primer cuadro puede traer una marca anterior a "start"
       const t = Math.max(0, Math.min(1, (now - start) / duration));
       const eased = 1 - Math.pow(1 - t, 3);
-      inside.textContent = String(Math.round(from + (to - from) * eased));
+      value.textContent = String(Math.round(from + (to - from) * eased));
       if (t < 1) frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
   };
 
-  const setMode = (mode) => {
-    const data = MODES[mode];
-    if (!data) return;
-    const from = Number(inside.textContent) || data.inside;
-    hero.dataset.mode = mode;
-    buttons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.modeBtn === mode)));
-    arc.style.strokeDasharray = `${toArc(data.inside)} 100`;
-    caption.textContent = data.caption;
-    countTo(from, data.inside);
+  /* El arco vuelve a cero y barre hasta su valor, con un destello en el dial */
+  const sweep = (arcValue, from, to) => {
+    if (!reducedMotion()) {
+      arc.style.transition = 'none';
+      arc.style.strokeDasharray = '0 100';
+      void arc.getBoundingClientRect();
+      arc.style.transition = '';
+      thermo.classList.add('is-sweeping');
+      clearTimeout(sweepTimer);
+      sweepTimer = setTimeout(() => thermo.classList.remove('is-sweeping'), 1600);
+    }
+    arc.style.strokeDasharray = `${arcValue} 100`;
+    countTo(from, to, 1300);
   };
 
-  const showWeather = (weather) => {
-    if (!weather) {
-      live.dataset.state = 'off';
-      return;
-    }
-    liveTemp.textContent = `${weather.temp}°F`;
-    liveCond.textContent = weather.condition;
-    const place = [weather.city, weather.region].filter(Boolean).join(', ');
+  const showDemo = (season) => {
+    view = 'demo';
+    const data = SEASONS[season];
+    const from = Number(value.textContent) || data.inside;
+    press(season);
+    label.textContent = 'Inside your home';
+    arc.style.strokeDasharray = `${toArc(data.inside, 50, 90)} 100`;
+    countTo(from, data.inside);
+    setClimate(data.mix);
+    caption.textContent = data.caption;
+    backBtn.hidden = !weather;
+  };
+
+  const showLive = (data, { animate = true } = {}) => {
+    view = 'live';
+    weather = data;
+    const place = [data.city, data.region].filter(Boolean).join(', ');
     livePlace.textContent = place || 'Your location';
+    liveCond.textContent = data.condition || 'Right now';
     live.dataset.state = 'ready';
-    if (!userChoseMode) setMode(weather.temp >= coolFrom ? 'cool' : 'heat');
+    label.textContent = data.city ? `Outside in ${data.city}` : 'Outside right now';
+    backBtn.hidden = true;
+
+    const hot = data.temp >= coolFrom;
+    press(hot ? 'summer' : 'winter');
+    const between = Math.abs(data.temp - coolFrom) <= 6;
+    caption.textContent = between ? BOTH_CAPTION : hot ? SEASONS.summer.caption : SEASONS.winter.caption;
+    setClimate(mixFromTemp(data.temp));
+
+    const from = Number(value.textContent) || 0;
+    const arcValue = toArc(data.temp, 30, 110);
+    if (animate) sweep(arcValue, 30, data.temp);
+    else {
+      arc.style.strokeDasharray = `${arcValue} 100`;
+      countTo(from, data.temp);
+    }
   };
 
   buttons.forEach((btn) => btn.addEventListener('click', () => {
-    userChoseMode = true;
-    setMode(btn.dataset.modeBtn);
+    userChose = true;
+    showDemo(btn.dataset.modeBtn);
   }));
+
+  if (backBtn) backBtn.addEventListener('click', () => weather && showLive(weather));
 
   if (locateBtn) {
     locateBtn.addEventListener('click', async () => {
       locateBtn.disabled = true;
       live.dataset.state = 'loading';
-      const weather = await getPreciseWeather();
-      if (weather) {
-        showWeather(weather);
+      const precise = await getPreciseWeather();
+      locateBtn.disabled = false;
+      if (precise) {
+        showLive(precise);
         locateBtn.hidden = true;
       } else {
-        // Permiso negado o sin señal: se vuelve al clima aproximado
-        locateBtn.disabled = false;
-        showWeather(await getLiveWeather());
+        // Permiso negado o sin señal: se mantiene el clima aproximado
+        if (weather) showLive(weather, { animate: false });
+        else live.dataset.state = 'off';
       }
     });
   }
 
-  // Único momento animado al cargar: el arco se llena una vez
+  // Primer cuadro: el arco se llena una vez con el valor de muestra
+  setClimate(0);
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      arc.style.strokeDasharray = `${toArc(MODES.cool.inside)} 100`;
+      arc.style.strokeDasharray = `${toArc(SEASONS.summer.inside, 50, 90)} 100`;
     });
   });
 
   live.dataset.state = 'loading';
-  getLiveWeather().then(showWeather);
+  getLiveWeather().then((data) => {
+    if (data) {
+      weather = data;
+      if (userChose) {
+        // La persona ya eligió una temporada: no se le cambia; se ofrece volver al clima real
+        livePlace.textContent = [data.city, data.region].filter(Boolean).join(', ') || 'Your location';
+        liveCond.textContent = data.condition || 'Right now';
+        live.dataset.state = 'ready';
+        backBtn.hidden = false;
+      } else {
+        showLive(data);
+      }
+      if (data.source === 'gps') locateBtn.hidden = true;
+    } else {
+      // Sin clima: se elige la temporada por el mes (hemisferio norte), sin inventar cifras
+      live.dataset.state = 'off';
+      const month = new Date().getMonth();
+      showDemo(month >= 4 && month <= 9 ? 'summer' : 'winter');
+    }
+  });
 }

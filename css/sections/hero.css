@@ -1,32 +1,43 @@
 /* ==========================================================================
    Hero + termostato
-   Dos atmósferas apiladas (frío y calor). Cambiar de modo las cruza con una
-   transición de opacidad: es un cambio de estado, no una animación de adorno.
-   El modo inicial lo decide la temperatura real del visitante.
+   - Cabe justo en la primera pantalla (PC y móvil): alto = pantalla − encabezado.
+   - Una sola variable, --mix, va de 0 (frío) a 1 (calor). La escribe el
+     termostato según el clima real. Las dos atmósferas se funden con ella,
+     así que con clima templado se ven los dos tonos mezclados.
+   - Escarcha, brasas, copos y rayos de calor son capas decorativas.
    ========================================================================== */
-@property --arc-1 { syntax: "<color>"; inherits: true; initial-value: #2BB5B5; }
-@property --arc-2 { syntax: "<color>"; inherits: true; initial-value: #8FD3E8; }
+@property --mix {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 
 .hero {
-  --arc-1: #2BB5B5;
-  --arc-2: #8FD3E8;
-  --accent: var(--frost-300);
+  --mix: 0;
+  /* Color de acento y del arco: siguen a --mix. En el punto medio el arco
+     pasa de azul a brasa en un solo trazo (se ven los dos). */
+  --accent: color-mix(in oklch longer hue, var(--ember-400) calc(var(--mix) * 100%), var(--frost-300));
+  --arc-1: color-mix(in srgb, #FF8A3D calc(clamp(0, (var(--mix) - 0.5) * 2, 1) * 100%), #2BB5B5);
+  --arc-2: color-mix(in srgb, #FFB04D calc(clamp(0, var(--mix) * 2, 1) * 100%), #8FD3E8);
+
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(3rem, 1.5rem + 5vw, 6rem) clamp(7rem, 5rem + 8vw, 11rem);
-  background: var(--night-950);
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--chrome-h) - var(--bar-h));
+  min-height: calc(100svh - var(--chrome-h) - var(--bar-h));
+  padding-block: clamp(1rem, 3svh, 2.5rem) clamp(4.25rem, 11svh, 8rem);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, #3B1810 calc(var(--mix) * 100%), #0B2748) 0%,
+    color-mix(in srgb, #1D0F15 calc(var(--mix) * 100%), #06162B) 72%
+  );
   color: #fff;
-  transition: --arc-1 var(--dur-3) var(--ease-out), --arc-2 var(--dur-3) var(--ease-out);
+  transition: --mix var(--dur-4) var(--ease-smooth);
 }
 
-.hero[data-mode="heat"] {
-  --arc-1: #F26B1D;
-  --arc-2: #FFC46B;
-  --accent: var(--ember-400);
-}
-
-/* Fondo: capas ---------------------------------------------------------- */
+/* Fondo ------------------------------------------------------------------ */
 .hero__bg {
   position: absolute;
   inset: 0;
@@ -36,28 +47,77 @@
 .hero__layer {
   position: absolute;
   inset: 0;
-  transition: opacity var(--dur-3) var(--ease-out);
+  overflow: hidden;
 }
 
+/* Cada capa pesa 1.5× su parte: en el punto medio las dos están al 75 % y se suman */
 .hero__layer--cool {
+  opacity: clamp(0, calc((1 - var(--mix)) * 1.5), 1);
   background:
     radial-gradient(55% 70% at 8% 0%, rgb(43 181 181 / 0.55), transparent 62%),
     radial-gradient(70% 85% at 100% 15%, rgb(31 95 173 / 0.8), transparent 62%),
-    radial-gradient(60% 55% at 62% 112%, rgb(143 211 232 / 0.28), transparent 62%),
-    linear-gradient(160deg, #0B2748 0%, #06162B 72%);
+    radial-gradient(60% 55% at 62% 112%, rgb(143 211 232 / 0.28), transparent 62%);
 }
 
 .hero__layer--heat {
-  opacity: 0;
+  opacity: clamp(0, calc(var(--mix) * 1.5), 1);
   background:
     radial-gradient(55% 70% at 6% 0%, rgb(255 154 77 / 0.34), transparent 62%),
     radial-gradient(70% 85% at 100% 22%, rgb(226 80 26 / 0.72), transparent 62%),
-    radial-gradient(65% 55% at 58% 114%, rgb(245 179 11 / 0.36), transparent 62%),
-    linear-gradient(160deg, #3B1810 0%, #1D0F15 72%);
+    radial-gradient(65% 55% at 58% 114%, rgb(245 179 11 / 0.36), transparent 62%);
 }
 
-.hero[data-mode="heat"] .hero__layer--cool { opacity: 0; }
-.hero[data-mode="heat"] .hero__layer--heat { opacity: 1; }
+/* Escarcha: manchas de hielo y cristales finos, más densas hacia los bordes */
+.hero__layer--cool::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background-image: var(--frost-crystals), var(--frost-patches);
+  background-size: 420px 420px, 640px 640px;
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  -webkit-mask: radial-gradient(120% 95% at 50% 45%, transparent 38%, #000 92%);
+  mask: radial-gradient(120% 95% at 50% 45%, transparent 38%, #000 92%);
+  animation: frost-breathe 9s ease-in-out infinite alternate;
+}
+
+/* Copos grandes en el rincón superior izquierdo */
+.hero__layer--cool::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--snow-tile);
+  background-size: 300px 300px;
+  opacity: 0.32;
+  -webkit-mask: radial-gradient(70% 80% at 0% 0%, #000 0%, transparent 70%);
+  mask: radial-gradient(70% 80% at 0% 0%, #000 0%, transparent 70%);
+}
+
+/* Rayos de calor desde abajo a la derecha, girando muy despacio */
+.hero__layer--heat::before {
+  content: "";
+  position: absolute;
+  top: 40%;
+  left: 40%;
+  width: 190%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgb(255 190 110 / 0.11) 0 3deg, transparent 3deg 11deg);
+  -webkit-mask: radial-gradient(circle at 50% 50%, #000 0%, transparent 45%);
+  mask: radial-gradient(circle at 50% 50%, #000 0%, transparent 45%);
+  transform-origin: 50% 50%;
+  animation: rays-turn 140s linear infinite;
+}
+
+/* Resplandor de brasa en el borde inferior */
+.hero__layer--heat::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -30% -10%;
+  height: 70%;
+  background: radial-gradient(60% 70% at 50% 100%, rgb(255 140 60 / 0.5), transparent 70%);
+  animation: ember-breathe 6s ease-in-out infinite alternate;
+}
 
 /* Haz diagonal: recuerda la división sol / copo de nieve del logo */
 .hero__bg::before {
@@ -82,12 +142,19 @@
   mask: radial-gradient(circle, #000 20%, transparent 70%);
 }
 
+.hero__ambient {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 .hero__grain {
   position: absolute;
   inset: 0;
   background-image: var(--grain);
   mix-blend-mode: overlay;
-  opacity: 0.32;
+  opacity: 0.3;
 }
 
 /* Borde inferior ondulado hacia la sección siguiente */
@@ -96,16 +163,30 @@
   left: 0;
   right: 0;
   bottom: -1px;
-  height: clamp(3.5rem, 2rem + 7vw, 8rem);
+  height: clamp(2.5rem, 7svh, 6rem);
   background: var(--surface);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V62C190 8 420 -6 700 38s560 62 740-6v88z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V62C190 8 420 -6 700 38s560 62 740-6v88z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
+@keyframes frost-breathe {
+  from { opacity: 0.36; }
+  to { opacity: 0.58; }
+}
+
+@keyframes ember-breathe {
+  from { opacity: 0.55; transform: scaleY(0.92); }
+  to { opacity: 1; transform: scaleY(1.05); }
+}
+
+@keyframes rays-turn {
+  to { transform: rotate(360deg); }
+}
+
 /* Contenido -------------------------------------------------------------- */
 .hero__grid {
   display: grid;
-  gap: var(--space-7);
+  gap: var(--space-5);
   align-items: center;
 }
 
@@ -118,24 +199,24 @@
 
 .hero__copy {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
   justify-items: start;
 }
 
 .hero__title {
-  max-width: 17ch;
-  font-size: clamp(2.25rem, 1.3rem + 2.9vw, 3.75rem);
+  font-size: clamp(2rem, 0.6rem + 4.4vw, 3.75rem);
   color: #fff;
   text-shadow: 0 2px 30px rgb(6 22 43 / 0.35);
 }
 
-/* "since 1994." toma el color de la temperatura activa (azul hielo / brasa) */
+/* La segunda frase toma el color de la temperatura (hielo ↔ brasa) */
 .hero__title .accent {
+  display: block;
   color: var(--accent);
-  transition: color var(--dur-3) var(--ease-out);
 }
 
 .hero__copy .lead {
+  max-width: 34ch;
   color: rgb(255 255 255 / 0.84);
 }
 
@@ -143,7 +224,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  padding-top: var(--space-2);
+  padding-top: var(--space-1);
 }
 
 /* Calificación real (aparece con 3+ reseñas aprobadas) */
@@ -162,14 +243,60 @@
   text-underline-offset: 0.2em;
 }
 
-@media (max-width: 39.99em) {
-  .hero__actions,
-  .hero__actions .btn {
-    width: 100%;
+/* Entrada escalonada al cargar (solo CSS: no depende del JS) */
+.hero__in {
+  animation: hero-in 1s var(--ease-smooth) both;
+  animation-delay: calc(var(--n, 0) * 120ms + 120ms);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    filter: blur(8px);
   }
 }
 
-/* Composición de la derecha: foto + termostato superpuesto --------------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* Móvil: botones en una fila para ganar altura */
+@media (max-width: 39.99em) {
+  .hero__actions {
+    flex-wrap: nowrap;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: var(--space-3);
+    font-size: 0.9375rem;
+  }
+
+  .hero__actions .btn--primary {
+    flex-grow: 1.35;
+  }
+
+  .hero__actions .btn .icon {
+    display: none;
+  }
+}
+
+/* Pantallas bajas: se prioriza el termostato y el titular */
+@media (max-height: 52rem) {
+  .hero__copy .eyebrow {
+    display: none;
+  }
+}
+
+@media (max-height: 48rem) {
+  .hero__copy .lead {
+    display: none;
+  }
+}
+
+/* Composición de la derecha: foto + termostato ---------------------------- */
 .hero__visual {
   position: relative;
   display: grid;
@@ -182,25 +309,23 @@
 
 @media (min-width: 60em) {
   .hero__visual {
-    min-height: 37rem;
-    justify-items: stretch;
+    justify-items: start;
   }
 
   .hero__photo {
     display: grid;
     position: absolute;
-    top: 0;
+    top: -3%;
     right: 0;
-    place-items: start end;
-    width: 68%;
+    height: 98%;
     aspect-ratio: 3 / 4;
+    place-items: start end;
     border-radius: 8rem var(--r-lg) var(--r-lg) var(--r-lg);
   }
 
   .thermo {
-    position: absolute;
-    left: 0;
-    bottom: 0;
+    position: relative;
+    z-index: 1;
     max-width: 19rem;
   }
 }
@@ -208,7 +333,7 @@
 /* Termostato (vidrio) ---------------------------------------------------- */
 .thermo {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
   width: 100%;
   max-width: 21.5rem;
   padding: var(--space-5);
@@ -244,17 +369,34 @@
   background: transparent;
   color: rgb(255 255 255 / 0.78);
   font-weight: var(--fw-semibold);
-  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+  transition:
+    background-color var(--dur-2) var(--ease-smooth),
+    color var(--dur-2) var(--ease-smooth),
+    transform var(--dur-2) var(--ease-spring),
+    box-shadow var(--dur-2) var(--ease-smooth);
 }
 
 .thermo__mode:hover {
   color: #fff;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.thermo__mode:active {
+  transform: scale(0.94);
 }
 
 .thermo__mode[aria-pressed="true"] {
   background: #fff;
   color: var(--navy-900);
   box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.5);
+}
+
+.thermo__mode .icon {
+  transition: transform var(--dur-3) var(--ease-spring);
+}
+
+.thermo__mode[aria-pressed="true"] .icon {
+  transform: rotate(360deg) scale(1.1);
 }
 
 .thermo__mode:focus-visible {
@@ -266,9 +408,29 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(100%, 14rem);
+  width: min(100%, 13.5rem, 26svh);
   aspect-ratio: 1;
   margin-inline: auto;
+}
+
+/* Onda que sale del dial al barrer con la ubicación */
+.thermo__dial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--arc-1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.thermo.is-sweeping .thermo__dial::before {
+  animation: dial-ripple 1.5s var(--ease-smooth) both;
+}
+
+@keyframes dial-ripple {
+  from { opacity: 0.75; transform: scale(0.82); }
+  to { opacity: 0; transform: scale(1.38); }
 }
 
 .thermo__ring {
@@ -303,7 +465,13 @@
   stroke: url(#thermo-grad);
   stroke-dasharray: 0 100;
   filter: drop-shadow(0 0 6px var(--arc-1));
-  transition: stroke-dasharray 900ms var(--ease-out);
+  transition:
+    stroke-dasharray 1.3s var(--ease-smooth),
+    filter 0.6s var(--ease-smooth);
+}
+
+.thermo.is-sweeping .thermo__arc {
+  filter: drop-shadow(0 0 16px var(--arc-1)) drop-shadow(0 0 4px var(--arc-2));
 }
 
 .thermo__stop-a { stop-color: var(--arc-1); }
@@ -314,10 +482,13 @@
   justify-items: center;
   gap: var(--space-1);
   line-height: 1;
+  text-align: center;
 }
 
 .thermo__label {
+  max-width: 9rem;
   font-size: var(--fs-sm);
+  line-height: 1.2;
   color: rgb(255 255 255 / 0.74);
 }
 
@@ -327,7 +498,7 @@
 }
 
 .thermo__temp {
-  font-size: clamp(3.75rem, 3rem + 3vw, 5rem);
+  font-size: clamp(3.25rem, 2.6rem + 2.4vw, 4.75rem);
   font-weight: var(--fw-light);
   font-stretch: 125%;
   letter-spacing: -0.04em;
@@ -366,13 +537,12 @@
 .thermo__live-main strong {
   margin-left: auto;
   color: #fff;
-  font-size: var(--fs-xl);
   font-weight: var(--fw-semibold);
-  font-stretch: 110%;
-  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .live-dot {
+  flex: none;
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
@@ -380,26 +550,27 @@
   box-shadow: 0 0 0 3px rgb(255 255 255 / 0.12), 0 0 12px var(--accent);
 }
 
-.thermo__live-meta {
-  color: rgb(255 255 255 / 0.74);
-}
-
 .thermo__live-loading {
   color: rgb(255 255 255 / 0.74);
 }
 
 .thermo__live[data-state="loading"] .thermo__live-main,
-.thermo__live[data-state="loading"] .thermo__live-meta,
+.thermo__live[data-state="loading"] .thermo__live-actions,
 .thermo__live[data-state="ready"] .thermo__live-loading {
   display: none;
+}
+
+.thermo__live-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
 }
 
 .thermo__locate {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  justify-self: start;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
   padding: 0;
   border: 0;
   background: none;
@@ -408,9 +579,11 @@
   font-weight: var(--fw-semibold);
   text-decoration: underline;
   text-underline-offset: 0.25em;
+  transition: color var(--dur-2) var(--ease-smooth), transform var(--dur-2) var(--ease-spring);
 }
 
 .thermo__locate:hover { color: #fff; }
+.thermo__locate:active { transform: scale(0.95); }
 .thermo__locate:disabled { opacity: 0.6; cursor: progress; }
 .thermo__locate .icon { width: 1.1em; height: 1.1em; }
 
@@ -421,10 +594,76 @@
   color: rgb(255 255 255 / 0.8);
 }
 
-/* Movimiento reducido: los fundidos de color y opacidad se mantienen
-   (muestran el estado); el arco aparece sin recorrer. */
-@media (prefers-reduced-motion: reduce) {
-  .thermo__arc {
-    transition: none;
+/* Móvil y tablet: termostato horizontal (dial a la izquierda) para caber en pantalla */
+@media (max-width: 59.99em) {
+  .thermo {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "dial modes"
+      "dial live";
+    align-items: center;
+    max-width: 30rem;
+    padding: var(--space-4);
+    gap: var(--space-3) var(--space-4);
   }
+
+  .thermo__dial {
+    grid-area: dial;
+    width: clamp(7rem, 34vw, 9.5rem);
+  }
+
+  .thermo__modes { grid-area: modes; }
+  .thermo__live { grid-area: live; padding: var(--space-2) var(--space-3); min-width: 0; }
+
+  .thermo__live-main span:not(.live-dot) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .thermo__live-main strong { display: none; }
+  .thermo__locate { white-space: nowrap; }
+  .thermo__caption { display: none; }
+
+  .thermo__temp {
+    font-size: clamp(2.25rem, 10vw, 3.25rem);
+  }
+
+  .thermo__label {
+    max-width: 5.5rem;
+    font-size: 0.6875rem;
+  }
+
+  .thermo__unit {
+    padding-top: 0.25rem;
+    font-size: var(--fs-sm);
+  }
+
+  .thermo__mode {
+    min-height: 2.5rem;
+    font-size: var(--fs-sm);
+  }
+}
+
+/* Laptops bajas: sin leyenda y dial más pequeño */
+@media (min-width: 60em) and (max-height: 48rem) {
+  .thermo__caption { display: none; }
+  .thermo { padding: var(--space-4); }
+}
+
+/* Movimiento reducido: se quitan desplazamientos, giros y partículas;
+   los fundidos de color y opacidad se mantienen (muestran el estado). */
+@media (prefers-reduced-motion: reduce) {
+  .hero__in { animation-name: fade-in; }
+
+  .hero__layer--cool::before,
+  .hero__layer--heat::before,
+  .hero__layer--heat::after {
+    animation: none;
+  }
+
+  .thermo__arc { transition: filter 0.4s linear; }
+  .thermo.is-sweeping .thermo__dial::before { animation: none; }
+  .thermo__mode[aria-pressed="true"] .icon { transform: none; }
 }

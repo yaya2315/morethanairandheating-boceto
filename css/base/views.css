@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Secciones como páginas
+   Una sola vista visible a la vez. El deslizamiento lateral lo hace
+   js/modules/router.js; aquí solo se prepara el contenedor.
+   ========================================================================== */
+.views {
+  position: relative;
+  overflow-x: clip;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+/* Durante el deslizamiento no se pueden pulsar cosas a medio mover */
+html.is-swapping {
+  overflow-x: hidden;
+}
+
+html.is-swapping .views {
+  pointer-events: none;
+}
+
+/* Cada sección ocupa al menos una pantalla: el pie no sube a media vista */
+.view:not(#home) {
+  min-height: calc(100vh - var(--chrome-h) - var(--bar-h));
+  min-height: calc(100svh - var(--chrome-h) - var(--bar-h));
+}
+
+/* En móvil y tablet la barra fija inferior le quita altura a la pantalla */
+@media (max-width: 63.99em) {
+  :root {
+    --bar-h: var(--mobile-bar-h);
+  }
+}
+
+/* Detalle de fondo en las secciones claras: copos finos teñidos de azul */
+.section {
+  position: relative;
+  isolation: isolate;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blue-600);
+  -webkit-mask: var(--snow-tile) 0 0 / 300px 300px;
+  mask: var(--snow-tile) 0 0 / 300px 300px;
+  opacity: 0.055;
+  pointer-events: none;
+}

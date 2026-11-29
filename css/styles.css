@@ -5,12 +5,13 @@
    Antes de publicar con dominio: concatenar y minificar en un solo archivo
    para evitar las peticiones de @import (ver README).
    ========================================================================== */
-@layer reset, tokens, base, layout, components, sections, preview, utilities;
+@layer reset, tokens, base, layout, components, sections, motion, preview, utilities;
 
 @import url("base/reset.css") layer(reset);
 @import url("base/tokens.css") layer(tokens);
 @import url("base/typography.css") layer(base);
 @import url("base/layout.css") layer(layout);
+@import url("base/views.css") layer(layout);
 
 @import url("components/buttons.css") layer(components);
 @import url("components/badges.css") layer(components);
@@ -28,6 +29,9 @@
 @import url("sections/reviews.css") layer(sections);
 @import url("sections/contact.css") layer(sections);
 @import url("sections/footer.css") layer(sections);
+
+/* Movimiento: va después de las secciones para poder ajustar sus transiciones */
+@import url("components/motion.css") layer(motion);
 
 /* Solo para el boceto: resalta los datos pendientes */
 @import url("components/placeholder.css") layer(preview);

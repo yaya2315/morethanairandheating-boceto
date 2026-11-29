@@ -5,6 +5,12 @@ export function initHeader() {
   const toggle = document.querySelector('[data-menu-toggle]');
   if (!header) return;
 
+  // El aviso de boceto ocupa altura arriba: se mide para que el hero quepa justo
+  const note = document.querySelector('.preview-note');
+  const syncNote = () => document.documentElement.style.setProperty('--note-h', `${note ? note.offsetHeight : 0}px`);
+  syncNote();
+  if (note) new ResizeObserver(syncNote).observe(note);
+
   // Sombra cuando la página ya no está arriba
   const sentinel = document.createElement('div');
   sentinel.setAttribute('aria-hidden', 'true');
@@ -46,28 +52,29 @@ export function initHeader() {
     window.matchMedia('(min-width: 64em)').addEventListener('change', () => setOpen(false));
   }
 
-  // Marca el enlace de la sección visible
-  const links = [...document.querySelectorAll('.nav__link[href^="#"]')];
-  const sections = links
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-  // El hero no tiene enlace: al volver arriba ningún enlace queda activo
-  const hero = document.querySelector('[data-hero]');
-  if (hero) sections.unshift(hero);
+  // Barra de credenciales en móvil: se esconde al bajar y vuelve al subir.
+  // Solo cambia una clase; el movimiento suave lo hace el CSS (top con transición),
+  // así la página no salta y el cambio nunca es brusco.
+  const mobile = window.matchMedia('(max-width: 63.99em)');
+  let lastY = window.scrollY;
+  let ticking = false;
+  const THRESHOLD = 10;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        links.forEach((link) => {
-          const active = link.getAttribute('href') === `#${entry.target.id}`;
-          link.classList.toggle('is-active', active);
-          if (active) link.setAttribute('aria-current', 'true');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    },
-    { rootMargin: '-45% 0px -50% 0px' }
-  );
-  sections.forEach((section) => observer.observe(section));
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastY;
+      if (!mobile.matches || y < 80 || header.querySelector('[data-nav][data-open="true"]')) {
+        header.classList.remove('is-compact');
+        lastY = y;
+      } else if (Math.abs(delta) > THRESHOLD) {
+        header.classList.toggle('is-compact', delta > 0);
+        lastY = y;
+      }
+      ticking = false;
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
 }

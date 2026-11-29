@@ -1,5 +1,6 @@
 /* Formulario de cotización: validación, preselección de servicio y envío */
 import { SITE } from '../config.js';
+import { goTo } from './router.js';
 import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, isOffline, validateOnBlur } from './form-utils.js';
 
 const MESSAGES = {
@@ -56,9 +57,12 @@ function initQuoteLinks(form) {
         target.checked = true;
         setServiceError(form, '');
       }
-      form.scrollIntoView({ block: 'start' });
-      (target || radios.find((radio) => radio.checked) || radios[0]).focus({ preventScroll: true });
-      history.replaceState(null, '', '#contact');
+      // Primero se pasa a la sección de contacto; al terminar el deslizamiento
+      // se lleva el foco a la opción (sin abrir el teclado en móvil)
+      goTo('#contact').then(() => {
+        form.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        (target || radios.find((radio) => radio.checked) || radios[0]).focus({ preventScroll: true });
+      });
     });
   });
 }
