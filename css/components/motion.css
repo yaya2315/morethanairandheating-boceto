@@ -26,7 +26,6 @@
 
 /* Elementos que además se elevan al señalarlos: el retraso escalonado solo
    afecta a la aparición, no al efecto de elevación */
-.js .creds-band__item[data-reveal],
 .js .why__item[data-reveal] {
   transition:
     opacity 0.9s var(--ease-smooth),
@@ -45,7 +44,6 @@
 }
 
 /* Tarjetas: se elevan al señalarlas */
-.creds-band__item,
 .why__item,
 .review {
   transition:
@@ -55,7 +53,6 @@
 }
 
 @media (hover: hover) {
-  .creds-band__item:hover,
   .review:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-xl);
@@ -231,7 +228,6 @@ input:checked + .choice::before {
 /* Movimiento reducido ------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal],
-  .js .creds-band__item[data-reveal],
   .js .why__item[data-reveal],
   .js .service[data-reveal] {
     translate: none;
@@ -245,7 +241,6 @@ input:checked + .choice::before {
   .btn:active,
   .choice:hover,
   .choice:active,
-  .creds-band__item:hover,
   .review:hover,
   .why__item:hover,
   .service:hover .service__icon {

@@ -35,8 +35,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&amp;display=swap">
 
   <link rel="preload" as="image" href="assets/img/logo/logo-360.png">
-  <link rel="stylesheet" href="css/styles.css?v=20261129e">
-  <script type="module" src="js/main.js?v=20261129e"></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261129g">
+  <script type="module" src="js/main.js?v=20261129g"></script>
 
   <!-- Datos estructurados para búsqueda local -->
   <script type="application/ld+json">
@@ -517,24 +517,34 @@
       </header>
     <section class="creds-band" aria-labelledby="creds-title">
       <div class="container">
-        <ul class="creds-band__list" role="list">
-          <li class="creds-band__item" data-reveal>
-            <span class="creds-band__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shield"/></svg></span>
-            <h3 class="h3 creds-band__name">Insured</h3>
-            <p>Liability insurance covers damage to your home if something goes wrong during the job.</p>
-          </li>
-          <li class="creds-band__item" data-reveal>
-            <span class="creds-band__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-bond"/></svg></span>
-            <h3 class="h3 creds-band__name">Bonded</h3>
-            <p>A surety bond backs our work, so you're protected if a job isn't completed as agreed.</p>
-          </li>
-          <li class="creds-band__item" data-reveal>
-            <span class="creds-band__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-license"/></svg></span>
-            <h3 class="h3 creds-band__name">ROC 330581</h3>
-            <p>Our Registrar of Contractors license number. Look it up before you hire anyone.</p>
-            <a class="creds-band__link" href="#" data-placeholder-link>Look up this license <span class="ph">[ENLACE AL REGISTRO ROC]</span></a>
-          </li>
-        </ul>
+        <!-- Placa de datos: como la etiqueta que lleva cada equipo, con lo que respalda al contratista -->
+        <div class="plate" data-reveal>
+          <div class="plate__head">
+            <p class="plate__brand">More Than Air and Heating</p>
+            <p class="plate__since">Since 1994</p>
+          </div>
+          <dl class="plate__list">
+            <div class="plate__row">
+              <dt class="plate__term"><span class="plate__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-license"/></svg></span>License</dt>
+              <dd class="plate__value plate__value--num">ROC 330581</dd>
+              <dd class="plate__note">
+                <p>Our Registrar of Contractors license number. Look it up before you hire anyone.</p>
+                <a class="plate__link" href="#" data-placeholder-link>Look up this license <span class="ph">[ENLACE AL REGISTRO ROC]</span></a>
+              </dd>
+            </div>
+            <div class="plate__row">
+              <dt class="plate__term"><span class="plate__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shield"/></svg></span>Insured</dt>
+              <dd class="plate__value">Liability insurance</dd>
+              <dd class="plate__note"><p>Liability insurance covers damage to your home if something goes wrong during the job.</p></dd>
+            </div>
+            <div class="plate__row">
+              <dt class="plate__term"><span class="plate__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-bond"/></svg></span>Bonded</dt>
+              <dd class="plate__value">Surety bond</dd>
+              <dd class="plate__note"><p>A surety bond backs our work, so you're protected if a job isn't completed as agreed.</p></dd>
+            </div>
+          </dl>
+          <p class="plate__foot"><span class="ph">[CONFIRMAR: ofrecer comprobante de seguro y fianza a quien lo pida]</span></p>
+        </div>
       </div>
     </section>
 

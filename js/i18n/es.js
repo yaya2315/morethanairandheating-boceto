@@ -131,6 +131,10 @@ export const ES = {
   'Our Registrar of Contractors license number. Look it up before you hire anyone.':
     'Nuestro número de licencia del Registro de Contratistas. Búscalo antes de contratar a cualquiera.',
   'Look up this license': 'Consultar esta licencia',
+  'License': 'Licencia',
+  'Liability insurance': 'Seguro de responsabilidad',
+  'Surety bond': 'Fianza',
+  'Since 1994': 'Desde 1994',
   'More than 30 years in heating and cooling.': 'Más de 30 años en calefacción y aire acondicionado.',
   "We've been in the industry since 1994, and the goal hasn't changed: bring comfort to homeowners.":
     'Estamos en el rubro desde 1994 y la meta no ha cambiado: llevar comodidad a las familias.',
