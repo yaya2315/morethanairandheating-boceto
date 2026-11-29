@@ -7,35 +7,35 @@
    ========================================================================== */
 @layer reset, tokens, base, layout, components, sections, motion, preview, utilities;
 
-@import url("base/reset.css?v=20261129b") layer(reset);
-@import url("base/tokens.css?v=20261129b") layer(tokens);
-@import url("base/typography.css?v=20261129b") layer(base);
-@import url("base/layout.css?v=20261129b") layer(layout);
-@import url("base/views.css?v=20261129b") layer(layout);
+@import url("base/reset.css?v=20261129c") layer(reset);
+@import url("base/tokens.css?v=20261129c") layer(tokens);
+@import url("base/typography.css?v=20261129c") layer(base);
+@import url("base/layout.css?v=20261129c") layer(layout);
+@import url("base/views.css?v=20261129c") layer(layout);
 
-@import url("components/buttons.css?v=20261129b") layer(components);
-@import url("components/badges.css?v=20261129b") layer(components);
-@import url("components/forms.css?v=20261129b") layer(components);
-@import url("components/stars.css?v=20261129b") layer(components);
-@import url("components/header.css?v=20261129b") layer(components);
-@import url("components/mobile-bar.css?v=20261129b") layer(components);
-@import url("components/atmosphere.css?v=20261129b") layer(components);
-@import url("components/loader.css?v=20261129b") layer(components);
-@import url("components/photo-slot.css?v=20261129b") layer(components);
+@import url("components/buttons.css?v=20261129c") layer(components);
+@import url("components/badges.css?v=20261129c") layer(components);
+@import url("components/forms.css?v=20261129c") layer(components);
+@import url("components/stars.css?v=20261129c") layer(components);
+@import url("components/header.css?v=20261129c") layer(components);
+@import url("components/mobile-bar.css?v=20261129c") layer(components);
+@import url("components/atmosphere.css?v=20261129c") layer(components);
+@import url("components/loader.css?v=20261129c") layer(components);
+@import url("components/photo-slot.css?v=20261129c") layer(components);
 
-@import url("sections/hero.css?v=20261129b") layer(sections);
-@import url("sections/credentials.css?v=20261129b") layer(sections);
-@import url("sections/services.css?v=20261129b") layer(sections);
-@import url("sections/why.css?v=20261129b") layer(sections);
-@import url("sections/area.css?v=20261129b") layer(sections);
-@import url("sections/reviews.css?v=20261129b") layer(sections);
-@import url("sections/contact.css?v=20261129b") layer(sections);
-@import url("sections/footer.css?v=20261129b") layer(sections);
+@import url("sections/hero.css?v=20261129c") layer(sections);
+@import url("sections/credentials.css?v=20261129c") layer(sections);
+@import url("sections/services.css?v=20261129c") layer(sections);
+@import url("sections/why.css?v=20261129c") layer(sections);
+@import url("sections/area.css?v=20261129c") layer(sections);
+@import url("sections/reviews.css?v=20261129c") layer(sections);
+@import url("sections/contact.css?v=20261129c") layer(sections);
+@import url("sections/footer.css?v=20261129c") layer(sections);
 
 /* Movimiento: va después de las secciones para poder ajustar sus transiciones */
-@import url("components/motion.css?v=20261129b") layer(motion);
+@import url("components/motion.css?v=20261129c") layer(motion);
 
 /* Solo para el boceto: resalta los datos pendientes */
-@import url("components/placeholder.css?v=20261129b") layer(preview);
+@import url("components/placeholder.css?v=20261129c") layer(preview);
 
-@import url("base/utilities.css?v=20261129b") layer(utilities);
+@import url("base/utilities.css?v=20261129c") layer(utilities);

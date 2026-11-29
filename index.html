@@ -35,8 +35,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&amp;display=swap">
 
   <link rel="preload" as="image" href="assets/img/logo/logo-360.png">
-  <link rel="stylesheet" href="css/styles.css?v=20261129b">
-  <script type="module" src="js/main.js?v=20261129b"></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261129c">
+  <script type="module" src="js/main.js?v=20261129c"></script>
 
   <!-- Datos estructurados para búsqueda local -->
   <script type="application/ld+json">
@@ -70,13 +70,33 @@
   <!-- Pantalla de carga: sube cuando la página termina de cargar -->
   <div class="loader" data-loader role="status">
     <span class="visually-hidden">Loading…</span>
-    <div class="loader__mark" aria-hidden="true">
-      <svg class="loader__ring" viewBox="0 0 120 120">
-        <circle class="loader__track" cx="60" cy="60" r="54"/>
-        <circle class="loader__arc" cx="60" cy="60" r="54" pathLength="100"/>
-      </svg>
-      <img class="loader__img" src="assets/img/logo/logo-mark.png" width="256" height="256" alt="">
-    </div>
+    <!-- Aire acondicionado de pared con tres líneas de aire; se llena de abajo hacia arriba al cargar -->
+    <svg class="loader__ac" viewBox="0 0 220 200" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="loader-ac-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E3F4F9"/>
+          <stop offset="1" stop-color="#8FD3E8"/>
+        </linearGradient>
+        <clipPath id="loader-ac-clip"><rect data-ac-clip x="0" y="196" width="220" height="14"/></clipPath>
+      </defs>
+      <g class="loader__outline">
+        <rect x="22" y="22" width="176" height="70" rx="18"/>
+        <path d="M40 56h140"/>
+        <rect x="44" y="68" width="132" height="10" rx="5"/>
+        <path class="loader__air" d="M66 106c10 14-10 28 0 42s-10 28 0 42"/>
+        <path class="loader__air" d="M110 106c10 14-10 28 0 42s-10 28 0 42"/>
+        <path class="loader__air" d="M154 106c10 14-10 28 0 42s-10 28 0 42"/>
+      </g>
+      <g class="loader__fill" clip-path="url(#loader-ac-clip)">
+        <rect class="loader__body" x="22" y="22" width="176" height="70" rx="18"/>
+        <path class="loader__seam" d="M40 56h140"/>
+        <rect class="loader__slot" x="44" y="68" width="132" height="10" rx="5"/>
+        <circle class="loader__dot" cx="176" cy="40" r="4"/>
+        <path class="loader__air" d="M66 106c10 14-10 28 0 42s-10 28 0 42"/>
+        <path class="loader__air" d="M110 106c10 14-10 28 0 42s-10 28 0 42"/>
+        <path class="loader__air" d="M154 106c10 14-10 28 0 42s-10 28 0 42"/>
+      </g>
+    </svg>
     <div class="loader__edge" aria-hidden="true"></div>
   </div>
 

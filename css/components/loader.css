@@ -1,11 +1,12 @@
 /* ==========================================================================
    Pantalla de carga
-   - Aparece al abrir la página: la marca (sol y copo) dentro de un anillo que se
-     llena. Al terminar de cargar, sube y deja a la vista el hero con el mismo
-     borde ondulado del sitio.
-   - Dura lo justo para que el anillo se llene (mínimo ~1.1 s) y nunca más de
-     5 s: si algo falla, una animación CSS la oculta sola y el scroll se libera.
-   - Con "reducir movimiento": el anillo aparece lleno y la salida es un fundido.
+   - Un aire acondicionado de pared con tres líneas de aire que bajan en onda.
+     Se dibuja en contorno y se va llenando de abajo hacia arriba según avanza
+     la carga real de la página (js/modules/loader.js).
+   - Al terminar sube y deja a la vista el hero con el mismo borde ondulado.
+   - Dura lo que tarde la carga (con un mínimo de ~1.3 s para que se vea llenar)
+     y nunca más de 5 s: si algo falla, una animación CSS la oculta sola.
+   - Con "reducir movimiento": aparece lleno y la salida es un fundido.
    ========================================================================== */
 html.is-loading {
   overflow: hidden;
@@ -29,48 +30,57 @@ html.is-loading {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(60% 50% at 50% 42%, rgb(43 181 181 / 0.26), transparent 70%),
-    radial-gradient(50% 45% at 88% 100%, rgb(31 95 173 / 0.32), transparent 70%);
+    radial-gradient(55% 48% at 50% 46%, rgb(43 181 181 / 0.24), transparent 70%),
+    radial-gradient(50% 45% at 88% 100%, rgb(31 95 173 / 0.3), transparent 70%);
 }
 
-.loader__mark {
+.loader__ac {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 9rem;
-  aspect-ratio: 1;
+  width: min(14rem, 60vw);
+  height: auto;
+  overflow: visible;
+  animation: loader-in 0.6s var(--ease-smooth) both;
 }
 
-.loader__ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-
-.loader__track,
-.loader__arc {
+/* Contorno: lo que falta por llenar */
+.loader__outline * {
   fill: none;
+  stroke: rgb(255 255 255 / 0.26);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loader__outline .loader__air {
+  stroke-width: 6;
+  stroke: rgb(255 255 255 / 0.2);
+}
+
+/* Relleno: se recorta con un rectángulo que sube (clipPath, lo mueve el script) */
+.loader__body {
+  fill: url(#loader-ac-fill);
+}
+
+.loader__seam {
+  fill: none;
+  stroke: rgb(11 39 72 / 0.22);
   stroke-width: 3;
   stroke-linecap: round;
 }
 
-.loader__track {
-  stroke: rgb(255 255 255 / 0.14);
+.loader__slot {
+  fill: #0B2748;
 }
 
-.loader__arc {
+.loader__dot {
+  fill: var(--ember-400);
+}
+
+.loader__fill .loader__air {
+  fill: none;
   stroke: var(--frost-300);
-  stroke-dasharray: 0 100;
-  animation: loader-fill 1.2s var(--ease-smooth) 0.2s forwards;
-}
-
-.loader__img {
-  position: relative;
-  width: 5.5rem;
-  height: auto;
-  animation: loader-in 0.7s var(--ease-smooth) both;
+  stroke-width: 6;
+  stroke-linecap: round;
 }
 
 /* Borde ondulado inferior: es la parte que "abre" al subir la pantalla */
@@ -95,14 +105,10 @@ html.is-loading {
   pointer-events: none;
 }
 
-@keyframes loader-fill {
-  to { stroke-dasharray: 100 100; }
-}
-
 @keyframes loader-in {
   from {
     opacity: 0;
-    transform: scale(0.9);
+    transform: translateY(0.75rem);
   }
 }
 
@@ -123,12 +129,7 @@ html.is-loading {
     opacity: 0;
   }
 
-  .loader__arc {
-    animation: none;
-    stroke-dasharray: 100 100;
-  }
-
-  .loader__img {
+  .loader__ac {
     animation: none;
   }
 }
