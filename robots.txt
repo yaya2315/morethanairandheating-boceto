@@ -1,0 +1,7 @@
+# BOCETO: bloquea buscadores mientras el sitio está en revisión.
+# Al publicar con dominio propio, reemplazar por:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://[DOMINIO]/sitemap.xml
+User-agent: *
+Disallow: /

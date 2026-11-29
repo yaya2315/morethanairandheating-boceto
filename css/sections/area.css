@@ -1,0 +1,30 @@
+/* Zona de servicio */
+.area-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.area-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.area-chip .icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--teal-600);
+}
+
+.area__note {
+  margin-top: var(--space-5);
+  color: var(--text-muted);
+}

@@ -1,0 +1,238 @@
+/* ==========================================================================
+   Encabezado: barra de credenciales + barra principal
+   En móvil la barra de credenciales sube con el scroll y la principal queda
+   fija (top negativo). En escritorio todo queda fijo: las credenciales
+   siempre a la vista.
+   ========================================================================== */
+.site-header {
+  --topbar-h: 2.5rem;
+  position: sticky;
+  top: calc(var(--topbar-h) * -1);
+  z-index: 50;
+}
+
+@media (min-width: 64em) {
+  .site-header {
+    top: 0;
+  }
+}
+
+/* Barra superior de credenciales */
+.topbar {
+  background: var(--navy-900);
+  color: #fff;
+  font-size: var(--fs-sm);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--topbar-h);
+}
+
+.topbar__creds {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.topbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.topbar__item .icon {
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--teal-400);
+}
+
+.topbar__extra {
+  display: none;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.topbar__phone {
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.topbar__phone:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 48em) {
+  .topbar__extra {
+    display: flex;
+  }
+}
+
+/* Barra principal */
+.header {
+  position: relative;
+  background: rgb(255 255 255 / 0.94);
+  border-bottom: 1px solid transparent;
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.site-header.is-scrolled .header {
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--header-h);
+}
+
+.header__logo {
+  display: block;
+  flex: none;
+  border-radius: var(--r-xs);
+}
+
+.header__logo img {
+  width: auto;
+  height: 3.75rem;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.header__call {
+  display: none;
+}
+
+@media (min-width: 40em) {
+  .header__call {
+    display: inline-flex;
+  }
+}
+
+/* Botón de menú (móvil) */
+.menu-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.menu-toggle .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.menu-toggle .icon-close,
+.menu-toggle[aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Navegación */
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+
+.nav__link:hover {
+  background: var(--surface-alt);
+}
+
+.nav__link.is-active {
+  color: var(--blue-600);
+}
+
+/* Panel desplegable en móvil y tablet */
+@media (max-width: 63.99em) {
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--space-3) var(--gutter) var(--space-5);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out),
+      visibility 0s linear var(--dur-2);
+  }
+
+  .nav[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out);
+  }
+
+  .nav__link {
+    font-size: var(--fs-lg);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+}
+
+/* Escritorio: navegación en línea */
+@media (min-width: 64em) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav__list {
+    flex-direction: row;
+  }
+
+  .nav__link {
+    min-height: 2.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .nav__link.is-active {
+    box-shadow: inset 0 -2px 0 var(--blue-600);
+    border-radius: var(--r-sm) var(--r-sm) 0 0;
+  }
+}

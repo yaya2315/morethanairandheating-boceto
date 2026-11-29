@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Reseñas con Firebase Firestore y moderación
+   - Las reseñas nuevas se guardan con status "pending".
+   - Solo se muestran las que tienen status "approved".
+   - Para aprobar: Firebase Console > Firestore > reviews > cambiar status.
+   - Si FIREBASE_CONFIG está vacío, se muestra el estado vacío y el
+     formulario avisa que aún no está conectado (boceto).
+   ========================================================================== */
+import { FIREBASE_CONFIG, FIREBASE_SDK_VERSION } from '../config.js';
+import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam } from './form-utils.js';
+
+const COLLECTION = 'reviews';
+const MAX_SHOWN = 20;
+const ICON = 'assets/icons/sprite.svg#i-star';
+
+let dbPromise = null;
+
+function isConfigured() {
+  return Boolean(FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.apiKey);
+}
+
+/** Carga el SDK solo cuando hace falta (no pesa en la carga inicial). */
+function getDb() {
+  if (!dbPromise) {
+    const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+    dbPromise = Promise.all([
+      import(`${base}/firebase-app.js`),
+      import(`${base}/firebase-firestore.js`),
+    ]).then(([appSdk, fs]) => {
+      const app = appSdk.initializeApp(FIREBASE_CONFIG);
+      return { db: fs.getFirestore(app), fs };
+    });
+  }
+  return dbPromise;
+}
+
+function starsMarkup(container, rating) {
+  container.replaceChildren();
+  for (let i = 1; i <= 5; i += 1) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', i <= Math.round(rating) ? 'icon' : 'icon is-empty');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', ICON);
+    svg.append(use);
+    container.append(svg);
+  }
+}
+
+const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
+
+/** Crea una reseña con textContent (nunca innerHTML: evita inyección de código). */
+function renderReview(review) {
+  const li = document.createElement('li');
+  li.className = 'review';
+
+  const head = document.createElement('div');
+  head.className = 'review__head';
+  const name = document.createElement('p');
+  name.className = 'review__name';
+  name.textContent = review.name;
+  head.append(name);
+
+  if (review.createdAt?.toDate) {
+    const time = document.createElement('time');
+    time.className = 'review__date';
+    const date = review.createdAt.toDate();
+    time.dateTime = date.toISOString();
+    time.textContent = dateFormat.format(date);
+    head.append(time);
+  }
+
+  const stars = document.createElement('span');
+  stars.className = 'stars';
+  stars.setAttribute('role', 'img');
+  stars.setAttribute('aria-label', `${review.rating} out of 5 stars`);
+  starsMarkup(stars, review.rating);
+
+  const text = document.createElement('p');
+  text.className = 'review__text';
+  text.textContent = review.comment;
+
+  li.append(head, stars, text);
+  return li;
+}
+
+async function loadReviews(ui) {
+  if (!isConfigured()) return;
+  ui.loading.hidden = false;
+  ui.empty.hidden = true;
+
+  try {
+    const { db, fs } = await getDb();
+    const q = fs.query(
+      fs.collection(db, COLLECTION),
+      fs.where('status', '==', 'approved'),
+      fs.orderBy('createdAt', 'desc'),
+      fs.limit(MAX_SHOWN)
+    );
+    const snapshot = await fs.getDocs(q);
+    const reviews = snapshot.docs.map((doc) => doc.data());
+
+    ui.list.replaceChildren(...reviews.map(renderReview));
+    ui.empty.hidden = reviews.length > 0;
+
+    if (reviews.length) {
+      const avg = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+      ui.avg.textContent = avg.toFixed(1);
+      starsMarkup(ui.stars, avg);
+      ui.count.textContent = `${reviews.length} review${reviews.length === 1 ? '' : 's'}`;
+      ui.summary.hidden = false;
+    }
+  } catch (error) {
+    console.error('Reviews:', error);
+    ui.empty.hidden = false;
+  } finally {
+    ui.loading.hidden = true;
+  }
+}
+
+const RATING_TEXT = ['Select 1 to 5 stars', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+
+function initForm(form) {
+  const startedAt = Date.now();
+  const button = form.querySelector('[type="submit"]');
+  const ratingText = form.querySelector('[data-rating-text]');
+  const ratingError = form.querySelector('#review-rating-error');
+
+  // Quita el error en cuanto la persona corrige el campo
+  form.addEventListener('input', (event) => {
+    const field = event.target;
+    if (field.getAttribute('aria-invalid') === 'true' && field.value.trim().length >= Number(field.minLength || 0)) {
+      setFieldError(field, '');
+    }
+  });
+
+  form.addEventListener('change', (event) => {
+    if (event.target.name === 'rating') {
+      ratingText.textContent = `${event.target.value} of 5: ${RATING_TEXT[event.target.value]}`;
+      ratingError.textContent = '';
+    }
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    clearStatus(form);
+
+    const name = form.elements.name;
+    const comment = form.elements.comment;
+    const rating = Number(form.elements.rating.value);
+
+    const nameOk = name.value.trim().length >= 2;
+    const commentOk = comment.value.trim().length >= 10;
+    setFieldError(name, nameOk ? '' : 'Enter your name (at least 2 letters).');
+    setFieldError(comment, commentOk ? '' : 'Write at least 10 characters about your service.');
+    ratingError.textContent = rating ? '' : 'Choose a rating from 1 to 5 stars.';
+
+    if (!nameOk || !commentOk || !rating) {
+      if (!rating && nameOk && commentOk) form.querySelector('#star-1').focus();
+      else focusFirstInvalid(form);
+      return;
+    }
+
+    const done = () => {
+      setStatus(form, 'success', "Thanks! Your review will appear once it's approved.");
+      form.reset();
+      ratingText.textContent = RATING_TEXT[0];
+    };
+
+    if (looksLikeSpam(form, 'website', startedAt)) {
+      done();
+      return;
+    }
+
+    if (!isConfigured()) {
+      // [FIREBASE_CONFIG] pendiente
+      setStatus(form, 'info', "Reviews aren't connected yet. This is a preview.");
+      return;
+    }
+
+    setBusy(button, true);
+    try {
+      const { db, fs } = await getDb();
+      await fs.addDoc(fs.collection(db, COLLECTION), {
+        name: name.value.trim().slice(0, 60),
+        rating,
+        comment: comment.value.trim().slice(0, 1000),
+        status: 'pending',
+        createdAt: fs.serverTimestamp(),
+      });
+      done();
+    } catch (error) {
+      console.error('Review submit:', error);
+      setStatus(form, 'error', "Your review didn't go through. Check your connection and try again.");
+    } finally {
+      setBusy(button, false);
+    }
+  });
+}
+
+export function initReviews() {
+  const ui = {
+    list: document.querySelector('[data-reviews-list]'),
+    empty: document.querySelector('[data-reviews-empty]'),
+    loading: document.querySelector('[data-reviews-loading]'),
+    summary: document.querySelector('[data-reviews-summary]'),
+    avg: document.querySelector('[data-reviews-avg]'),
+    stars: document.querySelector('[data-reviews-stars]'),
+    count: document.querySelector('[data-reviews-count]'),
+  };
+  const form = document.querySelector('[data-review-form]');
+  if (!ui.list || !form) return;
+
+  initForm(form);
+
+  // Carga las reseñas cuando la sección se acerca a la pantalla
+  const section = document.getElementById('reviews');
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      loadReviews(ui);
+    },
+    { rootMargin: '400px 0px' }
+  );
+  observer.observe(section);
+}

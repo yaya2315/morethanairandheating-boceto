@@ -1,0 +1,51 @@
+/* Contacto y cotización */
+.contact-list {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.contact-item {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.contact-item__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--blue-600);
+}
+
+.contact-item__label {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.contact-item__value {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.contact-item__value a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-item__value a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}

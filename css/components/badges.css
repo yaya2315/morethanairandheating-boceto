@@ -1,0 +1,43 @@
+/* Credenciales: Insured & Bonded, ROC, idioma */
+.creds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.cred {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.cred .icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--teal-600);
+}
+
+.cred--dark {
+  border-color: rgb(255 255 255 / 0.22);
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+}
+
+.cred--dark .icon {
+  color: var(--teal-400);
+}
+
+.cred--plain {
+  padding: 0;
+  border: 0;
+  background: none;
+}

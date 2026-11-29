@@ -1,0 +1,33 @@
+/* Barra fija inferior en móvil: Llamar · WhatsApp · Cotizar */
+.mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom));
+  background: rgb(255 255 255 / 0.97);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px -16px rgb(15 42 74 / 0.4);
+}
+
+.mobile-bar .btn {
+  min-height: 3rem;
+  padding: 0 var(--space-2);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 63.99em) {
+  body {
+    padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 64em) {
+  .mobile-bar {
+    display: none;
+  }
+}

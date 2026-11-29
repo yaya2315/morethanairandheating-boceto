@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Hero + termostato
+   El corte diagonal repite la división sol / copo de nieve del logo.
+   El selector Verano / Invierno cambia el tono del fondo y del termostato.
+   ========================================================================== */
+.hero {
+  --tint: var(--blue-100);
+  --arc: var(--teal-400);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(3.5rem, 2.5rem + 5vw, 7rem);
+}
+
+.hero[data-mode="heat"] {
+  --tint: var(--orange-50);
+  --arc: var(--orange-500);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tint);
+  clip-path: polygon(0 62%, 100% 44%, 100% 100%, 0 100%);
+  transition: background-color var(--dur-3) var(--ease-out);
+}
+
+@media (min-width: 60em) {
+  .hero::before {
+    clip-path: polygon(64% 0, 100% 0, 100% 100%, 40% 100%);
+  }
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 60em) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-8);
+  }
+}
+
+.hero__copy {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.hero__title {
+  max-width: 17ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+@media (max-width: 39.99em) {
+  .hero__actions,
+  .hero__actions .btn {
+    width: 100%;
+  }
+}
+
+.hero__creds {
+  padding-top: var(--space-2);
+}
+
+/* Termostato */
+.thermo {
+  display: grid;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 23rem;
+  justify-self: center;
+  padding: var(--space-5);
+  border-radius: var(--r-lg);
+  background: var(--navy-900);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.thermo__modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--space-1);
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.thermo__mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: rgb(255 255 255 / 0.78);
+  font-weight: 650;
+  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+
+.thermo__mode:hover {
+  color: #fff;
+}
+
+.thermo__mode[aria-pressed="true"] {
+  background: #fff;
+  color: var(--navy-900);
+}
+
+.thermo__mode:focus-visible {
+  outline-color: #fff;
+  border-radius: var(--r-pill);
+}
+
+.thermo__dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 15rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.thermo__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(135deg);
+}
+
+.thermo__track,
+.thermo__arc {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.thermo__track {
+  stroke: rgb(255 255 255 / 0.12);
+  stroke-dasharray: 75 100;
+}
+
+.thermo__arc {
+  stroke: var(--arc);
+  stroke-dasharray: 0 100;
+  transition:
+    stroke-dasharray 900ms var(--ease-out),
+    stroke var(--dur-3) var(--ease-out);
+}
+
+.thermo__reading {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  line-height: 1;
+}
+
+.thermo__label {
+  font-size: var(--fs-sm);
+  color: rgb(255 255 255 / 0.72);
+}
+
+.thermo__value {
+  display: flex;
+  align-items: flex-start;
+}
+
+.thermo__temp {
+  font-size: clamp(4rem, 3rem + 4vw, 5.25rem);
+  font-weight: 300;
+  font-stretch: 125%;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.thermo__unit {
+  padding-top: 0.5rem;
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.thermo__outside {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--r-md);
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.85);
+}
+
+.thermo__outside strong {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.thermo__outside .icon {
+  color: var(--arc);
+  transition: color var(--dur-3) var(--ease-out);
+}
+
+.thermo__caption {
+  min-height: 3em;
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: rgb(255 255 255 / 0.78);
+}
+
+.hero[data-mode="heat"] .only-cool,
+.hero:not([data-mode="heat"]) .only-heat {
+  display: none;
+}

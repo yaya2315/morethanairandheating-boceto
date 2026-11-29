@@ -1,0 +1,57 @@
+/* Servicios: lista de filas, no una rejilla de tarjetas iguales */
+.service-list {
+  border-top: 1px solid var(--line);
+}
+
+.service {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 40em) {
+  .service {
+    gap: var(--space-5);
+  }
+}
+
+.service__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--r-sm);
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.service__icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.service__body {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+
+.service__name {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  font-stretch: 110%;
+  color: var(--ink);
+}
+
+.service__desc {
+  color: var(--text-muted);
+}
+
+.services__help {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  margin-top: var(--space-6);
+}

@@ -1,0 +1,19 @@
+# Notas internas y datos del cliente: no se suben al repositorio público
+docs/research/
+data/
+
+# Carpeta original entregada por el cliente (la copia está en assets/img/logo/)
+/Logo/
+
+# Herramientas
+.claude/
+.impeccable/
+.firebase/
+.firebaserc
+node_modules/
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

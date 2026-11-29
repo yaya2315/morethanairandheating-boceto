@@ -1,0 +1,98 @@
+/* Botones: área táctil mínima de 48px */
+.btn {
+  --btn-bg: var(--navy-900);
+  --btn-fg: #fff;
+  --btn-border: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: 0 var(--space-5);
+  border: 1.5px solid var(--btn-border);
+  border-radius: var(--r-sm);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: var(--fs-base);
+  font-weight: 650;
+  font-stretch: 106%;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  --btn-bg: var(--orange-700);
+}
+
+.btn--primary:hover {
+  --btn-bg: var(--orange-800);
+}
+
+.btn--secondary {
+  --btn-bg: var(--surface);
+  --btn-fg: var(--ink);
+  --btn-border: var(--navy-900);
+}
+
+.btn--secondary:hover {
+  --btn-bg: var(--blue-50);
+}
+
+.btn--dark:hover {
+  --btn-bg: var(--navy-800);
+}
+
+.btn--whatsapp {
+  --btn-bg: var(--whatsapp);
+  --btn-fg: var(--navy-900);
+}
+
+.btn--whatsapp:hover {
+  --btn-bg: #1EBE5A;
+}
+
+.btn--lg {
+  min-height: 3.5rem;
+  padding: 0 var(--space-6);
+  font-size: var(--fs-lg);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Estado de carga */
+.btn__spinner {
+  display: none;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 700ms linear infinite;
+}
+
+.btn[aria-busy="true"] {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.btn[aria-busy="true"] .btn__spinner {
+  display: inline-block;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,34 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firestore para More Than Air and Heating LLC.
+// Las personas solo pueden CREAR reseñas pendientes y LEER las aprobadas.
+// Aprobar, editar o borrar se hace desde Firebase Console (cuenta del dueño).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /reviews/{reviewId} {
+      allow read: if resource.data.status == 'approved';
+
+      allow create: if request.resource.data.keys().hasOnly(['name', 'rating', 'comment', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'rating', 'comment', 'status', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 10
+        && request.resource.data.comment.size() <= 1000
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // Todo lo demás está cerrado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,45 @@
+/* Contenedores y ritmo de secciones */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--alt {
+  background: var(--surface-alt);
+}
+
+.section__head {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 44rem;
+  margin-bottom: var(--space-7);
+}
+
+/* Rejilla de dos columnas: encabezado a la izquierda, contenido a la derecha */
+.split {
+  display: grid;
+  gap: var(--space-7);
+}
+
+@media (min-width: 60em) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .split__aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+
+  .split .section__head {
+    margin-bottom: 0;
+  }
+}
