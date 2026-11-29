@@ -42,8 +42,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261129l">
-  <script type="module" src="js/main.js?v=20261129l"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261129m">
+  <script type="module" src="js/main.js?v=20261129m"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -679,13 +679,6 @@
               </div>
             </li>
             <li class="contact-item" data-reveal>
-              <span class="contact-item__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg></span>
-              <div>
-                <p class="contact-item__label">WhatsApp</p>
-                <p class="contact-item__value"><span class="ph">[WHATSAPP]</span></p>
-              </div>
-            </li>
-            <li class="contact-item" data-reveal>
               <span class="contact-item__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg></span>
               <div>
                 <p class="contact-item__label">Email</p>
@@ -709,9 +702,9 @@
           </ul>
 
           <div class="contact__actions" data-reveal>
-            <a class="btn btn--whatsapp" href="#" data-whatsapp>
-              <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>
-              Message on WhatsApp
+            <a class="btn btn--dark" href="#contact" data-email>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg>
+              Email us
             </a>
             <a class="btn btn--secondary" href="https://www.facebook.com/profile.php?id=100092092897661" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-facebook"/></svg>
@@ -858,9 +851,9 @@
       <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
       Call
     </a>
-    <a class="btn btn--whatsapp" href="#" data-whatsapp>
-      <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>
-      WhatsApp
+    <a class="btn btn--secondary" href="#contact" data-email>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg>
+      Email
     </a>
     <a class="btn btn--dark" href="#contact" data-quote-service="">
       <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-doc"/></svg>

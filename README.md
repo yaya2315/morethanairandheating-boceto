@@ -55,10 +55,10 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 │   └── sections/            hero, credenciales, servicios, por qué elegirnos, zona, reseñas, contacto, pie
 ├── js/
 │   ├── main.js              Punto de entrada
-│   ├── config.js            Teléfono, WhatsApp, endpoint del formulario y config de Firebase
+│   ├── config.js            Teléfono, correo, endpoint del formulario y config de Firebase
 │   └── modules/             encabezado, termostato, enlaces de contacto, formularios, reseñas
 ├── assets/
-│   ├── img/logo/            Logo nuevo: isotipo Rejilla + tipografía Archivo convertida a trazos (ver abajo),
+│   ├── img/logo/            Logo nuevo: isotipo sol y copo + tipografía Archivo convertida a trazos (ver abajo),
 │   │                        logo.png (720 px, para Google), og-image.png (redes), logo-anterior.svg
 │   │                        (redibujo fiel del logo registrado) y el original del cliente
 │   ├── img/hero|services|badges|gallery/   (para fotos reales del cliente)
@@ -80,7 +80,7 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 
 ## Logo
 
-Isotipo "Rejilla": cuatro listones de rejilla de ventilación; arriba el sol (calor), abajo el copo (frío), y el corte entre los dos cae en el hueco central. La línea "MORE THAN AIR" lleva un corte que sigue el mismo hueco.
+Isotipo sol y copo, sobre fondo transparente: la mitad de arriba es un sol (calor) y la de abajo un copo de nieve (frío), separados por una franja libre que hace de horizonte. Para fondos oscuros, el copo usa un azul más claro (`logo-white.svg` y `logo-vertical-white.svg`). La línea "MORE THAN AIR" lleva un corte horizontal.
 
 | Archivo | Uso |
 |---|---|
@@ -93,7 +93,9 @@ Isotipo "Rejilla": cuatro listones de rejilla de ventilación; arriba el sol (ca
 | `logo-mark.svg` | Solo el isotipo |
 | `logo-mark-small.svg` | Isotipo simplificado para 32 px o menos (favicon) |
 
-Colores: calor `#FDA50F` → `#E3260E`, frío `#3DB2EA` → `#2156AE`, texto `#0F2A4A`.
+Colores: calor `#FDA50F` → `#E3260E`, frío `#3DB2EA` → `#2156AE` (en fondos oscuros `#9BDCF8` → `#3DB2EA`), texto `#0F2A4A`.
+
+`logo-anterior.svg` es el redibujo del logo registrado del cliente. La versión con listones de rejilla quedó en el historial de git (commit caae6fa).
 
 ## Marcadores
 

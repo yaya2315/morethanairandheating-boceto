@@ -7,9 +7,10 @@ export const SITE = {
   phoneDisplay: '(602) 919-2703',
   phoneHref: 'tel:+16029192703',
 
-  // [WHATSAPP] Solo números con código de país, sin + ni espacios. Ej.: '16029192703'
-  whatsappNumber: '',
-  whatsappMessage: 'Hi! I would like a quote for heating or air conditioning.',
+  // [EMAIL] Correo del negocio (ej.: 'info@mtaheat.com'). Vacío: los botones de
+  // correo llevan al formulario de cotización.
+  email: '',
+  emailSubject: 'Quote request: heating or air conditioning',
 
   // [FORM_ENDPOINT] URL del servicio que recibe las cotizaciones y las manda
   // por correo (ej.: Formspree https://formspree.io/f/xxxxxx).

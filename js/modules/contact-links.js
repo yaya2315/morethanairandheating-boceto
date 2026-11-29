@@ -1,21 +1,19 @@
-/* Enlaces de WhatsApp y enlaces marcadores del boceto */
+/* Enlaces de correo y enlaces marcadores del boceto */
 import { SITE } from '../config.js';
 
 export function initContactLinks() {
-  const whatsappLinks = document.querySelectorAll('[data-whatsapp]');
+  const emailLinks = document.querySelectorAll('[data-email]');
 
-  if (SITE.whatsappNumber) {
-    const url = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(SITE.whatsappMessage)}`;
-    whatsappLinks.forEach((link) => {
+  if (SITE.email) {
+    const url = `mailto:${SITE.email}?subject=${encodeURIComponent(SITE.emailSubject)}`;
+    emailLinks.forEach((link) => {
       link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener';
     });
   } else {
-    // [WHATSAPP] pendiente: el botón lleva al formulario en lugar de fallar
-    whatsappLinks.forEach((link) => {
+    // [EMAIL] pendiente: el botón lleva al formulario en lugar de fallar
+    emailLinks.forEach((link) => {
       link.href = '#contact';
-      link.title = 'WhatsApp pendiente de configurar (js/config.js)';
+      link.title = 'Correo pendiente de configurar (js/config.js)';
     });
   }
 

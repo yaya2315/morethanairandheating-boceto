@@ -180,7 +180,7 @@ export const ES = {
   'Emergency service after hours': 'Servicio de emergencia fuera de horario',
   'Phoenix metro area and surrounding cities': 'Área metropolitana de Phoenix y ciudades cercanas',
   'Location': 'Ubicación',
-  'Message on WhatsApp': 'Escribir por WhatsApp',
+  'Email us': 'Escríbenos',
   'What do you need?': '¿Qué necesitas?',
   'Something else': 'Otra cosa',
   "What's going on?": '¿Qué está pasando?',
