@@ -29,7 +29,7 @@
 }
 
 .contact-item__value {
-  font-weight: 650;
+  font-weight: var(--fw-semibold);
   color: var(--ink);
 }
 

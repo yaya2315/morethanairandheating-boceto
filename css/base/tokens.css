@@ -57,6 +57,12 @@
   --fs-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.875rem);
   --fs-display: clamp(2.375rem, 1.3rem + 3.2vw, 4.5rem); /* ≥1.25× sobre h2 en todo ancho */
 
+  /* Pesos: tres en todo el sitio. Light solo para los números del termostato. */
+  --fw-regular: 400;   /* texto */
+  --fw-semibold: 600;  /* interfaz: botones, etiquetas, enlaces, subtítulos */
+  --fw-heavy: 800;     /* títulos display y h2 */
+  --fw-light: 300;     /* excepción: lectura grande del termostato */
+
   --lh-tight: 1.08;
   --lh-snug: 1.25;
   --lh-body: 1.6;

@@ -22,7 +22,7 @@
 
 .rating-summary__avg {
   font-size: var(--fs-3xl);
-  font-weight: 800;
+  font-weight: var(--fw-heavy);
   font-stretch: 120%;
   line-height: 1;
   color: var(--ink);
@@ -56,7 +56,7 @@
 }
 
 .review__name {
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   color: var(--ink);
 }
 
@@ -86,13 +86,48 @@
   color: var(--sun-400);
 }
 
-.reviews-loading {
-  color: var(--text-muted);
-}
 
 @media (min-width: 60em) {
   .reviews__form {
     position: sticky;
     top: calc(var(--header-h) + var(--space-6));
+  }
+}
+
+/* Carga: siluetas con la forma de una reseña, no un texto suelto */
+.reviews-skeleton {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.skeleton-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.skeleton-line {
+  height: 0.875rem;
+  border-radius: var(--r-xs);
+  background: var(--surface-alt);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-line--title { width: 40%; height: 1rem; }
+.skeleton-line--stars { width: 6rem; }
+.skeleton-line--short { width: 70%; }
+
+@keyframes skeleton-pulse {
+  50% {
+    background: var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-line {
+    animation: none;
   }
 }

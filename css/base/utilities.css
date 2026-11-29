@@ -20,7 +20,7 @@
   background: var(--navy-900);
   color: #fff;
   border-radius: var(--r-sm);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   text-decoration: none;
   transform: translateY(-200%);
   transition: transform var(--dur-1) var(--ease-out);

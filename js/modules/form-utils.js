@@ -33,6 +33,24 @@ export function focusFirstInvalid(form) {
   if (first) first.focus();
 }
 
+/** Sin conexión: avisa antes de intentar enviar (evita un error confuso). */
+export function isOffline() {
+  return typeof navigator !== 'undefined' && navigator.onLine === false;
+}
+
+/**
+ * Validación en línea: revisa un campo al salir de él, solo si ya tiene
+ * texto (no regaña a quien solo pasa con Tab). validators: { nombre: fn → mensaje | '' }
+ */
+export function validateOnBlur(form, validators) {
+  form.addEventListener('focusout', (event) => {
+    const field = event.target;
+    const check = validators[field.name];
+    if (!check || field.value.trim() === '') return;
+    setFieldError(field, check(field));
+  });
+}
+
 /** true si el bot llenó el campo trampa o envió demasiado rápido. */
 export function looksLikeSpam(form, honeypotName, startedAt) {
   const trap = form.elements[honeypotName];

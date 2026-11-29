@@ -1,12 +1,19 @@
 /* Formulario de cotización: validación, preselección de servicio y envío */
 import { SITE } from '../config.js';
-import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam } from './form-utils.js';
+import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, isOffline, validateOnBlur } from './form-utils.js';
 
 const MESSAGES = {
   service: 'Choose the service you need.',
-  name: 'Enter your name.',
-  phone: 'Enter a phone number we can call, with area code.',
-  email: 'Enter a valid email, or leave it empty.',
+};
+
+// Cada función devuelve el mensaje de error, o '' si el campo está bien
+const VALIDATORS = {
+  name: (field) => (field.value.trim().length > 1 ? '' : 'Enter your name.'),
+  phone: (field) =>
+    field.checkValidity() && field.value.replace(/\D/g, '').length >= 10
+      ? ''
+      : 'Enter a phone number we can call, with area code.',
+  email: (field) => (field.checkValidity() ? '' : 'Enter a valid email, or leave it empty.'),
 };
 
 /** El grupo de opciones (radio) se valida aparte: comparte un solo error. */
@@ -26,13 +33,10 @@ function validate(form) {
   setServiceError(form, serviceOk ? '' : MESSAGES.service);
   if (!serviceOk) valid = false;
 
-  ['name', 'phone', 'email'].forEach((name) => {
-    const field = form.elements[name];
-    let ok = field.checkValidity();
-    if (name === 'name') ok = ok && field.value.trim().length > 1;
-    if (name === 'phone') ok = ok && field.value.replace(/\D/g, '').length >= 10;
-    setFieldError(field, ok ? '' : MESSAGES[name]);
-    if (!ok) valid = false;
+  Object.entries(VALIDATORS).forEach(([name, check]) => {
+    const message = check(form.elements[name]);
+    setFieldError(form.elements[name], message);
+    if (message) valid = false;
   });
   return valid;
 }
@@ -66,6 +70,7 @@ export function initQuoteForm() {
   const startedAt = Date.now();
   const button = form.querySelector('[type="submit"]');
   initQuoteLinks(form);
+  validateOnBlur(form, VALIDATORS);
 
   // Quita el error en cuanto la persona corrige el campo
   form.addEventListener('input', (event) => {
@@ -74,7 +79,8 @@ export function initQuoteForm() {
       setServiceError(form, '');
       return;
     }
-    if (field.getAttribute('aria-invalid') === 'true' && field.checkValidity()) {
+    const check = VALIDATORS[field.name];
+    if (check && field.getAttribute('aria-invalid') === 'true' && !check(field)) {
       setFieldError(field, '');
     }
   });
@@ -98,6 +104,11 @@ export function initQuoteForm() {
     if (!SITE.quoteEndpoint) {
       // [FORM_ENDPOINT] pendiente
       setStatus(form, 'info', `Online requests aren't connected yet. Please call ${SITE.phoneDisplay}.`);
+      return;
+    }
+
+    if (isOffline()) {
+      setStatus(form, 'error', `You're offline. Check your connection and try again, or call ${SITE.phoneDisplay}.`);
       return;
     }
 

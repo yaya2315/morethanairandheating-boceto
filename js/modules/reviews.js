@@ -7,7 +7,12 @@
      formulario avisa que aún no está conectado (boceto).
    ========================================================================== */
 import { FIREBASE_CONFIG, FIREBASE_SDK_VERSION } from '../config.js';
-import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam } from './form-utils.js';
+import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, isOffline, validateOnBlur } from './form-utils.js';
+
+const REVIEW_VALIDATORS = {
+  name: (field) => (field.value.trim().length >= 2 ? '' : 'Enter your name (at least 2 letters).'),
+  comment: (field) => (field.value.trim().length >= 10 ? '' : 'Write at least 10 characters about your service.'),
+};
 
 const COLLECTION = 'reviews';
 const MAX_SHOWN = 20;
@@ -136,10 +141,13 @@ function initForm(form) {
   const ratingText = form.querySelector('[data-rating-text]');
   const ratingError = form.querySelector('#review-rating-error');
 
+  validateOnBlur(form, REVIEW_VALIDATORS);
+
   // Quita el error en cuanto la persona corrige el campo
   form.addEventListener('input', (event) => {
     const field = event.target;
-    if (field.getAttribute('aria-invalid') === 'true' && field.value.trim().length >= Number(field.minLength || 0)) {
+    const check = REVIEW_VALIDATORS[field.name];
+    if (check && field.getAttribute('aria-invalid') === 'true' && !check(field)) {
       setFieldError(field, '');
     }
   });
@@ -159,10 +167,12 @@ function initForm(form) {
     const comment = form.elements.comment;
     const rating = Number(form.elements.rating.value);
 
-    const nameOk = name.value.trim().length >= 2;
-    const commentOk = comment.value.trim().length >= 10;
-    setFieldError(name, nameOk ? '' : 'Enter your name (at least 2 letters).');
-    setFieldError(comment, commentOk ? '' : 'Write at least 10 characters about your service.');
+    const nameError = REVIEW_VALIDATORS.name(name);
+    const commentError = REVIEW_VALIDATORS.comment(comment);
+    const nameOk = !nameError;
+    const commentOk = !commentError;
+    setFieldError(name, nameError);
+    setFieldError(comment, commentError);
     ratingError.textContent = rating ? '' : 'Choose a rating from 1 to 5 stars.';
 
     if (!nameOk || !commentOk || !rating) {
@@ -185,6 +195,11 @@ function initForm(form) {
     if (!isConfigured()) {
       // [FIREBASE_CONFIG] pendiente
       setStatus(form, 'info', "Reviews aren't connected yet. This is a preview.");
+      return;
+    }
+
+    if (isOffline()) {
+      setStatus(form, 'error', "You're offline. Check your connection and try again.");
       return;
     }
 

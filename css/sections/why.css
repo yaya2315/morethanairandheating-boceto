@@ -19,7 +19,7 @@
 
 .why__year {
   font-size: clamp(5rem, 2.5rem + 11vw, 10rem);
-  font-weight: 800;
+  font-weight: var(--fw-heavy);
   font-stretch: 125%;
   line-height: 0.85;
   letter-spacing: -0.04em;

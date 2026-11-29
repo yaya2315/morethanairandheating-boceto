@@ -14,7 +14,7 @@
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-size: var(--fs-base);
-  font-weight: 650;
+  font-weight: var(--fw-semibold);
   font-stretch: 106%;
   line-height: 1.1;
   text-decoration: none;
@@ -75,6 +75,14 @@
 
 .btn--block {
   width: 100%;
+}
+
+/* Deshabilitado (sin carga): se ve inactivo y no responde */
+.btn:disabled:not([aria-busy="true"]),
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* Estado de carga */

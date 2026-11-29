@@ -116,7 +116,7 @@
   border-radius: var(--r-pill);
   background: transparent;
   color: rgb(255 255 255 / 0.78);
-  font-weight: 650;
+  font-weight: var(--fw-semibold);
   transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
 }
 
@@ -190,7 +190,7 @@
 
 .thermo__temp {
   font-size: clamp(4rem, 3rem + 4vw, 5.25rem);
-  font-weight: 300;
+  font-weight: var(--fw-light);
   font-stretch: 125%;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
@@ -199,7 +199,7 @@
 .thermo__unit {
   padding-top: 0.5rem;
   font-size: var(--fs-lg);
-  font-weight: 500;
+  font-weight: var(--fw-regular);
   color: rgb(255 255 255 / 0.72);
 }
 

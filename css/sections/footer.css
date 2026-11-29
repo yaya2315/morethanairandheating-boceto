@@ -38,7 +38,7 @@
 .footer__title {
   margin-bottom: var(--space-4);
   font-size: var(--fs-base);
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   font-stretch: 110%;
   color: #fff;
 }

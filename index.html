@@ -358,7 +358,19 @@
               <span class="muted" data-reviews-count></span>
             </div>
 
-            <p class="reviews-loading" data-reviews-loading hidden>Loading reviews…</p>
+            <div class="reviews-skeleton" data-reviews-loading role="status" aria-label="Loading reviews" hidden>
+              <div class="skeleton-card" aria-hidden="true">
+                <span class="skeleton-line skeleton-line--title"></span>
+                <span class="skeleton-line skeleton-line--stars"></span>
+                <span class="skeleton-line"></span>
+                <span class="skeleton-line skeleton-line--short"></span>
+              </div>
+              <div class="skeleton-card" aria-hidden="true">
+                <span class="skeleton-line skeleton-line--title"></span>
+                <span class="skeleton-line skeleton-line--stars"></span>
+                <span class="skeleton-line skeleton-line--short"></span>
+              </div>
+            </div>
 
             <div class="reviews-empty" data-reviews-empty>
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg>

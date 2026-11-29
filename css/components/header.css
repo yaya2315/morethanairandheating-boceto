@@ -42,7 +42,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   white-space: nowrap;
 }
 
@@ -63,7 +63,7 @@
   align-items: center;
   min-height: var(--topbar-h);
   color: #fff;
-  font-weight: 650;
+  font-weight: var(--fw-semibold);
   text-decoration: none;
 }
 
@@ -178,7 +178,7 @@
   padding: 0 var(--space-3);
   border-radius: var(--r-sm);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   text-decoration: none;
   transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
 }
