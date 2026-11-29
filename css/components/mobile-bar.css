@@ -21,6 +21,17 @@
   font-size: var(--fs-sm);
 }
 
+/* Menos de 360 px: en español los tres botones no caben con ícono; queda el texto */
+@media (max-width: 22.49em) {
+  .mobile-bar {
+    padding-inline: var(--space-2);
+  }
+
+  .mobile-bar .btn .icon {
+    display: none;
+  }
+}
+
 @media (max-width: 63.99em) {
   body {
     padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom));

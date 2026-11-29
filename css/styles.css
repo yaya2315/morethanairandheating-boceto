@@ -1,9 +1,9 @@
 /* ==========================================================================
    More Than Air and Heating LLC — hoja de estilos principal
-   Único CSS que carga el HTML. Los parciales se ordenan con cascade layers
+   Índice de todos los parciales. Se ordenan con cascade layers
    para que la especificidad no dependa del orden de los archivos.
-   Antes de publicar con dominio: concatenar y minificar en un solo archivo
-   para evitar las peticiones de @import (ver README).
+   El HTML no carga este archivo sino css/styles.min.css, que lo combina en uno solo
+   (python tools/build_css.py; serve.py lo regenera solo al detectar cambios).
    ========================================================================== */
 @layer reset, tokens, base, layout, components, sections, motion, preview, utilities;
 

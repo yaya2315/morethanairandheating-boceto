@@ -48,6 +48,13 @@ export function initHeader() {
       }
     });
 
+    // Con teclado: si el foco sale del encabezado (Tab después del último enlace), el menú se cierra
+    header.addEventListener('focusout', (event) => {
+      if (toggle.getAttribute('aria-expanded') === 'true' && event.relatedTarget && !header.contains(event.relatedTarget)) {
+        setOpen(false);
+      }
+    });
+
     // Al pasar a escritorio, el panel se cierra
     window.matchMedia('(min-width: 64em)').addEventListener('change', () => setOpen(false));
   }

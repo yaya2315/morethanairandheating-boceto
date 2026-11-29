@@ -40,8 +40,23 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
 
   <link rel="preload" as="image" href="assets/img/logo/logo-360.png">
-  <link rel="stylesheet" href="css/styles.css?v=20261129j">
-  <script type="module" src="js/main.js?v=20261129j"></script>
+  <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
+  <link rel="stylesheet" href="css/styles.min.css?v=20261129k">
+  <script type="module" src="js/main.js?v=20261129k"></script>
+  <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
+  <link rel="modulepreload" href="js/modules/loader.js">
+  <link rel="modulepreload" href="js/modules/i18n.js">
+  <link rel="modulepreload" href="js/modules/router.js">
+  <link rel="modulepreload" href="js/modules/header.js">
+  <link rel="modulepreload" href="js/modules/thermostat.js">
+  <link rel="modulepreload" href="js/modules/reveal.js">
+  <link rel="modulepreload" href="js/modules/contact-links.js">
+  <link rel="modulepreload" href="js/modules/quote-form.js">
+  <link rel="modulepreload" href="js/modules/reviews.js">
+  <link rel="modulepreload" href="js/modules/weather.js">
+  <link rel="modulepreload" href="js/modules/form-utils.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/i18n/es.js">
 
   <!-- Datos estructurados para búsqueda local -->
   <script type="application/ld+json">
@@ -393,7 +408,7 @@
         <div class="container">
         <nav class="pager" aria-label="Section navigation" data-reveal>
           <a class="pager__link pager__link--next" href="#top">
-            <span class="pager__text"><span class="pager__label">Next</span><span class="pager__name">Home</span></span>
+            <span class="pager__text"><span class="pager__label">Next</span> <span class="pager__name">Home</span></span>
             <svg class="icon pager__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
           </a>
         </nav>
@@ -501,10 +516,10 @@
         <nav class="pager" aria-label="Section navigation" data-reveal>
           <a class="pager__link pager__link--prev" href="#top">
             <svg class="icon pager__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
-            <span class="pager__text"><span class="pager__label">Previous</span><span class="pager__name">Home</span></span>
+            <span class="pager__text"><span class="pager__label">Previous</span> <span class="pager__name">Home</span></span>
           </a>
           <a class="pager__link pager__link--next" href="#why-us">
-            <span class="pager__text"><span class="pager__label">Next</span><span class="pager__name">Why us</span></span>
+            <span class="pager__text"><span class="pager__label">Next</span> <span class="pager__name">Why us</span></span>
             <svg class="icon pager__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
           </a>
         </nav>
@@ -594,10 +609,10 @@
         <nav class="pager" aria-label="Section navigation" data-reveal>
           <a class="pager__link pager__link--prev" href="#services">
             <svg class="icon pager__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
-            <span class="pager__text"><span class="pager__label">Previous</span><span class="pager__name">Services</span></span>
+            <span class="pager__text"><span class="pager__label">Previous</span> <span class="pager__name">Services</span></span>
           </a>
           <a class="pager__link pager__link--next" href="#area">
-            <span class="pager__text"><span class="pager__label">Next</span><span class="pager__name">Service area</span></span>
+            <span class="pager__text"><span class="pager__label">Next</span> <span class="pager__name">Service area</span></span>
             <svg class="icon pager__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
           </a>
         </nav>
@@ -636,10 +651,10 @@
         <nav class="pager" aria-label="Section navigation" data-reveal>
           <a class="pager__link pager__link--prev" href="#why-us">
             <svg class="icon pager__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
-            <span class="pager__text"><span class="pager__label">Previous</span><span class="pager__name">Why us</span></span>
+            <span class="pager__text"><span class="pager__label">Previous</span> <span class="pager__name">Why us</span></span>
           </a>
           <a class="pager__link pager__link--next" href="#contact">
-            <span class="pager__text"><span class="pager__label">Next</span><span class="pager__name">Contact</span></span>
+            <span class="pager__text"><span class="pager__label">Next</span> <span class="pager__name">Contact</span></span>
             <svg class="icon pager__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
           </a>
         </nav>
@@ -782,7 +797,7 @@
         <nav class="pager" aria-label="Section navigation" data-reveal>
           <a class="pager__link pager__link--prev" href="#area">
             <svg class="icon pager__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
-            <span class="pager__text"><span class="pager__label">Previous</span><span class="pager__name">Service area</span></span>
+            <span class="pager__text"><span class="pager__label">Previous</span> <span class="pager__name">Service area</span></span>
           </a>
         </nav>
       </div>

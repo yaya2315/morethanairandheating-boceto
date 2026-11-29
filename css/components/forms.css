@@ -72,7 +72,8 @@
 .textarea:focus {
   outline: none;
   border-color: var(--blue-600);
-  box-shadow: 0 0 0 3px rgb(31 95 173 / 0.2);
+  /* Borde azul más grueso (contraste ≥3:1) y un halo suave alrededor */
+  box-shadow: 0 0 0 1px var(--blue-600), 0 0 0 4px rgb(31 95 173 / 0.2);
 }
 
 .input::placeholder,

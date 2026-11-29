@@ -129,6 +129,22 @@
   gap: var(--space-2);
 }
 
+/* Teléfonos muy angostos (menos de 360 px): logo, idioma y menú caben en una fila */
+@media (max-width: 22.49em) {
+  .header__inner {
+    gap: var(--space-2);
+  }
+
+  .header__logo img,
+  .site-header.is-scrolled .header__logo img {
+    height: 3rem;
+  }
+
+  .header__actions .lang-toggle__opt {
+    padding-inline: var(--space-2);
+  }
+}
+
 .header__call,
 .header__quote {
   display: none;

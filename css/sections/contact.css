@@ -42,6 +42,8 @@
 }
 
 .contact-item__value a {
+  /* El relleno vertical agranda el área de toque (44 px) sin mover el texto: el enlace es en línea */
+  padding-block: 0.75rem;
   color: inherit;
   text-decoration: none;
 }

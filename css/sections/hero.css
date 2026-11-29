@@ -20,6 +20,8 @@
 /* Contenido -------------------------------------------------------------- */
 .hero__grid {
   display: grid;
+  /* La columna no crece más que la pantalla aunque un hijo sea ancho */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   align-items: center;
 }
@@ -33,6 +35,7 @@
 
 .hero__copy {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   justify-items: start;
 }
@@ -112,6 +115,18 @@
 
   .hero__actions .btn .icon {
     display: none;
+  }
+}
+
+/* Menos de 375 px: el teléfono completo y "Solicitar cotización" no caben lado a lado; se apilan */
+@media (max-width: 23.43em) {
+  .hero__actions {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 100%;
   }
 }
 
@@ -473,6 +488,27 @@
 @media (max-width: 25.99em) {
   .thermo__mode .icon {
     display: none;
+  }
+}
+
+/* Menos de 360 px: dial y márgenes más compactos para que el termostato no se salga */
+@media (max-width: 22.49em) {
+  .thermo {
+    padding: var(--space-3);
+    column-gap: var(--space-3);
+  }
+
+  .thermo__dial {
+    width: 5.5rem;
+  }
+
+  .thermo__temp {
+    font-size: 2rem;
+  }
+
+  /* La leyenda no toca el arco del dial */
+  .thermo__label {
+    max-width: 4.5rem;
   }
 }
 

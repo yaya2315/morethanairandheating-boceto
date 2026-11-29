@@ -15,7 +15,20 @@ python serve.py
 
 Luego abrir http://localhost:5500 (o usar la extensión Live Server de VS Code).
 
-`serve.py` es igual que `python -m http.server 5500`, pero pide al navegador que no guarde copias: así los cambios en CSS y JS se ven al recargar. Con el servidor normal el navegador puede seguir mostrando archivos viejos (si pasa, recargar con Ctrl + F5).
+`serve.py` es igual que `python -m http.server 5500`, pero pide al navegador que no guarde copias (así los cambios en CSS y JS se ven al recargar) y vuelve a generar el CSS combinado cuando cambia algo en `css/`.
+
+## CSS: se edita por partes, se publica en uno
+
+Los estilos se editan en los archivos de `css/base`, `css/components` y `css/sections`. El sitio no los carga uno por uno: carga `css/styles.min.css`, que los junta en un solo archivo comprimido (una petición en vez de 27).
+
+- Con `python serve.py` abierto, el archivo combinado se regenera solo al recargar.
+- Si se editó el CSS sin `serve.py`, generarlo antes de subir los cambios:
+
+```powershell
+python tools/build_css.py
+```
+
+Para agregar un archivo de CSS nuevo, sumarlo con su `@import` en `css/styles.css` (ahí está el orden y la capa de cada uno).
 
 ## Cómo está organizado el sitio
 
@@ -35,7 +48,8 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 ├── robots.txt               Bloquea buscadores mientras es boceto
 ├── firebase.json            Configuración de Firebase (reglas y hosting)
 ├── css/
-│   ├── styles.css           Único CSS que carga el HTML (importa los parciales por capas)
+│   ├── styles.css           Índice de los parciales, en orden y por capas
+│   ├── styles.min.css       Lo que carga el HTML: todo junto y comprimido (generado, no editar)
 │   ├── base/                tokens (colores, tipografía, espacios), reset, tipografía, layout, utilidades
 │   ├── components/          botones, credenciales, formularios, estrellas, encabezado, barra móvil, marcadores
 │   └── sections/            hero, credenciales, servicios, por qué elegirnos, zona, reseñas, contacto, pie
@@ -48,6 +62,7 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 │   ├── img/hero|services|badges|gallery/   (para fotos reales del cliente)
 │   ├── icons/               sprite.svg, favicons, manifest
 │   └── fonts/               Archivo variable (latin y latin-ext) y su licencia OFL
+├── tools/build_css.py       Genera css/styles.min.css
 ├── firebase/                Reglas e índices de Firestore + guía de configuración
 └── pages/                   Páginas adicionales futuras
 ```
@@ -74,10 +89,10 @@ Select-String -Path index.html, js\config.js -Pattern "\[[A-ZÁÉÍÓÚ_ ]+"
 1. Reemplazar todos los `[MARCADOR]` del HTML y llenar `js/config.js`.
 2. Verificar la licencia ROC 330581 en el registro oficial.
 3. Quitar `<meta name="robots" content="noindex, nofollow">` y el aviso `.preview-note` del HTML.
-4. Borrar `css/components/placeholder.css` y su `@import`.
+4. Borrar `css/components/placeholder.css` y su `@import`, y volver a generar el CSS (`python tools/build_css.py`).
 5. Cambiar `robots.txt` (instrucciones dentro del archivo) y crear `sitemap.xml`.
 6. Reemplazar `[DOMINIO]` en las etiquetas canonical, Open Graph y Schema.org.
-7. Concatenar y minificar el CSS (quita las peticiones de `@import`). La fuente ya se aloja en `assets/fonts/`.
+7. Subir el número de versión `?v=` de `index.html` y `404.html` para que nadie vea archivos viejos. (El CSS ya va combinado y la fuente alojada en el sitio.)
 8. Configurar Firebase (ver `firebase/README.md`) y el servicio del formulario de cotización.
 
 ## Subir cambios
