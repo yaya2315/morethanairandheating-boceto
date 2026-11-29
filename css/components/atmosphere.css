@@ -77,7 +77,6 @@
   opacity: 0.2;
   -webkit-mask: radial-gradient(120% 95% at 50% 45%, transparent 40%, #000 95%);
   mask: radial-gradient(120% 95% at 50% 45%, transparent 40%, #000 95%);
-  animation: frost-breathe 10s ease-in-out infinite alternate;
 }
 
 /* Brillo de brasa suave en el borde inferior */
@@ -87,7 +86,6 @@
   inset: auto -10% -30% -10%;
   height: 70%;
   background: radial-gradient(60% 70% at 50% 100%, rgb(255 140 60 / 0.42), transparent 70%);
-  animation: ember-breathe 7s ease-in-out infinite alternate;
 }
 
 .atmo__grain {
@@ -96,16 +94,6 @@
   background-image: var(--grain);
   mix-blend-mode: overlay;
   opacity: 0.26;
-}
-
-@keyframes frost-breathe {
-  from { opacity: 0.14; }
-  to { opacity: 0.26; }
-}
-
-@keyframes ember-breathe {
-  from { opacity: 0.55; transform: scaleY(0.92); }
-  to { opacity: 1; transform: scaleY(1.05); }
 }
 
 /* Onda: se repite en horizontal y se desplaza con --wave-x ------------------- */
@@ -147,7 +135,6 @@
 .view-banner__title {
   font-size: clamp(1.875rem, 1rem + 3vw, 3.25rem);
   color: #fff;
-  text-shadow: 0 2px 30px rgb(6 22 43 / 0.35);
 }
 
 .view-banner .lead {
@@ -166,14 +153,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atmo__layer--cool::before,
-  .atmo__layer--heat::after {
-    animation: none;
+  .view-banner__in {
+    animation-name: fade-in;
+    animation-duration: 0.15s;
+    animation-delay: 0s;
   }
 
-  .view-banner__in { animation-name: fade-in; }
-
   :root {
-    transition: --mix var(--dur-4) linear;
+    transition: --mix 0.15s linear;
   }
 }

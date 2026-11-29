@@ -22,7 +22,7 @@
 
 .rating-summary__avg {
   font-size: var(--fs-3xl);
-  font-weight: var(--fw-heavy);
+  font-weight: var(--fw-semibold);
   font-stretch: 120%;
   line-height: 1;
   color: var(--ink);
@@ -57,7 +57,7 @@
 }
 
 .review__name {
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   color: var(--ink);
 }
 

@@ -29,12 +29,6 @@
   border-radius: var(--r-sm);
   background: var(--grad-cool);
   color: #fff;
-  box-shadow: var(--shadow-glow-cool);
-}
-
-.contact-item:nth-child(even) .contact-item__icon {
-  background: var(--grad-heat);
-  box-shadow: var(--shadow-glow-heat);
 }
 
 .contact-item__label {
@@ -43,7 +37,7 @@
 }
 
 .contact-item__value {
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   color: var(--ink);
 }
 

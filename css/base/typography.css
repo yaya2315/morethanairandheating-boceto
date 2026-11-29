@@ -32,14 +32,14 @@ body {
 
 .display {
   font-size: var(--fs-display);
-  font-weight: var(--fw-heavy);
+  font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
   letter-spacing: -0.02em;
 }
 
 .h2 {
   font-size: var(--fs-3xl);
-  font-weight: var(--fw-heavy);
+  font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
   letter-spacing: -0.015em;
 }
@@ -76,7 +76,7 @@ body {
 }
 
 strong {
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   color: var(--ink);
 }
 
@@ -96,10 +96,8 @@ a:not([class]):hover {
   align-items: center;
   gap: var(--space-3);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  font-stretch: 112%;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.01em;
   color: var(--teal-600);
 }
 
@@ -108,9 +106,13 @@ a:not([class]):hover {
   width: 2.5rem;
   height: 3px;
   border-radius: var(--r-pill);
-  background: var(--grad-climate);
+  background: var(--teal-600);
 }
 
 .eyebrow--light {
   color: var(--frost-200);
+}
+
+.eyebrow--light::before {
+  background: var(--frost-300);
 }

@@ -20,7 +20,7 @@
   background: var(--navy-900);
   color: #fff;
   border-radius: var(--r-sm);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   text-decoration: none;
   transform: translateY(-200%);
   transition: transform var(--dur-1) var(--ease-out);
@@ -31,9 +31,13 @@
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: var(--r-xs);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Sobre fondos oscuros el anillo es blanco (≥3:1); sobre claro, azul */
+:is(.topbar, .hero, .view-banner, .why-panel, .footer) {
+  --focus: #fff;
 }
 
 [hidden] {

@@ -47,8 +47,7 @@
 /* Tarjetas: se elevan al señalarlas */
 .creds-band__item,
 .why__item,
-.review,
-.area-chip {
+.review {
   transition:
     transform 0.5s var(--ease-smooth),
     box-shadow 0.5s var(--ease-smooth),
@@ -67,19 +66,11 @@
     border-color: rgb(255 255 255 / 0.4);
   }
 
-  .area-chip:hover {
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: var(--shadow-md);
-  }
 }
 
 /* Servicios: el ícono gira un poco, la flecha avanza, el número se enciende */
 .service__icon {
   transition: transform 0.55s var(--ease-spring), background-color var(--dur-2) var(--ease-out);
-}
-
-.service__num {
-  transition: color var(--dur-2) var(--ease-out), translate 0.5s var(--ease-smooth);
 }
 
 .service__link::after {
@@ -89,11 +80,6 @@
 @media (hover: hover) {
   .service:hover .service__icon {
     transform: scale(1.12) rotate(-7deg);
-  }
-
-  .service:hover .service__num {
-    color: var(--blue-600);
-    translate: 4px 0;
   }
 
   .service__link:hover::after {
@@ -244,15 +230,12 @@ input:checked + .choice::before {
 
 /* Movimiento reducido ------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
-    translate: none;
-    transition: opacity 0.5s linear;
-    transition-delay: 0s;
-  }
-
+  .js [data-reveal],
   .js .creds-band__item[data-reveal],
   .js .why__item[data-reveal],
   .js .service[data-reveal] {
+    translate: none;
+    transition: opacity 0.15s linear;
     transition-delay: 0s;
   }
 
@@ -265,12 +248,10 @@ input:checked + .choice::before {
   .creds-band__item:hover,
   .review:hover,
   .why__item:hover,
-  .area-chip:hover,
   .service:hover .service__icon {
     transform: none;
   }
 
-  .service:hover .service__num,
   .service__link:hover::after {
     translate: none;
   }
@@ -288,6 +269,6 @@ input:checked + .choice::before {
 
   .field__error:not(:empty),
   .form-status:not(:empty) {
-    animation: fade-in 0.3s linear both;
+    animation: fade-in 0.15s linear both;
   }
 }

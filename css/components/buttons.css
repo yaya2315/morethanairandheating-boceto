@@ -14,7 +14,7 @@
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   font-stretch: 106%;
   line-height: 1.1;
   text-decoration: none;
@@ -39,29 +39,23 @@
 /* Llamar: único elemento naranja de acción. Degradado con brillo superior */
 .btn--primary {
   --btn-bg: var(--grad-cta);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
-    0 14px 28px -14px rgb(194 65 12 / 0.75);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
 }
 
 .btn--primary:hover {
   filter: brightness(1.08) saturate(1.05);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 18px 34px -14px rgb(194 65 12 / 0.9);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
 /* Botón de vidrio para fondos oscuros */
 .btn--glass {
-  --btn-bg: var(--glass-bg);
+  --btn-bg: rgb(255 255 255 / 0.12);
   --btn-fg: #fff;
-  --btn-border: var(--glass-line);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  --btn-border: rgb(255 255 255 / 0.55);
 }
 
 .btn--glass:hover {
-  --btn-border: rgb(255 255 255 / 0.55);
+  --btn-border: #fff;
   filter: brightness(1.12);
 }
 

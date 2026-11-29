@@ -57,11 +57,10 @@
   --fs-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.875rem);
   --fs-display: clamp(2.375rem, 1.3rem + 3.2vw, 4.5rem); /* ≥1.25× sobre h2 en todo ancho */
 
-  /* Pesos: tres en todo el sitio. Light solo para los números del termostato. */
+  /* Pesos: tres en todo el sitio (la skill de tipografía pide máximo 3 y ninguno sobre 700) */
   --fw-regular: 400;   /* texto */
-  --fw-semibold: 600;  /* interfaz: botones, etiquetas, enlaces, subtítulos */
-  --fw-heavy: 800;     /* títulos display y h2 */
-  --fw-light: 300;     /* excepción: lectura grande del termostato */
+  --fw-medium: 500;    /* interfaz: botones, etiquetas, enlaces, subtítulos */
+  --fw-semibold: 600;  /* títulos */
 
   --lh-tight: 1.08;
   --lh-snug: 1.25;
@@ -94,9 +93,10 @@
   --r-pill: 999px;
 
   /* Sombras (tinte azul marino, no gris neutro) */
-  --shadow-sm: 0 1px 2px rgb(15 42 74 / 0.08);
-  --shadow-md: 0 12px 32px -16px rgb(15 42 74 / 0.35);
-  --shadow-lg: 0 30px 60px -28px rgb(15 42 74 / 0.55);
+  /* Sombras suaves: alfa < 0.08 sobre claro. La profundidad la da primero el borde de 1 px. */
+  --shadow-sm: 0 1px 2px rgb(15 42 74 / 0.06);
+  --shadow-md: 0 8px 24px -12px rgb(15 42 74 / 0.07);
+  --shadow-lg: 0 16px 40px -20px rgb(15 42 74 / 0.07);
 
   /* ------------------------------------------------------------------
      Clima: el sitio vive entre dos temperaturas (frío y calor).
@@ -113,8 +113,6 @@
   --heat-night: #2A1410; /* Fondo profundo en modo calefacción */
 
   --grad-cool: linear-gradient(135deg, #1F5FAD 0%, #2BB5B5 100%);
-  --grad-heat: linear-gradient(135deg, #F26B1D 0%, #F5B30B 100%);
-  --grad-climate: linear-gradient(100deg, #2BB5B5 0%, #1F5FAD 38%, #F26B1D 100%);
   --grad-cta: linear-gradient(135deg, #C8460D 0%, #A93509 100%); /* blanco encima: 4.8:1 en el extremo claro */
   --grad-surface: linear-gradient(180deg, #FFFFFF 0%, #F3F6FA 100%);
   --grad-wash: linear-gradient(180deg, #FFFFFF 0%, #F3F8FC 38%, #FFFFFF 68%, #FEF6EF 100%);
@@ -123,13 +121,12 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* Vidrio (paneles sobre fondos oscuros) */
-  --glass-bg: linear-gradient(150deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.05) 100%);
   --glass-line: rgb(255 255 255 / 0.22);
 
   /* Profundidad extra */
-  --shadow-xl: 0 50px 90px -40px rgb(6 22 43 / 0.7);
-  --shadow-glow-cool: 0 24px 60px -24px rgb(43 181 181 / 0.55);
-  --shadow-glow-heat: 0 24px 60px -24px rgb(242 107 29 / 0.55);
+  --shadow-xl: 0 24px 60px -30px rgb(15 42 74 / 0.07);
+  /* Sobre fondo oscuro la sombra puede ser más densa, pero sigue difusa */
+  --shadow-dark: 0 30px 60px -30px rgb(0 0 0 / 0.45);
   --r-xl: 40px;
 
   /* Movimiento: curvas suaves (entradas, desplazamientos) y de resorte (pulsar, elegir) */
@@ -143,7 +140,7 @@
   --dur-4: 1200ms;
 
   /* Alturas que usan el hero y las vistas para caber justo en la pantalla */
-  --topbar-h: 2.5rem;
+  --topbar-h: 2.75rem;
   --note-h: 0px; /* la mide header.js (aviso de boceto); vale 0 al publicar */
   --chrome-h: calc(var(--topbar-h) + var(--header-h) + var(--note-h));
   --bar-h: 0px;  /* barra fija inferior: solo en móvil */

@@ -70,7 +70,7 @@ async function swap(fromKey, toKey) {
   if (reduced()) {
     from.hidden = true;
     window.scrollTo(0, 0);
-    to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
     return;
   }
 

@@ -45,6 +45,21 @@ button {
   cursor: pointer;
 }
 
+/* Sin retardo de doble toque en móvil; el resalte al tocar es intencional */
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary {
+  touch-action: manipulation;
+}
+
+html {
+  -webkit-tap-highlight-color: rgb(31 95 173 / 0.15);
+}
+
 a {
   color: inherit;
 }

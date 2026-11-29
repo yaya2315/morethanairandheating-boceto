@@ -34,8 +34,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&amp;display=swap">
 
   <link rel="preload" as="image" href="assets/img/logo/logo-360.png">
-  <link rel="stylesheet" href="css/styles.css?v=20261128b">
-  <script type="module" src="js/main.js?v=20261128b"></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261129a">
+  <script type="module" src="js/main.js?v=20261129a"></script>
 
   <!-- Datos estructurados para búsqueda local -->
   <script type="application/ld+json">
@@ -97,7 +97,7 @@
     <div class="header">
       <div class="container header__inner">
         <a class="header__logo" href="#top" aria-label="More Than Air and Heating LLC, home">
-          <img src="assets/img/logo/logo-360.png" srcset="assets/img/logo/logo-360.png 360w, assets/img/logo/logo.png 720w" sizes="156px" width="360" height="138" alt="More Than Air and Heating LLC">
+          <img fetchpriority="high" src="assets/img/logo/logo-360.png" srcset="assets/img/logo/logo-360.png 360w, assets/img/logo/logo.png 720w" sizes="156px" width="360" height="138" alt="More Than Air and Heating LLC">
         </a>
 
         <nav class="nav" id="site-nav" aria-label="Main" data-nav>
@@ -245,8 +245,7 @@
           <span class="atmo__grain"></span>
         </div>
         <div class="container view-banner__inner">
-          <p class="eyebrow eyebrow--light view-banner__in" style="--n:0">Reviews</p>
-          <h2 class="display view-banner__title view-banner__in" style="--n:1" id="reviews-title">Customer reviews</h2>
+          <h2 class="display view-banner__title view-banner__in" style="--n:1" id="reviews-title">Reviews</h2>
           <p class="lead view-banner__in" style="--n:2">Real reviews from our customers. Every review is checked before it&#39;s published.</p>
         </div>
         <div class="wave" aria-hidden="true"></div>
@@ -355,7 +354,6 @@
           <span class="atmo__grain"></span>
         </div>
         <div class="container view-banner__inner">
-          <p class="eyebrow eyebrow--light view-banner__in" style="--n:0">Services</p>
           <h2 class="display view-banner__title view-banner__in" style="--n:1" id="services-title">What we do</h2>
           <p class="lead view-banner__in" style="--n:2">Heating and cooling work for homes, from a single repair to a full new system.</p>
         </div>
@@ -377,7 +375,6 @@
         <div>
           <ul class="service-list" role="list">
             <li class="service" data-reveal>
-              <span class="service__num" aria-hidden="true">01</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-install"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Installation</h3>
@@ -386,7 +383,6 @@
               </div>
             </li>
             <li class="service" data-reveal>
-              <span class="service__num" aria-hidden="true">02</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-wrench"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Repairs</h3>
@@ -395,7 +391,6 @@
               </div>
             </li>
             <li class="service" data-reveal>
-              <span class="service__num" aria-hidden="true">03</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-gauge"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Service</h3>
@@ -404,7 +399,6 @@
               </div>
             </li>
             <li class="service" data-reveal>
-              <span class="service__num" aria-hidden="true">04</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-tag"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Sales</h3>
@@ -413,7 +407,6 @@
               </div>
             </li>
             <li class="service" data-reveal>
-              <span class="service__num" aria-hidden="true">05</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-house"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">New construction</h3>
@@ -422,7 +415,6 @@
               </div>
             </li>
             <li class="service" data-reveal>
-              <span class="service__num" aria-hidden="true">06</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-ruler"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Remodels</h3>
@@ -431,7 +423,6 @@
               </div>
             </li>
             <li class="service" data-reveal>
-              <span class="service__num" aria-hidden="true">07</span>
               <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-refresh"/></svg></span>
               <div class="service__body">
                 <h3 class="service__name">Retrofits</h3>
@@ -475,7 +466,6 @@
           <span class="atmo__grain"></span>
         </div>
         <div class="container view-banner__inner">
-          <p class="eyebrow eyebrow--light view-banner__in" style="--n:0">Trust</p>
           <h2 class="display view-banner__title view-banner__in" style="--n:1" id="creds-title">Licensed, insured and bonded.</h2>
           <p class="lead view-banner__in" style="--n:2">Here&#39;s what that means for you.</p>
         </div>
@@ -509,14 +499,13 @@
       <div class="container why">
         <div class="why__intro" data-reveal>
           <p class="why__year" aria-hidden="true">1994</p>
-          <p class="eyebrow eyebrow--light">Why us</p>
           <h2 class="h2" id="why-title">More than 30 years in heating and cooling.</h2>
           <p class="lead">We've been in the industry since 1994, and the goal hasn't changed: bring comfort to homeowners.</p>
         </div>
 
         <ul class="why__list" role="list">
           <li class="why__item" data-reveal>
-            <h3 class="h3">Insured and bonded</h3>
+            <h3 class="h3">Insured &amp; Bonded</h3>
             <p>Your home and your money are protected on every job.</p>
           </li>
           <li class="why__item" data-reveal>
@@ -558,7 +547,6 @@
           <span class="atmo__grain"></span>
         </div>
         <div class="container view-banner__inner">
-          <p class="eyebrow eyebrow--light view-banner__in" style="--n:0">Service area</p>
           <h2 class="display view-banner__title view-banner__in" style="--n:1" id="area-title">Where we work</h2>
           <p class="lead view-banner__in" style="--n:2">We serve homes in these areas. <span class="ph">[CONFIRMAR lista completa de ciudades]</span></p>
         </div>
@@ -602,8 +590,7 @@
           <span class="atmo__grain"></span>
         </div>
         <div class="container view-banner__inner">
-          <p class="eyebrow eyebrow--light view-banner__in" style="--n:0">Contact</p>
-          <h2 class="display view-banner__title view-banner__in" style="--n:1" id="contact-title">Request a quote</h2>
+          <h2 class="display view-banner__title view-banner__in" style="--n:1" id="contact-title">Contact</h2>
           <p class="lead view-banner__in" style="--n:2">Tell us what&#39;s going on and how to reach you. For faster help, call us.</p>
         </div>
         <div class="wave" aria-hidden="true"></div>
@@ -689,7 +676,7 @@
 
             <div class="field">
               <label class="field__label" for="quote-message">What's going on? <span class="field__optional">(optional)</span></label>
-              <textarea class="textarea" id="quote-message" name="message" maxlength="1500" placeholder="For example: AC is running but not cooling, 2-story home."></textarea>
+              <textarea class="textarea" id="quote-message" name="message" maxlength="1500" placeholder="For example: AC is running but not cooling, 2-story home…"></textarea>
             </div>
 
             <div class="form__row form__row--2">
@@ -707,7 +694,7 @@
 
             <div class="field">
               <label class="field__label" for="quote-email">Email <span class="field__optional">(optional)</span></label>
-              <input class="input" id="quote-email" name="email" type="email" autocomplete="email" aria-describedby="quote-email-error">
+              <input class="input" id="quote-email" name="email" type="email" spellcheck="false" autocomplete="email" aria-describedby="quote-email-error">
               <p class="field__error" id="quote-email-error"></p>
             </div>
 

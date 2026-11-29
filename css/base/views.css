@@ -73,7 +73,7 @@ html.is-swapping .views {
 
 .pager__text {
   display: grid;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .pager__label {
@@ -82,7 +82,7 @@ html.is-swapping .views {
 }
 
 .pager__name {
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   font-stretch: 110%;
 }
 

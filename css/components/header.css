@@ -43,7 +43,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   white-space: nowrap;
 }
 
@@ -64,7 +64,7 @@
   align-items: center;
   min-height: var(--topbar-h);
   color: #fff;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   text-decoration: none;
 }
 
@@ -82,27 +82,15 @@
 /* Barra principal */
 .header {
   position: relative;
-  background: rgb(255 255 255 / 0.94);
-  border-bottom: 1px solid transparent;
-  backdrop-filter: saturate(1.4) blur(10px);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
   transition:
     border-color var(--dur-2) var(--ease-out),
     box-shadow var(--dur-2) var(--ease-out);
 }
 
-/* Filo de clima (frío a calor) bajo la barra principal */
-.header::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--grad-climate);
-  opacity: 0.85;
-}
-
 .site-header.is-scrolled .header {
-  box-shadow: 0 10px 30px -18px rgb(6 22 43 / 0.5);
+  box-shadow: 0 8px 24px -16px rgb(6 22 43 / 0.07);
 }
 
 .header__inner {
@@ -199,7 +187,7 @@
   padding: 0 var(--space-3);
   border-radius: var(--r-sm);
   color: var(--ink);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   text-decoration: none;
   transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
 }
@@ -276,7 +264,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header {
+  .site-header,
+  .header__inner,
+  .header__logo img,
+  .nav__link::after {
     transition: none;
   }
 }
@@ -292,7 +283,7 @@
   }
 
   .nav__link {
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     font-size: 0.9375rem;
   }
 
@@ -306,10 +297,10 @@
     position: absolute;
     left: var(--space-3);
     right: var(--space-3);
-    bottom: 0.3rem;
+    bottom: var(--space-1);
     height: 3px;
     border-radius: var(--r-pill);
-    background: var(--grad-climate);
+    background: var(--blue-600);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.5s var(--ease-smooth);
@@ -328,13 +319,13 @@
   grid-template-columns: 1fr 1fr;
   align-items: center;
   min-height: 2.75rem;
-  padding: 3px;
+  padding: var(--space-1);
   border: 1.5px solid var(--line-strong);
   border-radius: var(--r-pill);
   background: var(--surface);
   color: var(--text-muted);
   font-size: 0.8125rem;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   letter-spacing: 0.05em;
   cursor: pointer;
   transition: border-color var(--dur-2) var(--ease-out), transform 0.35s var(--ease-spring);
@@ -343,11 +334,11 @@
 .lang-toggle::before {
   content: "";
   position: absolute;
-  inset: 3px auto 3px 3px;
-  width: calc(50% - 3px);
+  inset: var(--space-1) auto var(--space-1) var(--space-1);
+  width: calc(50% - var(--space-1));
   border-radius: var(--r-pill);
   background: linear-gradient(135deg, var(--navy-800), var(--night-950));
-  box-shadow: 0 6px 14px -8px rgb(6 22 43 / 0.7);
+  box-shadow: 0 2px 6px -4px rgb(6 22 43 / 0.07);
   transition: translate 0.5s var(--ease-spring);
 }
 
@@ -358,7 +349,7 @@ html[lang="es"] .lang-toggle::before {
 .lang-toggle__opt {
   position: relative;
   z-index: 1;
-  padding: 0.3rem 0.75rem;
+  padding: var(--space-1) var(--space-3);
   text-align: center;
   transition: color var(--dur-2) var(--ease-out);
 }
@@ -374,4 +365,16 @@ html[lang="es"] .lang-toggle__opt:last-child {
 @media (prefers-reduced-motion: reduce) {
   .lang-toggle:active { transform: none; }
   .lang-toggle::before { transition: none; }
+}
+
+/* El menú móvil no deja "rebotar" la página de fondo al llegar al final */
+.nav {
+  overscroll-behavior: contain;
+}
+
+/* Va al final para ganar a la transición del subrayado de escritorio */
+@media (prefers-reduced-motion: reduce) {
+  .nav__link::after {
+    transition: none;
+  }
 }

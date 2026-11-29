@@ -27,9 +27,7 @@
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--glass-line);
   border-radius: var(--r-md);
-  background: linear-gradient(160deg, rgb(15 42 74 / 0.9), rgb(6 22 43 / 0.94));
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(160deg, #0F2A4A, #06162B);
   box-shadow: var(--shadow-lg);
   color: rgb(255 255 255 / 0.82);
   font-size: var(--fs-sm);
@@ -38,7 +36,7 @@
 .services__badge strong {
   color: #fff;
   font-size: var(--fs-2xl);
-  font-weight: var(--fw-heavy);
+  font-weight: var(--fw-semibold);
   font-stretch: 120%;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -64,7 +62,7 @@
 
 @media (min-width: 40em) {
   .service {
-    grid-template-columns: 3.75rem auto 1fr;
+    grid-template-columns: auto 1fr;
     gap: var(--space-5);
     padding-inline: var(--space-4);
   }
@@ -73,24 +71,6 @@
 .service:hover,
 .service:focus-within {
   background: linear-gradient(90deg, rgb(31 95 173 / 0.07), rgb(242 107 29 / 0.04) 70%, transparent);
-}
-
-.service__num {
-  display: none;
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-heavy);
-  font-stretch: 125%;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  color: var(--teal-600);
-}
-
-@media (min-width: 40em) {
-  .service__num {
-    display: block;
-    padding-top: var(--space-2);
-  }
 }
 
 .service__icon {
@@ -117,7 +97,7 @@
 
 .service__name {
   font-size: var(--fs-lg);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   font-stretch: 110%;
   color: var(--ink);
 }
@@ -134,7 +114,7 @@
   min-height: 2.75rem;
   color: var(--blue-600);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   text-underline-offset: 0.2em;
 }
 

@@ -14,23 +14,20 @@
 }
 
 .area-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0 var(--space-6);
 }
 
+/* Ciudades: lista con líneas finas (no son filtros, así que no van en píldoras) */
 .area-chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: var(--space-2);
   min-height: 2.75rem;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  background: linear-gradient(180deg, #fff, var(--surface-alt));
-  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--line);
   color: var(--ink);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
 }
 
 .area-chip .icon {

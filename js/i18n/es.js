@@ -131,7 +131,6 @@ export const ES = {
   'More than 30 years in heating and cooling.': 'Más de 30 años en calefacción y aire acondicionado.',
   "We've been in the industry since 1994, and the goal hasn't changed: bring comfort to homeowners.":
     'Estamos en el rubro desde 1994 y la meta no ha cambiado: llevar comodidad a las familias.',
-  'Insured and bonded': 'Con seguro y fianza',
   'Your home and your money are protected on every job.': 'Tu casa y tu dinero están protegidos en cada trabajo.',
   'Talk to us in English or Spanish, whichever is easier for you.':
     'Habla con nosotros en inglés o en español, lo que te quede más fácil.',
@@ -190,8 +189,8 @@ export const ES = {
   'Section navigation': 'Navegación entre secciones',
   'Footer': 'Pie de página',
   'Quick contact': 'Contacto rápido',
-  'For example: AC is running but not cooling, 2-story home.':
-    'Por ejemplo: el aire funciona pero no enfría, casa de 2 pisos.',
+  'For example: AC is running but not cooling, 2-story home…':
+    'Por ejemplo: el aire funciona pero no enfría, casa de 2 pisos…',
 
   // Título de la página
   'AC & Heating Installation and Repair | More Than Air and Heating LLC':
