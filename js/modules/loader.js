@@ -40,6 +40,9 @@ export function initLoader() {
     setTimeout(remove, 1200);
   };
 
+  // Seguro para la entrada del hero (ver components/motion.css)
+  setTimeout(() => root.classList.add('entrance-done'), 8000);
+
   // Tope: aunque algo externo (tipografías, red lenta) retrase la carga, la pantalla sale con su animación
   setTimeout(finish, 4500);
 

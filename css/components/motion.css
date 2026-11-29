@@ -288,3 +288,11 @@ html.is-loading .hero__reviews,
 html.is-loading .view-banner__in {
   animation-play-state: paused;
 }
+
+/* Seguro: si por algo la entrada del hero no corre (se activa a los 8 s desde js/modules/loader.js),
+   el contenido queda visible igual */
+html.entrance-done .hero__in,
+html.entrance-done .hero__reviews,
+html.entrance-done .view-banner__in {
+  animation: none;
+}
