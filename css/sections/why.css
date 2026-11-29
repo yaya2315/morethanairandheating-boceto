@@ -69,8 +69,8 @@
 .why__year {
   font-size: clamp(4.5rem, 2rem + 8vw, 8rem);
   font-weight: var(--fw-semibold);
-  font-stretch: 125%;
-  line-height: 0.85;
+  font-stretch: var(--stretch-numeral);
+  line-height: var(--lh-numeral);
   letter-spacing: -0.04em;
   color: #fff;
 }

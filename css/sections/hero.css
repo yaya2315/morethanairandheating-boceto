@@ -38,7 +38,7 @@
 }
 
 .hero__title {
-  font-size: clamp(2rem, 0.6rem + 4.4vw, 3.75rem);
+  font-size: var(--fs-hero);
   color: #fff;
 }
 
@@ -103,7 +103,7 @@
     flex: 1 1 0;
     min-width: 0;
     padding-inline: var(--space-3);
-    font-size: 0.9375rem;
+    font-size: var(--fs-sm);
   }
 
   .hero__actions .btn--primary {
@@ -311,7 +311,7 @@
 .thermo__label {
   max-width: 9rem;
   font-size: var(--fs-sm);
-  line-height: 1.2;
+  line-height: var(--lh-snug);
   color: rgb(255 255 255 / 0.74);
 }
 
@@ -323,7 +323,7 @@
 .thermo__temp {
   font-size: clamp(3.25rem, 2.6rem + 2.4vw, 4.75rem);
   font-weight: var(--fw-regular);
-  font-stretch: 125%;
+  font-stretch: var(--stretch-numeral);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
@@ -432,7 +432,7 @@
 
   .thermo__dial {
     grid-area: dial;
-    width: clamp(7rem, 34vw, 9.5rem);
+    width: clamp(6.5rem, 30vw, 9.5rem);
   }
 
   .thermo__modes { grid-area: modes; }
@@ -455,7 +455,7 @@
 
   .thermo__label {
     max-width: 5.5rem;
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
   }
 
   .thermo__unit {
@@ -466,6 +466,13 @@
   .thermo__mode {
     min-height: 2.75rem;
     font-size: var(--fs-sm);
+  }
+}
+
+/* Teléfonos angostos: el selector Verano/Invierno no cabe con íconos junto al dial; queda el texto */
+@media (max-width: 25.99em) {
+  .thermo__mode .icon {
+    display: none;
   }
 }
 

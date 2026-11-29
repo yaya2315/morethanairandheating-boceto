@@ -23,8 +23,8 @@
 .rating-summary__avg {
   font-size: var(--fs-3xl);
   font-weight: var(--fw-semibold);
-  font-stretch: 120%;
-  line-height: 1;
+  font-stretch: var(--stretch-numeral);
+  line-height: var(--lh-numeral);
   color: var(--ink);
 }
 

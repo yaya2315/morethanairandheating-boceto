@@ -17,9 +17,34 @@ body {
   font-family: var(--font);
   font-stretch: var(--stretch-body);
   font-size: var(--fs-base);
+  font-kerning: normal;
+  font-synthesis: none;
   line-height: var(--lh-body);
   color: var(--text);
   background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reparto de líneas: titulares equilibrados; párrafos sin palabra suelta al final */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
+/* Cifras de ancho fijo donde cambian o se comparan: teléfonos, años, puntuaciones */
+a[href^="tel:"],
+time,
+.rating-summary__avg {
+  font-variant-numeric: tabular-nums;
 }
 
 .display,
@@ -48,15 +73,13 @@ body {
   font-size: var(--fs-xl);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-snug);
-  letter-spacing: -0.005em;
 }
 
 .lead {
   font-size: var(--fs-lg);
-  line-height: 1.55;
+  line-height: var(--lh-body);
   color: var(--text);
   max-width: var(--measure);
-  text-wrap: pretty;
 }
 
 .muted {

@@ -11,7 +11,7 @@
   background: #FFF4C2;
   color: #4D3900;
   font-weight: var(--fw-regular);
-  font-stretch: 100%;
+  font-stretch: var(--stretch-body);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }

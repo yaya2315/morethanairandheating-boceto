@@ -37,8 +37,8 @@
   color: #fff;
   font-size: var(--fs-2xl);
   font-weight: var(--fw-semibold);
-  font-stretch: 120%;
-  line-height: 1;
+  font-stretch: var(--stretch-numeral);
+  line-height: var(--lh-numeral);
   letter-spacing: -0.02em;
 }
 
@@ -98,7 +98,7 @@
 .service__name {
   font-size: var(--fs-lg);
   font-weight: var(--fw-medium);
-  font-stretch: 110%;
+  font-stretch: var(--stretch-ui);
   color: var(--ink);
 }
 

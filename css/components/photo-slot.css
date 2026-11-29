@@ -89,7 +89,7 @@
   margin: var(--space-4);
   max-width: calc(100% - var(--space-5));
   font-size: var(--fs-sm);
-  line-height: 1.35;
+  line-height: var(--lh-ui);
 }
 
 /* Marco con borde de color de clima (efecto "escarcha / brasa") */

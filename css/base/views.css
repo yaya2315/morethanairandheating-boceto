@@ -83,7 +83,7 @@ html.is-swapping .views {
 
 .pager__name {
   font-weight: var(--fw-medium);
-  font-stretch: 110%;
+  font-stretch: var(--stretch-ui);
 }
 
 .pager__icon {

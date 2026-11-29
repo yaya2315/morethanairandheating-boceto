@@ -15,8 +15,8 @@
   color: var(--btn-fg);
   font-size: var(--fs-base);
   font-weight: var(--fw-medium);
-  font-stretch: 106%;
-  line-height: 1.1;
+  font-stretch: var(--stretch-ui);
+  line-height: var(--lh-tight);
   text-decoration: none;
   white-space: nowrap;
   transition:
