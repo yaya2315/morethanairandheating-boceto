@@ -62,21 +62,17 @@
   justify-content: center;
 }
 
-/* La caja blanca mide lo mismo que el logo: sin relleno, centrada */
+/* Logo vertical en versión para fondo oscuro: va directo sobre el azul, sin caja */
 .footer__logo {
   display: block;
   width: fit-content;
   margin-inline: auto;
-  padding: 0;
   line-height: 0;
-  overflow: hidden;
   border-radius: var(--r-sm);
-  background: #fff;
-  box-shadow: var(--shadow-lg);
 }
 
 .footer__logo img {
-  width: 13rem;
+  width: 14rem;
   height: auto;
 }
 

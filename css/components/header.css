@@ -113,14 +113,21 @@
   border-radius: var(--r-xs);
 }
 
+/* Teléfonos: 2.5rem deja sitio al selector de idioma y al botón de menú */
 .header__logo img {
   width: auto;
-  height: 3.75rem;
+  height: 2.5rem;
   transition: height 0.5s var(--ease-smooth);
 }
 
-.site-header.is-scrolled .header__logo img {
-  height: 3rem;
+@media (min-width: 30em) {
+  .header__logo img {
+    height: 3.75rem;
+  }
+
+  .site-header.is-scrolled .header__logo img {
+    height: 3rem;
+  }
 }
 
 .header__actions {
@@ -137,7 +144,7 @@
 
   .header__logo img,
   .site-header.is-scrolled .header__logo img {
-    height: 3rem;
+    height: 2.25rem;
   }
 
   .header__actions .lang-toggle__opt {
@@ -151,7 +158,7 @@
 }
 
 /* Segundo botón (cotizar) solo cuando hay espacio de sobra */
-@media (min-width: 80em) {
+@media (min-width: 90em) {
   .header__quote {
     display: inline-flex;
   }
@@ -301,6 +308,7 @@
   .nav__link {
     min-height: 2.75rem;
     font-size: var(--fs-base);
+    white-space: nowrap;
   }
 
   /* Subrayado de clima que crece desde la izquierda al señalar y en el activo */
@@ -325,6 +333,31 @@
   .nav__link:hover::after,
   .nav__link.is-active::after {
     transform: scaleX(1);
+  }
+}
+
+/* Escritorio angosto (1024 a 1279 px): logo y menú más compactos para que quepa el menú en español */
+@media (min-width: 64em) and (max-width: 79.99em) {
+  .header__inner {
+    gap: var(--space-2);
+  }
+
+  .header__logo img,
+  .site-header.is-scrolled .header__logo img {
+    height: 3rem;
+  }
+
+  .nav__list {
+    gap: 0;
+  }
+
+  .nav__link {
+    padding-inline: var(--space-2);
+  }
+
+  .nav__link::after {
+    left: var(--space-2);
+    right: var(--space-2);
   }
 }
 

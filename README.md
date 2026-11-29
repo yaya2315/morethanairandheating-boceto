@@ -58,8 +58,9 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 │   ├── config.js            Teléfono, WhatsApp, endpoint del formulario y config de Firebase
 │   └── modules/             encabezado, termostato, enlaces de contacto, formularios, reseñas
 ├── assets/
-│   ├── img/logo/            logo.svg (vector, redibujado fiel al registrado), logo-mark.svg (solo el símbolo),
-│   │                        logo.png (720 px, para Google), og-image.png (redes) y el original del cliente
+│   ├── img/logo/            Logo nuevo: isotipo Rejilla + tipografía Archivo convertida a trazos (ver abajo),
+│   │                        logo.png (720 px, para Google), og-image.png (redes), logo-anterior.svg
+│   │                        (redibujo fiel del logo registrado) y el original del cliente
 │   ├── img/hero|services|badges|gallery/   (para fotos reales del cliente)
 │   ├── icons/               sprite.svg, favicons, manifest
 │   └── fonts/               Archivo variable (latin y latin-ext) y su licencia OFL
@@ -76,6 +77,23 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 - **Tipografía:** una sola familia, Archivo. Ancho expandido para títulos y normal para texto.
 - **Espaciado:** escala de 4/8 px en `css/base/tokens.css`.
 - **Elemento distintivo:** termostato interactivo Verano/Invierno en el hero, que repite la división sol/copo de nieve del logo.
+
+## Logo
+
+Isotipo "Rejilla": cuatro listones de rejilla de ventilación; arriba el sol (calor), abajo el copo (frío), y el corte entre los dos cae en el hueco central. La línea "MORE THAN AIR" lleva un corte que sigue el mismo hueco.
+
+| Archivo | Uso |
+|---|---|
+| `logo-compact.svg` | Encabezado del sitio y página 404 |
+| `logo.svg` | Horizontal sin subtítulo |
+| `logo-full.svg` | Horizontal con "Más que aire y calefacción" (documentos, impresos) |
+| `logo-white.svg` | Horizontal para fondos oscuros (imagen para redes) |
+| `logo-mono.svg` | Un solo color (sellos, bordado, fax) |
+| `logo-vertical.svg` / `logo-vertical-white.svg` | Vertical; la blanca va en el pie de página |
+| `logo-mark.svg` | Solo el isotipo |
+| `logo-mark-small.svg` | Isotipo simplificado para 32 px o menos (favicon) |
+
+Colores: calor `#FDA50F` → `#E3260E`, frío `#3DB2EA` → `#2156AE`, texto `#0F2A4A`.
 
 ## Marcadores
 
