@@ -62,7 +62,7 @@
   justify-content: center;
 }
 
-/* Logo vertical en versión para fondo oscuro: va directo sobre el azul, sin caja */
+/* Logo "O del nombre" para fondo oscuro: va directo sobre el azul, sin caja */
 .footer__logo {
   display: block;
   width: fit-content;
@@ -72,7 +72,7 @@
 }
 
 .footer__logo img {
-  width: 14rem;
+  width: min(24rem, 100%);
   height: auto;
 }
 

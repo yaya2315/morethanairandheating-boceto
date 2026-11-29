@@ -80,18 +80,27 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 
 ## Logo
 
-Isotipo sol y copo, sobre fondo transparente: la mitad de arriba es un sol (calor) y la de abajo un copo de nieve (frío), separados por una franja libre que hace de horizonte. Para fondos oscuros, el copo usa un azul más claro (`logo-white.svg` y `logo-vertical-white.svg`). La línea "MORE THAN AIR" lleva un corte horizontal.
+Isotipo sol y copo, sobre fondo transparente: la mitad de arriba es un sol (calor) y la de abajo un copo de nieve (frío), separados por una franja libre que hace de horizonte. Para fondos oscuros, el copo usa un azul más claro (versiones `-white`). La línea "MORE THAN AIR" lleva un corte horizontal.
 
 | Archivo | Uso |
 |---|---|
-| `logo-compact.svg` | Encabezado del sitio y página 404 |
+| `logo-compact.svg` | Encabezado del sitio |
 | `logo.svg` | Horizontal sin subtítulo |
 | `logo-full.svg` | Horizontal con "Más que aire y calefacción" (documentos, impresos) |
-| `logo-white.svg` | Horizontal para fondos oscuros (imagen para redes) |
+| `logo-white.svg` | Horizontal para fondos oscuros |
 | `logo-mono.svg` | Un solo color (sellos, bordado, fax) |
-| `logo-vertical.svg` / `logo-vertical-white.svg` | Vertical; la blanca va en el pie de página |
+| `logo-vertical.svg` / `logo-vertical-white.svg` | Vertical (documentos, carteles) |
 | `logo-mark.svg` | Solo el isotipo |
 | `logo-mark-small.svg` | Isotipo simplificado para 32 px o menos (favicon) |
+| `logo-nombre.svg` / `logo-nombre-full.svg` | Estilo "O del nombre": el isotipo con aro ocupa la O de MORE. Página 404 |
+| `logo-nombre-white.svg` / `logo-nombre-mono.svg` | Estilo "O del nombre" para fondos oscuros (pie de página e imagen para redes) y a un color |
+| `logo-o.svg` | Isotipo redondo suelto, sin aro: el aro solo va cuando hace de O dentro del nombre (fotos de perfil circulares, sellos) |
+
+Hay dos estilos y no se mezclan en una misma pieza:
+
+- **Sol y copo** (las dos mitades sin fondo): encabezado, favicon e íconos de la app.
+- **O del nombre**: pie de página, imagen para redes, página 404, camioneta, camisas, facturas y cotizaciones.
+- **Isotipo redondo suelto** (`logo-o.svg`): fotos de perfil de Facebook y Google.
 
 Colores: calor `#FDA50F` → `#E3260E`, frío `#3DB2EA` → `#2156AE` (en fondos oscuros `#9BDCF8` → `#3DB2EA`), texto `#0F2A4A`.
 
