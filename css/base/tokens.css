@@ -34,6 +34,15 @@
   --surface-alt: #F3F6FA;
   --focus: var(--blue-600);
 
+  /* Color: estados de formularios (contraste AA sobre su fondo) */
+  --danger: #B42318;        /* 6.6:1 sobre blanco */
+  --danger-bg: #FDECEA;
+  --danger-line: #F3B6AF;
+  --danger-ink: #8A1C12;
+  --success-bg: #E8F5EC;
+  --success-line: #A6D9B5;
+  --success-ink: #135C2E;
+
   /* Tipografía: una familia, dos anchos */
   --font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --stretch-display: 112%;

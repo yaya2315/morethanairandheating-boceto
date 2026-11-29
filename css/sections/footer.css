@@ -45,10 +45,19 @@
 
 .footer__list {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-1);
+}
+
+.footer__list > li {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem; /* área táctil de 44px */
 }
 
 .footer__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: rgb(255 255 255 / 0.85);
   text-decoration: none;
 }

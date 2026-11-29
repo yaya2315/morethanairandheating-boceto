@@ -30,6 +30,12 @@
   transform: translateY(1px);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+}
+
 .btn--primary {
   --btn-bg: var(--orange-700);
 }

@@ -51,6 +51,9 @@ export function initHeader() {
   const sections = links
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
+  // El hero no tiene enlace: al volver arriba ningún enlace queda activo
+  const hero = document.querySelector('[data-hero]');
+  if (hero) sections.unshift(hero);
 
   const observer = new IntersectionObserver(
     (entries) => {

@@ -213,6 +213,15 @@ export function initReviews() {
 
   initForm(form);
 
+  // "Write a review" lleva al formulario y deja el cursor en el primer campo
+  document.querySelectorAll('a[href="#review-form"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      form.scrollIntoView({ block: 'center' });
+      form.elements.name.focus({ preventScroll: true });
+    });
+  });
+
   // Carga las reseñas cuando la sección se acerca a la pantalla
   const section = document.getElementById('reviews');
   const observer = new IntersectionObserver(

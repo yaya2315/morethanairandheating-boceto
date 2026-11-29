@@ -217,6 +217,13 @@
   color: rgb(255 255 255 / 0.78);
 }
 
+/* Movimiento reducido: el arco cambia sin recorrer, el color se mantiene */
+@media (prefers-reduced-motion: reduce) {
+  .thermo__arc {
+    transition: stroke var(--dur-2) linear;
+  }
+}
+
 .hero[data-mode="heat"] .only-cool,
 .hero:not([data-mode="heat"]) .only-heat {
   display: none;

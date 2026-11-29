@@ -1,6 +1,18 @@
 /* Tipografía base
    Archivo en ancho expandido para títulos (rótulo de camioneta de servicio,
    robusto) y ancho normal para el texto (legible en móvil). */
+/* Superficies del navegador con la paleta de la marca */
+::selection {
+  background: var(--blue-100);
+  color: var(--navy-900);
+}
+
+html {
+  caret-color: var(--blue-600);
+  accent-color: var(--blue-600);
+  scrollbar-color: var(--line-strong) var(--surface-alt);
+}
+
 body {
   font-family: var(--font);
   font-stretch: var(--stretch-body);

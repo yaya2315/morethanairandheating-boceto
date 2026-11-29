@@ -75,15 +75,21 @@
   box-shadow: 0 0 0 3px rgb(31 95 173 / 0.2);
 }
 
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
 .input[aria-invalid="true"],
 .select[aria-invalid="true"],
 .textarea[aria-invalid="true"] {
-  border-color: #B42318;
+  border-color: var(--danger);
 }
 
 .field__error {
   font-size: var(--fs-sm);
-  color: #B42318;
+  color: var(--danger);
 }
 
 .field__error:empty {
@@ -109,15 +115,15 @@
 }
 
 .form-status[data-type="success"] {
-  background: #E8F5EC;
-  border-color: #A6D9B5;
-  color: #135C2E;
+  background: var(--success-bg);
+  border-color: var(--success-line);
+  color: var(--success-ink);
 }
 
 .form-status[data-type="error"] {
-  background: #FDECEA;
-  border-color: #F3B6AF;
-  color: #8A1C12;
+  background: var(--danger-bg);
+  border-color: var(--danger-line);
+  color: var(--danger-ink);
 }
 
 .form-status[data-type="info"] {

@@ -63,16 +63,12 @@ h4 {
   overflow-wrap: break-word;
 }
 
+/* Movimiento reducido: se quita el desplazamiento, no la información.
+   Los cambios de color y opacidad se mantienen (muestran el estado) y el
+   indicador de carga sigue girando porque comunica que algo está pasando.
+   Cada componente quita sus propios movimientos (translate, scale). */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

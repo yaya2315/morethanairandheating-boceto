@@ -56,6 +56,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .stars-input__options label:hover {
+    transform: none;
+  }
+}
+
 .stars-input__value {
   font-size: var(--fs-sm);
   color: var(--text-muted);

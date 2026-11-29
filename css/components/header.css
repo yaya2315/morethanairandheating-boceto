@@ -59,6 +59,9 @@
 }
 
 .topbar__phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--topbar-h);
   color: #fff;
   font-weight: 650;
   text-decoration: none;
@@ -213,6 +216,12 @@
     font-size: var(--fs-lg);
     border-bottom: 1px solid var(--line);
     border-radius: 0;
+  }
+}
+
+@media (max-width: 63.99em) and (prefers-reduced-motion: reduce) {
+  .nav {
+    transform: none;
   }
 }
 
