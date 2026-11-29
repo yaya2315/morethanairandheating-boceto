@@ -243,76 +243,81 @@
   }
 }
 
-/* Termostato (vidrio) ---------------------------------------------------- */
+/* Termostato: instrumento de precisión, no un juguete --------------------
+   Tarjeta mate con borde fino, escala graduada como la de un manómetro, arco
+   delgado con un punto que marca el valor, cifra en Archivo fina. El modo
+   activo se marca con una línea, no con una píldora blanca. */
 .thermo {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   width: 100%;
   max-width: 21.5rem;
   padding: var(--space-5);
-  border: 1px solid rgb(255 255 255 / 0.5);
-  border-radius: var(--r-lg);
-  background:
-    radial-gradient(90% 60% at 50% 0%, rgb(255 255 255 / 0.14), transparent 70%),
-    linear-gradient(160deg, rgb(15 42 74 / 0.94), rgb(6 22 43 / 0.97));
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #0C213A, #05101F);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    var(--shadow-dark);
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 28px 56px -32px rgb(0 0 0 / 0.75);
   color: #fff;
 }
 
+/* Verano / Invierno: pestañas con una línea bajo la activa */
 .thermo__modes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: var(--space-1);
-  border-radius: var(--r-pill);
-  background: rgb(255 255 255 / 0.08);
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
 }
 
 .thermo__mode {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-height: 2.75rem;
+  padding: 0 var(--space-2);
   border: 0;
-  border-radius: var(--r-pill);
   background: transparent;
-  color: rgb(255 255 255 / 0.78);
+  color: rgb(255 255 255 / 0.62);
   font-weight: var(--fw-medium);
-  transition:
-    background-color var(--dur-2) var(--ease-smooth),
-    color var(--dur-2) var(--ease-smooth),
-    transform var(--dur-2) var(--ease-spring),
-    box-shadow var(--dur-2) var(--ease-smooth);
+  font-stretch: var(--stretch-ui);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.thermo__mode::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--dur-3) var(--ease-smooth);
 }
 
 .thermo__mode:hover {
   color: #fff;
-  background: rgb(255 255 255 / 0.1);
-}
-
-.thermo__mode:active {
-  transform: scale(0.94);
 }
 
 .thermo__mode[aria-pressed="true"] {
-  background: #fff;
-  color: var(--navy-900);
-  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.5);
+  color: #fff;
 }
 
-.thermo__mode .icon {
-  transition: transform var(--dur-3) var(--ease-spring);
+.thermo__mode[aria-pressed="true"]::after {
+  transform: scaleX(1);
 }
 
 .thermo__mode[aria-pressed="true"] .icon {
-  transform: rotate(360deg) scale(1.1);
+  color: var(--accent);
 }
 
 .thermo__mode:focus-visible {
   outline-color: #fff;
-  border-radius: var(--r-pill);
+  outline-offset: -2px;
+  border-radius: var(--r-xs);
 }
 
 .thermo__dial {
@@ -322,15 +327,18 @@
   width: min(100%, 13.5rem, 26svh);
   aspect-ratio: 1;
   margin-inline: auto;
+  /* La cifra y la leyenda se miden contra el dial (cqi = % de su ancho):
+     a cualquier tamaño, incluso con 112 °F, quedan dentro del arco */
+  container-type: inline-size;
 }
 
-/* Onda que sale del dial al barrer con la ubicación */
+/* Onda fina que sale del dial al barrer con la ubicación */
 .thermo__dial::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 2px solid var(--arc-1);
+  border: 1px solid var(--arc-1);
   opacity: 0;
   pointer-events: none;
 }
@@ -340,8 +348,8 @@
 }
 
 @keyframes dial-ripple {
-  from { opacity: 0.75; transform: scale(0.82); }
-  to { opacity: 0; transform: scale(1.38); }
+  from { opacity: 0.6; transform: scale(0.86); }
+  to { opacity: 0; transform: scale(1.3); }
 }
 
 .thermo__ring {
@@ -353,29 +361,49 @@
   overflow: visible;
 }
 
-.thermo__ticks {
-  fill: none;
-  stroke: rgb(255 255 255 / 0.28);
-  stroke-width: 3;
-  stroke-dasharray: 0.6 4.1;
+/* Escala graduada: marcas finas, y más largas cada cinco */
+.thermo__scale line {
+  stroke: rgb(255 255 255 / 0.2);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.thermo__scale line.is-major {
+  stroke: rgb(255 255 255 / 0.5);
+  stroke-width: 2;
 }
 
 .thermo__track,
 .thermo__arc {
   fill: none;
-  stroke-width: 9;
   stroke-linecap: round;
 }
 
 .thermo__track {
-  stroke: rgb(255 255 255 / 0.12);
+  stroke: rgb(255 255 255 / 0.1);
+  stroke-width: 2;
   stroke-dasharray: 75 100;
 }
 
 .thermo__arc {
   stroke: url(#thermo-grad);
+  stroke-width: 4;
   stroke-dasharray: 0 100;
   transition: stroke-dasharray 1.3s var(--ease-smooth);
+}
+
+/* Punto que marca el valor: gira con --arc (lo escribe thermostat.js) */
+.thermo__marker {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transform: rotate(calc(var(--arc, 0) * 3.6deg));
+  transition: transform 1.3s var(--ease-smooth);
+}
+
+.thermo__marker circle {
+  fill: #fff;
+  stroke: var(--arc-2);
+  stroke-width: 3;
 }
 
 .thermo__stop-a { stop-color: var(--arc-1); }
@@ -390,40 +418,40 @@
 }
 
 .thermo__label {
-  max-width: 9rem;
-  font-size: var(--fs-sm);
+  font-size: clamp(0.6875rem, 7cqi, 0.875rem);
   line-height: var(--lh-snug);
-  color: rgb(255 255 255 / 0.74);
+  color: rgb(255 255 255 / 0.62);
 }
 
 .thermo__value {
   display: flex;
   align-items: flex-start;
+  font-size: 25cqi;
 }
 
 .thermo__temp {
-  font-size: clamp(3.25rem, 2.6rem + 2.4vw, 4.75rem);
-  font-weight: var(--fw-regular);
-  font-stretch: var(--stretch-numeral);
-  letter-spacing: -0.04em;
+  font-size: 1em;
+  font-weight: 300;
+  font-stretch: 112%;
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
 }
 
 .thermo__unit {
-  padding-top: 0.5rem;
-  font-size: var(--fs-lg);
+  padding-top: 0.5em;
+  margin-left: 0.15em;
+  font-size: max(0.625rem, 0.28em);
   font-weight: var(--fw-regular);
-  color: rgb(255 255 255 / 0.74);
+  color: rgb(255 255 255 / 0.62);
 }
 
 /* Clima real del visitante ------------------------------------------------ */
+/* Sin caja dentro de la tarjeta: solo una línea fina arriba */
 .thermo__live {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: var(--r-md);
-  background: rgb(255 255 255 / 0.07);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
   color: rgb(255 255 255 / 0.86);
   font-size: var(--fs-sm);
 }
@@ -451,7 +479,6 @@
   height: 0.55rem;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.12);
 }
 
 .thermo__live-loading {
@@ -517,7 +544,7 @@
   }
 
   .thermo__modes { grid-area: modes; }
-  .thermo__live { grid-area: live; padding: var(--space-2) var(--space-3); min-width: 0; }
+  .thermo__live { grid-area: live; padding-top: var(--space-2); min-width: 0; }
 
   .thermo__live-main span:not(.live-dot) {
     min-width: 0;
@@ -529,20 +556,6 @@
   .thermo__live-main strong { display: none; }
   .thermo__locate { white-space: nowrap; }
   .thermo__caption { display: none; }
-
-  .thermo__temp {
-    font-size: clamp(2.25rem, 10vw, 3.25rem);
-  }
-
-  .thermo__label {
-    max-width: 5.5rem;
-    font-size: var(--fs-xs);
-  }
-
-  .thermo__unit {
-    padding-top: 0.25rem;
-    font-size: var(--fs-sm);
-  }
 
   .thermo__mode {
     min-height: 2.75rem;
@@ -568,14 +581,6 @@
     width: 5.5rem;
   }
 
-  .thermo__temp {
-    font-size: 2rem;
-  }
-
-  /* La leyenda no toca el arco del dial */
-  .thermo__label {
-    max-width: 4.5rem;
-  }
 }
 
 /* Laptops bajas: sin leyenda y dial más pequeño */
@@ -593,9 +598,10 @@
     animation-delay: 0s;
   }
 
-  .thermo__arc { transition: none; }
+  .thermo__arc,
+  .thermo__marker,
+  .thermo__mode::after { transition: none; }
   .thermo.is-sweeping .thermo__dial::before { animation: none; }
-  .thermo__mode[aria-pressed="true"] .icon { transform: none; }
 }
 
 /* Flecha translúcida hacia las reseñas (la sección a la izquierda de Inicio) */

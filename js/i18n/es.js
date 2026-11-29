@@ -25,7 +25,7 @@ export const ES = {
   'Call (602) 919-2703': 'Llamar al (602) 919-2703',
   'Summer': 'Verano',
   'Winter': 'Invierno',
-  'Inside your home': 'Dentro de tu casa',
+  'Inside': 'Adentro',
   'degrees Fahrenheit': 'grados Fahrenheit',
   'Checking the weather near you…': 'Revisando el clima cerca de ti…',
   'Use my location': 'Usar mi ubicación',
@@ -34,8 +34,7 @@ export const ES = {
   'Heating installation, repair and service.': 'Instalación, reparación y servicio de calefacción.',
   'Air conditioning and heating: installation, repair and service.':
     'Aire acondicionado y calefacción: instalación, reparación y servicio.',
-  'Outside in': 'Afuera en',
-  'Outside right now': 'Afuera ahora mismo',
+  'Outside': 'Afuera',
   'Your location': 'Tu ubicación',
   'Right now': 'Ahora mismo',
   'Clear': 'Despejado',

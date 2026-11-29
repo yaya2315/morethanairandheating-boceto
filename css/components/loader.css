@@ -1,7 +1,7 @@
 /* ==========================================================================
    Pantalla de carga
-   - Un aire acondicionado de pared con tres líneas de aire que bajan en onda.
-     Se dibuja en contorno y se va llenando de abajo hacia arriba según avanza
+   - La unidad interior de un minisplit en línea fina, con el aire saliendo hacia
+     abajo en líneas rectas que se abren. Se dibuja en contorno y se va llenando de abajo hacia arriba según avanza
      la carga real de la página (js/modules/loader.js).
    - El fondo son ocho listones de rejilla. Al terminar de cargar el dibujo se
      desvanece y los listones se abren (se cierran sobre sí mismos, de arriba
@@ -53,40 +53,50 @@ html.is-loading {
 
 .loader__ac {
   position: relative;
-  width: min(14rem, 60vw);
+  width: min(17rem, 68vw);
   height: auto;
   overflow: visible;
   animation: loader-in 0.6s var(--ease-smooth) both;
   transition: opacity 0.25s linear;
 }
 
-/* Contorno: lo que falta por llenar */
+/* Contorno en línea fina: lo que falta por llenar */
 .loader__outline * {
   fill: none;
-  stroke: rgb(255 255 255 / 0.26);
-  stroke-width: 3;
+  stroke: rgb(255 255 255 / 0.28);
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+.loader__outline .loader__grille path {
+  stroke: rgb(255 255 255 / 0.16);
+  stroke-width: 1;
+}
+
 .loader__outline .loader__air {
-  stroke-width: 6;
-  stroke: rgb(255 255 255 / 0.2);
+  stroke: rgb(255 255 255 / 0.14);
+  stroke-dasharray: 3 7;
 }
 
 /* Relleno: se recorta con un rectángulo que sube (clipPath, lo mueve el script) */
-.loader__body {
+.loader__fill .loader__body {
   fill: url(#loader-ac-fill);
 }
 
-.loader__seam {
+.loader__fill .loader__grille path,
+.loader__fill .loader__seam {
   fill: none;
   stroke: rgb(11 39 72 / 0.22);
-  stroke-width: 3;
+  stroke-width: 1;
   stroke-linecap: round;
 }
 
-.loader__slot {
+.loader__fill .loader__display {
+  fill: #0B2748;
+}
+
+.loader__fill .loader__vane {
   fill: #0B2748;
 }
 
@@ -94,11 +104,18 @@ html.is-loading {
   fill: var(--ember-400);
 }
 
+/* Aire: líneas finas que se abren hacia abajo y corren despacio */
 .loader__fill .loader__air {
   fill: none;
-  stroke: var(--frost-300);
-  stroke-width: 6;
+  stroke: url(#loader-air);
+  stroke-width: 2;
   stroke-linecap: round;
+  stroke-dasharray: 3 7;
+  animation: loader-air 1.1s linear infinite;
+}
+
+@keyframes loader-air {
+  to { stroke-dashoffset: -20; }
 }
 
 /* Salida: el dibujo se desvanece y los listones se abren de arriba hacia abajo */
@@ -148,7 +165,8 @@ html.is-loading {
     transition: none;
   }
 
-  .loader__ac {
+  .loader__ac,
+  .loader__fill .loader__air {
     animation: none;
   }
 }

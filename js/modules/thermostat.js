@@ -31,6 +31,7 @@ export function initThermostat() {
 
   const buttons = [...thermo.querySelectorAll('[data-mode-btn]')];
   const arc = thermo.querySelector('[data-thermo-arc]');
+  const marker = thermo.querySelector('[data-thermo-marker]');
   const value = thermo.querySelector('[data-thermo-inside]');
   const label = thermo.querySelector('[data-thermo-label]');
   const caption = thermo.querySelector('[data-thermo-caption]');
@@ -48,6 +49,12 @@ export function initThermostat() {
 
   const setClimate = (mix) => {
     document.documentElement.style.setProperty('--mix', mix.toFixed(3));
+  };
+
+  // El arco y el punto que marca el valor se mueven juntos (el punto gira con --arc)
+  const setArc = (v) => {
+    arc.style.strokeDasharray = `${v} 100`;
+    thermo.style.setProperty('--arc', v.toFixed(2));
   };
 
   const press = (season) => {
@@ -76,14 +83,16 @@ export function initThermostat() {
   const sweep = (arcValue, from, to) => {
     if (!reducedMotion()) {
       arc.style.transition = 'none';
-      arc.style.strokeDasharray = '0 100';
+      if (marker) marker.style.transition = 'none';
+      setArc(0);
       void arc.getBoundingClientRect();
       arc.style.transition = '';
+      if (marker) marker.style.transition = '';
       thermo.classList.add('is-sweeping');
       clearTimeout(sweepTimer);
       sweepTimer = setTimeout(() => thermo.classList.remove('is-sweeping'), 1600);
     }
-    arc.style.strokeDasharray = `${arcValue} 100`;
+    setArc(arcValue);
     countTo(from, to, 1300);
   };
 
@@ -99,8 +108,8 @@ export function initThermostat() {
     const data = SEASONS[season];
     const from = Number(value.textContent) || data.inside;
     press(season);
-    label.textContent = t('Inside your home');
-    arc.style.strokeDasharray = `${toArc(data.inside, 50, 90)} 100`;
+    label.textContent = t('Inside');
+    setArc(toArc(data.inside, 50, 90));
     countTo(from, data.inside);
     setClimate(data.mix);
     caption.textContent = t(data.caption);
@@ -111,7 +120,9 @@ export function initThermostat() {
     render = () => showLive(data, { animate: false });
     weather = data;
     setPill(data);
-    label.textContent = data.city ? `${t('Outside in')} ${data.city}` : t('Outside right now');
+    // Dentro del dial solo va "Afuera": la ciudad ya se lee en la fila del clima, y un
+    // nombre largo no cabe dentro del arco en el celular
+    label.textContent = t('Outside');
     backBtn.hidden = true;
 
     const hot = data.temp >= coolFrom;
@@ -124,7 +135,7 @@ export function initThermostat() {
     const arcValue = toArc(data.temp, 30, 110);
     if (animate) sweep(arcValue, 30, data.temp);
     else {
-      arc.style.strokeDasharray = `${arcValue} 100`;
+      setArc(arcValue);
       countTo(from, data.temp);
     }
   };
@@ -162,7 +173,7 @@ export function initThermostat() {
   setClimate(0);
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      arc.style.strokeDasharray = `${toArc(SEASONS.summer.inside, 50, 90)} 100`;
+      setArc(toArc(SEASONS.summer.inside, 50, 90));
     });
   });
 
