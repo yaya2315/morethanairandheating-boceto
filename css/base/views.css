@@ -34,20 +34,83 @@ html.is-swapping .views {
   }
 }
 
-/* Detalle de fondo en las secciones claras: copos finos teñidos de azul */
 .section {
   position: relative;
   isolation: isolate;
 }
 
-.section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--blue-600);
-  -webkit-mask: var(--snow-tile) 0 0 / 300px 300px;
-  mask: var(--snow-tile) 0 0 / 300px 300px;
-  opacity: 0.055;
-  pointer-events: none;
+/* Paginador al final de cada sección: anterior / siguiente, en el mismo orden del menú */
+.pager {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.pager__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 10rem;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--grad-surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition: box-shadow 0.4s var(--ease-smooth), border-color var(--dur-2) var(--ease-out), transform 0.4s var(--ease-smooth);
+}
+
+.pager__link--next {
+  margin-left: auto;
+  justify-content: space-between;
+  text-align: right;
+}
+
+.pager__text {
+  display: grid;
+  gap: 2px;
+}
+
+.pager__label {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.pager__name {
+  font-weight: var(--fw-semibold);
+  font-stretch: 110%;
+}
+
+.pager__icon {
+  color: var(--blue-600);
+  transition: translate 0.45s var(--ease-spring);
+}
+
+.pager__link--prev .pager__icon {
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) {
+  .pager__link:hover {
+    border-color: var(--blue-600);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+
+  .pager__link--next:hover .pager__icon { translate: 6px 0; }
+  .pager__link--prev:hover .pager__icon { translate: -6px 0; }
+}
+
+@media (max-width: 39.99em) {
+  .pager__link { min-width: 0; flex: 1 1 0; padding-inline: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pager__link:hover { transform: none; }
+  .pager__link:hover .pager__icon { translate: none; }
 }

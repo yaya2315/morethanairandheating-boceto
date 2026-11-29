@@ -1,47 +1,46 @@
 /* Secciones como "páginas": una a la vez, con deslizamiento lateral.
-   - Inicio = hero + reseñas. Las demás secciones son vistas aparte.
-   - La dirección del deslizamiento sigue el orden del menú.
+   Orden lineal (el mismo del menú y del paginador de cada sección):
+
+     Reviews  ←  Inicio  →  Services  →  Why us  →  Service area  →  Contact
+
+   - Ir a una sección a la derecha de la actual desliza el contenido a la
+     izquierda; volver, a la derecha.
+   - La onda del hero y de los banners comparte --wave-x: se desplaza en el
+     mismo sentido, así la onda sigue fluyendo de una sección a la otra.
    - Funciona con el botón Atrás y con enlaces directos (#services, etc.).
    - Con "reducir movimiento" el cambio es un fundido, sin desplazamiento. */
 
-const ORDER = ['home', 'services', 'why-us', 'area', 'contact'];
-// "#" a secas y #review-form no se toman: los resuelven los enlaces marcador y reviews.js
-const HOME_ANCHORS = new Set(['', '#top', '#home', '#reviews']);
+export const ORDER = ['reviews', 'home', 'services', 'why-us', 'area', 'contact'];
+const HOME_ANCHORS = new Set(['', '#top', '#home']);
 const DURATION = 720;
 const EASE = 'cubic-bezier(0.77, 0, 0.18, 1)';
+const WAVE_STEP = 640; // px que se desplaza la onda en cada paso
 
 let views = [];
 let current = 'home';
 let running = [];
 let busy = null;
+let waveX = 0;
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Devuelve la vista a la que pertenece un hash, o null si no es de una vista. */
 export function viewFromHash(hash) {
   if (HOME_ANCHORS.has(hash)) return 'home';
+  if (hash === '#review-form') return 'reviews';
   const key = hash.replace(/^#/, '');
   return ORDER.includes(key) ? key : null;
 }
 
 const viewEl = (key) => views.find((view) => view.dataset.view === key);
 
-function markNav(hash) {
+function markNav() {
   document.querySelectorAll('.nav__link').forEach((link) => {
-    const target = link.getAttribute('href');
-    const active = target === hash || (current !== 'home' && viewFromHash(target) === current);
+    const active = viewFromHash(link.getAttribute('href')) === current;
     link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-}
-
-function scrollToAnchor(hash) {
-  if (current !== 'home') return;
-  const id = hash.replace(/^#/, '');
-  const target = id && id !== 'home' && id !== 'top' ? document.getElementById(id) : null;
-  if (target) target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-  else window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
 }
 
 function focusView(view) {
@@ -61,6 +60,10 @@ async function swap(fromKey, toKey) {
   const to = viewEl(toKey);
   const dir = ORDER.indexOf(toKey) > ORDER.indexOf(fromKey) ? 1 : -1;
   const root = document.documentElement;
+
+  // La onda fluye en el sentido del movimiento (la animación la hace el CSS)
+  waveX -= dir * WAVE_STEP;
+  root.style.setProperty('--wave-x', `${waveX}px`);
 
   to.hidden = false;
 
@@ -109,7 +112,7 @@ async function swap(fromKey, toKey) {
   running = [];
 }
 
-/** Va a una vista (o ancla de Inicio). Devuelve una promesa que se cumple al terminar. */
+/** Va a una sección. Devuelve una promesa que se cumple al terminar el movimiento. */
 export async function goTo(hash, { push = true } = {}) {
   const key = viewFromHash(hash);
   if (!key) return;
@@ -128,18 +131,21 @@ export async function goTo(hash, { push = true } = {}) {
     if (key !== previous) {
       current = key;
       document.documentElement.dataset.page = key;
-      markNav(hash);
+      markNav();
       await swap(previous, key);
       focusView(viewEl(key));
     } else {
-      markNav(hash);
+      window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
     }
-    scrollToAnchor(hash);
   })();
 
   busy = run;
   await run;
   busy = null;
+}
+
+export function currentView() {
+  return current;
 }
 
 export function initRouter() {
@@ -151,7 +157,8 @@ export function initRouter() {
   views.forEach((view) => {
     view.hidden = view.dataset.view !== current;
   });
-  markNav(location.hash);
+  markNav();
+
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (current !== 'home') {
     // El navegador salta al ancla al terminar de cargar; se vuelve arriba después de eso
@@ -159,9 +166,6 @@ export function initRouter() {
     toTop();
     requestAnimationFrame(toTop);
     window.addEventListener('load', () => requestAnimationFrame(toTop), { once: true });
-  }
-  if (current === 'home' && location.hash && !['#', '#top', '#home'].includes(location.hash)) {
-    requestAnimationFrame(() => scrollToAnchor(location.hash));
   }
 
   document.addEventListener('click', (event) => {

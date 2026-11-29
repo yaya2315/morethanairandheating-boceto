@@ -1,25 +1,11 @@
 /* ==========================================================================
    Hero + termostato
    - Cabe justo en la primera pantalla (PC y móvil): alto = pantalla − encabezado.
-   - Una sola variable, --mix, va de 0 (frío) a 1 (calor). La escribe el
-     termostato según el clima real. Las dos atmósferas se funden con ella,
-     así que con clima templado se ven los dos tonos mezclados.
-   - Escarcha, copos y resplandor de brasa son capas decorativas.
+   - El fondo, la onda y la variable --mix (frío ↔ calor) viven en
+     components/atmosphere.css y se comparten con los banners de cada sección.
    ========================================================================== */
-@property --mix {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
 .hero {
-  --mix: 0;
-  /* Color de acento y del arco: siguen a --mix. En el punto medio el arco
-     pasa de azul a brasa en un solo trazo (se ven los dos). */
-  --accent: color-mix(in oklch longer hue, var(--ember-400) calc(var(--mix) * 100%), var(--frost-300));
-  --arc-1: color-mix(in srgb, #FF8A3D calc(clamp(0, (var(--mix) - 0.5) * 2, 1) * 100%), #2BB5B5);
-  --arc-2: color-mix(in srgb, #FFB04D calc(clamp(0, var(--mix) * 2, 1) * 100%), #8FD3E8);
-
+  --wave-h: clamp(2.5rem, 7svh, 6rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -27,133 +13,8 @@
   align-content: center;
   min-height: calc(100vh - var(--chrome-h) - var(--bar-h));
   min-height: calc(100svh - var(--chrome-h) - var(--bar-h));
-  padding-block: clamp(1rem, 3svh, 2.5rem) clamp(4.25rem, 11svh, 8rem);
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, #3B1810 calc(var(--mix) * 100%), #0B2748) 0%,
-    color-mix(in srgb, #1D0F15 calc(var(--mix) * 100%), #06162B) 72%
-  );
+  padding-block: clamp(1rem, 3svh, 2.5rem) clamp(5.5rem, 14svh, 9rem);
   color: #fff;
-  transition: --mix var(--dur-4) var(--ease-smooth);
-}
-
-/* Fondo ------------------------------------------------------------------ */
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.hero__layer {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-/* Cada capa pesa 1.5× su parte: en el punto medio las dos están al 75 % y se suman */
-.hero__layer--cool {
-  opacity: clamp(0, calc((1 - var(--mix)) * 1.5), 1);
-  background:
-    radial-gradient(55% 70% at 8% 0%, rgb(43 181 181 / 0.55), transparent 62%),
-    radial-gradient(70% 85% at 100% 15%, rgb(31 95 173 / 0.8), transparent 62%),
-    radial-gradient(60% 55% at 62% 112%, rgb(143 211 232 / 0.28), transparent 62%);
-}
-
-.hero__layer--heat {
-  opacity: clamp(0, calc(var(--mix) * 1.5), 1);
-  background:
-    radial-gradient(55% 70% at 6% 0%, rgb(255 154 77 / 0.34), transparent 62%),
-    radial-gradient(70% 85% at 100% 22%, rgb(226 80 26 / 0.72), transparent 62%),
-    radial-gradient(65% 55% at 58% 114%, rgb(245 179 11 / 0.36), transparent 62%);
-}
-
-/* Escarcha: manchas de hielo y cristales finos, más densas hacia los bordes */
-.hero__layer--cool::before {
-  content: "";
-  position: absolute;
-  inset: -2%;
-  background-image: var(--frost-crystals), var(--frost-patches);
-  background-size: 420px 420px, 640px 640px;
-  mix-blend-mode: screen;
-  opacity: 0.5;
-  -webkit-mask: radial-gradient(120% 95% at 50% 45%, transparent 38%, #000 92%);
-  mask: radial-gradient(120% 95% at 50% 45%, transparent 38%, #000 92%);
-  animation: frost-breathe 9s ease-in-out infinite alternate;
-}
-
-/* Copos grandes en el rincón superior izquierdo */
-.hero__layer--cool::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--snow-tile);
-  background-size: 300px 300px;
-  opacity: 0.32;
-  -webkit-mask: radial-gradient(70% 80% at 0% 0%, #000 0%, transparent 70%);
-  mask: radial-gradient(70% 80% at 0% 0%, #000 0%, transparent 70%);
-}
-
-/* Resplandor de brasa en el borde inferior */
-.hero__layer--heat::after {
-  content: "";
-  position: absolute;
-  inset: auto -10% -30% -10%;
-  height: 70%;
-  background: radial-gradient(60% 70% at 50% 100%, rgb(255 140 60 / 0.5), transparent 70%);
-  animation: ember-breathe 6s ease-in-out infinite alternate;
-}
-
-/* Haz diagonal: recuerda la división sol / copo de nieve del logo */
-.hero__bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.07) 49%, transparent 60%);
-}
-
-/* Anillos concéntricos: ondas de aire detrás de la imagen */
-.hero__bg::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -12%;
-  width: min(60rem, 90vw);
-  aspect-ratio: 1;
-  translate: 0 -50%;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, transparent 0 3.2rem, rgb(255 255 255 / 0.07) 3.2rem calc(3.2rem + 1px));
-  -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%);
-  mask: radial-gradient(circle, #000 20%, transparent 70%);
-}
-
-.hero__grain {
-  position: absolute;
-  inset: 0;
-  background-image: var(--grain);
-  mix-blend-mode: overlay;
-  opacity: 0.3;
-}
-
-/* Borde inferior ondulado hacia la sección siguiente */
-.hero__wave {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: clamp(2.5rem, 7svh, 6rem);
-  background: var(--surface);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V62C190 8 420 -6 700 38s560 62 740-6v88z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V62C190 8 420 -6 700 38s560 62 740-6v88z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-}
-
-@keyframes frost-breathe {
-  from { opacity: 0.36; }
-  to { opacity: 0.58; }
-}
-
-@keyframes ember-breathe {
-  from { opacity: 0.55; transform: scaleY(0.92); }
-  to { opacity: 1; transform: scaleY(1.05); }
 }
 
 /* Contenido -------------------------------------------------------------- */
@@ -630,12 +491,61 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__in { animation-name: fade-in; }
 
-  .hero__layer--cool::before,
-  .hero__layer--heat::after {
-    animation: none;
-  }
-
   .thermo__arc { transition: filter 0.4s linear; }
   .thermo.is-sweeping .thermo__dial::before { animation: none; }
   .thermo__mode[aria-pressed="true"] .icon { transform: none; }
+}
+
+/* Flecha translúcida hacia las reseñas (la sección a la izquierda de Inicio) */
+.hero__reviews {
+  position: absolute;
+  z-index: 2;
+  left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+  bottom: calc(var(--wave-h) + 0.6rem);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgb(255 255 255 / 0.92);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-2) var(--ease-smooth),
+    border-color var(--dur-2) var(--ease-smooth),
+    transform 0.35s var(--ease-spring);
+  animation: hero-in 1s var(--ease-smooth) 1s both;
+}
+
+.hero__reviews .icon {
+  width: 1.2em;
+  height: 1.2em;
+  transform: scaleX(-1);
+  animation: nudge-left 2.4s var(--ease-smooth) 2s infinite;
+}
+
+.hero__reviews:hover {
+  background: rgb(255 255 255 / 0.2);
+  border-color: rgb(255 255 255 / 0.55);
+}
+
+.hero__reviews:active {
+  transform: scale(0.95);
+}
+
+@keyframes nudge-left {
+  0%, 60%, 100% { translate: 0 0; }
+  30% { translate: -5px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__reviews { animation-name: fade-in; }
+  .hero__reviews .icon { animation: none; }
+  .hero__reviews:active { transform: none; }
 }

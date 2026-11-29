@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Atmósfera compartida: fondo del hero y de los banners de cada sección
+   - --mix va de 0 (frío) a 1 (calor). La escribe el termostato según el clima
+     real; todo el sitio (hero, banners, acentos) lo sigue.
+   - Sin rayos, copos ni círculos: solo color, una niebla de escarcha muy
+     suave y grano fino.
+   - La onda (.wave) se repite en hero y banners y comparte --wave-x: al
+     cambiar de sección el router la desplaza en el sentido del movimiento,
+     así la onda "sigue fluyendo" de una sección a la otra.
+   ========================================================================== */
+@property --mix {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --wave-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:root {
+  /* Acento y colores del arco: siguen a --mix (en el punto medio: lila y azul-brasa) */
+  --accent: color-mix(in oklch longer hue, var(--ember-400) calc(var(--mix) * 100%), var(--frost-300));
+  --arc-1: color-mix(in srgb, #FF8A3D calc(clamp(0, (var(--mix) - 0.5) * 2, 1) * 100%), #2BB5B5);
+  --arc-2: color-mix(in srgb, #FFB04D calc(clamp(0, var(--mix) * 2, 1) * 100%), #8FD3E8);
+  transition:
+    --mix var(--dur-4) var(--ease-smooth),
+    --wave-x 0.72s var(--ease-inout);
+}
+
+/* Fondo ------------------------------------------------------------------ */
+.atmo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  /* Base oscura compartida: de azul noche a granate según --mix */
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, #3B1810 calc(var(--mix) * 100%), #0B2748) 0%,
+    color-mix(in srgb, #1D0F15 calc(var(--mix) * 100%), #06162B) 72%
+  );
+}
+
+.atmo__layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Cada capa pesa 1.9× su parte: en el punto medio las dos están casi al 100 % y se suman */
+.atmo__layer--cool {
+  opacity: clamp(0, calc((1 - var(--mix)) * 1.9), 1);
+  background:
+    radial-gradient(55% 70% at 8% 0%, rgb(43 181 181 / 0.55), transparent 62%),
+    radial-gradient(70% 85% at 100% 15%, rgb(31 95 173 / 0.8), transparent 62%),
+    radial-gradient(60% 55% at 62% 112%, rgb(143 211 232 / 0.28), transparent 62%);
+}
+
+.atmo__layer--heat {
+  opacity: clamp(0, calc(var(--mix) * 1.9), 1);
+  background:
+    radial-gradient(55% 70% at 6% 0%, rgb(255 154 77 / 0.34), transparent 62%),
+    radial-gradient(70% 85% at 100% 22%, rgb(226 80 26 / 0.72), transparent 62%),
+    radial-gradient(65% 55% at 58% 114%, rgb(245 179 11 / 0.36), transparent 62%);
+}
+
+/* Escarcha: solo una niebla suave de hielo hacia los bordes (sin cristales ni copos) */
+.atmo__layer--cool::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background-image: var(--frost-patches);
+  background-size: 640px 640px;
+  mix-blend-mode: screen;
+  opacity: 0.2;
+  -webkit-mask: radial-gradient(120% 95% at 50% 45%, transparent 40%, #000 95%);
+  mask: radial-gradient(120% 95% at 50% 45%, transparent 40%, #000 95%);
+  animation: frost-breathe 10s ease-in-out infinite alternate;
+}
+
+/* Brillo de brasa suave en el borde inferior */
+.atmo__layer--heat::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -30% -10%;
+  height: 70%;
+  background: radial-gradient(60% 70% at 50% 100%, rgb(255 140 60 / 0.42), transparent 70%);
+  animation: ember-breathe 7s ease-in-out infinite alternate;
+}
+
+.atmo__grain {
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  mix-blend-mode: overlay;
+  opacity: 0.26;
+}
+
+@keyframes frost-breathe {
+  from { opacity: 0.14; }
+  to { opacity: 0.26; }
+}
+
+@keyframes ember-breathe {
+  from { opacity: 0.55; transform: scaleY(0.92); }
+  to { opacity: 1; transform: scaleY(1.05); }
+}
+
+/* Onda: se repite en horizontal y se desplaza con --wave-x ------------------- */
+.wave {
+  --wave-w: clamp(760px, 125vw, 1700px);
+  --wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C240 0 480 0 720 60S1200 120 1440 60V120H0z'/%3E%3C/svg%3E");
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: var(--wave-h, clamp(2.5rem, 7svh, 6rem));
+  background: var(--surface);
+  -webkit-mask-image: var(--wave-shape);
+  mask-image: var(--wave-shape);
+  -webkit-mask-size: var(--wave-w) 100%;
+  mask-size: var(--wave-w) 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: var(--wave-x) 0;
+  mask-position: var(--wave-x) 0;
+}
+
+/* Banner de cada sección: mismo fondo y onda que el hero ------------------- */
+.view-banner {
+  --wave-h: clamp(2.5rem, 6svh, 4.5rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(2.25rem, 6svh, 4rem) calc(var(--wave-h) + clamp(1.25rem, 3svh, 2.5rem));
+  color: #fff;
+}
+
+.view-banner__inner {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.view-banner__title {
+  font-size: clamp(1.875rem, 1rem + 3vw, 3.25rem);
+  color: #fff;
+  text-shadow: 0 2px 30px rgb(6 22 43 / 0.35);
+}
+
+.view-banner .lead {
+  max-width: 44ch;
+  color: rgb(255 255 255 / 0.86);
+}
+
+.view-banner__in {
+  animation: hero-in 0.9s var(--ease-smooth) both;
+  animation-delay: calc(var(--n, 0) * 100ms + 150ms);
+}
+
+/* Cuerpo de cada sección, debajo del banner */
+.view__body {
+  padding-top: var(--space-7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmo__layer--cool::before,
+  .atmo__layer--heat::after {
+    animation: none;
+  }
+
+  .view-banner__in { animation-name: fade-in; }
+
+  :root {
+    transition: --mix var(--dur-4) linear;
+  }
+}

@@ -18,10 +18,10 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background-image: var(--frost-patches), var(--snow-tile);
-  background-size: 640px 640px, 300px 300px;
+  background-image: var(--frost-patches);
+  background-size: 640px 640px;
   mix-blend-mode: screen;
-  opacity: 0.2;
+  opacity: 0.1;
   -webkit-mask: radial-gradient(60% 100% at 0% 0%, #000 0%, transparent 70%);
   mask: radial-gradient(60% 100% at 0% 0%, #000 0%, transparent 70%);
   pointer-events: none;
@@ -46,20 +46,33 @@
 
 @media (min-width: 48em) {
   .footer__grid {
-    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 16rem));
+    justify-content: center;
+    gap: var(--space-7) var(--space-8);
   }
 }
 
 .footer__brand {
   display: grid;
+  grid-column: 1 / -1;
   gap: var(--space-5);
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
 }
 
+.footer__brand .creds {
+  justify-content: center;
+}
+
+/* La caja blanca mide lo mismo que el logo: sin relleno, centrada */
 .footer__logo {
   display: block;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--r-md);
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0;
+  line-height: 0;
+  overflow: hidden;
+  border-radius: var(--r-sm);
   background: #fff;
   box-shadow: var(--shadow-lg);
 }

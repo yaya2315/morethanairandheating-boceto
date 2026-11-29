@@ -6,8 +6,10 @@
    - Muestra: al elegir Summer o Winter se ve el termostato programado
      dentro de casa (76°F con aire / 70°F con calefacción).
    Al usar la ubicación exacta el arco hace un barrido y el color se
-   reajusta solo. */
+   reajusta solo. La variable --mix (0 frío … 1 calor) se escribe en <html>,
+   así el hero, los banners y los acentos de todo el sitio la siguen. */
 import { getLiveWeather, getPreciseWeather, coolFrom } from './weather.js';
+import { t } from './i18n.js';
 
 const SEASONS = {
   summer: { inside: 76, mix: 1, caption: 'Air conditioning installation, repair and service.' },
@@ -41,11 +43,11 @@ export function initThermostat() {
   let frame = 0;
   let sweepTimer = 0;
   let weather = null;
-  let view = 'demo';
   let userChose = false;
+  let render = null; // vuelve a pintar los textos al cambiar de idioma
 
   const setClimate = (mix) => {
-    hero.style.setProperty('--mix', mix.toFixed(3));
+    document.documentElement.style.setProperty('--mix', mix.toFixed(3));
   };
 
   const press = (season) => {
@@ -62,10 +64,10 @@ export function initThermostat() {
     const start = performance.now();
     const step = (now) => {
       // t entre 0 y 1: el primer cuadro puede traer una marca anterior a "start"
-      const t = Math.max(0, Math.min(1, (now - start) / duration));
-      const eased = 1 - Math.pow(1 - t, 3);
+      const progress = Math.max(0, Math.min(1, (now - start) / duration));
+      const eased = 1 - Math.pow(1 - progress, 3);
       value.textContent = String(Math.round(from + (to - from) * eased));
-      if (t < 1) frame = requestAnimationFrame(step);
+      if (progress < 1) frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
   };
@@ -85,33 +87,37 @@ export function initThermostat() {
     countTo(from, to, 1300);
   };
 
+  const setPill = (data) => {
+    const place = [data.city, data.region].filter(Boolean).join(', ');
+    livePlace.textContent = place || t('Your location');
+    liveCond.textContent = t(data.condition || 'Right now');
+    live.dataset.state = 'ready';
+  };
+
   const showDemo = (season) => {
-    view = 'demo';
+    render = () => showDemo(season);
     const data = SEASONS[season];
     const from = Number(value.textContent) || data.inside;
     press(season);
-    label.textContent = 'Inside your home';
+    label.textContent = t('Inside your home');
     arc.style.strokeDasharray = `${toArc(data.inside, 50, 90)} 100`;
     countTo(from, data.inside);
     setClimate(data.mix);
-    caption.textContent = data.caption;
+    caption.textContent = t(data.caption);
     backBtn.hidden = !weather;
   };
 
   const showLive = (data, { animate = true } = {}) => {
-    view = 'live';
+    render = () => showLive(data, { animate: false });
     weather = data;
-    const place = [data.city, data.region].filter(Boolean).join(', ');
-    livePlace.textContent = place || 'Your location';
-    liveCond.textContent = data.condition || 'Right now';
-    live.dataset.state = 'ready';
-    label.textContent = data.city ? `Outside in ${data.city}` : 'Outside right now';
+    setPill(data);
+    label.textContent = data.city ? `${t('Outside in')} ${data.city}` : t('Outside right now');
     backBtn.hidden = true;
 
     const hot = data.temp >= coolFrom;
     press(hot ? 'summer' : 'winter');
     const between = Math.abs(data.temp - coolFrom) <= 6;
-    caption.textContent = between ? BOTH_CAPTION : hot ? SEASONS.summer.caption : SEASONS.winter.caption;
+    caption.textContent = t(between ? BOTH_CAPTION : hot ? SEASONS.summer.caption : SEASONS.winter.caption);
     setClimate(mixFromTemp(data.temp));
 
     const from = Number(value.textContent) || 0;
@@ -147,6 +153,11 @@ export function initThermostat() {
     });
   }
 
+  document.addEventListener('langchange', () => {
+    if (render) render();
+    if (weather) setPill(weather);
+  });
+
   // Primer cuadro: el arco se llena una vez con el valor de muestra
   setClimate(0);
   requestAnimationFrame(() => {
@@ -161,9 +172,7 @@ export function initThermostat() {
       weather = data;
       if (userChose) {
         // La persona ya eligió una temporada: no se le cambia; se ofrece volver al clima real
-        livePlace.textContent = [data.city, data.region].filter(Boolean).join(', ') || 'Your location';
-        liveCond.textContent = data.condition || 'Right now';
-        live.dataset.state = 'ready';
+        setPill(data);
         backBtn.hidden = false;
       } else {
         showLive(data);

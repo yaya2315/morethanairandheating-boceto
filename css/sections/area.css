@@ -13,21 +13,6 @@
   box-shadow: var(--shadow-md);
 }
 
-.area-card::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -18%;
-  z-index: -1;
-  width: 34rem;
-  aspect-ratio: 1;
-  translate: 0 -50%;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, transparent 0 2.4rem, rgb(31 95 173 / 0.12) 2.4rem calc(2.4rem + 1px));
-  -webkit-mask: radial-gradient(circle, #000 25%, transparent 72%);
-  mask: radial-gradient(circle, #000 25%, transparent 72%);
-}
-
 .area-list {
   display: flex;
   flex-wrap: wrap;

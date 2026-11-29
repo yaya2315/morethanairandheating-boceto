@@ -1,20 +1,23 @@
 /* Formulario de cotización: validación, preselección de servicio y envío */
 import { SITE } from '../config.js';
 import { goTo } from './router.js';
+import { t } from './i18n.js';
 import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, isOffline, validateOnBlur } from './form-utils.js';
 
 const MESSAGES = {
-  service: 'Choose the service you need.',
+  get service() {
+    return t('Choose the service you need.');
+  },
 };
 
 // Cada función devuelve el mensaje de error, o '' si el campo está bien
 const VALIDATORS = {
-  name: (field) => (field.value.trim().length > 1 ? '' : 'Enter your name.'),
+  name: (field) => (field.value.trim().length > 1 ? '' : t('Enter your name.')),
   phone: (field) =>
     field.checkValidity() && field.value.replace(/\D/g, '').length >= 10
       ? ''
-      : 'Enter a phone number we can call, with area code.',
-  email: (field) => (field.checkValidity() ? '' : 'Enter a valid email, or leave it empty.'),
+      : t('Enter a phone number we can call, with area code.'),
+  email: (field) => (field.checkValidity() ? '' : t('Enter a valid email, or leave it empty.')),
 };
 
 /** El grupo de opciones (radio) se valida aparte: comparte un solo error. */
@@ -100,19 +103,19 @@ export function initQuoteForm() {
 
     // Bot detectado: se finge éxito y no se envía nada
     if (looksLikeSpam(form, '_gotcha', startedAt)) {
-      setStatus(form, 'success', "Request sent. We'll contact you soon.");
+      setStatus(form, 'success', t("Request sent. We'll contact you soon."));
       form.reset();
       return;
     }
 
     if (!SITE.quoteEndpoint) {
       // [FORM_ENDPOINT] pendiente
-      setStatus(form, 'info', `Online requests aren't connected yet. Please call ${SITE.phoneDisplay}.`);
+      setStatus(form, 'info', t("Online requests aren't connected yet. Please call {phone}.", { phone: SITE.phoneDisplay }));
       return;
     }
 
     if (isOffline()) {
-      setStatus(form, 'error', `You're offline. Check your connection and try again, or call ${SITE.phoneDisplay}.`);
+      setStatus(form, 'error', t("You're offline. Check your connection and try again, or call {phone}.", { phone: SITE.phoneDisplay }));
       return;
     }
 
@@ -124,11 +127,11 @@ export function initQuoteForm() {
         body: new FormData(form),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setStatus(form, 'success', "Request sent. We'll contact you soon.");
+      setStatus(form, 'success', t("Request sent. We'll contact you soon."));
       form.reset();
     } catch (error) {
       console.error('Quote form:', error);
-      setStatus(form, 'error', `Your request didn't go through. Try again, or call ${SITE.phoneDisplay}.`);
+      setStatus(form, 'error', t("Your request didn't go through. Try again, or call {phone}.", { phone: SITE.phoneDisplay }));
     } finally {
       setBusy(button, false);
     }

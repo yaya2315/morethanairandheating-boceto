@@ -20,16 +20,16 @@
   box-shadow: var(--shadow-xl);
 }
 
-/* Escarcha y copos desde la esquina fría (arriba a la izquierda) */
+/* Niebla de escarcha muy suave desde la esquina fría */
 .why-panel::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: var(--frost-patches), var(--snow-tile);
-  background-size: 640px 640px, 300px 300px;
+  background-image: var(--frost-patches);
+  background-size: 640px 640px;
   mix-blend-mode: screen;
-  opacity: 0.22;
+  opacity: 0.12;
   -webkit-mask: radial-gradient(60% 80% at 0% 0%, #000 0%, transparent 70%);
   mask: radial-gradient(60% 80% at 0% 0%, #000 0%, transparent 70%);
   pointer-events: none;

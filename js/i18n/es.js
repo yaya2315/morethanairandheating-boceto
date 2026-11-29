@@ -1,0 +1,199 @@
+/* Diccionario inglés → español.
+   El HTML está en inglés (clientes en EE. UU.). Cada texto se busca por su
+   contenido exacto; lo que no está aquí se deja como está.
+   Las claves con {nombre} reciben valores desde js/modules/i18n.js (t()). */
+export const ES = {
+  // Cabecera y navegación
+  'Skip to main content': 'Saltar al contenido principal',
+  'Insured & Bonded': 'Asegurados y con fianza',
+  'Services': 'Servicios',
+  'Why us': 'Por qué elegirnos',
+  'Service area': 'Zona de servicio',
+  'Contact': 'Contacto',
+  'Request a quote': 'Pedir cotización',
+  'Menu': 'Menú',
+
+  // Hero y termostato
+  'Heating & air conditioning': 'Calefacción y aire acondicionado',
+  'Cool in summer.': 'Fresco en verano.',
+  'Warm in winter.': 'Cálido en invierno.',
+  'Installation, repair and service. Insured and bonded, in the industry since 1994.':
+    'Instalación, reparación y servicio. Con seguro y fianza, en el rubro desde 1994.',
+  'Call (602) 919-2703': 'Llamar al (602) 919-2703',
+  'Summer': 'Verano',
+  'Winter': 'Invierno',
+  'Inside your home': 'Dentro de tu casa',
+  'degrees Fahrenheit': 'grados Fahrenheit',
+  'Checking the weather near you…': 'Revisando el clima cerca de ti…',
+  'Use my location': 'Usar mi ubicación',
+  'Show live weather': 'Ver clima en vivo',
+  'Air conditioning installation, repair and service.': 'Instalación, reparación y servicio de aire acondicionado.',
+  'Heating installation, repair and service.': 'Instalación, reparación y servicio de calefacción.',
+  'Air conditioning and heating: installation, repair and service.':
+    'Aire acondicionado y calefacción: instalación, reparación y servicio.',
+  'Outside in': 'Afuera en',
+  'Outside right now': 'Afuera ahora mismo',
+  'Your location': 'Tu ubicación',
+  'Right now': 'Ahora mismo',
+  'Clear': 'Despejado',
+  'Clear night': 'Noche despejada',
+  'Mostly clear': 'Mayormente despejado',
+  'Cloudy': 'Nublado',
+  'Fog': 'Niebla',
+  'Drizzle': 'Llovizna',
+  'Rain': 'Lluvia',
+  'Snow': 'Nieve',
+  'Thunderstorms': 'Tormentas',
+
+  // Reseñas
+  'Reviews': 'Reseñas',
+  'from': 'de',
+  'Customer reviews': 'Reseñas de clientes',
+  "Real reviews from our customers. Every review is checked before it's published.":
+    'Reseñas reales de nuestros clientes. Cada reseña se revisa antes de publicarse.',
+  'No reviews yet': 'Aún no hay reseñas',
+  'Had work done with us? Be the first to share how it went.':
+    '¿Te hicimos un trabajo? Sé la primera persona en contar cómo te fue.',
+  'Write a review': 'Escribir una reseña',
+  'Leave a review': 'Deja una reseña',
+  "Your review will appear here after it's approved.": 'Tu reseña aparecerá aquí cuando sea aprobada.',
+  'Your name': 'Tu nombre',
+  'Rating': 'Calificación',
+  '1 star': '1 estrella',
+  '2 stars': '2 estrellas',
+  '3 stars': '3 estrellas',
+  '4 stars': '4 estrellas',
+  '5 stars': '5 estrellas',
+  'Select 1 to 5 stars': 'Elige de 1 a 5 estrellas',
+  'Poor': 'Mala',
+  'Fair': 'Regular',
+  'Good': 'Buena',
+  'Very good': 'Muy buena',
+  'Excellent': 'Excelente',
+  '{n} of 5: {label}': '{n} de 5: {label}',
+  '{n} out of 5 stars': '{n} de 5 estrellas',
+  '{n} review': '{n} reseña',
+  '{n} reviews': '{n} reseñas',
+  '{avg} out of 5': '{avg} de 5',
+  'from customers': 'de clientes',
+  'Your review': 'Tu reseña',
+  'Website': 'Sitio web',
+  'Post review': 'Publicar reseña',
+  'Enter your name (at least 2 letters).': 'Escribe tu nombre (al menos 2 letras).',
+  'Write at least 10 characters about your service.': 'Escribe al menos 10 caracteres sobre el servicio.',
+  'Choose a rating from 1 to 5 stars.': 'Elige una calificación de 1 a 5 estrellas.',
+  "Thanks! Your review will appear once it's approved.": '¡Gracias! Tu reseña aparecerá cuando sea aprobada.',
+  "Reviews aren't connected yet. This is a preview.": 'Las reseñas aún no están conectadas. Esto es una vista previa.',
+  "You're offline. Check your connection and try again.": 'No tienes conexión. Revisa tu internet e inténtalo de nuevo.',
+  "Your review didn't go through. Check your connection and try again.":
+    'Tu reseña no se envió. Revisa tu conexión e inténtalo de nuevo.',
+
+  // Paginador
+  'Next': 'Siguiente',
+  'Previous': 'Anterior',
+  'Home': 'Inicio',
+
+  // Servicios
+  'What we do': 'Qué hacemos',
+  'Heating and cooling work for homes, from a single repair to a full new system.':
+    'Trabajos de calefacción y aire acondicionado para casas, desde una reparación hasta un sistema nuevo completo.',
+  'In the industry since': 'En el rubro desde',
+  'Installation': 'Instalación',
+  'for Installation': 'para Instalación',
+  'Repairs': 'Reparaciones',
+  'for Repairs': 'para Reparaciones',
+  'Service': 'Servicio',
+  'for Service': 'para Servicio',
+  'Sales': 'Ventas',
+  'for Sales': 'para Ventas',
+  'New construction': 'Obra nueva',
+  'for New construction': 'para Obra nueva',
+  'Remodels': 'Remodelaciones',
+  'for Remodels': 'para Remodelaciones',
+  'Retrofits': 'Cambio de equipos',
+  'for Retrofits': 'para Cambio de equipos',
+  "Not sure what you need? Call and describe the problem. We'll tell you what it takes.":
+    '¿No sabes qué necesitas? Llama y cuéntanos el problema. Te decimos qué hace falta.',
+
+  // Confianza y por qué elegirnos
+  'Trust': 'Confianza',
+  'Licensed, insured and bonded.': 'Con licencia, seguro y fianza.',
+  "Here's what that means for you.": 'Esto es lo que significa para ti.',
+  'Insured': 'Asegurados',
+  'Liability insurance covers damage to your home if something goes wrong during the job.':
+    'El seguro de responsabilidad cubre los daños a tu casa si algo sale mal durante el trabajo.',
+  'Bonded': 'Con fianza',
+  "A surety bond backs our work, so you're protected if a job isn't completed as agreed.":
+    'Una fianza respalda nuestro trabajo: estás protegido si un trabajo no se termina como se acordó.',
+  'Our Registrar of Contractors license number. Look it up before you hire anyone.':
+    'Nuestro número de licencia del Registro de Contratistas. Búscalo antes de contratar a cualquiera.',
+  'Look up this license': 'Consultar esta licencia',
+  'More than 30 years in heating and cooling.': 'Más de 30 años en calefacción y aire acondicionado.',
+  "We've been in the industry since 1994, and the goal hasn't changed: bring comfort to homeowners.":
+    'Estamos en el rubro desde 1994 y la meta no ha cambiado: llevar comodidad a las familias.',
+  'Insured and bonded': 'Con seguro y fianza',
+  'Your home and your money are protected on every job.': 'Tu casa y tu dinero están protegidos en cada trabajo.',
+  'Talk to us in English or Spanish, whichever is easier for you.':
+    'Habla con nosotros en inglés o en español, lo que te quede más fácil.',
+  'Authorized Trane dealer': 'Distribuidor autorizado Trane',
+
+  // Zona de servicio
+  'Where we work': 'Dónde trabajamos',
+  'We serve homes in these areas.': 'Atendemos casas en estas zonas.',
+  "Don't see your city? Call": '¿No ves tu ciudad? Llama al',
+  'and ask.': 'y pregunta.',
+
+  // Contacto y cotización
+  "Tell us what's going on and how to reach you. For faster help, call us.":
+    'Cuéntanos qué pasa y cómo contactarte. Para una respuesta más rápida, llámanos.',
+  'Phone': 'Teléfono',
+  'Email': 'Correo',
+  'Hours': 'Horario',
+  'Location': 'Ubicación',
+  'Message on WhatsApp': 'Escribir por WhatsApp',
+  'What do you need?': '¿Qué necesitas?',
+  'Something else': 'Otra cosa',
+  "What's going on?": '¿Qué está pasando?',
+  '(optional)': '(opcional)',
+  'Name': 'Nombre',
+  'Company': 'Empresa',
+  'Send request': 'Enviar solicitud',
+  "We'll call you back": 'Te devolvemos la llamada',
+  '. We only use your information to answer your request.': '. Solo usamos tu información para responder tu solicitud.',
+  'Choose the service you need.': 'Elige el servicio que necesitas.',
+  'Enter your name.': 'Escribe tu nombre.',
+  'Enter a phone number we can call, with area code.': 'Escribe un teléfono al que podamos llamar, con código de área.',
+  'Enter a valid email, or leave it empty.': 'Escribe un correo válido, o déjalo vacío.',
+  "Request sent. We'll contact you soon.": 'Solicitud enviada. Te contactaremos pronto.',
+  "Online requests aren't connected yet. Please call {phone}.":
+    'Las solicitudes en línea aún no están conectadas. Por favor llama al {phone}.',
+  "You're offline. Check your connection and try again, or call {phone}.":
+    'No tienes conexión. Revisa tu internet e inténtalo de nuevo, o llama al {phone}.',
+  "Your request didn't go through. Try again, or call {phone}.":
+    'Tu solicitud no se envió. Inténtalo de nuevo, o llama al {phone}.',
+
+  // Pie y barra móvil
+  'Explore': 'Explorar',
+  'More Than Air and Heating LLC. Insured & Bonded. ROC 330581.':
+    'More Than Air and Heating LLC. Con seguro y fianza. ROC 330581.',
+  'Website by': 'Sitio web por',
+  'Call': 'Llamar',
+  'Quote': 'Cotizar',
+
+  // Atributos (aria-label, placeholder, title)
+  'Credentials': 'Credenciales',
+  'More Than Air and Heating LLC, home': 'More Than Air and Heating LLC, inicio',
+  'More Than Air and Heating LLC, back to top': 'More Than Air and Heating LLC, volver arriba',
+  'Main': 'Principal',
+  'Season': 'Temporada',
+  'Loading reviews': 'Cargando reseñas',
+  'Section navigation': 'Navegación entre secciones',
+  'Footer': 'Pie de página',
+  'Quick contact': 'Contacto rápido',
+  'For example: AC is running but not cooling, 2-story home.':
+    'Por ejemplo: el aire funciona pero no enfría, casa de 2 pisos.',
+
+  // Título de la página
+  'AC & Heating Installation and Repair | More Than Air and Heating LLC':
+    'Instalación y reparación de aire acondicionado y calefacción | More Than Air and Heating LLC',
+};

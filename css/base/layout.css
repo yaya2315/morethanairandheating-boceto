@@ -11,7 +11,7 @@
 }
 
 .section--alt {
-  background: linear-gradient(180deg, var(--surface-alt) 0%, #fff 100%);
+  background: linear-gradient(180deg, #fff 0%, var(--surface-alt) 100%);
 }
 
 .section--wash {

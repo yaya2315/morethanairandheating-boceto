@@ -10,10 +10,22 @@ Diseño y desarrollo: Black Hole Code.
 Los módulos de JS y el sprite de íconos no funcionan abriendo el archivo con doble clic (`file://`). Hay que usar un servidor local:
 
 ```powershell
-python -m http.server 5500
+python serve.py
 ```
 
 Luego abrir http://localhost:5500 (o usar la extensión Live Server de VS Code).
+
+`serve.py` es igual que `python -m http.server 5500`, pero pide al navegador que no guarde copias: así los cambios en CSS y JS se ven al recargar. Con el servidor normal el navegador puede seguir mostrando archivos viejos (si pasa, recargar con Ctrl + F5).
+
+## Cómo está organizado el sitio
+
+Cada sección es una "página" con deslizamiento lateral, en este orden:
+
+`Reviews ← Inicio → Services → Why us → Service area → Contact`
+
+- **Reviews** no está en el menú: se llega con la flecha translúcida del hero (y con el paginador de cada sección).
+- Cada sección tiene un banner con la misma onda del hero. La onda se desplaza en el sentido del movimiento al cambiar de sección (`js/modules/router.js`).
+- **Idioma:** el botón EN / ES de la cabecera cambia el sitio. Los textos en español están en `js/i18n/es.js` (clave = texto en inglés). Para agregar un texto nuevo, escribirlo en inglés en el HTML y agregar su traducción ahí.
 
 ## Estructura
 

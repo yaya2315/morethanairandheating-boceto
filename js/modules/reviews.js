@@ -7,11 +7,12 @@
      formulario avisa que aún no está conectado (boceto).
    ========================================================================== */
 import { FIREBASE_CONFIG, FIREBASE_SDK_VERSION } from '../config.js';
+import { t, getLang } from './i18n.js';
 import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, isOffline, validateOnBlur } from './form-utils.js';
 
 const REVIEW_VALIDATORS = {
-  name: (field) => (field.value.trim().length >= 2 ? '' : 'Enter your name (at least 2 letters).'),
-  comment: (field) => (field.value.trim().length >= 10 ? '' : 'Write at least 10 characters about your service.'),
+  name: (field) => (field.value.trim().length >= 2 ? '' : t('Enter your name (at least 2 letters).')),
+  comment: (field) => (field.value.trim().length >= 10 ? '' : t('Write at least 10 characters about your service.')),
 };
 
 const COLLECTION = 'reviews';
@@ -53,7 +54,9 @@ function starsMarkup(container, rating) {
   }
 }
 
-const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
+const dateFormat = {
+  format: (date) => new Intl.DateTimeFormat(getLang() === 'es' ? 'es' : 'en-US', { month: 'long', year: 'numeric' }).format(date),
+};
 
 /** Crea una reseña con textContent (nunca innerHTML: evita inyección de código). */
 function renderReview(review) {
@@ -79,7 +82,7 @@ function renderReview(review) {
   const stars = document.createElement('span');
   stars.className = 'stars';
   stars.setAttribute('role', 'img');
-  stars.setAttribute('aria-label', `${review.rating} out of 5 stars`);
+  stars.setAttribute('aria-label', t('{n} out of 5 stars', { n: review.rating }));
   starsMarkup(stars, review.rating);
 
   const text = document.createElement('p');
@@ -111,7 +114,7 @@ async function loadReviews(ui) {
 
     if (reviews.length) {
       const avg = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
-      const countText = `${reviews.length} review${reviews.length === 1 ? '' : 's'}`;
+      const countText = t(reviews.length === 1 ? '{n} review' : '{n} reviews', { n: reviews.length });
       ui.avg.textContent = avg.toFixed(1);
       starsMarkup(ui.stars, avg);
       ui.count.textContent = countText;
@@ -119,8 +122,8 @@ async function loadReviews(ui) {
 
       // Prueba social en el hero, solo con datos reales y suficientes
       if (ui.hero && reviews.length >= HERO_MIN_REVIEWS) {
-        ui.heroAvg.textContent = `${avg.toFixed(1)} out of 5`;
-        ui.heroCount.textContent = `${countText} from customers`;
+        ui.heroAvg.textContent = t('{avg} out of 5', { avg: avg.toFixed(1) });
+        ui.heroCount.textContent = `${countText} ${t('from customers')}`;
         starsMarkup(ui.heroStars, avg);
         ui.hero.hidden = false;
       }
@@ -154,7 +157,7 @@ function initForm(form) {
 
   form.addEventListener('change', (event) => {
     if (event.target.name === 'rating') {
-      ratingText.textContent = `${event.target.value} of 5: ${RATING_TEXT[event.target.value]}`;
+      ratingText.textContent = t('{n} of 5: {label}', { n: event.target.value, label: t(RATING_TEXT[event.target.value]) });
       ratingError.textContent = '';
     }
   });
@@ -173,7 +176,7 @@ function initForm(form) {
     const commentOk = !commentError;
     setFieldError(name, nameError);
     setFieldError(comment, commentError);
-    ratingError.textContent = rating ? '' : 'Choose a rating from 1 to 5 stars.';
+    ratingError.textContent = rating ? '' : t('Choose a rating from 1 to 5 stars.');
 
     if (!nameOk || !commentOk || !rating) {
       if (!rating && nameOk && commentOk) form.querySelector('#star-1').focus();
@@ -182,9 +185,9 @@ function initForm(form) {
     }
 
     const done = () => {
-      setStatus(form, 'success', "Thanks! Your review will appear once it's approved.");
+      setStatus(form, 'success', t("Thanks! Your review will appear once it's approved."));
       form.reset();
-      ratingText.textContent = RATING_TEXT[0];
+      ratingText.textContent = t(RATING_TEXT[0]);
     };
 
     if (looksLikeSpam(form, 'website', startedAt)) {
@@ -194,12 +197,12 @@ function initForm(form) {
 
     if (!isConfigured()) {
       // [FIREBASE_CONFIG] pendiente
-      setStatus(form, 'info', "Reviews aren't connected yet. This is a preview.");
+      setStatus(form, 'info', t("Reviews aren't connected yet. This is a preview."));
       return;
     }
 
     if (isOffline()) {
-      setStatus(form, 'error', "You're offline. Check your connection and try again.");
+      setStatus(form, 'error', t("You're offline. Check your connection and try again."));
       return;
     }
 
@@ -216,7 +219,7 @@ function initForm(form) {
       done();
     } catch (error) {
       console.error('Review submit:', error);
-      setStatus(form, 'error', "Your review didn't go through. Check your connection and try again.");
+      setStatus(form, 'error', t("Your review didn't go through. Check your connection and try again."));
     } finally {
       setBusy(button, false);
     }
