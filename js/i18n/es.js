@@ -110,6 +110,8 @@ export const ES = {
   'for Repairs': 'para Reparaciones',
   'Service': 'Servicio',
   'for Service': 'para Servicio',
+  'See more services': 'Ver más servicios',
+  'Show fewer services': 'Ver menos servicios',
   'Sales': 'Ventas',
   'for Sales': 'para Ventas',
   'New construction': 'Obra nueva',

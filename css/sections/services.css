@@ -131,6 +131,110 @@
   color: var(--navy-900);
 }
 
+/* Más servicios: solo los nombres, plegados debajo de la lista */
+.more-services {
+  border-bottom: 1px solid var(--line);
+}
+
+.more-services__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  color: var(--blue-600);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+}
+
+.more-services__toggle::-webkit-details-marker {
+  display: none;
+}
+
+/* Flecha hacia abajo; gira al abrir */
+.more-services__toggle::after {
+  content: "";
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: rotate var(--dur-2) var(--ease-out);
+}
+
+.more-services[open] .more-services__toggle::after {
+  rotate: 180deg;
+}
+
+.more-services__toggle:hover {
+  color: var(--navy-900);
+}
+
+.more-services__open,
+.more-services[open] .more-services__closed {
+  display: none;
+}
+
+.more-services[open] .more-services__open {
+  display: inline;
+}
+
+@media (min-width: 40em) {
+  .more-services__toggle {
+    padding-inline: var(--space-4);
+  }
+}
+
+.more-services__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--space-1) var(--space-4);
+  padding: 0 var(--space-3) var(--space-4);
+}
+
+.more-services[open] .more-services__list {
+  animation: more-in var(--dur-2) var(--ease-out);
+}
+
+@keyframes more-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}
+
+@media (min-width: 40em) {
+  .more-services__list {
+    padding-inline: var(--space-4);
+  }
+}
+
+.more-services__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+}
+
+.more-services__list .icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--blue-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-services__toggle::after { transition: none; }
+  .more-services[open] .more-services__list { animation: none; }
+}
+
 .services__help {
   display: grid;
   gap: var(--space-4);
