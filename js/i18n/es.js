@@ -145,10 +145,27 @@ export const ES = {
   'Talk to us in English or Spanish, whichever is easier for you.':
     'Habla con nosotros en inglés o en español, lo que te quede más fácil.',
   'Authorized Trane dealer': 'Distribuidor autorizado Trane',
+  'Warranty on equipment and installation': 'Garantía en equipos e instalación',
+  "New equipment includes the manufacturer's warranty: 10 years on parts and compressor. Our installation is covered for 2 years, as the ROC requires.":
+    'Los equipos nuevos incluyen la garantía del fabricante: 10 años en piezas y compresor. Nuestra instalación tiene 2 años de garantía, como lo exige el ROC.',
+  'We repair all brands in the industry. Emergency and after-hours service available.':
+    'Reparamos todas las marcas del mercado. Servicio de emergencia fuera de horario disponible.',
+  'We service all brands.': 'Damos servicio a todas las marcas.',
+  'Installed to industry standards, with high-quality materials.': 'Instalación según los estándares de la industria, con materiales de alta calidad.',
+  'Preventive maintenance for all brands.': 'Mantenimiento preventivo para todas las marcas.',
+  "Not sure what you need? Call and describe the problem. We'll tell you what it takes. Estimates are free and given on the spot.":
+    '¿No sabes qué necesitas? Llama y cuéntanos el problema. Te decimos qué hace falta. El presupuesto es gratis y te lo damos al momento.',
+  "Tell us what's going on and how to reach you. Estimates are free. For faster help, call us.":
+    'Cuéntanos qué pasa y cómo contactarte. El presupuesto es gratis. Para una respuesta más rápida, llámanos.',
+  "Our Arizona Registrar of Contractors license. We can't legally work without it, so look it up before you hire anyone.":
+    'Nuestra licencia del Registro de Contratistas de Arizona (ROC). Sin ella no podemos trabajar legalmente, así que verifícala antes de contratar a cualquiera.',
+  'No HVAC company should work without a license, insurance and a bond. We keep all three current.':
+    'Ninguna empresa de aire acondicionado y calefacción debería trabajar sin licencia, seguro y fianza. Nosotros mantenemos los tres al día.',
 
   // Zona de servicio
   'Where we work': 'Dónde trabajamos',
-  'We serve homes in these areas.': 'Atendemos casas en estas zonas.',
+  'We serve the Phoenix metropolitan area and surrounding cities.': 'Atendemos el área metropolitana de Phoenix y las ciudades cercanas.',
+  'And nearby cities': 'Y ciudades cercanas',
   "Don't see your city? Call": '¿No ves tu ciudad? Llama al',
   'and ask.': 'y pregunta.',
 
@@ -158,6 +175,10 @@ export const ES = {
   'Phone': 'Teléfono',
   'Email': 'Correo',
   'Hours': 'Horario',
+  'Mon–Fri: 7:00 AM – 5:00 PM': 'Lunes a viernes: 7:00 a. m. – 5:00 p. m.',
+  'Sat: 7:00 AM – 4:00 PM': 'Sábado: 7:00 a. m. – 4:00 p. m.',
+  'Emergency service after hours': 'Servicio de emergencia fuera de horario',
+  'Phoenix metro area and surrounding cities': 'Área metropolitana de Phoenix y ciudades cercanas',
   'Location': 'Ubicación',
   'Message on WhatsApp': 'Escribir por WhatsApp',
   'What do you need?': '¿Qué necesitas?',

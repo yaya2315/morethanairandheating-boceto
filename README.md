@@ -58,7 +58,8 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 │   ├── config.js            Teléfono, WhatsApp, endpoint del formulario y config de Firebase
 │   └── modules/             encabezado, termostato, enlaces de contacto, formularios, reseñas
 ├── assets/
-│   ├── img/logo/            logo transparente (360 y 720 px), marca, imagen para redes (og-image.png), original
+│   ├── img/logo/            logo.svg (vector, redibujado fiel al registrado), logo-mark.svg (solo el símbolo),
+│   │                        logo.png (720 px, para Google), og-image.png (redes) y el original del cliente
 │   ├── img/hero|services|badges|gallery/   (para fotos reales del cliente)
 │   ├── icons/               sprite.svg, favicons, manifest
 │   └── fonts/               Archivo variable (latin y latin-ext) y su licencia OFL
