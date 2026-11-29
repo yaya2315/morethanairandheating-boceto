@@ -39,11 +39,12 @@
 
   <!-- Tipografía: Archivo variable alojada en assets/fonts (se precarga el subconjunto principal) -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque-latin.woff2" crossorigin>
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261129n">
-  <script type="module" src="js/main.js?v=20261129n"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261129p">
+  <script type="module" src="js/main.js?v=20261129p"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -174,7 +175,7 @@
           <a class="btn btn--secondary header__quote" href="#contact" data-quote-service="">Request a quote</a>
           <a class="btn btn--primary header__call" href="tel:+16029192703">
             <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
-            (602) 919-2703
+            <span class="header__call-text">(602) 919-2703</span>
           </a>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
             <svg class="icon icon-open" aria-hidden="true"><use href="assets/icons/sprite.svg#i-menu"/></svg>
@@ -199,14 +200,17 @@
         <div class="container hero__grid">
           <div class="hero__copy">
             <p class="eyebrow eyebrow--light hero__in" style="--n:0">Heating &amp; air conditioning</p>
-            <h1 class="display hero__title hero__in" style="--n:1" id="hero-title">Cool in summer. <span class="accent">Warm in winter.</span></h1>
+            <h1 class="display hero__title hero__in" style="--n:1" id="hero-title"><span class="hero__line hero__line--cool">Cool in summer.</span> <span class="hero__line hero__line--warm">Warm in winter.</span></h1>
             <p class="lead hero__in" style="--n:2">Installation, repair and service. Insured and bonded, in the industry since 1994.</p>
             <div class="hero__actions hero__in" style="--n:3">
-              <a class="btn btn--primary btn--lg" href="tel:+16029192703">
-                <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
+              <a class="btn btn--primary btn--lg btn--chip" href="tel:+16029192703">
+                <span class="btn__chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg></span>
                 Call (602) 919-2703
               </a>
-              <a class="btn btn--glass btn--lg" href="#contact" data-quote-service="">Request a quote</a>
+              <a class="btn btn--glass btn--lg btn--chip" href="#contact" data-quote-service="">
+                <span class="btn__chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-doc"/></svg></span>
+                Request a quote
+              </a>
             </div>
             <!-- Se muestra solo cuando hay al menos 3 reseñas aprobadas (datos reales de Firebase) -->
             <p class="hero__rating" data-hero-rating hidden>

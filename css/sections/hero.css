@@ -40,15 +40,49 @@
   justify-items: start;
 }
 
+/* Titular con dos letras, una por frase, como el logo mezcla dibujo y nombre:
+   - "Cool in summer." en Archivo (la letra del logo) ancha y fina: liviana como el
+     aire que sale de una rejilla.
+   - "Warm in winter." en Bricolage Grotesque gruesa y compacta, de curvas blandas:
+     algo que guarda el calor.
+   Se enciende la frase de la temporada en color sólido (en verano el hielo, en
+   invierno la brasa); la otra queda en blanco. --mix (0 afuera frío, 1 afuera calor)
+   lo escribe el termostato y ya tiene transición. */
 .hero__title {
   font-size: var(--fs-hero);
+  line-height: 1;
   color: #fff;
 }
 
-/* La segunda frase toma el color de la temperatura (hielo ↔ brasa) */
-.hero__title .accent {
+.hero__line {
   display: block;
-  color: var(--accent);
+  width: fit-content;
+  transition: color var(--dur-4) var(--ease-smooth);
+}
+
+.hero__line--cool {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 300;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, #9BDCF8 calc(var(--mix) * 100%), #FFFFFF);
+}
+
+/* Menos de 360 px: un poco menos ancha para que "Fresco en verano." quede en una línea */
+@media (max-width: 22.49em) {
+  .hero__line--cool {
+    font-stretch: 112%;
+  }
+}
+
+.hero__line--warm {
+  margin-top: 0.04em;
+  font-family: "Bricolage Grotesque", "Archivo", system-ui, sans-serif;
+  font-size: 1.04em;
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.035em;
+  color: color-mix(in srgb, #FF9A4D calc((1 - var(--mix)) * 100%), #FFFFFF);
 }
 
 .hero__copy .lead {
@@ -60,7 +94,36 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  padding-top: var(--space-1);
+  padding-top: var(--space-2);
+}
+
+/* Botones del hero: píldoras como el termostato y el botón de reseñas,
+   con el ícono en una ficha redonda */
+.hero__actions .btn {
+  min-height: 3.75rem;
+  padding-inline: var(--space-2) var(--space-6);
+  border-radius: var(--r-pill);
+  gap: var(--space-3);
+}
+
+.hero__actions .btn--primary {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -2px 0 rgb(0 0 0 / 0.18),
+    0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__actions .btn--glass {
+  --btn-bg: rgb(255 255 255 / 0.08);
+  --btn-border: rgb(255 255 255 / 0.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+
+.hero__actions .btn--glass:hover {
+  --btn-bg: rgb(255 255 255 / 0.14);
+  --btn-border: rgb(255 255 255 / 0.75);
+  filter: none;
 }
 
 /* Calificación real (aparece con 3+ reseñas aprobadas) */
@@ -105,15 +168,18 @@
   .hero__actions .btn {
     flex: 1 1 0;
     min-width: 0;
-    padding-inline: var(--space-3);
+    min-height: 3.25rem;
+    padding-inline: var(--space-2);
     font-size: var(--fs-sm);
+    /* Ancho normal (no el de interfaz): "Llamar al (602) 919-2703" cabe a 375 px */
+    font-stretch: var(--stretch-body);
   }
 
   .hero__actions .btn--primary {
-    flex-grow: 1.35;
+    flex-grow: 1.5;
   }
 
-  .hero__actions .btn .icon {
+  .hero__actions .btn__chip {
     display: none;
   }
 }
@@ -571,6 +637,17 @@
 
 .hero__reviews:active {
   transform: scale(0.95);
+}
+
+/* Móvil y tablet: el termostato va debajo del texto y su alto cambia (clima, idioma).
+   La flecha deja de flotar y entra en el flujo debajo de él: nunca se topan. */
+@media (max-width: 59.99em) {
+  .hero__reviews {
+    position: static;
+    justify-self: start;
+    margin-top: var(--space-4);
+    margin-inline-start: var(--gutter);
+  }
 }
 
 @keyframes nudge-left {

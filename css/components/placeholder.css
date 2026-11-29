@@ -12,8 +12,8 @@
   color: #4D3900;
   font-weight: var(--fw-regular);
   font-stretch: var(--stretch-body);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  /* Sin "clone": si el marcador ocupa varias líneas, el relleno lateral no se repite
+     en cada una y no se sale del ancho del párrafo */
 }
 
 .preview-note {

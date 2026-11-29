@@ -88,6 +88,45 @@
   width: 100%;
 }
 
+/* Ícono en ficha redonda (botones en píldora del hero) */
+.btn__chip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+
+.btn__chip .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.btn--chip:hover .btn__chip {
+  background: rgb(255 255 255 / 0.26);
+}
+
+/* Al señalar "Llamar", el teléfono suena una vez */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn--chip:hover .btn__chip .icon[aria-hidden] {
+    animation: chip-ring 0.5s var(--ease-out);
+  }
+
+  .btn--glass.btn--chip:hover .btn__chip .icon[aria-hidden] {
+    animation: none;
+  }
+}
+
+@keyframes chip-ring {
+  25% { rotate: -14deg; }
+  50% { rotate: 12deg; }
+  75% { rotate: -6deg; }
+}
+
 /* Deshabilitado (sin carga): se ve inactivo y no responde */
 .btn:disabled:not([aria-busy="true"]),
 .btn[aria-disabled="true"] {

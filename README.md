@@ -63,7 +63,7 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 │   │                        (redibujo fiel del logo registrado) y el original del cliente
 │   ├── img/hero|services|badges|gallery/   (para fotos reales del cliente)
 │   ├── icons/               sprite.svg, favicons, manifest
-│   └── fonts/               Archivo variable (latin y latin-ext) y su licencia OFL
+│   └── fonts/               Archivo variable (latin y latin-ext), Bricolage Grotesque (titular del inicio) y sus licencias OFL
 ├── tools/build_css.py       Genera css/styles.min.css
 ├── firebase/                Reglas e índices de Firestore + guía de configuración
 └── pages/                   Páginas adicionales futuras
@@ -74,7 +74,7 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 ## Sistema de diseño
 
 - **Color:** azul monzón `#0F2A4A` (texto y fondos oscuros), azul del logo `#1F5FAD`, turquesa `#0B7A86`, naranja de acción `#C2410C` (solo para "Llamar"), fondo frío `#F3F6FA`. Todos con contraste AA.
-- **Tipografía:** una sola familia, Archivo. Ancho expandido para títulos y normal para texto.
+- **Tipografía:** Archivo en todo el sitio (ancho expandido para títulos, normal para texto). El titular del inicio mezcla dos letras, una por frase: "Cool in summer." en Archivo ancha y fina (aire) y "Warm in winter." en Bricolage Grotesque gruesa (calor). Se enciende en color la frase de la temporada que marca el termostato.
 - **Espaciado:** escala de 4/8 px en `css/base/tokens.css`.
 - **Elemento distintivo:** termostato interactivo Verano/Invierno en el hero, que repite la división sol/copo de nieve del logo.
 

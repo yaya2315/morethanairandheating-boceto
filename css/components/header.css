@@ -359,6 +359,23 @@
     left: var(--space-2);
     right: var(--space-2);
   }
+
+  /* El número ya está en la barra de arriba: aquí el botón queda solo con el ícono
+     (el número sigue para lectores de pantalla). Con la barra de desplazamiento de
+     Windows, el menú en español no cabía a 1024 px. */
+  .header__call {
+    width: 3rem;
+    padding-inline: 0;
+  }
+
+  .header__call-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* Selector de idioma EN / ES: píldora con deslizador */
