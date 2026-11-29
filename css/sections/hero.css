@@ -4,7 +4,7 @@
    - Una sola variable, --mix, va de 0 (frío) a 1 (calor). La escribe el
      termostato según el clima real. Las dos atmósferas se funden con ella,
      así que con clima templado se ven los dos tonos mezclados.
-   - Escarcha, brasas, copos y rayos de calor son capas decorativas.
+   - Escarcha, copos y resplandor de brasa son capas decorativas.
    ========================================================================== */
 @property --mix {
   syntax: "<number>";
@@ -93,22 +93,6 @@
   mask: radial-gradient(70% 80% at 0% 0%, #000 0%, transparent 70%);
 }
 
-/* Rayos de calor desde abajo a la derecha, girando muy despacio */
-.hero__layer--heat::before {
-  content: "";
-  position: absolute;
-  top: 40%;
-  left: 40%;
-  width: 190%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background: repeating-conic-gradient(from 0deg at 50% 50%, rgb(255 190 110 / 0.11) 0 3deg, transparent 3deg 11deg);
-  -webkit-mask: radial-gradient(circle at 50% 50%, #000 0%, transparent 45%);
-  mask: radial-gradient(circle at 50% 50%, #000 0%, transparent 45%);
-  transform-origin: 50% 50%;
-  animation: rays-turn 140s linear infinite;
-}
-
 /* Resplandor de brasa en el borde inferior */
 .hero__layer--heat::after {
   content: "";
@@ -142,13 +126,6 @@
   mask: radial-gradient(circle, #000 20%, transparent 70%);
 }
 
-.hero__ambient {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
 .hero__grain {
   position: absolute;
   inset: 0;
@@ -177,10 +154,6 @@
 @keyframes ember-breathe {
   from { opacity: 0.55; transform: scaleY(0.92); }
   to { opacity: 1; transform: scaleY(1.05); }
-}
-
-@keyframes rays-turn {
-  to { transform: rotate(360deg); }
 }
 
 /* Contenido -------------------------------------------------------------- */
@@ -658,7 +631,6 @@
   .hero__in { animation-name: fade-in; }
 
   .hero__layer--cool::before,
-  .hero__layer--heat::before,
   .hero__layer--heat::after {
     animation: none;
   }

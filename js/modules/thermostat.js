@@ -8,7 +8,6 @@
    Al usar la ubicación exacta el arco hace un barrido y el color se
    reajusta solo. */
 import { getLiveWeather, getPreciseWeather, coolFrom } from './weather.js';
-import { setAmbientMix } from './ambient.js';
 
 const SEASONS = {
   summer: { inside: 76, mix: 1, caption: 'Air conditioning installation, repair and service.' },
@@ -47,7 +46,6 @@ export function initThermostat() {
 
   const setClimate = (mix) => {
     hero.style.setProperty('--mix', mix.toFixed(3));
-    setAmbientMix(mix);
   };
 
   const press = (season) => {
