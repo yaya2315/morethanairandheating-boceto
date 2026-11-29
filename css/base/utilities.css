@@ -43,3 +43,10 @@
 [hidden] {
   display: none !important;
 }
+
+/* Los títulos reciben foco por código al cambiar de sección (para lectores de pantalla);
+   no son controles, así que no llevan recuadro */
+h1[tabindex="-1"]:focus-visible,
+h2[tabindex="-1"]:focus-visible {
+  outline: none;
+}

@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>document.documentElement.classList.add("js","is-loading");setTimeout(function(){document.documentElement.classList.remove("is-loading")},5000)</script>
+  <noscript><style>.loader{display:none}html.is-loading{overflow:auto}</style></noscript>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>AC &amp; Heating Installation and Repair | More Than Air and Heating LLC</title>
@@ -34,8 +35,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&amp;display=swap">
 
   <link rel="preload" as="image" href="assets/img/logo/logo-360.png">
-  <link rel="stylesheet" href="css/styles.css?v=20261129a">
-  <script type="module" src="js/main.js?v=20261129a"></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261129b">
+  <script type="module" src="js/main.js?v=20261129b"></script>
 
   <!-- Datos estructurados para búsqueda local -->
   <script type="application/ld+json">
@@ -66,6 +67,19 @@
   </script>
 </head>
 <body>
+  <!-- Pantalla de carga: sube cuando la página termina de cargar -->
+  <div class="loader" data-loader role="status">
+    <span class="visually-hidden">Loading…</span>
+    <div class="loader__mark" aria-hidden="true">
+      <svg class="loader__ring" viewBox="0 0 120 120">
+        <circle class="loader__track" cx="60" cy="60" r="54"/>
+        <circle class="loader__arc" cx="60" cy="60" r="54" pathLength="100"/>
+      </svg>
+      <img class="loader__img" src="assets/img/logo/logo-mark.png" width="256" height="256" alt="">
+    </div>
+    <div class="loader__edge" aria-hidden="true"></div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- BOCETO: borrar este aviso al publicar -->

@@ -3,6 +3,9 @@
    contenido exacto; lo que no está aquí se deja como está.
    Las claves con {nombre} reciben valores desde js/modules/i18n.js (t()). */
 export const ES = {
+  // Pantalla de carga
+  'Loading…': 'Cargando…',
+
   // Cabecera y navegación
   'Skip to main content': 'Saltar al contenido principal',
   'Insured & Bonded': 'Asegurados y con fianza',

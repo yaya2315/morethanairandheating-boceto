@@ -40,8 +40,7 @@
 
 .photo-slot::after {
   background-image: var(--grain);
-  mix-blend-mode: overlay;
-  opacity: 0.5;
+  opacity: 0.12;
 }
 
 .photo-slot > img {

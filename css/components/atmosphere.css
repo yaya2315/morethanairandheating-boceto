@@ -14,20 +14,17 @@
   initial-value: 0;
 }
 
-@property --wave-x {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
 :root {
   /* Acento y colores del arco: siguen a --mix (en el punto medio: lila y azul-brasa) */
   --accent: color-mix(in oklch longer hue, var(--ember-400) calc(var(--mix) * 100%), var(--frost-300));
   --arc-1: color-mix(in srgb, #FF8A3D calc(clamp(0, (var(--mix) - 0.5) * 2, 1) * 100%), #2BB5B5);
   --arc-2: color-mix(in srgb, #FFB04D calc(clamp(0, var(--mix) * 2, 1) * 100%), #8FD3E8);
-  transition:
-    --mix var(--dur-4) var(--ease-smooth),
-    --wave-x 0.72s var(--ease-inout);
+  transition: --mix var(--dur-4) var(--ease-smooth);
+
+  /* Forma de la onda, compartida por el hero, los banners y la pantalla de carga */
+  --wave-x: 0px;
+  --wave-w: clamp(760px, 125vw, 1700px);
+  --wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C240 0 480 0 720 60S1200 120 1440 60V120H0z'/%3E%3C/svg%3E");
 }
 
 /* Fondo ------------------------------------------------------------------ */
@@ -73,8 +70,7 @@
   inset: -2%;
   background-image: var(--frost-patches);
   background-size: 640px 640px;
-  mix-blend-mode: screen;
-  opacity: 0.2;
+  opacity: 0.14;
   -webkit-mask: radial-gradient(120% 95% at 50% 45%, transparent 40%, #000 95%);
   mask: radial-gradient(120% 95% at 50% 45%, transparent 40%, #000 95%);
 }
@@ -92,14 +88,11 @@
   position: absolute;
   inset: 0;
   background-image: var(--grain);
-  mix-blend-mode: overlay;
-  opacity: 0.26;
+  opacity: 0.07;
 }
 
 /* Onda: se repite en horizontal y se desplaza con --wave-x ------------------- */
 .wave {
-  --wave-w: clamp(760px, 125vw, 1700px);
-  --wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C240 0 480 0 720 60S1200 120 1440 60V120H0z'/%3E%3C/svg%3E");
   position: absolute;
   left: 0;
   right: 0;

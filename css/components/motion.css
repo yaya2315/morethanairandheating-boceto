@@ -272,3 +272,19 @@ input:checked + .choice::before {
     animation: fade-in 0.15s linear both;
   }
 }
+
+/* Una sección que llega deslizando ya trae su contenido a la vista:
+   no repite su entrada (si no, llegaría a medio llenar) */
+.view.is-slid .view-banner__in,
+.view.is-slid .hero__in,
+.view.is-slid .hero__reviews {
+  animation: none;
+}
+
+/* Los textos del hero esperan a que la pantalla de carga se vaya.
+   Va en esta capa (la última) porque el atajo "animation" del hero la reinicia en la suya. */
+html.is-loading .hero__in,
+html.is-loading .hero__reviews,
+html.is-loading .view-banner__in {
+  animation-play-state: paused;
+}

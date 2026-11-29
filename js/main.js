@@ -1,4 +1,5 @@
 /* Punto de entrada. Cada módulo revisa si su elemento existe antes de actuar. */
+import { initLoader } from './modules/loader.js';
 import { initI18n } from './modules/i18n.js';
 import { initRouter } from './modules/router.js';
 import { initHeader } from './modules/header.js';
@@ -8,6 +9,7 @@ import { initContactLinks } from './modules/contact-links.js';
 import { initQuoteForm } from './modules/quote-form.js';
 import { initReviews } from './modules/reviews.js';
 
+initLoader();
 initI18n();
 initRouter();
 initHeader();

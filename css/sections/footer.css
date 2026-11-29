@@ -20,8 +20,7 @@
   border-radius: inherit;
   background-image: var(--frost-patches);
   background-size: 640px 640px;
-  mix-blend-mode: screen;
-  opacity: 0.1;
+  opacity: 0.08;
   -webkit-mask: radial-gradient(60% 100% at 0% 0%, #000 0%, transparent 70%);
   mask: radial-gradient(60% 100% at 0% 0%, #000 0%, transparent 70%);
   pointer-events: none;
@@ -34,8 +33,7 @@
   z-index: -1;
   border-radius: inherit;
   background-image: var(--grain);
-  mix-blend-mode: overlay;
-  opacity: 0.28;
+  opacity: 0.07;
   pointer-events: none;
 }
 

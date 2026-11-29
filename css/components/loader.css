@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Pantalla de carga
+   - Aparece al abrir la página: la marca (sol y copo) dentro de un anillo que se
+     llena. Al terminar de cargar, sube y deja a la vista el hero con el mismo
+     borde ondulado del sitio.
+   - Dura lo justo para que el anillo se llene (mínimo ~1.1 s) y nunca más de
+     5 s: si algo falla, una animación CSS la oculta sola y el scroll se libera.
+   - Con "reducir movimiento": el anillo aparece lleno y la salida es un fundido.
+   ========================================================================== */
+html.is-loading {
+  overflow: hidden;
+}
+
+.loader {
+  --loader-edge: clamp(3rem, 10svh, 7rem);
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-items: center;
+  background: var(--night-950);
+  color: #fff;
+  transition: transform 0.8s var(--ease-inout);
+  animation: loader-safety 0.01s linear 5s forwards;
+}
+
+.loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 50% 42%, rgb(43 181 181 / 0.26), transparent 70%),
+    radial-gradient(50% 45% at 88% 100%, rgb(31 95 173 / 0.32), transparent 70%);
+}
+
+.loader__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  aspect-ratio: 1;
+}
+
+.loader__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.loader__track,
+.loader__arc {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.loader__track {
+  stroke: rgb(255 255 255 / 0.14);
+}
+
+.loader__arc {
+  stroke: var(--frost-300);
+  stroke-dasharray: 0 100;
+  animation: loader-fill 1.2s var(--ease-smooth) 0.2s forwards;
+}
+
+.loader__img {
+  position: relative;
+  width: 5.5rem;
+  height: auto;
+  animation: loader-in 0.7s var(--ease-smooth) both;
+}
+
+/* Borde ondulado inferior: es la parte que "abre" al subir la pantalla */
+.loader__edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: var(--loader-edge);
+  background: var(--night-950);
+  transform: scaleY(-1);
+  -webkit-mask-image: var(--wave-shape);
+  mask-image: var(--wave-shape);
+  -webkit-mask-size: var(--wave-w) 100%;
+  mask-size: var(--wave-w) 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+.loader.is-done {
+  transform: translateY(calc(-100% - var(--loader-edge)));
+  pointer-events: none;
+}
+
+@keyframes loader-fill {
+  to { stroke-dasharray: 100 100; }
+}
+
+@keyframes loader-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes loader-safety {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    transition: opacity 0.15s linear;
+  }
+
+  .loader.is-done {
+    transform: none;
+    opacity: 0;
+  }
+
+  .loader__arc {
+    animation: none;
+    stroke-dasharray: 100 100;
+  }
+
+  .loader__img {
+    animation: none;
+  }
+}
