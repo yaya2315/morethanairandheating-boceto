@@ -43,8 +43,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261129u">
-  <script type="module" src="js/main.js?v=20261129u"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261130b">
+  <script type="module" src="js/main.js?v=20261130b"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -55,6 +55,10 @@
   <link rel="modulepreload" href="js/modules/contact-links.js">
   <link rel="modulepreload" href="js/modules/quote-form.js">
   <link rel="modulepreload" href="js/modules/reviews.js">
+  <link rel="modulepreload" href="js/modules/firebase.js">
+  <link rel="modulepreload" href="js/modules/media.js">
+  <link rel="modulepreload" href="js/modules/consent.js">
+  <link rel="modulepreload" href="js/modules/analytics.js">
   <link rel="modulepreload" href="js/modules/weather.js">
   <link rel="modulepreload" href="js/modules/form-utils.js">
   <link rel="modulepreload" href="js/config.js">
@@ -71,7 +75,7 @@
     "logo": "https://[DOMINIO]/assets/img/logo/logo.png",
     "image": "https://[DOMINIO]/assets/img/logo/og-image.png",
     "telephone": "+1-602-919-2703",
-    "email": "[NOMBRE]@mtaheat.com",
+    "email": "jose.rivas@mtaheat.com",
     "priceRange": "$$",
     "knowsLanguage": ["en", "es"],
     "areaServed": { "@type": "AdministrativeArea", "name": "Phoenix metropolitan area, Arizona" },
@@ -210,8 +214,8 @@
           </div>
 
           <div class="hero__visual hero__in" style="--n:2">
-            <!-- FOTO: reemplazar por una foto real (técnico, equipo instalado, camioneta). Ver css/components/photo-slot.css -->
-            <figure class="photo-slot hero__photo photo-slot--ring" aria-hidden="true">
+            <!-- FOTO: se cambia desde el panel (admin/ → Fotos del sitio → Inicio). Ver js/modules/media.js -->
+            <figure class="photo-slot hero__photo photo-slot--ring" aria-hidden="true" data-site-photo="hero" data-photo-a11y>
               <svg class="icon photo-slot__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-camera"/></svg>
               <span class="ph photo-slot__ph">[FOTO REAL]</span>
             </figure>
@@ -421,9 +425,9 @@
       <div class="section services view__body">
       <div class="container split">
         <div class="split__aside services__aside">
-          <!-- FOTO: reemplazar por una foto real del trabajo. Ver css/components/photo-slot.css -->
-          <figure class="services__figure" data-reveal aria-hidden="true">
-            <div class="photo-slot photo-slot--heat">
+          <!-- FOTO: se cambia desde el panel (admin/ → Fotos del sitio → Servicios). Ver js/modules/media.js -->
+          <figure class="services__figure" data-reveal aria-hidden="true" data-photo-a11y>
+            <div class="photo-slot photo-slot--heat" data-site-photo="services">
               <svg class="icon photo-slot__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-camera"/></svg>
               <span class="ph photo-slot__ph">[FOTO REAL: trabajo terminado]</span>
             </div>
@@ -482,6 +486,33 @@
           </div>
         </div>
       </div>
+
+      <!-- Galería: fotos y videos que el dueño sube desde el panel. Oculta mientras esté vacía -->
+      <div class="container work" data-gallery hidden>
+        <h3 class="work__title">Our work</h3>
+        <p class="work__lead">Photos and videos of recent jobs.</p>
+        <ul class="work__grid" role="list" data-gallery-list></ul>
+      </div>
+
+      <dialog class="viewer" data-viewer aria-label="Photo of our work">
+        <div class="viewer__bar">
+          <p class="viewer__count" data-viewer-count></p>
+          <button class="viewer__btn" type="button" data-viewer-close aria-label="Close">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-close"/></svg>
+          </button>
+        </div>
+        <figure class="viewer__figure">
+          <img data-viewer-img alt="">
+          <figcaption class="viewer__caption" data-viewer-caption></figcaption>
+        </figure>
+        <button class="viewer__btn viewer__btn--prev" type="button" data-viewer-step="-1" aria-label="Previous photo">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
+        </button>
+        <button class="viewer__btn viewer__btn--next" type="button" data-viewer-step="1" aria-label="Next photo">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
+        </button>
+      </dialog>
+
       <div class="container">
         <nav class="pager" aria-label="Section navigation" data-reveal>
           <a class="pager__link pager__link--prev" href="#top">
@@ -667,7 +698,7 @@
               <span class="contact-item__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg></span>
               <div>
                 <p class="contact-item__label">Email</p>
-                <p class="contact-item__value"><span class="ph">[NOMBRE]@mtaheat.com</span></p>
+                <p class="contact-item__value"><a href="mailto:jose.rivas@mtaheat.com" data-email>jose.rivas@mtaheat.com</a></p>
               </div>
             </li>
             <li class="contact-item" data-reveal>
@@ -694,7 +725,7 @@
           </ul>
 
           <div class="contact__actions" data-reveal>
-            <a class="btn btn--dark" href="#contact" data-email>
+            <a class="btn btn--dark" href="mailto:jose.rivas@mtaheat.com" data-email>
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg>
               Email us
             </a>
@@ -769,9 +800,26 @@
               Send request
             </button>
             <p class="form-status" role="status" aria-live="polite" data-form-status></p>
-            <p class="form__note">We answer right away. We only use your information to answer your request.</p>
+            <p class="form__note">We answer right away. We only use your information to answer your request. <a href="privacy.html">Privacy policy</a></p>
           </form>
         </div>
+
+        <!-- Al enviar: el cliente elige por dónde mandar la solicitud (mensaje ya escrito) -->
+        <dialog class="send-dialog" data-send-dialog aria-labelledby="send-title" aria-describedby="send-text">
+          <h2 class="send-dialog__title" id="send-title">How do you want to send it?</h2>
+          <p class="send-dialog__text" id="send-text">Your request is ready. Choose where to send it. The message opens already written; you just tap send.</p>
+          <div class="send-dialog__options">
+            <a class="btn btn--dark btn--lg btn--block" href="#" data-send="whatsapp" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>
+              Send by WhatsApp
+            </a>
+            <a class="btn btn--secondary btn--lg btn--block" href="#" data-send="email">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg>
+              Send by email
+            </a>
+          </div>
+          <button class="send-dialog__cancel" type="button" data-send-cancel>Cancel</button>
+        </dialog>
       </div>
       <div class="container">
         <nav class="pager" aria-label="Section navigation" data-reveal>
@@ -821,7 +869,7 @@
           <ul class="footer__list" role="list">
             <li><a href="tel:+16029192703">(602) 919-2703</a></li>
             <li><a class="footer__social" href="https://wa.me/16029192703" data-whatsapp><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg> WhatsApp</a></li>
-            <li><span class="ph">[NOMBRE]@mtaheat.com</span></li>
+            <li><a href="mailto:jose.rivas@mtaheat.com" data-email>jose.rivas@mtaheat.com</a></li>
             <li>Mon–Fri: 7:00 AM – 5:00 PM</li>
             <li>Sat: 7:00 AM – 4:00 PM</li>
             <li>Emergency service after hours</li>
@@ -837,10 +885,25 @@
 
       <div class="footer__bottom">
         <p>© <span data-year>2026</span> More Than Air and Heating LLC. Insured &amp; Bonded. ROC 330581.</p>
+        <p class="footer__legal"><a href="privacy.html">Privacy policy</a> <button class="footer__link-btn" type="button" data-cookie-settings>Cookie settings</button></p>
         <p>Website by <a href="#" data-placeholder-link>Black Hole Code</a></p>
       </div>
     </div>
   </footer>
+
+  <!-- Aviso de cookies: Google Analytics solo se carga si la persona acepta -->
+  <section class="consent" data-consent aria-labelledby="consent-title" hidden>
+    <div class="consent__inner">
+      <div class="consent__text">
+        <h2 class="consent__title" id="consent-title">Cookies on this site</h2>
+        <p>With your OK, we use Google Analytics cookies to count visits and see which sections help most. We don't send your name, phone or email. <a href="privacy.html">Privacy policy</a></p>
+      </div>
+      <div class="consent__actions">
+        <button class="btn btn--dark" type="button" data-consent-choice="granted">Accept</button>
+        <button class="btn btn--secondary" type="button" data-consent-choice="denied">Decline</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Barra fija en móvil -->
   <nav class="mobile-bar" aria-label="Quick contact">

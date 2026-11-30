@@ -1,8 +1,11 @@
-/* Formulario de cotización: validación, preselección de servicio y envío */
+/* Formulario de cotización: validación, preselección de servicio y envío.
+   El sitio no guarda los datos: al enviar, el cliente elige WhatsApp o correo
+   y se le abre el mensaje ya escrito para que lo mande desde su teléfono o
+   su correo. Así la solicitud llega directo al negocio. */
 import { SITE } from '../config.js';
 import { goTo } from './router.js';
 import { t } from './i18n.js';
-import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, isOffline, validateOnBlur } from './form-utils.js';
+import { setFieldError, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, validateOnBlur } from './form-utils.js';
 
 const MESSAGES = {
   get service() {
@@ -70,12 +73,59 @@ function initQuoteLinks(form) {
   });
 }
 
+/** El mensaje que recibe el negocio, en el idioma del cliente. */
+function buildMessage(form) {
+  const { service, name, phone, email, message } = form.elements;
+  const radio = form.querySelector(`input[name="service"][value="${CSS.escape(service.value)}"]`);
+  const serviceLabel = radio ? form.querySelector(`label[for="${radio.id}"]`).textContent.trim() : service.value;
+  const lines = [
+    t('Hi! I would like a quote.'),
+    '',
+    `${t('Service')}: ${serviceLabel}`,
+    `${t('Name')}: ${name.value.trim()}`,
+    `${t('Phone')}: ${phone.value.trim()}`,
+  ];
+  if (email.value.trim()) lines.push(`${t('Email')}: ${email.value.trim()}`);
+  if (message.value.trim()) lines.push('', message.value.trim());
+  return lines.join('\n');
+}
+
+/** Diálogo para elegir WhatsApp o correo. */
+function initSendDialog(form) {
+  const dialog = document.querySelector('[data-send-dialog]');
+  if (!dialog) return null;
+  const whatsapp = dialog.querySelector('[data-send="whatsapp"]');
+  const email = dialog.querySelector('[data-send="email"]');
+
+  const chosen = (method) => {
+    dialog.close();
+    setStatus(form, 'success', method === 'whatsapp'
+      ? t('Your message opened in WhatsApp. Tap send there to finish.')
+      : t('Your message opened in your email app. Send it there to finish.'));
+    document.dispatchEvent(new CustomEvent('quote:sent', { detail: { service: form.elements.service.value, method } }));
+  };
+  whatsapp.addEventListener('click', () => chosen('whatsapp'));
+  email.addEventListener('click', () => chosen('email'));
+  dialog.querySelector('[data-send-cancel]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  return function open() {
+    const text = buildMessage(form);
+    whatsapp.href = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    email.href = `mailto:${SITE.email}?subject=${encodeURIComponent(SITE.emailSubject)}&body=${encodeURIComponent(text)}`;
+    dialog.showModal();
+    whatsapp.focus();
+  };
+}
+
 export function initQuoteForm() {
   const form = document.querySelector('[data-quote-form]');
   if (!form) return;
 
   const startedAt = Date.now();
-  const button = form.querySelector('[type="submit"]');
+  const openSend = initSendDialog(form);
   initQuoteLinks(form);
   validateOnBlur(form, VALIDATORS);
 
@@ -101,41 +151,14 @@ export function initQuoteForm() {
       return;
     }
 
-    // Bot detectado: se finge éxito y no se envía nada
-    if (looksLikeSpam(form, '_gotcha', startedAt)) {
-      setStatus(form, 'success', t("Request sent. We'll contact you soon."));
-      form.reset();
-      return;
-    }
+    // Bot detectado: no se abre nada
+    if (looksLikeSpam(form, '_gotcha', startedAt)) return;
 
-    if (!SITE.quoteEndpoint) {
-      // [FORM_ENDPOINT] pendiente
-      setStatus(form, 'info', t("Online requests aren't connected yet. Please call {phone}.", { phone: SITE.phoneDisplay }));
-      return;
-    }
-
-    if (isOffline()) {
-      setStatus(form, 'error', t("You're offline. Check your connection and try again, or call {phone}.", { phone: SITE.phoneDisplay }));
-      return;
-    }
-
-    setBusy(button, true);
-    try {
-      const response = await fetch(SITE.quoteEndpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form),
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      // Aviso para Analytics: solo el servicio elegido, ningún dato personal
-      document.dispatchEvent(new CustomEvent('quote:sent', { detail: { service: form.elements.service.value } }));
-      setStatus(form, 'success', t("Request sent. We'll contact you soon."));
-      form.reset();
-    } catch (error) {
-      console.error('Quote form:', error);
-      setStatus(form, 'error', t("Your request didn't go through. Try again, or call {phone}.", { phone: SITE.phoneDisplay }));
-    } finally {
-      setBusy(button, false);
+    if (openSend) {
+      openSend();
+    } else {
+      // Navegador sin <dialog>: va directo a WhatsApp
+      window.open(`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(buildMessage(form))}`, '_blank', 'noopener');
     }
   });
 }

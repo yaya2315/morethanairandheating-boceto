@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Galería de trabajos (sección Servicios) y visor de fotos
+   El contenido lo sube el dueño desde el panel. Sin elementos, no se muestra.
+   ========================================================================== */
+.work {
+  padding-top: var(--space-8);
+}
+
+.work__title {
+  margin-bottom: var(--space-2);
+  color: var(--ink);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-display);
+  line-height: var(--lh-snug);
+}
+
+.work__lead {
+  max-width: var(--measure);
+  margin-bottom: var(--space-5);
+  color: var(--text-muted);
+}
+
+/* Cuadrícula de altura libre: cada foto conserva su proporción */
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+}
+
+.work__item figure {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.work__open,
+.work__play {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--blue-50);
+  cursor: zoom-in;
+}
+
+.work__open img,
+.work__play img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: scale var(--dur-2) var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work__open:hover img,
+  .work__play:hover img {
+    scale: 1.03;
+  }
+}
+
+.work__play {
+  cursor: pointer;
+}
+
+/* Botón de play: círculo blanco con triángulo, centrado sobre la miniatura */
+.work__play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 6px 20px -6px rgb(0 0 0 / 0.4);
+  translate: -50% -50%;
+}
+
+.work__play-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  border-style: solid;
+  border-width: 0.65rem 0 0.65rem 1.1rem;
+  border-color: transparent transparent transparent var(--navy-900);
+  translate: -50% -50%;
+}
+
+.work__item iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--r-md);
+  background: #000;
+}
+
+.work__caption {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+
+/* ------------------------------------------------------------------- Visor */
+.viewer {
+  width: min(64rem, calc(100% - 2 * var(--gutter)));
+  max-height: calc(100dvh - 2 * var(--gutter));
+  margin: auto; /* el reset quita el margen que centra los <dialog> */
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.viewer::backdrop {
+  background: rgb(6 22 43 / 0.9);
+}
+
+.viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.viewer__count {
+  font-size: var(--fs-sm);
+  color: rgb(255 255 255 / 0.8);
+}
+
+.viewer__figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 10rem);
+  margin-inline: auto;
+  border-radius: var(--r-sm);
+}
+
+.viewer__caption {
+  max-width: var(--measure);
+  margin: var(--space-3) auto 0;
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.viewer__btn {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 50%;
+  background: rgb(6 22 43 / 0.6);
+  color: #fff;
+  cursor: pointer;
+}
+
+.viewer__btn:hover {
+  border-color: #fff;
+}
+
+.viewer__btn--prev,
+.viewer__btn--next {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.viewer__btn--prev {
+  left: var(--space-2);
+}
+
+.viewer__btn--prev .icon {
+  rotate: 180deg;
+}
+
+.viewer__btn--next {
+  right: var(--space-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] {
+    animation: viewer-in var(--dur-2) var(--ease-out);
+  }
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
+}

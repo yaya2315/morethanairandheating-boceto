@@ -44,6 +44,8 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 
 ```
 ├── index.html               Página principal
+├── privacy.html             Aviso de privacidad y cookies (inglés y español)
+├── admin/                   Panel de administración (reseñas, galería, fotos, miembros)
 ├── 404.html                 Página de error (GitHub Pages y Firebase la usan solas)
 ├── robots.txt               Bloquea buscadores mientras es boceto
 ├── firebase.json            Configuración de Firebase (reglas y hosting)
@@ -56,7 +58,10 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 ├── js/
 │   ├── main.js              Punto de entrada
 │   ├── config.js            Teléfono, WhatsApp, correo, endpoint del formulario, Analytics y config de Firebase
-│   └── modules/             encabezado, termostato, enlaces de contacto, formularios, reseñas, Analytics
+│   ├── modules/             encabezado, termostato, enlaces de contacto, formularios, reseñas,
+│   │                        galería y fotos del sitio, aviso de cookies, Analytics, Firebase
+│   ├── admin/               Panel: entrar, reseñas, galería, fotos del sitio, miembros
+│   └── privacy.js           Idioma de la página de privacidad
 ├── assets/
 │   ├── img/logo/            Logo nuevo: isotipo sol y copo + tipografía Archivo convertida a trazos (ver abajo),
 │   │                        logo.png (720 px, para Google), og-image.png (redes), logo-anterior.svg
@@ -108,7 +113,7 @@ Colores: calor `#FDA50F` → `#E3260E`, frío `#3DB2EA` → `#2156AE` (en fondos
 
 ## Google Analytics
 
-`js/modules/analytics.js` carga Google Analytics 4 (ID en `js/config.js` → `ANALYTICS`) **solo en `mtaheat.com`**. En el boceto de GitHub y en local no carga nada.
+`js/modules/analytics.js` carga Google Analytics 4 (ID en `js/config.js` → `ANALYTICS`) **solo en `mtaheat.com` y solo si la persona acepta el aviso de cookies** (`js/modules/consent.js`). En el boceto de GitHub y en local no carga nada. "Cookie settings" en el pie vuelve a mostrar el aviso; la página `privacy.html` (inglés y español) explica qué se recoge.
 
 Qué mide, sin datos personales:
 
@@ -121,6 +126,22 @@ Qué mide, sin datos personales:
 | `generate_lead` | Cotización enviada (con el servicio elegido) |
 
 En Analytics, dentro del flujo de datos **Sitio web**, entrar a **Medición mejorada (engrane) → Cambios de página según el historial del navegador** y apagarlo, para que las secciones no se cuenten dos veces. Marcar `phone_call`, `whatsapp_click` y `generate_lead` como **eventos clave** (Admin → Eventos) cuando aparezcan.
+
+## Panel de administración (`admin/`)
+
+En `/admin/` (no aparece en buscadores). Se entra con una cuenta de Firebase Authentication.
+
+- **Reseñas:** aprobar, rechazar, volver a pendiente o borrar.
+- **Galería:** subir varias fotos a la vez (se achican y pasan a WebP en el navegador), agregar videos con el enlace de YouTube, editar descripciones en español e inglés, ordenar, cambiar la foto y borrar. En el sitio sale en Servicios → "Our work"; mientras esté vacía no se muestra. El video se carga hasta que le dan play (`youtube-nocookie.com`).
+- **Fotos del sitio:** la foto del inicio y la de servicios (`data-site-photo` en `index.html`), con su descripción para lectores de pantalla.
+- **Miembros (solo el dueño):** agregar con el correo (se crea la cuenta y le llega un correo para elegir contraseña) o con el UID si ya tiene cuenta, y quitar acceso.
+- **¿Olvidaste tu contraseña?:** manda un enlace al correo; si en Firebase se configuró el panel como URL de acción, la contraseña nueva se crea dentro del panel.
+
+Reglas y ajustes de Firebase: `firebase/README.md`.
+
+## Formulario de cotización
+
+El sitio no guarda los datos. Al enviar, el cliente elige **WhatsApp** o **correo** y se le abre el mensaje ya escrito (servicio, nombre, teléfono, correo y lo que escribió), dirigido al (602) 919-2703 o a `jose.rivas@mtaheat.com` (`js/config.js` → `SITE`).
 
 ## Marcadores
 
@@ -139,8 +160,8 @@ Select-String -Path index.html, js\config.js -Pattern "\[[A-ZÁÉÍÓÚ_ ]+"
 5. Cambiar `robots.txt` (instrucciones dentro del archivo) y crear `sitemap.xml`.
 6. Reemplazar `[DOMINIO]` en las etiquetas canonical, Open Graph y Schema.org.
 7. Subir el número de versión `?v=` de `index.html` y `404.html` para que nadie vea archivos viejos. (El CSS ya va combinado y la fuente alojada en el sitio.)
-8. Configurar Firebase (ver `firebase/README.md`) y el servicio del formulario de cotización.
-9. Agregar el aviso de privacidad `[PRIVACY]`: las condiciones de Google Analytics piden avisar a los visitantes que el sitio lo usa.
+8. En Firebase, cambiar la URL de acción de la plantilla de contraseña a `https://mtaheat.com/admin/` (ver `firebase/README.md`).
+9. Quitar el `noindex` de `privacy.html` (el de `admin/` se queda) y revisar con el dueño el aviso de privacidad.
 
 ## Subir cambios
 

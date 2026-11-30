@@ -1,21 +1,55 @@
 rules_version = '2';
 
 // Reglas de seguridad de Firestore para More Than Air and Heating LLC.
-// - Visitantes: solo pueden CREAR reseñas pendientes y LEER las aprobadas.
-// - Administradores (con sesión iniciada): leen todas, aprueban o rechazan
-//   (solo cambian "status") y borran.
+//
+// Quién puede qué:
+// - Visitantes: crean reseñas pendientes, leen las aprobadas, la galería y
+//   las fotos del sitio.
+// - Dueño: todo lo de un administrador, y además es el único que agrega o
+//   quita miembros del panel (colección admins).
+// - Administradores (dueño, desarrollador y miembros de admins): moderan
+//   reseñas y editan la galería y las fotos del sitio.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // UIDs de Firebase Authentication con permiso de administrador.
-    // Para quitar a alguien: borrar su UID de esta lista y volver a publicar.
-    function isAdmin() {
-      return request.auth != null && request.auth.uid in [
-        'oUzP5Xdb9db5J1pzxKcbCbIsog63', // dueño
-        '13Sb3Gp4rPMDCRAeJ2DfGwJefBg2'  // desarrollador (Black Hole Code)
-      ];
+    function signedIn() {
+      return request.auth != null;
     }
 
+    // Dueño: fijo aquí; nadie lo puede quitar desde el panel
+    function isOwner() {
+      return signedIn() && request.auth.uid == 'oUzP5Xdb9db5J1pzxKcbCbIsog63';
+    }
+
+    // Desarrollador (Black Hole Code): fijo aquí. Para quitarle el acceso,
+    // borrar esta función, su uso en isAdmin() y volver a publicar
+    function isDeveloper() {
+      return signedIn() && request.auth.uid == '13Sb3Gp4rPMDCRAeJ2DfGwJefBg2';
+    }
+
+    function isAdmin() {
+      return isOwner() || isDeveloper()
+        || (signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isShortText(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    // ---------------------------------------------------------------- Miembros
+    match /admins/{uid} {
+      // Cada miembro puede leer su propio documento (así el panel sabe si tiene permiso)
+      allow read: if isOwner() || (signedIn() && request.auth.uid == uid);
+
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['email', 'addedAt'])
+        && isShortText(request.resource.data.email, 120)
+        && request.resource.data.addedAt == request.time;
+
+      allow delete: if isOwner();
+    }
+
+    // ---------------------------------------------------------------- Reseñas
     match /reviews/{reviewId} {
       allow read: if resource.data.status == 'approved' || isAdmin();
 
@@ -33,12 +67,44 @@ service cloud.firestore {
         && request.resource.data.status == 'pending'
         && request.resource.data.createdAt == request.time;
 
-      // Moderar: el administrador solo puede cambiar el estado, nunca el texto
+      // Moderar: solo cambia el estado, nunca el texto del cliente
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status in ['pending', 'approved', 'rejected'];
 
       allow delete: if isAdmin();
+    }
+
+    // ---------------------------------------------------------------- Galería
+    // Fotos (subidas a Storage) y videos (enlace de YouTube)
+    match /media/{itemId} {
+      allow read: if true;
+
+      allow create, update: if isAdmin()
+        && request.resource.data.type in ['image', 'video']
+        && request.resource.data.order is number
+        && isShortText(request.resource.data.captionEn, 200)
+        && isShortText(request.resource.data.captionEs, 200)
+        && (
+          (request.resource.data.type == 'video'
+            && request.resource.data.keys().hasOnly(['type', 'order', 'captionEn', 'captionEs', 'videoId', 'createdAt', 'updatedAt'])
+            && request.resource.data.videoId is string
+            && request.resource.data.videoId.matches('^[A-Za-z0-9_-]{11}$'))
+          ||
+          (request.resource.data.type == 'image'
+            && request.resource.data.keys().hasOnly(['type', 'order', 'captionEn', 'captionEs', 'fullUrl', 'thumbUrl', 'fullPath', 'thumbPath', 'width', 'height', 'createdAt', 'updatedAt'])
+            && request.resource.data.fullUrl.matches('^https://firebasestorage[.]googleapis[.]com/.*')
+            && request.resource.data.thumbUrl.matches('^https://firebasestorage[.]googleapis[.]com/.*'))
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // ---------------------------------------------------------- Fotos del sitio
+    // Un solo documento, site/photos, con un campo por espacio (hero, services)
+    match /site/{docId} {
+      allow read: if true;
+      allow write: if isAdmin() && docId == 'photos';
     }
 
     // Todo lo demás está cerrado

@@ -1,0 +1,286 @@
+/* Panel de administración: entrar, recuperar contraseña y secciones.
+   Los permisos reales están en firebase/firestore.rules y storage.rules;
+   aquí solo se muestran u ocultan opciones según quién entró. */
+import { ADMIN } from '../config.js';
+import { isConfigured, getApp, getDb, sdk } from '../modules/firebase.js';
+import { say, setBusy, friendlyError } from './ui.js';
+import { initReviewsAdmin } from './reviews-admin.js';
+import { initMediaAdmin } from './media-admin.js';
+import { initPhotosAdmin } from './photos-admin.js';
+import { initMembersAdmin } from './members-admin.js';
+
+const screens = [...document.querySelectorAll('[data-screen]')];
+const PANEL_URL = `${location.origin}${location.pathname}`;
+const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+let authApi = null; // { auth, a } con a = funciones del SDK de Auth
+let started = false;
+
+function show(name) {
+  screens.forEach((screen) => {
+    screen.hidden = screen.dataset.screen !== name;
+  });
+  const target = screens.find((screen) => screen.dataset.screen === name);
+  const first = target?.querySelector('h1');
+  if (first && name !== 'loading') {
+    first.setAttribute('tabindex', '-1');
+    first.focus({ preventScroll: true });
+  }
+}
+
+function fieldError(field, message) {
+  const error = document.getElementById(`${field.id}-error`);
+  if (message) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+  if (error) error.textContent = message || '';
+}
+
+/* ------------------------------------------------------------------ Entrar */
+
+function initLogin() {
+  const form = document.querySelector('[data-login-form]');
+  const status = form.querySelector('[data-form-status]');
+  const submit = form.querySelector('[type="submit"]');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const { email, password } = form.elements;
+    const emailMsg = EMAIL_OK.test(email.value.trim()) ? '' : 'Escribe tu correo.';
+    const passMsg = password.value ? '' : 'Escribe tu contraseña.';
+    fieldError(email, emailMsg);
+    fieldError(password, passMsg);
+    if (emailMsg || passMsg) {
+      (emailMsg ? email : password).focus();
+      return;
+    }
+    say(status, '');
+    setBusy(submit, true);
+    try {
+      await authApi.a.signInWithEmailAndPassword(authApi.auth, email.value.trim(), password.value);
+      password.value = '';
+    } catch (error) {
+      say(status, friendlyError(error), 'error');
+    } finally {
+      setBusy(submit, false);
+    }
+  });
+}
+
+/* ------------------------------------------------- Recuperar: pedir enlace */
+
+function initForgot() {
+  const form = document.querySelector('[data-forgot-form]');
+  const status = form.querySelector('[data-form-status]');
+  const submit = form.querySelector('[type="submit"]');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const { email } = form.elements;
+    const value = email.value.trim();
+    const msg = EMAIL_OK.test(value) ? '' : 'Escribe el correo de tu cuenta.';
+    fieldError(email, msg);
+    if (msg) {
+      email.focus();
+      return;
+    }
+    say(status, '');
+    setBusy(submit, true);
+    try {
+      authApi.auth.languageCode = 'es';
+      await authApi.a.sendPasswordResetEmail(authApi.auth, value, { url: PANEL_URL });
+      say(status, `Listo. Si ${value} tiene cuenta, te llega un correo con el enlace. Revisa también la carpeta de spam.`, 'success');
+    } catch (error) {
+      // No se dice si el correo existe o no: así nadie puede averiguar cuentas
+      if (error?.code === 'auth/user-not-found') {
+        say(status, `Listo. Si ${value} tiene cuenta, te llega un correo con el enlace. Revisa también la carpeta de spam.`, 'success');
+      } else {
+        say(status, friendlyError(error), 'error');
+      }
+    } finally {
+      setBusy(submit, false);
+    }
+  });
+}
+
+/* ------------------------------------- Recuperar: contraseña nueva (enlace) */
+
+async function handleResetLink(code) {
+  const form = document.querySelector('[data-reset-form]');
+  const status = form.querySelector('[data-form-status]');
+  const submit = form.querySelector('[type="submit"]');
+  const forText = document.querySelector('[data-reset-for]');
+  show('reset');
+
+  let email = '';
+  try {
+    email = await authApi.a.verifyPasswordResetCode(authApi.auth, code);
+    forText.textContent = `Para la cuenta ${email}.`;
+  } catch (error) {
+    forText.textContent = '';
+    say(status, friendlyError(error), 'error');
+    form.querySelectorAll('input, button').forEach((node) => { node.disabled = true; });
+    return;
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const { password, confirm } = form.elements;
+    const passMsg = password.value.length >= 8 ? '' : 'Usa al menos 8 caracteres.';
+    const confirmMsg = !passMsg && confirm.value !== password.value ? 'Las dos contraseñas no son iguales.' : '';
+    fieldError(password, passMsg);
+    fieldError(confirm, confirmMsg);
+    if (passMsg || confirmMsg) {
+      (passMsg ? password : confirm).focus();
+      return;
+    }
+    say(status, '');
+    setBusy(submit, true);
+    try {
+      await authApi.a.confirmPasswordReset(authApi.auth, code, password.value);
+      form.reset();
+      history.replaceState(null, '', PANEL_URL);
+      document.querySelector('#login-email').value = email;
+      show('login');
+      say(document.querySelector('[data-login-form] [data-form-status]'), 'Contraseña guardada. Ya puedes entrar con ella.', 'success');
+      document.querySelector('#login-password').focus();
+    } catch (error) {
+      say(status, friendlyError(error), 'error');
+    } finally {
+      setBusy(submit, false);
+    }
+  });
+}
+
+/* --------------------------------------------------------------- Pestañas */
+
+function initTabs() {
+  const tabs = [...document.querySelectorAll('.admin-tab')];
+  const select = (tab, focus = true) => {
+    tabs.forEach((other) => {
+      const active = other === tab;
+      other.setAttribute('aria-selected', String(active));
+      other.tabIndex = active ? 0 : -1;
+      document.getElementById(other.getAttribute('aria-controls')).hidden = !active;
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => select(tab, false));
+    tab.addEventListener('keydown', (event) => {
+      const visible = tabs.filter((other) => !other.hidden);
+      const index = visible.indexOf(tab);
+      let next = null;
+      if (event.key === 'ArrowRight') next = visible[(index + 1) % visible.length];
+      if (event.key === 'ArrowLeft') next = visible[(index - 1 + visible.length) % visible.length];
+      if (event.key === 'Home') next = visible[0];
+      if (event.key === 'End') next = visible[visible.length - 1];
+      if (next) {
+        event.preventDefault();
+        select(next);
+      }
+    });
+  });
+}
+
+/* ------------------------------------------------------- Quién entró */
+
+async function roleOf(user, { db, fs }) {
+  if (user.uid === ADMIN.ownerUid) return 'owner';
+  if (user.uid === ADMIN.developerUid) return 'developer';
+  try {
+    const snap = await fs.getDoc(fs.doc(db, 'admins', user.uid));
+    return snap.exists() ? 'member' : null;
+  } catch {
+    return null;
+  }
+}
+
+const ROLE_LABEL = { owner: 'Dueño', developer: 'Desarrollador', member: 'Miembro' };
+
+async function openApp(user, role, dbApi) {
+  document.querySelector('[data-user-email]').textContent = user.email;
+  document.querySelector('[data-user-role]').textContent = ROLE_LABEL[role];
+  document.querySelector('[data-user-box]').hidden = false;
+  document.querySelectorAll('[data-owner-only]').forEach((node) => {
+    if (node.classList.contains('admin-tab')) node.hidden = role !== 'owner';
+  });
+  show('app');
+
+  if (started) return;
+  started = true;
+  const [{ app }, storageSdk] = await Promise.all([getApp(), sdk('firebase-storage')]);
+  const ctx = {
+    ...dbApi,
+    ...authApi,
+    user,
+    role,
+    st: storageSdk,
+    storage: storageSdk.getStorage(app),
+  };
+  initReviewsAdmin(ctx);
+  initMediaAdmin(ctx);
+  initPhotosAdmin(ctx);
+  if (role === 'owner') initMembersAdmin(ctx);
+}
+
+/* -------------------------------------------------------------- Arranque */
+
+async function start() {
+  if (!isConfigured()) {
+    show('unconfigured');
+    return;
+  }
+
+  document.querySelectorAll('[data-go]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (link.dataset.go === 'forgot') {
+        document.querySelector('#forgot-email').value = document.querySelector('#login-email').value;
+      }
+      show(link.dataset.go);
+    });
+  });
+
+  const [{ app }, a, dbApi] = await Promise.all([getApp(), sdk('firebase-auth'), getDb()]);
+  authApi = { auth: a.getAuth(app), a };
+  authApi.auth.languageCode = 'es';
+
+  initLogin();
+  initForgot();
+  initTabs();
+
+  document.querySelectorAll('[data-sign-out]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      await a.signOut(authApi.auth);
+      location.replace(PANEL_URL); // recarga limpia: no queda nada del panel en memoria
+    });
+  });
+
+  // Enlace del correo de recuperación (si en Firebase se puso el panel como URL de acción)
+  const params = new URLSearchParams(location.search);
+  if (params.get('mode') === 'resetPassword' && params.get('oobCode')) {
+    handleResetLink(params.get('oobCode'));
+    return;
+  }
+
+  a.onAuthStateChanged(authApi.auth, async (user) => {
+    if (!user) {
+      document.querySelector('[data-user-box]').hidden = true;
+      show('login');
+      return;
+    }
+    show('loading');
+    const role = await roleOf(user, dbApi);
+    if (!role) {
+      document.querySelector('[data-denied-email]').textContent = user.email;
+      document.querySelector('[data-user-box]').hidden = true;
+      show('denied');
+      return;
+    }
+    openApp(user, role, dbApi);
+  });
+}
+
+start().catch((error) => {
+  console.error('Panel:', error);
+  document.querySelector('.admin-loading').textContent = 'No se pudo cargar el panel. Revisa tu conexión y recarga la página.';
+});

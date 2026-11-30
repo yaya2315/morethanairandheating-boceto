@@ -9,6 +9,8 @@ import { initContactLinks } from './modules/contact-links.js';
 import { initQuoteForm } from './modules/quote-form.js';
 import { initReviews } from './modules/reviews.js';
 import { initAnalytics } from './modules/analytics.js';
+import { initConsent } from './modules/consent.js';
+import { initMedia } from './modules/media.js';
 
 initLoader();
 initI18n();
@@ -20,6 +22,8 @@ initReveal();
 initContactLinks();
 initQuoteForm();
 initReviews();
+initMedia();
+initConsent();
 
 document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(new Date().getFullYear());

@@ -11,14 +11,17 @@ export const SITE = {
   whatsappNumber: '16029192703',
   whatsappMessage: 'Hi! I would like a quote for heating or air conditioning.',
 
-  // [EMAIL] Correo del negocio (ej.: 'info@mtaheat.com'). Vacío: los botones de
-  // correo llevan al formulario de cotización.
-  email: '',
+  // Correo del negocio (Google Workspace). También recibe las cotizaciones
+  // que el cliente elige mandar por correo.
+  email: 'jose.rivas@mtaheat.com',
   emailSubject: 'Quote request: heating or air conditioning',
+};
 
-  // [FORM_ENDPOINT] URL del servicio que recibe las cotizaciones y las manda
-  // por correo (ej.: Formspree https://formspree.io/f/xxxxxx).
-  quoteEndpoint: '',
+// Panel de administración (admin/). Solo para mostrar u ocultar opciones en
+// pantalla: los permisos reales los dan firebase/firestore.rules y storage.rules.
+export const ADMIN = {
+  ownerUid: 'oUzP5Xdb9db5J1pzxKcbCbIsog63',
+  developerUid: '13Sb3Gp4rPMDCRAeJ2DfGwJefBg2',
 };
 
 // Google Analytics 4. Solo mide en el dominio real (hosts): en el boceto de

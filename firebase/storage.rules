@@ -1,28 +1,39 @@
 rules_version = '2';
 
 // Reglas de Storage para More Than Air and Heating LLC.
-// - Galería (carpeta gallery/): cualquiera puede ver; solo los
-//   administradores suben y borran.
-// - Solo imágenes de hasta 10 MB (el panel las comprime a WebP antes de
-//   subirlas). Los videos se decidirán aparte.
+// - media/{id}/...: fotos de la galería. site/...: fotos del sitio (inicio, servicios).
+// - Cualquiera puede verlas; solo los administradores suben y borran.
+// - Solo imágenes de hasta 10 MB (el panel las comprime a WebP antes de subirlas).
+// - Los administradores son los mismos de firebase/firestore.rules: dueño,
+//   desarrollador y quien esté en la colección admins de Firestore. Al publicar
+//   estas reglas, la consola pide permiso para que Storage lea Firestore: aceptar.
 service firebase.storage {
   match /b/{bucket}/o {
 
-    // Los mismos UIDs de firebase/firestore.rules
     function isAdmin() {
-      return request.auth != null && request.auth.uid in [
-        'oUzP5Xdb9db5J1pzxKcbCbIsog63', // dueño
-        '13Sb3Gp4rPMDCRAeJ2DfGwJefBg2'  // desarrollador (Black Hole Code)
-      ];
+      return request.auth != null && (
+        request.auth.uid in [
+          'oUzP5Xdb9db5J1pzxKcbCbIsog63', // dueño
+          '13Sb3Gp4rPMDCRAeJ2DfGwJefBg2'  // desarrollador (Black Hole Code)
+        ]
+        || firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+      );
     }
 
-    match /gallery/{fileName} {
-      allow read: if true;
-
-      allow create, update: if isAdmin()
-        && request.resource.size < 10 * 1024 * 1024
+    function isImage() {
+      return request.resource.size < 10 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
+    }
 
+    match /media/{itemId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isImage();
+      allow delete: if isAdmin();
+    }
+
+    match /site/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isImage();
       allow delete: if isAdmin();
     }
 

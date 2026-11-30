@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de administración | More Than Air and Heating LLC</title>
+  <!-- El panel nunca debe aparecer en buscadores -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo/logo-mark-small.svg">
+  <meta name="theme-color" content="#0F2A4A">
+  <meta name="color-scheme" content="light">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/archivo-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.min.css?v=20261130b">
+  <link rel="stylesheet" href="../css/admin.css?v=20261130b">
+  <script type="module" src="../js/admin/admin.js?v=20261130b"></script>
+</head>
+<body class="admin">
+  <a class="skip-link" href="#admin-main">Saltar al contenido</a>
+
+  <header class="admin-bar">
+    <div class="admin-bar__inner">
+      <a class="admin-bar__logo" href="../" aria-label="Ir al sitio web">
+        <img src="../assets/img/logo/logo-compact.svg" width="678" height="179" alt="More Than Air and Heating LLC">
+      </a>
+      <p class="admin-bar__title">Panel de administración</p>
+      <div class="admin-bar__user" data-user-box hidden>
+        <p class="admin-bar__who"><span data-user-email></span> <span class="admin-role" data-user-role></span></p>
+        <button class="btn btn--secondary admin-btn--sm" type="button" data-sign-out>Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="admin-main" class="admin-main" tabindex="-1">
+
+    <!-- Cargando -->
+    <section class="admin-screen" data-screen="loading">
+      <p class="admin-loading" role="status">Cargando el panel…</p>
+    </section>
+
+    <!-- Sin configuración de Firebase -->
+    <section class="admin-screen" data-screen="unconfigured" hidden>
+      <div class="admin-card admin-card--narrow">
+        <h1 class="admin-h1">Falta conectar Firebase</h1>
+        <p>Llena <code>FIREBASE_CONFIG</code> en <code>js/config.js</code>.</p>
+      </div>
+    </section>
+
+    <!-- Entrar -->
+    <section class="admin-screen" data-screen="login" hidden aria-labelledby="login-title">
+      <div class="admin-card admin-card--narrow">
+        <h1 class="admin-h1" id="login-title">Entrar al panel</h1>
+        <p class="admin-muted">Con el correo y la contraseña de tu cuenta de administrador.</p>
+        <form class="form" data-login-form novalidate>
+          <div class="field">
+            <label class="field__label" for="login-email">Correo</label>
+            <input class="input" id="login-email" name="email" type="email" autocomplete="username" spellcheck="false" required aria-describedby="login-email-error">
+            <p class="field__error" id="login-email-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="login-password">Contraseña</label>
+            <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-error">
+            <p class="field__error" id="login-password-error"></p>
+          </div>
+          <button class="btn btn--dark btn--block" type="submit">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            Entrar
+          </button>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+        <p class="admin-alt"><button class="admin-link" type="button" data-go="forgot">¿Olvidaste tu contraseña?</button></p>
+      </div>
+    </section>
+
+    <!-- Recuperar contraseña: pedir el enlace -->
+    <section class="admin-screen" data-screen="forgot" hidden aria-labelledby="forgot-title">
+      <div class="admin-card admin-card--narrow">
+        <h1 class="admin-h1" id="forgot-title">Recuperar contraseña</h1>
+        <p class="admin-muted">Escribe tu correo. Te llega un enlace para crear una contraseña nueva; vence en una hora.</p>
+        <form class="form" data-forgot-form novalidate>
+          <div class="field">
+            <label class="field__label" for="forgot-email">Correo</label>
+            <input class="input" id="forgot-email" name="email" type="email" autocomplete="username" spellcheck="false" required aria-describedby="forgot-email-error">
+            <p class="field__error" id="forgot-email-error"></p>
+          </div>
+          <button class="btn btn--dark btn--block" type="submit">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            Enviar enlace
+          </button>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+        <p class="admin-alt"><button class="admin-link" type="button" data-go="login">Volver a entrar</button></p>
+      </div>
+    </section>
+
+    <!-- Recuperar contraseña: crear la nueva (se llega desde el enlace del correo) -->
+    <section class="admin-screen" data-screen="reset" hidden aria-labelledby="reset-title">
+      <div class="admin-card admin-card--narrow">
+        <h1 class="admin-h1" id="reset-title">Crear contraseña nueva</h1>
+        <p class="admin-muted" data-reset-for></p>
+        <form class="form" data-reset-form novalidate>
+          <div class="field">
+            <label class="field__label" for="reset-password">Contraseña nueva</label>
+            <input class="input" id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="reset-password-hint reset-password-error">
+            <p class="admin-hint" id="reset-password-hint">Mínimo 8 caracteres. Mejor si mezcla letras, números y signos.</p>
+            <p class="field__error" id="reset-password-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="reset-confirm">Repite la contraseña</label>
+            <input class="input" id="reset-confirm" name="confirm" type="password" autocomplete="new-password" required aria-describedby="reset-confirm-error">
+            <p class="field__error" id="reset-confirm-error"></p>
+          </div>
+          <button class="btn btn--dark btn--block" type="submit">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            Guardar contraseña
+          </button>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+        <p class="admin-alt"><button class="admin-link" type="button" data-go="login">Ir a entrar</button></p>
+      </div>
+    </section>
+
+    <!-- Cuenta sin permiso -->
+    <section class="admin-screen" data-screen="denied" hidden aria-labelledby="denied-title">
+      <div class="admin-card admin-card--narrow">
+        <h1 class="admin-h1" id="denied-title">Esta cuenta no tiene permiso</h1>
+        <p>Entraste como <strong data-denied-email></strong>, pero no es administrador del panel. Pídele al dueño que te agregue como miembro.</p>
+        <button class="btn btn--secondary" type="button" data-sign-out>Salir</button>
+      </div>
+    </section>
+
+    <!-- Panel -->
+    <section class="admin-screen" data-screen="app" hidden>
+      <nav class="admin-tabs" aria-label="Secciones del panel">
+        <div class="admin-tabs__list" role="tablist">
+          <button class="admin-tab" type="button" role="tab" id="tab-reviews" aria-controls="panel-reviews" aria-selected="true">Reseñas <span class="admin-count" data-pending-count hidden></span></button>
+          <button class="admin-tab" type="button" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="false" tabindex="-1">Galería</button>
+          <button class="admin-tab" type="button" role="tab" id="tab-photos" aria-controls="panel-photos" aria-selected="false" tabindex="-1">Fotos del sitio</button>
+          <button class="admin-tab" type="button" role="tab" id="tab-members" aria-controls="panel-members" aria-selected="false" tabindex="-1" data-owner-only hidden>Miembros</button>
+        </div>
+      </nav>
+
+      <!-- Reseñas -->
+      <div class="admin-panel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0">
+        <div class="admin-panel__head">
+          <div>
+            <h1 class="admin-h1">Reseñas</h1>
+            <p class="admin-muted">Las reseñas nuevas no salen en el sitio hasta que las apruebas.</p>
+          </div>
+          <button class="btn btn--secondary admin-btn--sm" type="button" data-reviews-reload>Actualizar</button>
+        </div>
+        <div class="admin-filter" role="group" aria-label="Mostrar reseñas">
+          <button class="admin-chip" type="button" data-filter="pending" aria-pressed="true">Pendientes <span data-filter-count="pending">0</span></button>
+          <button class="admin-chip" type="button" data-filter="approved" aria-pressed="false">Aprobadas <span data-filter-count="approved">0</span></button>
+          <button class="admin-chip" type="button" data-filter="rejected" aria-pressed="false">Rechazadas <span data-filter-count="rejected">0</span></button>
+        </div>
+        <p class="admin-status" role="status" aria-live="polite" data-reviews-status></p>
+        <ul class="admin-list" role="list" data-reviews-list></ul>
+        <p class="admin-empty" data-reviews-empty hidden></p>
+      </div>
+
+      <!-- Galería -->
+      <div class="admin-panel" role="tabpanel" id="panel-gallery" aria-labelledby="tab-gallery" tabindex="0" hidden>
+        <div class="admin-panel__head">
+          <div>
+            <h1 class="admin-h1">Galería</h1>
+            <p class="admin-muted">Fotos y videos de trabajos. Salen en el sitio, en la sección Servicios, en el orden de esta lista.</p>
+          </div>
+        </div>
+
+        <div class="admin-add">
+          <form class="admin-card admin-add__card" data-upload-form novalidate>
+            <h2 class="admin-h2">Subir fotos</h2>
+            <p class="admin-muted">Puedes elegir varias a la vez. Se achican y se convierten a WebP antes de subirlas, para que el sitio cargue rápido.</p>
+            <label class="admin-file">
+              <input class="visually-hidden" type="file" name="files" accept="image/*" multiple data-upload-input>
+              <span class="btn btn--dark" aria-hidden="true">Elegir fotos</span>
+              <span class="admin-file__text">JPG, PNG o WebP. Las del iPhone se convierten solas.</span>
+            </label>
+            <progress class="admin-progress" max="100" value="0" data-upload-progress hidden></progress>
+            <p class="admin-status" role="status" aria-live="polite" data-upload-status></p>
+          </form>
+
+          <form class="admin-card admin-add__card" data-video-form novalidate>
+            <h2 class="admin-h2">Agregar video</h2>
+            <p class="admin-muted">Sube el video a YouTube (puede ser "No listado") y pega aquí su enlace. En el sitio aparece listo para darle play.</p>
+            <div class="field">
+              <label class="field__label" for="video-url">Enlace de YouTube</label>
+              <input class="input" id="video-url" name="url" type="url" inputmode="url" spellcheck="false" placeholder="https://youtu.be/…" required aria-describedby="video-url-error">
+              <p class="field__error" id="video-url-error"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="video-caption-es">Descripción <span class="field__optional">(opcional)</span></label>
+              <input class="input" id="video-caption-es" name="captionEs" type="text" maxlength="200" placeholder="Ej.: Instalación de minisplit en Avondale">
+            </div>
+            <div class="field">
+              <label class="field__label" for="video-caption-en">Descripción en inglés <span class="field__optional">(opcional)</span></label>
+              <input class="input" id="video-caption-en" name="captionEn" type="text" maxlength="200" placeholder="E.g.: Mini-split installation in Avondale">
+            </div>
+            <button class="btn btn--dark" type="submit">
+              <span class="btn__spinner" aria-hidden="true"></span>
+              Agregar video
+            </button>
+            <p class="admin-status" role="status" aria-live="polite" data-video-status></p>
+          </form>
+        </div>
+
+        <h2 class="admin-h2 admin-section-title">En el sitio <span class="admin-muted" data-media-count></span></h2>
+        <p class="admin-status" role="status" aria-live="polite" data-media-status></p>
+        <ul class="admin-grid" role="list" data-media-list></ul>
+        <p class="admin-empty" data-media-empty hidden>Todavía no hay fotos ni videos. Mientras esté vacía, la galería no aparece en el sitio.</p>
+      </div>
+
+      <!-- Fotos del sitio -->
+      <div class="admin-panel" role="tabpanel" id="panel-photos" aria-labelledby="tab-photos" tabindex="0" hidden>
+        <div class="admin-panel__head">
+          <div>
+            <h1 class="admin-h1">Fotos del sitio</h1>
+            <p class="admin-muted">Las fotos fijas del diseño. Mientras no tengan foto, el sitio muestra el fondo de color de cada espacio.</p>
+          </div>
+        </div>
+        <p class="admin-status" role="status" aria-live="polite" data-photos-status></p>
+        <ul class="admin-slots" role="list" data-photos-list></ul>
+      </div>
+
+      <!-- Miembros (solo el dueño) -->
+      <div class="admin-panel" role="tabpanel" id="panel-members" aria-labelledby="tab-members" tabindex="0" hidden data-owner-only>
+        <div class="admin-panel__head">
+          <div>
+            <h1 class="admin-h1">Miembros del panel</h1>
+            <p class="admin-muted">Solo tú, como dueño, puedes agregar o quitar miembros. Un miembro modera reseñas y edita la galería y las fotos, pero no ve esta sección.</p>
+          </div>
+        </div>
+
+        <form class="admin-card admin-member-form" data-member-form novalidate>
+          <h2 class="admin-h2">Agregar miembro</h2>
+          <div class="field">
+            <label class="field__label" for="member-email">Correo de la persona</label>
+            <input class="input" id="member-email" name="email" type="email" spellcheck="false" autocomplete="off" required aria-describedby="member-email-hint member-email-error">
+            <p class="admin-hint" id="member-email-hint">Se le crea la cuenta y le llega un correo para elegir su contraseña. Tú no necesitas saberla.</p>
+            <p class="field__error" id="member-email-error"></p>
+          </div>
+          <details class="admin-more">
+            <summary>La persona ya tiene cuenta</summary>
+            <div class="field">
+              <label class="field__label" for="member-uid">UID de su cuenta</label>
+              <input class="input" id="member-uid" name="uid" type="text" spellcheck="false" autocomplete="off" maxlength="128" aria-describedby="member-uid-hint">
+              <p class="admin-hint" id="member-uid-hint">Está en Firebase, en Authentication → Usuarios. Con el UID no se crea otra cuenta: solo se le da permiso.</p>
+            </div>
+          </details>
+          <button class="btn btn--dark" type="submit">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            Agregar miembro
+          </button>
+          <p class="admin-status" role="status" aria-live="polite" data-member-status></p>
+        </form>
+
+        <h2 class="admin-h2 admin-section-title">Con acceso</h2>
+        <ul class="admin-list" role="list" data-members-list></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmar acciones que no se pueden deshacer -->
+  <dialog class="admin-dialog" data-confirm aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form method="dialog" class="admin-dialog__body">
+      <h2 class="admin-h2" id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="admin-dialog__actions">
+        <button class="btn btn--secondary" value="cancel" data-confirm-cancel>Cancelar</button>
+        <button class="btn btn--dark admin-btn--danger" value="ok" data-confirm-ok></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

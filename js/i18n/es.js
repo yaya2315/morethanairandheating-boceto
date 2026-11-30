@@ -198,13 +198,39 @@ export const ES = {
   'Enter your name.': 'Escribe tu nombre.',
   'Enter a phone number we can call, with area code.': 'Escribe un teléfono al que podamos llamar, con código de área.',
   'Enter a valid email, or leave it empty.': 'Escribe un correo válido, o déjalo vacío.',
-  "Request sent. We'll contact you soon.": 'Solicitud enviada. Te contactaremos pronto.',
-  "Online requests aren't connected yet. Please call {phone}.":
-    'Las solicitudes en línea aún no están conectadas. Por favor llama al {phone}.',
-  "You're offline. Check your connection and try again, or call {phone}.":
-    'No tienes conexión. Revisa tu internet e inténtalo de nuevo, o llama al {phone}.',
-  "Your request didn't go through. Try again, or call {phone}.":
-    'Tu solicitud no se envió. Inténtalo de nuevo, o llama al {phone}.',
+  // Enviar la solicitud por WhatsApp o correo
+  'How do you want to send it?': '¿Cómo quieres enviarla?',
+  'Your request is ready. Choose where to send it. The message opens already written; you just tap send.':
+    'Tu solicitud está lista. Elige por dónde enviarla. El mensaje se abre ya escrito; solo tocas enviar.',
+  'Send by WhatsApp': 'Enviar por WhatsApp',
+  'Send by email': 'Enviar por correo',
+  'Cancel': 'Cancelar',
+  'Hi! I would like a quote.': '¡Hola! Quiero una cotización.',
+  'Your message opened in WhatsApp. Tap send there to finish.':
+    'Tu mensaje se abrió en WhatsApp. Toca enviar ahí para terminar.',
+  'Your message opened in your email app. Send it there to finish.':
+    'Tu mensaje se abrió en tu app de correo. Envíalo desde ahí para terminar.',
+
+  // Galería
+  'Our work': 'Nuestros trabajos',
+  'Photos and videos of recent jobs.': 'Fotos y videos de trabajos recientes.',
+  'Photo of our work': 'Foto de nuestro trabajo',
+  'Video of our work': 'Video de nuestro trabajo',
+  'Play video': 'Reproducir video',
+  'Open photo': 'Ver foto',
+  'Previous photo': 'Foto anterior',
+  'Next photo': 'Foto siguiente',
+  'Close': 'Cerrar',
+  '{n} of {total}': '{n} de {total}',
+
+  // Privacidad y cookies
+  'Privacy policy': 'Aviso de privacidad',
+  'Cookie settings': 'Preferencias de cookies',
+  'Cookies on this site': 'Cookies en este sitio',
+  "With your OK, we use Google Analytics cookies to count visits and see which sections help most. We don't send your name, phone or email.":
+    'Si estás de acuerdo, usamos cookies de Google Analytics para contar visitas y ver qué secciones ayudan más. No enviamos tu nombre, teléfono ni correo.',
+  'Accept': 'Aceptar',
+  'Decline': 'Rechazar',
 
   // Pie y barra móvil
   'Explore': 'Explorar',

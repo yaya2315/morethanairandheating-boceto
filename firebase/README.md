@@ -1,35 +1,31 @@
-# Reseñas con Firebase (etapa 3)
+# Firebase: reseñas, galería, fotos del sitio y panel
 
-Proyecto: `more-than-air-and-heating` (plan Spark, gratis). Su configuración ya está en `js/config.js` → `FIREBASE_CONFIG`.
+Proyecto: `more-than-air-and-heating` (plan Blaze, con Storage en `us-west1`). Su configuración está en `js/config.js` → `FIREBASE_CONFIG`.
 
-## Cómo funciona
+## Qué guarda
 
-1. Un cliente llena el formulario de reseña.
-2. Se guarda en Firestore, colección `reviews`, con `status: "pending"`.
-3. No aparece en el sitio hasta que un administrador la aprueba (`status: "approved"`).
-4. Rechazar: `status: "rejected"` o borrar el documento.
+| Dónde | Qué | Quién lo ve | Quién lo cambia |
+|---|---|---|---|
+| Firestore `reviews` | Reseñas (`status`: `pending`, `approved`, `rejected`) | Todos las aprobadas; administradores todas | Visitantes crean pendientes; administradores cambian el estado o borran |
+| Firestore `media` | Galería: fotos y videos de YouTube, con `order` | Todos | Administradores |
+| Firestore `site/photos` | Fotos fijas del sitio (`hero`, `services`) | Todos | Administradores |
+| Firestore `admins` | Miembros del panel (un documento por UID) | El dueño (y cada miembro el suyo) | Solo el dueño |
+| Storage `media/` y `site/` | Las imágenes (WebP, comprimidas en el navegador) | Todos | Administradores |
 
-Mientras no exista el panel propio, se modera desde Firebase Console → Firestore Database → `reviews` → abrir la reseña → cambiar `status`.
+## Quién es administrador
 
-## Administradores
-
-Las reglas (`firestore.rules`, función `isAdmin()`) dan permiso de administrador a dos usuarios de Authentication: el dueño y el desarrollador. Un administrador puede leer todas las reseñas, cambiar solo su `status` y borrarlas; nunca editar el texto. Para quitar a alguien, se borra su UID de la lista y se vuelven a publicar las reglas.
-
-Los visitantes solo pueden crear reseñas pendientes (sin campos extra) y leer las aprobadas.
+- **Dueño** y **desarrollador**: fijos en las reglas (`isOwner()`, `isDeveloper()`). Para quitarle el acceso al desarrollador se borra su función en las reglas y se vuelven a publicar.
+- **Miembros**: los agrega o quita el dueño desde el panel (`admin/` → Miembros). Su permiso es el documento `admins/{uid}`.
 
 ## Publicar reglas e índice (cada vez que cambien)
 
 Desde la consola, sin instalar nada:
 
-1. **Firestore Database → Reglas**: borrar lo que hay, pegar el contenido de `firestore.rules` → **Publicar**.
-2. **Firestore Database → Índices → Compuesto → Crear índice**:
-   - Colección: `reviews`
-   - Campo `status`: **Ascendente**
-   - Campo `createdAt`: **Descendente**
-   - Alcance: **Colección** → Crear. Tarda unos minutos en quedar "Habilitado".
-3. **Storage → Reglas**: borrar lo que hay, pegar el contenido de `storage.rules` → **Publicar**. La galería usa la carpeta `gallery/`: todos la ven, solo los administradores suben imágenes (hasta 10 MB) y borran. Storage está en `us-west1` y necesita el plan Blaze.
+1. **Firestore Database → Reglas**: borrar lo que hay, pegar `firestore.rules` → **Publicar**.
+2. **Storage → Reglas**: borrar lo que hay, pegar `storage.rules` → **Publicar**. La primera vez pide permiso para que Storage lea Firestore (para saber quién es miembro): **aceptar**.
+3. Índice de las reseñas (ya creado): colección `reviews`, `status` ascendente, `createdAt` descendente.
 
-O con la CLI, desde la raíz del proyecto (publica reglas e índice de Firestore y reglas de Storage):
+O con la CLI, desde la raíz del proyecto:
 
 ```powershell
 npm install -g firebase-tools
@@ -47,8 +43,15 @@ firebase use --add
 firebase deploy --only firestore,storage
 ```
 
+## Ajustes de Authentication para el panel
+
+1. **Configuración → Acciones del usuario → Habilitar creación (registro): activado.** Lo necesita el panel para crear la cuenta de un miembro nuevo. Una cuenta creada por alguien más no puede hacer nada: los permisos dependen de las reglas (dueño, desarrollador o `admins`).
+2. **Plantillas → Restablecimiento de contraseña:**
+   - Idioma de la plantilla: **Español**.
+   - Lápiz → **Personalizar URL de acción** → la dirección del panel: `https://yaya2315.github.io/morethanairandheating-boceto/admin/` (al publicar: `https://mtaheat.com/admin/`). Así la contraseña nueva se crea dentro del panel. Sin este paso también funciona, con la página de Google.
+3. **Configuración → Dominios autorizados**: `yaya2315.github.io` y `mtaheat.com`.
+
 ## Pendiente
 
-- Panel propio con inicio de sesión para moderar reseñas y subir fotos a la galería.
-- Activar App Check (reCAPTCHA) para bloquear bots.
-- Aviso por correo cuando llega una reseña nueva (requiere plan Blaze o un servicio externo).
+- Activar App Check (reCAPTCHA) para bloquear bots en reseñas y cuentas.
+- Aviso por correo cuando llega una reseña nueva (requiere Cloud Functions o un servicio externo).

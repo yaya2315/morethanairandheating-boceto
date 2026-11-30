@@ -1,0 +1,146 @@
+/* Página de privacidad (privacy.html). Usa tokens y tipografía del sitio. */
+body.legal {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.legal [hidden] {
+  display: none !important;
+}
+
+.legal-bar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.legal-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-3) var(--gutter);
+}
+
+.legal-bar__logo img {
+  display: block;
+  width: auto;
+  height: 2.5rem;
+}
+
+.legal-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.legal-bar__back {
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.legal-lang {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.legal-main {
+  padding: var(--space-7) var(--gutter) var(--space-8);
+}
+
+.legal-main:focus {
+  outline: none;
+}
+
+.legal-doc {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(var(--space-5), 1rem + 3vw, var(--space-7));
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.legal-doc h1 {
+  margin-bottom: var(--space-2);
+  color: var(--ink);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-display);
+  line-height: var(--lh-tight);
+}
+
+.legal-updated {
+  margin-bottom: var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.legal-doc h2 {
+  margin: var(--space-6) 0 var(--space-2);
+  color: var(--ink);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-ui);
+  line-height: var(--lh-snug);
+}
+
+.legal-doc p,
+.legal-doc li {
+  line-height: var(--lh-body);
+}
+
+.legal-doc p + p {
+  margin-top: var(--space-3);
+}
+
+.legal-doc ul {
+  margin-top: var(--space-3);
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.legal-doc a {
+  color: var(--blue-600);
+}
+
+.legal-doc code {
+  padding: 0 var(--space-1);
+  border-radius: var(--r-xs);
+  background: var(--blue-50);
+  font-size: 0.9em;
+}
+
+.legal-btn {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--navy-900);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.legal-btn:hover {
+  background: var(--blue-50);
+}
+
+.legal-foot {
+  padding: 0 var(--gutter) var(--space-7);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  text-align: center;
+}

@@ -6,7 +6,7 @@
    - Si FIREBASE_CONFIG está vacío, se muestra el estado vacío y el
      formulario avisa que aún no está conectado (boceto).
    ========================================================================== */
-import { FIREBASE_CONFIG, FIREBASE_SDK_VERSION } from '../config.js';
+import { isConfigured, getDb } from './firebase.js';
 import { t, getLang } from './i18n.js';
 import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, isOffline, validateOnBlur } from './form-utils.js';
 
@@ -19,27 +19,6 @@ const COLLECTION = 'reviews';
 const MAX_SHOWN = 20;
 const HERO_MIN_REVIEWS = 3;
 const ICON = 'assets/icons/sprite.svg#i-star';
-
-let dbPromise = null;
-
-function isConfigured() {
-  return Boolean(FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.apiKey);
-}
-
-/** Carga el SDK solo cuando hace falta (no pesa en la carga inicial). */
-function getDb() {
-  if (!dbPromise) {
-    const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
-    dbPromise = Promise.all([
-      import(`${base}/firebase-app.js`),
-      import(`${base}/firebase-firestore.js`),
-    ]).then(([appSdk, fs]) => {
-      const app = appSdk.initializeApp(FIREBASE_CONFIG);
-      return { db: fs.getFirestore(app), fs };
-    });
-  }
-  return dbPromise;
-}
 
 function starsMarkup(container, rating) {
   container.replaceChildren();

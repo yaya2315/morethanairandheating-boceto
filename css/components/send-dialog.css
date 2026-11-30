@@ -1,0 +1,66 @@
+/* Diálogo "¿Cómo quieres enviarla?" del formulario de cotización */
+.send-dialog {
+  width: min(26rem, calc(100% - 2 * var(--gutter)));
+  margin: auto; /* el reset quita el margen que centra los <dialog> */
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-dark);
+}
+
+.send-dialog::backdrop {
+  background: rgb(6 22 43 / 0.6);
+}
+
+.send-dialog__title {
+  margin-bottom: var(--space-2);
+  color: var(--ink);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-display);
+  line-height: var(--lh-snug);
+}
+
+.send-dialog__text {
+  margin-bottom: var(--space-5);
+  color: var(--text-muted);
+}
+
+.send-dialog__options {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.send-dialog__cancel {
+  display: block;
+  min-height: 2.75rem;
+  margin: var(--space-3) auto 0;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.send-dialog__cancel:hover {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .send-dialog[open] {
+    animation: send-in var(--dur-2) var(--ease-out);
+  }
+}
+
+@keyframes send-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

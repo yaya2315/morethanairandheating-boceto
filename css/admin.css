@@ -1,0 +1,650 @@
+/* ==========================================================================
+   Panel de administración (admin/index.html)
+   Usa los tokens, botones y campos del sitio (styles.min.css). Aquí solo va
+   lo propio del panel. No está en capas, así que gana sobre styles.min.css:
+   por eso no se tocan clases del sitio, solo las admin-*.
+   ========================================================================== */
+body.admin {
+  min-height: 100vh;
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.admin [hidden] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ Barra */
+.admin-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.admin-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-3) var(--gutter);
+}
+
+.admin-bar__logo img {
+  display: block;
+  width: auto;
+  height: 2.5rem;
+}
+
+.admin-bar__title {
+  margin: 0;
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+}
+
+.admin-bar__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.admin-bar__who {
+  margin: 0;
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.admin-role {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
+
+@media (max-width: 39.99em) {
+  .admin-bar__title {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------- Estructura */
+.admin-main {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-6) var(--gutter) var(--space-8);
+}
+
+.admin-main:focus {
+  outline: none;
+}
+
+.admin-loading {
+  padding: var(--space-8) 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.admin-card {
+  padding: clamp(var(--space-5), 1rem + 1.5vw, var(--space-6));
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-card--narrow {
+  max-width: 28rem;
+  margin: var(--space-6) auto 0;
+}
+
+.admin-h1 {
+  margin: 0 0 var(--space-2);
+  color: var(--ink);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-display);
+  line-height: var(--lh-snug);
+}
+
+.admin-h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--ink);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-ui);
+  line-height: var(--lh-snug);
+}
+
+.admin-h1:focus,
+.admin-h2:focus {
+  outline: none;
+}
+
+.admin-muted {
+  margin: 0 0 var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+
+.admin-hint {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+
+.admin-alt {
+  margin: var(--space-4) 0 0;
+  text-align: center;
+}
+
+.admin-link {
+  padding: var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--blue-600);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.admin-link:hover {
+  color: var(--navy-900);
+}
+
+.admin code {
+  padding: 0 var(--space-1);
+  border-radius: var(--r-xs);
+  background: var(--blue-50);
+  font-size: 0.9em;
+}
+
+/* Botones chicos para acciones dentro de listas (siguen midiendo 44 px) */
+.admin-btn--sm {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+.admin-btn--danger {
+  --btn-bg: var(--danger);
+}
+
+.admin-btn--quiet-danger {
+  --btn-fg: var(--danger);
+  --btn-border: var(--danger-line);
+}
+
+.admin-btn--quiet-danger:hover {
+  --btn-bg: var(--danger-bg);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Mensajes de estado: el color acompaña al texto, nunca va solo */
+.admin-status {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+
+.admin-status:not(:empty) {
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.admin-status[data-type="success"] {
+  border-color: var(--success-line);
+  background: var(--success-bg);
+  color: var(--success-ink);
+}
+
+.admin-status[data-type="error"] {
+  border-color: var(--danger-line);
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+/* --------------------------------------------------------------- Pestañas */
+.admin-tabs {
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.admin-tabs__list {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.admin-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.admin-tab::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--space-3) -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: transparent;
+}
+
+.admin-tab:hover {
+  color: var(--ink);
+}
+
+.admin-tab[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.admin-tab[aria-selected="true"]::after {
+  background: var(--blue-600);
+}
+
+.admin-count {
+  min-width: 1.5rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--r-pill);
+  background: var(--orange-700);
+  color: #fff;
+  font-size: var(--fs-xs);
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.admin-panel:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.admin-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.admin-panel__head .admin-muted {
+  max-width: var(--measure);
+  margin-bottom: 0;
+}
+
+.admin-section-title {
+  margin-top: var(--space-7);
+}
+
+/* ---------------------------------------------------------------- Filtros */
+.admin-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.admin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.admin-chip span {
+  color: var(--text-muted);
+}
+
+.admin-chip[aria-pressed="true"] {
+  border-color: var(--navy-900);
+  background: var(--navy-900);
+  color: #fff;
+}
+
+.admin-chip[aria-pressed="true"] span {
+  color: var(--frost-200);
+}
+
+/* ------------------------------------------------------- Listas (reseñas) */
+.admin-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-item {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.admin-item--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.admin-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.admin-item__title {
+  margin: 0;
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+.admin-item__meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.admin-item__text {
+  max-width: var(--measure);
+  margin: var(--space-2) 0 var(--space-4);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.admin-item__actions,
+.admin-media__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.admin-stars {
+  color: var(--sun-400);
+  letter-spacing: 0.1em;
+}
+
+.admin-empty {
+  padding: var(--space-6) var(--space-5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- Galería */
+.admin-add {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 56em) {
+  .admin-add {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.admin-add__card .field {
+  margin-bottom: var(--space-4);
+}
+
+.admin-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.admin-file__text {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* El input está oculto: el foco se dibuja en el botón que lo representa */
+.admin-file:focus-within .btn,
+.admin-file-btn:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.admin-file-btn {
+  cursor: pointer;
+}
+
+.admin-progress {
+  width: 100%;
+  height: 0.5rem;
+  margin-top: var(--space-4);
+  accent-color: var(--blue-600);
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-media {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.admin-media__thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--blue-50);
+}
+
+.admin-media__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-media__type {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--r-pill);
+  background: rgb(15 42 74 / 0.85);
+  color: #fff;
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
+
+.admin-media__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.admin-media__body .btn {
+  justify-self: start;
+}
+
+.admin-media > .admin-media__actions {
+  margin-top: auto;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+/* --------------------------------------------------------- Fotos del sitio */
+.admin-slots {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-slot {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 48em) {
+  .admin-slot {
+    grid-template-columns: 14rem 1fr;
+  }
+}
+
+.admin-slot__preview {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-width: 14rem;
+  border-radius: var(--r-sm);
+  background: linear-gradient(155deg, var(--navy-800), var(--teal-600));
+}
+
+.admin-slot__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-slot__empty {
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.admin-slot__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.admin-slot__body > .admin-muted {
+  margin: 0;
+}
+
+.admin-slot__body > .btn {
+  justify-self: start;
+}
+
+/* --------------------------------------------------------------- Miembros */
+.admin-member-form {
+  max-width: 36rem;
+}
+
+.admin-member-form .field {
+  margin-bottom: var(--space-4);
+}
+
+.admin-more {
+  margin-bottom: var(--space-4);
+}
+
+.admin-more summary {
+  min-height: 2.75rem;
+  padding: var(--space-2) 0;
+  color: var(--blue-600);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.admin-more[open] summary {
+  margin-bottom: var(--space-2);
+}
+
+/* ---------------------------------------------------------------- Diálogo */
+.admin-dialog {
+  width: min(28rem, calc(100% - 2 * var(--gutter)));
+  margin: auto; /* el reset quita el margen que centra los <dialog> */
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-dark);
+}
+
+.admin-dialog::backdrop {
+  background: rgb(6 22 43 / 0.55);
+}
+
+.admin-dialog__body {
+  padding: var(--space-6);
+}
+
+.admin-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .admin-dialog[open] {
+    animation: admin-dialog-in var(--dur-2) var(--ease-out);
+  }
+}
+
+@keyframes admin-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
