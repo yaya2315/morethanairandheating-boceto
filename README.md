@@ -65,12 +65,13 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 │   └── privacy.js           Idioma de la página de privacidad
 ├── assets/
 │   ├── img/logo/            Logo nuevo: isotipo sol y copo + tipografía Archivo convertida a trazos (ver abajo),
-│   │                        logo.png (720 px, para Google), og-image.png (redes), logo-anterior.svg
-│   │                        (redibujo fiel del logo registrado) y el original del cliente
+│   │                        logo.png (720 px, para Google), og-image.png (redes) y png/ (todos los
+│   │                        logos finales en PNG, ver abajo)
 │   ├── img/hero|services|badges|gallery/   (para fotos reales del cliente)
 │   ├── icons/               sprite.svg, favicons, manifest
 │   └── fonts/               Archivo variable (latin y latin-ext), Bricolage Grotesque (titular del inicio) y sus licencias OFL
 ├── tools/build_css.py       Genera css/styles.min.css
+├── tools/build_logo_png.py  Genera los logos en PNG (assets/img/logo/png/) desde los SVG
 ├── firebase/                Reglas e índices de Firestore + guía de configuración
 └── pages/                   Páginas adicionales futuras
 ```
@@ -110,7 +111,20 @@ Hay dos estilos y no se mezclan en una misma pieza:
 
 Colores: calor `#FDA50F` → `#E3260E`, frío `#3DB2EA` → `#2156AE` (en fondos oscuros `#9BDCF8` → `#3DB2EA`), texto `#0F2A4A`.
 
-`logo-anterior.svg` es el redibujo del logo registrado del cliente. La versión con listones de rejilla quedó en el historial de git (commit caae6fa).
+### Logos en PNG (`assets/img/logo/png/`)
+
+Cada SVG de la tabla tiene su PNG con fondo transparente y margen parejo (2000 a 2500 px de ancho; los isotipos, 1200 px), para usarlos donde no se aceptan SVG: firmas de correo, Gmail, Word, redes, impresión. Los `-white` son blancos: se ven solo sobre fondo oscuro.
+
+| Archivo | Uso |
+|---|---|
+| `perfil-gmail-blanco.png` / `perfil-gmail-azul.png` | Foto de perfil de Gmail, WhatsApp y Facebook (1000 × 1000, fondo blanco o azul, con margen para el recorte en círculo) |
+| `logo-compact.png`, `logo.png`, `logo-full.png` | Firma de correo y documentos (fondo claro) |
+| `logo-white.png`, `logo-nombre-white.png`, `logo-vertical-white.png` | Fondos oscuros |
+| `logo-mark.png`, `logo-o.png` | Solo el isotipo |
+
+Si cambia algún SVG, se vuelven a generar con `python tools/build_logo_png.py` (necesita Pillow y Edge).
+
+El logo anterior del cliente (el registrado, que el sitio ya no usa) se conserva solo como archivo de origen en `Logo/Logo_1.jpeg`, fuera del sitio. Su redibujo y la versión con listones de rejilla quedaron en el historial de git (commit caae6fa).
 
 ## Google Analytics
 
