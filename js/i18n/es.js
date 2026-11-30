@@ -135,6 +135,8 @@ export const ES = {
   'Our Registrar of Contractors license number. Look it up before you hire anyone.':
     'Nuestro número de licencia del Registro de Contratistas. Búscalo antes de contratar a cualquiera.',
   'Look up this license': 'Consultar esta licencia',
+  '(opens the Arizona Registrar of Contractors site in a new tab)':
+    '(abre el sitio del Registro de Contratistas de Arizona en una pestaña nueva)',
   'License': 'Licencia',
   'Liability insurance': 'Seguro de responsabilidad',
   'Surety bond': 'Fianza',
