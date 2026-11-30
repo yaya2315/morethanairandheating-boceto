@@ -167,7 +167,7 @@ Reglas y ajustes de Firebase: `firebase/README.md`.
 
 ## Formulario de cotización
 
-El sitio no guarda los datos. Al enviar, el cliente elige **WhatsApp** o **correo** y se le abre el mensaje ya escrito (servicio, nombre, teléfono, correo y lo que escribió), dirigido al (602) 919-2703 o a `jose.rivas@mtaheat.com` (`js/config.js` → `SITE`).
+El sitio no guarda los datos. Al enviar, el cliente elige **WhatsApp** o **correo** y se le abre el mensaje ya escrito (servicio, nombre, teléfono, correo y lo que escribió), dirigido al (602) 919-2703 o a `info@mtaheat.com` (`js/config.js` → `SITE`).
 
 ## Marcadores
 

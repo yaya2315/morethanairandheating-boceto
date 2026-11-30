@@ -13,7 +13,7 @@ export const SITE = {
 
   // Correo del negocio (Google Workspace). También recibe las cotizaciones
   // que el cliente elige mandar por correo.
-  email: 'jose.rivas@mtaheat.com',
+  email: 'info@mtaheat.com',
   emailSubject: 'Quote request: heating or air conditioning',
 };
 
