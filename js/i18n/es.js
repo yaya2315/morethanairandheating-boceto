@@ -146,6 +146,8 @@ export const ES = {
   'Talk to us in English or Spanish, whichever is easier for you.':
     'Habla con nosotros en inglés o en español, lo que te quede más fácil.',
   'Authorized Trane dealer': 'Distribuidor autorizado Trane',
+  "We're an authorized Trane dealer. Ask us about Trane equipment for your home.":
+    'Somos distribuidor autorizado de Trane. Pregúntanos por equipos Trane para tu hogar.',
   'Warranty on equipment and installation': 'Garantía en equipos e instalación',
   "New equipment includes the manufacturer's warranty: 10 years on parts and compressor. Our installation is covered for 2 years, as the ROC requires.":
     'Los equipos nuevos incluyen la garantía del fabricante: 10 años en piezas y compresor. Nuestra instalación tiene 2 años de garantía, como lo exige el ROC.',

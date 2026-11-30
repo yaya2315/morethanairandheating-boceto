@@ -215,11 +215,8 @@
           </div>
 
           <div class="hero__visual hero__in" style="--n:2">
-            <!-- FOTO: se cambia desde el panel (admin/ → Fotos del sitio → Inicio). Ver js/modules/media.js -->
-            <figure class="photo-slot hero__photo photo-slot--ring" aria-hidden="true" data-site-photo="hero" data-photo-a11y>
-              <svg class="icon photo-slot__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-camera"/></svg>
-              <span class="ph photo-slot__ph">[FOTO REAL]</span>
-            </figure>
+            <!-- FOTO: la sube el cliente desde el panel (admin/ → Fotos del sitio → Inicio). Mientras no haya foto se ve el fondo de color, sin etiquetas. Ver js/modules/media.js -->
+            <figure class="photo-slot hero__photo photo-slot--ring" aria-hidden="true" data-site-photo="hero" data-photo-a11y></figure>
 
             <!-- Termostato interactivo con el clima real del visitante -->
             <div class="thermo" data-thermo>
@@ -426,12 +423,9 @@
       <div class="section services view__body">
       <div class="container split">
         <div class="split__aside services__aside">
-          <!-- FOTO: se cambia desde el panel (admin/ → Fotos del sitio → Servicios). Ver js/modules/media.js -->
+          <!-- FOTO: la sube el cliente desde el panel (admin/ → Fotos del sitio → Servicios). Mientras no haya foto se ve el fondo de color, sin etiquetas. Ver js/modules/media.js -->
           <figure class="services__figure" data-reveal aria-hidden="true" data-photo-a11y>
-            <div class="photo-slot photo-slot--heat" data-site-photo="services">
-              <svg class="icon photo-slot__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-camera"/></svg>
-              <span class="ph photo-slot__ph">[FOTO REAL: trabajo terminado]</span>
-            </div>
+            <div class="photo-slot photo-slot--heat" data-site-photo="services"></div>
             <p class="services__badge"><strong>1994</strong>In the industry since</p>
           </figure>
         </div>
@@ -597,7 +591,7 @@
           </li>
           <li class="why__item" data-reveal>
             <h3 class="h3">Authorized Trane dealer</h3>
-            <p><span class="ph">[CONFIRMAR que son dealer autorizado de Trane y permiso para usar su logo]</span></p>
+            <p>We&#39;re an authorized Trane dealer. Ask us about Trane equipment for your home.</p>
           </li>
           <li class="why__item" data-reveal>
             <h3 class="h3">Warranty on equipment and installation</h3>
