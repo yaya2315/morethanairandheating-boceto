@@ -1,9 +1,9 @@
-# More Than Air and Heating LLC — sitio web (boceto)
+# More Than Air and Heating LLC — sitio web
 
-Sitio estático en HTML, CSS y JS puros que reemplaza al sitio de Wix.
+Sitio estático en HTML, CSS y JS puros que reemplaza al sitio de Wix. Publicado en https://mtaheat.com con GitHub Pages.
 Diseño y desarrollo: Black Hole Code.
 
-> **Estado: boceto para aprobación del cliente.** Los datos pendientes están resaltados en amarillo con la forma `[MARCADOR]`. El sitio tiene `noindex` para que Google no lo indexe hasta publicarlo con dominio propio.
+> **Estado: publicado.** Abierto a buscadores (`robots.txt` y `sitemap.xml`). Sin marcadores pendientes: las fotos del inicio y de servicios, la galería y las reseñas las maneja el cliente desde el panel (`/admin/`).
 
 ## Ver el sitio en local
 
@@ -48,13 +48,14 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 ├── admin/                   Panel de administración (reseñas, galería, fotos, miembros),
 │                            instalar.html (instalarlo como app), manifiesto, íconos y sw.js
 ├── 404.html                 Página de error (GitHub Pages y Firebase la usan solas)
-├── robots.txt               Bloquea buscadores mientras es boceto
+├── robots.txt, sitemap.xml  Para buscadores (permitido, menos /admin/)
+├── CNAME                    Dominio del sitio en GitHub Pages (mtaheat.com)
 ├── firebase.json            Configuración de Firebase (reglas y hosting)
 ├── css/
 │   ├── styles.css           Índice de los parciales, en orden y por capas
 │   ├── styles.min.css       Lo que carga el HTML: todo junto y comprimido (generado, no editar)
 │   ├── base/                tokens (colores, tipografía, espacios), reset, tipografía, layout, utilidades
-│   ├── components/          botones, credenciales, formularios, estrellas, encabezado, barra móvil, marcadores
+│   ├── components/          botones, credenciales, formularios, estrellas, encabezado, barra móvil, aviso de cookies
 │   └── sections/            hero, credenciales, servicios, por qué elegirnos, zona, reseñas, contacto, pie
 ├── js/
 │   ├── main.js              Punto de entrada
@@ -188,19 +189,24 @@ El sitio se sirve con GitHub Pages desde la rama `main`; el archivo `CNAME` de l
 
 No tocar los registros MX, SPF, DKIM, DMARC ni de verificación de Google: son del correo. En GitHub: Settings → Pages → Custom domain `mtaheat.com` y, cuando el certificado esté listo, **Enforce HTTPS**.
 
-El sitio sigue con `noindex` y con el aviso de boceto: está en `mtaheat.com`, pero Google no lo indexa hasta terminar la lista de abajo.
+El sitio está abierto a buscadores. Falta darlo de alta en Google Search Console (con la cuenta del negocio) y enviar `https://mtaheat.com/sitemap.xml`.
 
-## Antes de publicar con dominio propio
+## Publicación (hecha)
 
-1. Reemplazar todos los `[MARCADOR]` del HTML y llenar `js/config.js`.
-2. Verificar la licencia ROC 330581 en el registro oficial.
-3. Quitar `<meta name="robots" content="noindex, nofollow">` y el aviso `.preview-note` del HTML.
-4. Borrar `css/components/placeholder.css` y su `@import`, y volver a generar el CSS (`python tools/build_css.py`).
-5. Cambiar `robots.txt` (instrucciones dentro del archivo) y crear `sitemap.xml`.
-6. ~~Reemplazar `[DOMINIO]`~~ Hecho: canonical, Open Graph y Schema.org ya apuntan a `https://mtaheat.com/`.
-7. Subir el número de versión `?v=` de `index.html` y `404.html` para que nadie vea archivos viejos. (El CSS ya va combinado y la fuente alojada en el sitio.)
-8. En Firebase, cambiar la URL de acción de la plantilla de contraseña a `https://mtaheat.com/admin/` (ver `firebase/README.md`).
-9. Quitar el `noindex` de `privacy.html` (el de `admin/` se queda) y revisar con el dueño el aviso de privacidad.
+1. Marcadores reemplazados: ROC con enlace al registro oficial de Arizona, Trane confirmado por el cliente (sin logo: falta permiso por escrito), correo y WhatsApp, configuración de Firebase.
+2. `noindex` y aviso de boceto quitados del inicio y de la página de privacidad; `404.html` y `admin/` mantienen `noindex` a propósito.
+3. `css/components/placeholder.css` borrado (ya no hay marcadores amarillos).
+4. `robots.txt` permite buscadores (menos `/admin/`) y apunta a `sitemap.xml`.
+5. `[DOMINIO]` reemplazado por `https://mtaheat.com/` (canonical, Open Graph y Schema.org).
+
+Pendientes de la cuenta del negocio:
+
+- Google Search Console: verificar `mtaheat.com` y enviar el sitemap.
+- Firebase → Authentication → Plantillas → Restablecimiento de contraseña: URL de acción `https://mtaheat.com/admin/`.
+- Instalar de nuevo la app del panel desde `https://mtaheat.com/admin/` (la instalada desde otra dirección queda atada a ella).
+- Logo de Trane: solo con permiso por escrito y los archivos oficiales de la marca.
+- Fotos reales: las sube el cliente desde el panel (Fotos del sitio y Galería).
+- Antes de cambiar el contenido, volver a verificar que la licencia ROC 330581 siga activa.
 
 ## Subir cambios
 

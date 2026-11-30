@@ -1,8 +1,6 @@
-# BOCETO: bloquea buscadores mientras el sitio está en revisión.
-# Al publicar con dominio propio, reemplazar por:
-#   User-agent: *
-#   Allow: /
-#   Disallow: /admin/
-#   Sitemap: https://[DOMINIO]/sitemap.xml
+# Sitio público: se permite a los buscadores. El panel de administración no se indexa.
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://mtaheat.com/sitemap.xml

@@ -5,7 +5,7 @@
    El HTML no carga este archivo sino css/styles.min.css, que lo combina en uno solo
    (python tools/build_css.py; serve.py lo regenera solo al detectar cambios).
    ========================================================================== */
-@layer reset, tokens, base, layout, components, sections, motion, preview, utilities;
+@layer reset, tokens, base, layout, components, sections, motion, utilities;
 
 @import url("base/fonts.css?v=20261129j") layer(reset);
 @import url("base/reset.css?v=20261129j") layer(reset);
@@ -39,8 +39,5 @@
 
 /* Movimiento: va después de las secciones para poder ajustar sus transiciones */
 @import url("components/motion.css?v=20261129j") layer(motion);
-
-/* Solo para el boceto: resalta los datos pendientes */
-@import url("components/placeholder.css?v=20261129j") layer(preview);
 
 @import url("base/utilities.css?v=20261129j") layer(utilities);
