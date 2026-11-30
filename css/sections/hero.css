@@ -225,21 +225,27 @@
     justify-items: start;
   }
 
+  /* La foto es el protagonista del lado derecho: más alta que el termostato y
+     pegada a la derecha (sale un poco hacia el margen). El termostato, más
+     angosto, solo le tapa una esquina, así se ve más de la mitad de la foto.
+     Forma 4:5 = la misma que recorta el panel (js/admin/photos-admin.js),
+     así lo que se sube es lo que se ve. */
   .hero__photo {
     display: grid;
     position: absolute;
-    top: -3%;
-    right: 0;
-    height: 98%;
-    aspect-ratio: 3 / 4;
+    top: -7%;
+    right: calc(var(--gutter) * -1);
+    height: 124%;
+    aspect-ratio: 4 / 5;
     place-items: start end;
     border-radius: 8rem var(--r-lg) var(--r-lg) var(--r-lg);
   }
 
-  .thermo {
+  /* Más específico que .thermo (que viene después y fija 21.5rem) */
+  .hero__visual .thermo {
     position: relative;
     z-index: 1;
-    max-width: 19rem;
+    max-width: 18rem;
   }
 }
 

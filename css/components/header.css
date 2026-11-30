@@ -164,6 +164,13 @@
   }
 }
 
+/* En español los enlaces y botones son más largos y el encabezado no cabe en
+   el contenedor (se salía ~120 px): ahí el botón de cotizar se oculta; sigue
+   en el inicio, en Contacto y en la barra del celular */
+html[lang="es"] .header__quote {
+  display: none;
+}
+
 @media (min-width: 40em) {
   .header__call {
     display: inline-flex;

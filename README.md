@@ -133,7 +133,7 @@ En Analytics, dentro del flujo de datos **Sitio web**, entrar a **Medición mejo
 En `/admin/` (no aparece en buscadores). Se entra con una cuenta de Firebase Authentication.
 
 - **Reseñas:** aprobar, rechazar, volver a pendiente o borrar.
-- **Galería:** subir varias fotos a la vez, agregar videos con el enlace de YouTube, editar descripción (español e inglés), **lugar** y **fecha**, ordenar, cambiar la foto y borrar. En el sitio sale en **Zonas de servicio**, debajo del mapa ("Our work"); mientras esté vacía no se muestra. El video se carga hasta que le dan play (`youtube-nocookie.com`).
+- **Galería:** subir varias fotos a la vez, agregar videos con el enlace de YouTube, editar descripción (español e inglés), **lugar** y **fecha**, ordenar, cambiar la foto y borrar. En el sitio sale en **Servicios**, debajo de la lista de servicios ("Our work"); mientras esté vacía no se muestra. El video se carga hasta que le dan play (`youtube-nocookie.com`).
 - **Fotos del sitio:** la foto del inicio y la de servicios (`data-site-photo` en `index.html`), con su descripción para lectores de pantalla.
 - **Recortador:** antes de subir, cada foto se acomoda en un recuadro con la forma exacta de su espacio (`js/admin/cropper.js`): galería horizontal 4:3 (1600 × 1200 y miniatura 640 × 480), fotos del sitio vertical 4:5 (1200 × 1500). Avisa si la foto es muy chica y nunca la agranda.
 - **Miembros (solo el dueño):** agregar con el correo (se crea la cuenta y le llega un correo para elegir contraseña) o con el UID si ya tiene cuenta, y quitar acceso.

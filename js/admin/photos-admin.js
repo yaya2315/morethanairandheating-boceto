@@ -8,7 +8,7 @@ import { cropImage } from './cropper.js';
 // marcos verticales 4:5 (css/components/photo-slot.css)
 const PORTRAIT = { ratio: [4, 5], shape: 'Vertical 4:5', outputs: [{ width: 1200, height: 1500, quality: 0.82 }] };
 export const SLOTS = [
-  { key: 'hero', label: 'Inicio', where: 'Junto al termostato, en la primera pantalla.', tip: 'Por ejemplo: el técnico trabajando, un equipo instalado o la camioneta.', ...PORTRAIT },
+  { key: 'hero', label: 'Inicio', where: 'Foto grande a la derecha de la primera pantalla, detrás del termostato (solo se ve en computadora y laptop).', tip: 'Lo importante, hacia arriba y a la derecha: el termostato tapa la parte de abajo a la izquierda. Por ejemplo: el técnico trabajando, un equipo instalado o la camioneta.', ...PORTRAIT },
   { key: 'services', label: 'Servicios', where: 'Al lado de la lista de servicios (solo se ve en computadora).', tip: 'Por ejemplo: un trabajo terminado.', ...PORTRAIT },
 ];
 
