@@ -55,7 +55,8 @@ def shot(html, name, w, h, transparent=True):
 def render_svg(svg, w, h, bg=None, name="x", pad=0):
     """Dibuja el SVG centrado en un lienzo w×h (con margen pad); bg=None: transparente."""
     vw, vh = viewbox(svg)
-    scale = min((w - 2 * pad) / vw, (h - 2 * pad) / vh)
+    padx, pady = pad if isinstance(pad, tuple) else (pad, pad)
+    scale = min((w - 2 * padx) / vw, (h - 2 * pady) / vh)
     body = inline(svg, round(vw * scale), round(vh * scale))
     css = (f"html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:{bg or 'transparent'}}}"
            "body{display:grid;place-items:center}svg{display:block}")
@@ -109,6 +110,20 @@ white.convert("RGB").save(OUT / "perfil-gmail-blanco.png", optimize=True)
 navy = render_svg(o_dark, PROFILE, PROFILE, bg=NAVY, name="perfil-azul", pad=170)
 navy.convert("RGB").save(OUT / "perfil-gmail-azul.png", optimize=True)
 made += [("perfil-gmail-blanco.png", white.size), ("perfil-gmail-azul.png", navy.size)]
+
+# ------------------------------------------------------- logo con fondo de color
+# Horizontal 3:1 con aire alrededor: portadas, banners, fondos de documento.
+# Sobre azul va la versión para fondo oscuro; sobre celeste, la normal (las dos
+# con "Más que aire y calefacción").
+COLORED = [
+    ("logo-fondo-azul", "logo-white", NAVY),
+    ("logo-fondo-celeste", "logo-full", "#E3F4F9"),
+]
+for out_name, svg_name, bg in COLORED:
+    svg = (SRC / f"{svg_name}.svg").read_text(encoding="utf-8")
+    img = render_svg(svg, 2400, 800, bg=bg, name=out_name, pad=(340, 230))
+    img.convert("RGB").save(OUT / f"{out_name}.png", optimize=True)
+    made.append((f"{out_name}.png", img.size))
 
 for f, size in made:
     print(f"{f:28s} {size[0]}x{size[1]}  {(OUT / f).stat().st_size // 1024} KB")

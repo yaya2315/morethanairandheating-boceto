@@ -121,6 +121,7 @@ Cada SVG de la tabla tiene su PNG con fondo transparente y margen parejo (2000 a
 | `logo-compact.png`, `logo.png`, `logo-full.png` | Firma de correo y documentos (fondo claro) |
 | `logo-white.png`, `logo-nombre-white.png`, `logo-vertical-white.png` | Fondos oscuros |
 | `logo-mark.png`, `logo-o.png` | Solo el isotipo |
+| `logo-fondo-azul.png` / `logo-fondo-celeste.png` | Logo completo con fondo de color (2400 × 800, horizontal): portadas, banners, fondos de documento |
 
 Si cambia algún SVG, se vuelven a generar con `python tools/build_logo_png.py` (necesita Pillow y Edge).
 
