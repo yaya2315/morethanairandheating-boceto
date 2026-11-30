@@ -157,6 +157,8 @@ export async function goTo(hash, { push = true } = {}) {
       current = key;
       document.documentElement.dataset.page = key;
       markNav();
+      // Aviso para otros módulos (Analytics cuenta la sección como una página)
+      document.dispatchEvent(new CustomEvent('viewchange', { detail: { view: key } }));
       await swap(previous, key);
       focusView(viewEl(key));
     } else {

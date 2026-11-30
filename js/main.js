@@ -8,10 +8,12 @@ import { initReveal } from './modules/reveal.js';
 import { initContactLinks } from './modules/contact-links.js';
 import { initQuoteForm } from './modules/quote-form.js';
 import { initReviews } from './modules/reviews.js';
+import { initAnalytics } from './modules/analytics.js';
 
 initLoader();
 initI18n();
 initRouter();
+initAnalytics(); // después del router: necesita saber en qué sección se abrió
 initHeader();
 initThermostat();
 initReveal();

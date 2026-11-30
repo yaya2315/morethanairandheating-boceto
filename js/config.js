@@ -21,6 +21,14 @@ export const SITE = {
   quoteEndpoint: '',
 };
 
+// Google Analytics 4. Solo mide en el dominio real (hosts): en el boceto de
+// GitHub y en local no se carga nada, para no mezclar pruebas con visitas.
+// El ID de medición no es secreto: se ve en el código de cualquier sitio.
+export const ANALYTICS = {
+  measurementId: 'G-ZSDNDX1NP7',
+  hosts: ['mtaheat.com', 'www.mtaheat.com'],
+};
+
 // Clima en vivo del hero (Open-Meteo: gratis, sin clave). Para ubicar al
 // visitante se consulta ipwho.is (solo envía su IP, devuelve ciudad y
 // coordenadas). Pon ipLookup en false para no usar ningún servicio externo

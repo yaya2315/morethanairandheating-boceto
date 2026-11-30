@@ -55,8 +55,8 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 │   └── sections/            hero, credenciales, servicios, por qué elegirnos, zona, reseñas, contacto, pie
 ├── js/
 │   ├── main.js              Punto de entrada
-│   ├── config.js            Teléfono, WhatsApp, correo, endpoint del formulario y config de Firebase
-│   └── modules/             encabezado, termostato, enlaces de contacto, formularios, reseñas
+│   ├── config.js            Teléfono, WhatsApp, correo, endpoint del formulario, Analytics y config de Firebase
+│   └── modules/             encabezado, termostato, enlaces de contacto, formularios, reseñas, Analytics
 ├── assets/
 │   ├── img/logo/            Logo nuevo: isotipo sol y copo + tipografía Archivo convertida a trazos (ver abajo),
 │   │                        logo.png (720 px, para Google), og-image.png (redes), logo-anterior.svg
@@ -106,6 +106,22 @@ Colores: calor `#FDA50F` → `#E3260E`, frío `#3DB2EA` → `#2156AE` (en fondos
 
 `logo-anterior.svg` es el redibujo del logo registrado del cliente. La versión con listones de rejilla quedó en el historial de git (commit caae6fa).
 
+## Google Analytics
+
+`js/modules/analytics.js` carga Google Analytics 4 (ID en `js/config.js` → `ANALYTICS`) **solo en `mtaheat.com`**. En el boceto de GitHub y en local no carga nada.
+
+Qué mide, sin datos personales:
+
+| Evento | Cuándo |
+|---|---|
+| `page_view` | Cada sección cuenta como página: `/`, `/services`, `/why-us`, `/area`, `/contact`, `/reviews` |
+| `phone_call` | Clic en un botón de llamar |
+| `whatsapp_click` | Clic en un botón de WhatsApp |
+| `email_click` | Clic en un enlace de correo |
+| `generate_lead` | Cotización enviada (con el servicio elegido) |
+
+En Analytics, dentro del flujo de datos **Sitio web**, entrar a **Medición mejorada (engrane) → Cambios de página según el historial del navegador** y apagarlo, para que las secciones no se cuenten dos veces. Marcar `phone_call`, `whatsapp_click` y `generate_lead` como **eventos clave** (Admin → Eventos) cuando aparezcan.
+
 ## Marcadores
 
 Buscar todos los pendientes:
@@ -124,6 +140,7 @@ Select-String -Path index.html, js\config.js -Pattern "\[[A-ZÁÉÍÓÚ_ ]+"
 6. Reemplazar `[DOMINIO]` en las etiquetas canonical, Open Graph y Schema.org.
 7. Subir el número de versión `?v=` de `index.html` y `404.html` para que nadie vea archivos viejos. (El CSS ya va combinado y la fuente alojada en el sitio.)
 8. Configurar Firebase (ver `firebase/README.md`) y el servicio del formulario de cotización.
+9. Agregar el aviso de privacidad `[PRIVACY]`: las condiciones de Google Analytics piden avisar a los visitantes que el sitio lo usa.
 
 ## Subir cambios
 

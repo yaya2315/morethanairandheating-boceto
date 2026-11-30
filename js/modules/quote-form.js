@@ -127,6 +127,8 @@ export function initQuoteForm() {
         body: new FormData(form),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      // Aviso para Analytics: solo el servicio elegido, ningún dato personal
+      document.dispatchEvent(new CustomEvent('quote:sent', { detail: { service: form.elements.service.value } }));
       setStatus(form, 'success', t("Request sent. We'll contact you soon."));
       form.reset();
     } catch (error) {
