@@ -65,7 +65,7 @@ body.admin {
 .admin-role {
   display: inline-block;
   margin-left: var(--space-1);
-  padding: 0 var(--space-2);
+  padding: 2px var(--space-2);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-pill);
   color: var(--ink);
@@ -164,11 +164,17 @@ body.admin {
 }
 
 .admin-card {
-  padding: clamp(var(--space-5), 1rem + 1.5vw, var(--space-6));
+  padding: var(--space-5);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 40em) {
+  .admin-card {
+    padding: var(--space-6);
+  }
 }
 
 .admin-card--narrow {
@@ -569,7 +575,7 @@ body.admin {
   position: absolute;
   top: var(--space-2);
   left: var(--space-2);
-  padding: 0 var(--space-2);
+  padding: 2px var(--space-2);
   border-radius: var(--r-pill);
   background: rgb(15 42 74 / 0.85);
   color: #fff;
