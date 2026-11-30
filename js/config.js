@@ -44,16 +44,17 @@ export const WEATHER = {
   coolFrom: 70,
 };
 
-// [FIREBASE_CONFIG] Se copia desde Firebase Console > Configuración del
-// proyecto > Tus apps > App web. Estos datos son públicos por diseño: la
-// seguridad la dan las reglas de firebase/firestore.rules.
+// Firebase Console > Configuración del proyecto > Tus apps > App web.
+// Estos datos son públicos por diseño: la seguridad la dan las reglas de
+// firebase/firestore.rules. Sin measurementId a propósito: Analytics se
+// carga aparte (ANALYTICS, arriba) y solo en el dominio real.
 export const FIREBASE_CONFIG = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  apiKey: 'AIzaSyCDRyx2AfBeYfYku-oyYVaE7FI3WRrC78Q',
+  authDomain: 'more-than-air-and-heating.firebaseapp.com',
+  projectId: 'more-than-air-and-heating',
+  storageBucket: 'more-than-air-and-heating.firebasestorage.app',
+  messagingSenderId: '877418949705',
+  appId: '1:877418949705:web:af2233448f772699df2398',
 };
 
 export const FIREBASE_SDK_VERSION = '11.0.2';

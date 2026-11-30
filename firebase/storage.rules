@@ -1,0 +1,34 @@
+rules_version = '2';
+
+// Reglas de Storage para More Than Air and Heating LLC.
+// - Galería (carpeta gallery/): cualquiera puede ver; solo los
+//   administradores suben y borran.
+// - Solo imágenes de hasta 10 MB (el panel las comprime a WebP antes de
+//   subirlas). Los videos se decidirán aparte.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Los mismos UIDs de firebase/firestore.rules
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in [
+        'oUzP5Xdb9db5J1pzxKcbCbIsog63', // dueño
+        '13Sb3Gp4rPMDCRAeJ2DfGwJefBg2'  // desarrollador (Black Hole Code)
+      ];
+    }
+
+    match /gallery/{fileName} {
+      allow read: if true;
+
+      allow create, update: if isAdmin()
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+
+      allow delete: if isAdmin();
+    }
+
+    // Todo lo demás está cerrado
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

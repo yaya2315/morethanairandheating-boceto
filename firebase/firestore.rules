@@ -1,13 +1,23 @@
 rules_version = '2';
 
 // Reglas de seguridad de Firestore para More Than Air and Heating LLC.
-// Las personas solo pueden CREAR reseñas pendientes y LEER las aprobadas.
-// Aprobar, editar o borrar se hace desde Firebase Console (cuenta del dueño).
+// - Visitantes: solo pueden CREAR reseñas pendientes y LEER las aprobadas.
+// - Administradores (con sesión iniciada): leen todas, aprueban o rechazan
+//   (solo cambian "status") y borran.
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // UIDs de Firebase Authentication con permiso de administrador.
+    // Para quitar a alguien: borrar su UID de esta lista y volver a publicar.
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in [
+        'oUzP5Xdb9db5J1pzxKcbCbIsog63', // dueño
+        '13Sb3Gp4rPMDCRAeJ2DfGwJefBg2'  // desarrollador (Black Hole Code)
+      ];
+    }
+
     match /reviews/{reviewId} {
-      allow read: if resource.data.status == 'approved';
+      allow read: if resource.data.status == 'approved' || isAdmin();
 
       allow create: if request.resource.data.keys().hasOnly(['name', 'rating', 'comment', 'status', 'createdAt'])
         && request.resource.data.keys().hasAll(['name', 'rating', 'comment', 'status', 'createdAt'])
@@ -23,7 +33,12 @@ service cloud.firestore {
         && request.resource.data.status == 'pending'
         && request.resource.data.createdAt == request.time;
 
-      allow update, delete: if false;
+      // Moderar: el administrador solo puede cambiar el estado, nunca el texto
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['pending', 'approved', 'rejected'];
+
+      allow delete: if isAdmin();
     }
 
     // Todo lo demás está cerrado
