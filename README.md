@@ -176,6 +176,20 @@ Buscar todos los pendientes:
 Select-String -Path index.html, js\config.js -Pattern "\[[A-ZÁÉÍÓÚ_ ]+"
 ```
 
+## Dominio (mtaheat.com)
+
+El sitio se sirve con GitHub Pages desde la rama `main`; el archivo `CNAME` de la raíz le dice a GitHub que el dominio es `mtaheat.com`. El dominio está en Cloudflare, que también guarda los registros del correo (Google Workspace). Registros del sitio, todos en **DNS only** (nube gris), para que GitHub pueda emitir el certificado HTTPS:
+
+| Tipo | Nombre | Contenido |
+|---|---|---|
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (cuatro registros) |
+| AAAA | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` (opcionales, para IPv6) |
+| CNAME | `www` | `yaya2315.github.io` |
+
+No tocar los registros MX, SPF, DKIM, DMARC ni de verificación de Google: son del correo. En GitHub: Settings → Pages → Custom domain `mtaheat.com` y, cuando el certificado esté listo, **Enforce HTTPS**.
+
+El sitio sigue con `noindex` y con el aviso de boceto: está en `mtaheat.com`, pero Google no lo indexa hasta terminar la lista de abajo.
+
 ## Antes de publicar con dominio propio
 
 1. Reemplazar todos los `[MARCADOR]` del HTML y llenar `js/config.js`.
@@ -183,7 +197,7 @@ Select-String -Path index.html, js\config.js -Pattern "\[[A-ZÁÉÍÓÚ_ ]+"
 3. Quitar `<meta name="robots" content="noindex, nofollow">` y el aviso `.preview-note` del HTML.
 4. Borrar `css/components/placeholder.css` y su `@import`, y volver a generar el CSS (`python tools/build_css.py`).
 5. Cambiar `robots.txt` (instrucciones dentro del archivo) y crear `sitemap.xml`.
-6. Reemplazar `[DOMINIO]` en las etiquetas canonical, Open Graph y Schema.org.
+6. ~~Reemplazar `[DOMINIO]`~~ Hecho: canonical, Open Graph y Schema.org ya apuntan a `https://mtaheat.com/`.
 7. Subir el número de versión `?v=` de `index.html` y `404.html` para que nadie vea archivos viejos. (El CSS ya va combinado y la fuente alojada en el sitio.)
 8. En Firebase, cambiar la URL de acción de la plantilla de contraseña a `https://mtaheat.com/admin/` (ver `firebase/README.md`).
 9. Quitar el `noindex` de `privacy.html` (el de `admin/` se queda) y revisar con el dueño el aviso de privacidad.
