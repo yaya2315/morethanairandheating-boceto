@@ -45,7 +45,8 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 ```
 ├── index.html               Página principal
 ├── privacy.html             Aviso de privacidad y cookies (inglés y español)
-├── admin/                   Panel de administración (reseñas, galería, fotos, miembros)
+├── admin/                   Panel de administración (reseñas, galería, fotos, miembros),
+│                            instalar.html (instalarlo como app), manifiesto, íconos y sw.js
 ├── 404.html                 Página de error (GitHub Pages y Firebase la usan solas)
 ├── robots.txt               Bloquea buscadores mientras es boceto
 ├── firebase.json            Configuración de Firebase (reglas y hosting)
@@ -136,6 +137,10 @@ En `/admin/` (no aparece en buscadores). Se entra con una cuenta de Firebase Aut
 - **Fotos del sitio:** la foto del inicio y la de servicios (`data-site-photo` en `index.html`), con su descripción para lectores de pantalla.
 - **Miembros (solo el dueño):** agregar con el correo (se crea la cuenta y le llega un correo para elegir contraseña) o con el UID si ya tiene cuenta, y quitar acceso.
 - **¿Olvidaste tu contraseña?:** manda un enlace al correo; si en Firebase se configuró el panel como URL de acción, la contraseña nueva se crea dentro del panel.
+
+- **Ojo en la contraseña** para verla mientras se escribe.
+
+**App instalable:** el panel se instala como app (`admin/manifest.webmanifest`, íconos en `admin/icons/`, `admin/sw.js`). La página **`admin/instalar.html`** detecta el teléfono y muestra sus pasos: en iPhone, Safari → Compartir → Agregar a pantalla de inicio (Apple no permite un botón de instalar); en Android y computadora, un botón "Instalar Panel MTA". Tiene botones para copiar el enlace o mandarlo por WhatsApp. El service worker siempre pide la versión nueva a internet y solo usa la copia guardada sin señal.
 
 Reglas y ajustes de Firebase: `firebase/README.md`.
 

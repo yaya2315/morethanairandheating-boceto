@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Instalar el panel | More Than Air and Heating LLC</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo/logo-mark-small.svg">
+  <!-- Mismo manifiesto que el panel: lo que se instala desde aquí es el panel -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Panel MTA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#0F2A4A">
+  <meta name="color-scheme" content="light">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/archivo-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.min.css?v=20261130c">
+  <link rel="stylesheet" href="../css/admin.css?v=20261130c">
+  <script type="module" src="../js/admin/install.js?v=20261130c"></script>
+</head>
+<body class="admin">
+  <a class="skip-link" href="#install-main">Saltar al contenido</a>
+
+  <header class="admin-bar">
+    <div class="admin-bar__inner">
+      <a class="admin-bar__logo" href="./" aria-label="Ir al panel">
+        <img src="../assets/img/logo/logo-compact.svg" width="678" height="179" alt="More Than Air and Heating LLC">
+      </a>
+      <p class="admin-bar__title">Instalar el panel</p>
+    </div>
+  </header>
+
+  <main id="install-main" class="admin-main install" tabindex="-1">
+    <section class="install-hero" aria-labelledby="install-title">
+      <img class="install-hero__icon" src="icons/apple-touch-icon.png" width="96" height="96" alt="">
+      <div>
+        <h1 class="admin-h1" id="install-title">Panel MTA en tu teléfono</h1>
+        <p class="install-hero__lead">Instálalo una vez y ábrelo con un toque desde tu pantalla de inicio, como cualquier app. No se descarga de ninguna tienda, casi no ocupa espacio y se actualiza solo.</p>
+      </div>
+    </section>
+
+    <!-- Ya instalada (se muestra si se abre desde el ícono) -->
+    <div class="admin-card install-done" data-installed hidden>
+      <h2 class="admin-h2">Ya tienes la app instalada</h2>
+      <p class="admin-muted">Estás dentro de la app. Ábrela siempre desde el ícono Panel MTA.</p>
+      <a class="btn btn--dark" href="./">Ir al panel</a>
+    </div>
+
+    <!-- Android y computadora: instalación con un botón (Chrome, Edge, Samsung Internet) -->
+    <div class="admin-card install-quick" data-quick hidden>
+      <h2 class="admin-h2">Instalar con un toque</h2>
+      <p class="admin-muted">Tu navegador puede instalar el panel directamente.</p>
+      <button class="btn btn--dark btn--lg" type="button" data-install-button>Instalar Panel MTA</button>
+      <p class="admin-status" role="status" aria-live="polite" data-install-status></p>
+    </div>
+
+    <p class="install-detected" data-detected hidden></p>
+
+    <div class="install-list" data-guides>
+
+      <!-- ============================ iPhone y iPad (Safari) ============================ -->
+      <details class="install-guide" data-guide="ios-safari">
+        <summary class="install-guide__summary">
+          <span class="install-guide__title">iPhone o iPad <span class="install-guide__sub">con Safari</span></span>
+        </summary>
+        <div class="install-guide__body">
+          <p class="install-note">Tiene que ser en <strong>Safari</strong>, el navegador de la brújula azul. Si abriste este enlace desde WhatsApp, Facebook o el correo, primero ábrelo en Safari (abajo te decimos cómo).</p>
+          <ol class="install-steps">
+            <li class="install-step">
+              <span class="install-step__glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>
+              </span>
+              <div>
+                <p class="install-step__title">Toca el botón <strong>Compartir</strong></p>
+                <p class="install-step__text">Es un cuadro con una flecha hacia arriba. Está en la barra de abajo o junto a la dirección de la página. Si no lo ves, toca primero los <strong>tres puntos (···)</strong> y luego <strong>Compartir</strong>.</p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="install-step__glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></svg>
+              </span>
+              <div>
+                <p class="install-step__title">Elige <strong>Agregar a pantalla de inicio</strong></p>
+                <p class="install-step__text">Desliza la lista hacia arriba para verla. En inglés dice <strong>Add to Home Screen</strong>. Si no aparece, toca <strong>Editar acciones</strong> al final de la lista y actívala.</p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="install-step__glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </span>
+              <div>
+                <p class="install-step__title">Toca <strong>Agregar</strong></p>
+                <p class="install-step__text">Si aparece la opción <strong>Abrir como app web</strong>, déjala encendida. El nombre ya viene puesto: Panel MTA.</p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="install-step__glyph install-step__glyph--app" aria-hidden="true"><img src="icons/apple-touch-icon.png" width="44" height="44" alt=""></span>
+              <div>
+                <p class="install-step__title">Ábrelo desde tu pantalla de inicio</p>
+                <p class="install-step__text">Busca el ícono <strong>Panel MTA</strong>. La primera vez te pide tu correo y contraseña, aunque ya hayas entrado en Safari: la app guarda su propia sesión.</p>
+              </div>
+            </li>
+          </ol>
+          <details class="install-more">
+            <summary>Lo abrí desde WhatsApp, Facebook o el correo</summary>
+            <ol class="install-mini">
+              <li>Toca el botón de compartir o los tres puntos de esa pantalla.</li>
+              <li>Elige <strong>Abrir en Safari</strong> (o <strong>Abrir en el navegador</strong>).</li>
+              <li>Ya en Safari, sigue los pasos de arriba.</li>
+            </ol>
+            <p class="install-mini-note">¿No encuentras la opción? Copia el enlace con el botón de abajo, abre Safari y pégalo en la barra de dirección.</p>
+          </details>
+        </div>
+      </details>
+
+      <!-- ===================== iPhone con Chrome u otro navegador ===================== -->
+      <details class="install-guide" data-guide="ios-other">
+        <summary class="install-guide__summary">
+          <span class="install-guide__title">iPhone o iPad <span class="install-guide__sub">con Chrome u otro navegador</span></span>
+        </summary>
+        <div class="install-guide__body">
+          <ol class="install-steps">
+            <li class="install-step">
+              <span class="install-step__glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>
+              </span>
+              <div>
+                <p class="install-step__title">Toca <strong>Compartir</strong></p>
+                <p class="install-step__text">En Chrome está a la derecha de la barra de dirección (arriba).</p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="install-step__glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></svg>
+              </span>
+              <div>
+                <p class="install-step__title">Elige <strong>Agregar a pantalla de inicio</strong> y toca <strong>Agregar</strong></p>
+                <p class="install-step__text">Si tu navegador no tiene esa opción, ábrelo en Safari y sigue los pasos de "iPhone o iPad con Safari".</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- ================================== Android ================================== -->
+      <details class="install-guide" data-guide="android">
+        <summary class="install-guide__summary">
+          <span class="install-guide__title">Android <span class="install-guide__sub">con Chrome o Samsung Internet</span></span>
+        </summary>
+        <div class="install-guide__body">
+          <p class="install-note">Si arriba aparece el botón <strong>Instalar Panel MTA</strong>, solo tócalo. Si no:</p>
+          <ol class="install-steps">
+            <li class="install-step">
+              <span class="install-step__glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="18.5" r="1.2"/></svg>
+              </span>
+              <div>
+                <p class="install-step__title">Toca el menú <strong>⋮</strong></p>
+                <p class="install-step__text">En Chrome está arriba a la derecha. En Samsung Internet es el botón de tres rayas, abajo a la derecha.</p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="install-step__glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></svg>
+              </span>
+              <div>
+                <p class="install-step__title">Elige <strong>Instalar app</strong> o <strong>Agregar a la pantalla principal</strong></p>
+                <p class="install-step__text">En Samsung Internet: <strong>Agregar página a</strong> → <strong>Pantalla de inicio</strong>.</p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="install-step__glyph install-step__glyph--app" aria-hidden="true"><img src="icons/apple-touch-icon.png" width="44" height="44" alt=""></span>
+              <div>
+                <p class="install-step__title">Confirma con <strong>Instalar</strong></p>
+                <p class="install-step__text">El ícono Panel MTA aparece en tu pantalla de inicio y en la lista de apps.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- ================================ Computadora ================================ -->
+      <details class="install-guide" data-guide="desktop">
+        <summary class="install-guide__summary">
+          <span class="install-guide__title">Computadora <span class="install-guide__sub">con Chrome, Edge o Safari (Mac)</span></span>
+        </summary>
+        <div class="install-guide__body">
+          <ul class="install-mini">
+            <li><strong>Chrome o Edge:</strong> toca el botón <strong>Instalar Panel MTA</strong> de arriba, o el ícono de instalar que aparece a la derecha de la barra de dirección.</li>
+            <li><strong>Safari en Mac:</strong> menú <strong>Archivo</strong> → <strong>Agregar al Dock</strong>.</li>
+            <li>Se abre en su propia ventana y queda en el menú de apps o en el Dock.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- Para mandarse el enlace al teléfono -->
+    <section class="admin-card install-share" aria-labelledby="share-title">
+      <h2 class="admin-h2" id="share-title">¿Estás en la computadora?</h2>
+      <p class="admin-muted">Mándate este enlace al teléfono y ábrelo ahí.</p>
+      <p class="install-url"><span data-install-url></span></p>
+      <div class="admin-media__actions">
+        <button class="btn btn--dark admin-btn--sm" type="button" data-copy-link>Copiar enlace</button>
+        <a class="btn btn--secondary admin-btn--sm" href="#" data-whatsapp-link target="_blank" rel="noopener">Mandar por WhatsApp</a>
+        <button class="btn btn--secondary admin-btn--sm" type="button" data-share-link hidden>Compartir</button>
+      </div>
+      <p class="admin-status" role="status" aria-live="polite" data-copy-status></p>
+    </section>
+
+    <p class="install-back"><a href="./">Volver al panel</a></p>
+  </main>
+</body>
+</html>

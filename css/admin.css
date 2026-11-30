@@ -79,11 +79,78 @@ body.admin {
   }
 }
 
+/* App instalada en iPhone con muesca: el contenido no se mete bajo la barra de estado */
+.admin-bar__inner {
+  padding-top: max(var(--space-3), env(safe-area-inset-top));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+}
+
+/* ------------------------------------------------- Ver/ocultar contraseña */
+.admin-password {
+  position: relative;
+}
+
+.admin-password .input {
+  padding-right: 3.25rem;
+}
+
+.admin-eye {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  translate: 0 -50%;
+}
+
+.admin-eye:hover,
+.admin-eye[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.admin-eye:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.admin-eye svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-install-hint {
+  max-width: 28rem;
+  margin: var(--space-4) auto 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.admin-install-hint a {
+  color: var(--blue-600);
+  font-weight: var(--fw-medium);
+}
+
 /* ------------------------------------------------------------- Estructura */
 .admin-main {
   max-width: var(--container);
   margin-inline: auto;
   padding: var(--space-6) var(--gutter) var(--space-8);
+  padding-bottom: max(var(--space-8), env(safe-area-inset-bottom));
 }
 
 .admin-main:focus {
@@ -606,6 +673,280 @@ body.admin {
 
 .admin-more[open] summary {
   margin-bottom: var(--space-2);
+}
+
+/* ------------------------------------------------------ Instalar (página) */
+.install {
+  max-width: 44rem;
+}
+
+.install-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.install-hero__icon {
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 22%;
+  box-shadow: var(--shadow-md), 0 0 0 1px var(--line);
+}
+
+.install-hero > div {
+  flex: 1 1 18rem;
+}
+
+.install-hero__lead {
+  max-width: var(--measure);
+  color: var(--text);
+}
+
+.install-done,
+.install-quick {
+  margin-bottom: var(--space-5);
+}
+
+.install-detected {
+  margin-bottom: var(--space-3);
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+}
+
+.install-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.install-guide {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.install-guide.is-mine {
+  border-color: var(--blue-600);
+}
+
+.install-guide__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-5);
+  list-style: none;
+  cursor: pointer;
+}
+
+.install-guide__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Flecha que gira al abrir: indica que el bloque se despliega */
+.install-guide__summary::after {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  rotate: 45deg;
+  translate: 0 -25%;
+  transition: rotate var(--dur-2) var(--ease-out);
+}
+
+.install-guide[open] > .install-guide__summary::after {
+  rotate: 225deg;
+  translate: 0 25%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-guide__summary::after {
+    transition: none;
+  }
+}
+
+.install-guide__summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  border-radius: var(--r-md);
+}
+
+.install-guide__title {
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-ui);
+}
+
+.install-guide__sub {
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+
+.install-guide__body {
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+.install-note {
+  max-width: var(--measure);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--r-sm);
+  background: var(--blue-50);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+
+/* Pasos numerados: el orden importa, por eso van con número */
+.install-steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.install-step {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  counter-increment: step;
+}
+
+.install-step__glyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+}
+
+.install-step__glyph {
+  border: 1px solid var(--line-strong);
+  background: var(--surface-alt);
+  color: var(--blue-600);
+}
+
+.install-step__glyph svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.install-step__glyph--app {
+  border: 0;
+  background: none;
+}
+
+.install-step__glyph--app img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+/* Número del paso en la esquina del ícono */
+.install-step__glyph::before {
+  content: counter(step);
+  z-index: 1;
+  position: absolute;
+  top: -0.5rem;
+  left: -0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--navy-900);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
+
+.install-step__title {
+  margin: 0 0 var(--space-1);
+  color: var(--ink);
+  line-height: var(--lh-snug);
+}
+
+.install-step__text {
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+
+.install-more {
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.install-more summary {
+  min-height: 2.75rem;
+  padding: var(--space-2) 0;
+  color: var(--blue-600);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.install-mini {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+
+ol.install-mini {
+  list-style: decimal;
+}
+
+ul.install-mini {
+  list-style: disc;
+}
+
+.install-mini-note {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.install-share {
+  margin-top: var(--space-6);
+}
+
+.install-url {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-alt);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.install-back {
+  margin-top: var(--space-5);
+  text-align: center;
+}
+
+.install-back a {
+  color: var(--blue-600);
+  font-weight: var(--fw-medium);
 }
 
 /* ---------------------------------------------------------------- Diálogo */

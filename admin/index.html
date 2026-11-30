@@ -2,18 +2,25 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Panel de administración | More Than Air and Heating LLC</title>
   <!-- El panel nunca debe aparecer en buscadores -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="same-origin">
   <link rel="icon" type="image/svg+xml" href="../assets/img/logo/logo-mark-small.svg">
+  <!-- App instalable: Android/computadora usan el manifiesto; iPhone, las etiquetas apple-* -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Panel MTA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#0F2A4A">
   <meta name="color-scheme" content="light">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/archivo-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="../css/styles.min.css?v=20261130b">
-  <link rel="stylesheet" href="../css/admin.css?v=20261130b">
-  <script type="module" src="../js/admin/admin.js?v=20261130b"></script>
+  <link rel="stylesheet" href="../css/styles.min.css?v=20261130c">
+  <link rel="stylesheet" href="../css/admin.css?v=20261130c">
+  <script type="module" src="../js/admin/admin.js?v=20261130c"></script>
 </head>
 <body class="admin">
   <a class="skip-link" href="#admin-main">Saltar al contenido</a>
@@ -59,7 +66,10 @@
           </div>
           <div class="field">
             <label class="field__label" for="login-password">Contraseña</label>
-            <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-error">
+            <div class="admin-password">
+              <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-error">
+              <button class="admin-eye" type="button" data-eye="login-password" aria-controls="login-password" aria-pressed="false" aria-label="Mostrar contraseña"></button>
+            </div>
             <p class="field__error" id="login-password-error"></p>
           </div>
           <button class="btn btn--dark btn--block" type="submit">
@@ -70,6 +80,7 @@
         </form>
         <p class="admin-alt"><button class="admin-link" type="button" data-go="forgot">¿Olvidaste tu contraseña?</button></p>
       </div>
+      <p class="admin-install-hint" data-install-hint>¿Lo usas seguido? <a href="instalar.html">Instala el panel como app en tu teléfono</a></p>
     </section>
 
     <!-- Recuperar contraseña: pedir el enlace -->
@@ -101,13 +112,19 @@
         <form class="form" data-reset-form novalidate>
           <div class="field">
             <label class="field__label" for="reset-password">Contraseña nueva</label>
-            <input class="input" id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="reset-password-hint reset-password-error">
+            <div class="admin-password">
+              <input class="input" id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="reset-password-hint reset-password-error">
+              <button class="admin-eye" type="button" data-eye="reset-password" aria-controls="reset-password" aria-pressed="false" aria-label="Mostrar contraseña"></button>
+            </div>
             <p class="admin-hint" id="reset-password-hint">Mínimo 8 caracteres. Mejor si mezcla letras, números y signos.</p>
             <p class="field__error" id="reset-password-error"></p>
           </div>
           <div class="field">
             <label class="field__label" for="reset-confirm">Repite la contraseña</label>
-            <input class="input" id="reset-confirm" name="confirm" type="password" autocomplete="new-password" required aria-describedby="reset-confirm-error">
+            <div class="admin-password">
+              <input class="input" id="reset-confirm" name="confirm" type="password" autocomplete="new-password" required aria-describedby="reset-confirm-error">
+              <button class="admin-eye" type="button" data-eye="reset-confirm" aria-controls="reset-confirm" aria-pressed="false" aria-label="Mostrar contraseña"></button>
+            </div>
             <p class="field__error" id="reset-confirm-error"></p>
           </div>
           <button class="btn btn--dark btn--block" type="submit">

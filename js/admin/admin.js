@@ -151,6 +151,27 @@ async function handleResetLink(code) {
   });
 }
 
+/* ----------------------------------------------------- Ver la contraseña */
+
+const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
+
+function initPasswordToggles() {
+  document.querySelectorAll('[data-eye]').forEach((toggle) => {
+    const input = document.getElementById(toggle.dataset.eye);
+    const set = (visible) => {
+      input.type = visible ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(visible));
+      toggle.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
+      toggle.innerHTML = visible ? EYE_OFF : EYE; // íconos fijos, sin datos de nadie
+    };
+    set(false);
+    toggle.addEventListener('click', () => set(input.type === 'password'));
+    // Al enviar se vuelve a ocultar (y el navegador ofrece guardarla bien)
+    input.form?.addEventListener('submit', () => set(false));
+  });
+}
+
 /* --------------------------------------------------------------- Pestañas */
 
 function initTabs() {
@@ -225,7 +246,19 @@ async function openApp(user, role, dbApi) {
 
 /* -------------------------------------------------------------- Arranque */
 
+/** App instalable: el service worker deja abrir el panel como app. */
+function registerApp() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
+  }
+  // Ya instalada: no hace falta invitar a instalarla
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) document.querySelector('[data-install-hint]')?.remove();
+}
+
 async function start() {
+  registerApp();
+  initPasswordToggles();
   if (!isConfigured()) {
     show('unconfigured');
     return;
