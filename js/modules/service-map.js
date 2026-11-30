@@ -10,14 +10,18 @@ const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist';
 const CSS_SRI = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
 const JS_SRI = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
 
-// Coordenadas del centro de cada ciudad. Avondale y Cashion están muy juntas:
-// sus nombres van a los lados para no encimarse
+// Coordenadas del centro de cada ciudad (las mismas zonas del perfil de Google
+// y de la lista de la sección). Avondale y Cashion están muy juntas: sus
+// nombres van a los lados para no encimarse
 const CITIES = [
   { name: 'Phoenix', lat: 33.4484, lng: -112.074, dir: 'top', offset: [0, -8] },
   { name: 'Avondale', lat: 33.4356, lng: -112.3496, dir: 'left', offset: [-8, 0] },
   { name: 'Cashion', lat: 33.4337, lng: -112.2985, dir: 'right', offset: [8, 0] },
+  { name: 'Buckeye', lat: 33.3703, lng: -112.5838, dir: 'bottom', offset: [0, 8] },
+  { name: 'Surprise', lat: 33.6292, lng: -112.3679, dir: 'top', offset: [0, -8] },
+  { name: 'Tonopah', lat: 33.4753, lng: -112.9363, dir: 'top', offset: [0, -8] },
 ];
-const RADIUS_M = 14000;
+const RADIUS_M = 12000;
 
 function loadLeaflet() {
   if (window.L) return Promise.resolve(window.L);
