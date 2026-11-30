@@ -587,6 +587,21 @@ body.admin {
   justify-self: start;
 }
 
+/* Lugar y fecha lado a lado (se apilan si no caben) */
+.admin-media__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-3);
+}
+
+.admin-add__card .admin-media__row {
+  margin-bottom: var(--space-4);
+}
+
+.admin-add__card .admin-media__row .field {
+  margin-bottom: 0;
+}
+
 .admin-media > .admin-media__actions {
   margin-top: auto;
   padding: var(--space-3) var(--space-4) var(--space-4);
@@ -947,6 +962,90 @@ ul.install-mini {
 .install-back a {
   color: var(--blue-600);
   font-weight: var(--fw-medium);
+}
+
+/* -------------------------------------------------------------- Recortar */
+.admin-crop {
+  width: min(40rem, calc(100% - 2 * var(--gutter)));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.admin-crop__stage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: var(--r-sm);
+  background: var(--night-950);
+  cursor: grab;
+  touch-action: none; /* el dedo mueve la foto, no la página */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.admin-crop__stage:active {
+  cursor: grabbing;
+}
+
+.admin-crop__stage:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.admin-crop__stage img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* Guías de tercios: ayudan a centrar sin tapar la foto */
+.admin-crop__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(33.33% - 0.5px), rgb(255 255 255 / 0.35) calc(33.33% - 0.5px) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px) calc(66.66% - 0.5px), rgb(255 255 255 / 0.35) calc(66.66% - 0.5px) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px)),
+    linear-gradient(180deg, transparent calc(33.33% - 0.5px), rgb(255 255 255 / 0.35) calc(33.33% - 0.5px) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px) calc(66.66% - 0.5px), rgb(255 255 255 / 0.35) calc(66.66% - 0.5px) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px));
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.85);
+}
+
+.admin-crop__warn {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--danger-line);
+  border-radius: var(--r-sm);
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  font-size: var(--fs-sm);
+}
+
+.admin-crop__zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.admin-crop__zoom input {
+  flex: 1;
+  accent-color: var(--blue-600);
+}
+
+.admin-size {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--blue-600);
+  background: var(--blue-50);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
 }
 
 /* ---------------------------------------------------------------- Diálogo */

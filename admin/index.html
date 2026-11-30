@@ -18,9 +18,9 @@
   <meta name="theme-color" content="#0F2A4A">
   <meta name="color-scheme" content="light">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/archivo-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="../css/styles.min.css?v=20261130c">
-  <link rel="stylesheet" href="../css/admin.css?v=20261130c">
-  <script type="module" src="../js/admin/admin.js?v=20261130c"></script>
+  <link rel="stylesheet" href="../css/styles.min.css?v=20261130d">
+  <link rel="stylesheet" href="../css/admin.css?v=20261130d">
+  <script type="module" src="../js/admin/admin.js?v=20261130d"></script>
 </head>
 <body class="admin">
   <a class="skip-link" href="#admin-main">Saltar al contenido</a>
@@ -181,14 +181,15 @@
         <div class="admin-panel__head">
           <div>
             <h1 class="admin-h1">Galería</h1>
-            <p class="admin-muted">Fotos y videos de trabajos. Salen en el sitio, en la sección Servicios, en el orden de esta lista.</p>
+            <p class="admin-muted">Fotos y videos de trabajos, con descripción, lugar y fecha. Salen en el sitio en Zonas de servicio, debajo del mapa, en el orden de esta lista.</p>
           </div>
         </div>
 
         <div class="admin-add">
           <form class="admin-card admin-add__card" data-upload-form novalidate>
             <h2 class="admin-h2">Subir fotos</h2>
-            <p class="admin-muted">Puedes elegir varias a la vez. Se achican y se convierten a WebP antes de subirlas, para que el sitio cargue rápido.</p>
+            <p class="admin-muted">Puedes elegir varias a la vez. Antes de subir cada una, eliges qué parte queda.</p>
+            <p class="admin-size">Medidas: horizontal 4:3, se guarda en 1600 × 1200 px. Mejor si la foto mide eso o más.</p>
             <label class="admin-file">
               <input class="visually-hidden" type="file" name="files" accept="image/*" multiple data-upload-input>
               <span class="btn btn--dark" aria-hidden="true">Elegir fotos</span>
@@ -213,6 +214,16 @@
             <div class="field">
               <label class="field__label" for="video-caption-en">Descripción en inglés <span class="field__optional">(opcional)</span></label>
               <input class="input" id="video-caption-en" name="captionEn" type="text" maxlength="200" placeholder="E.g.: Mini-split installation in Avondale">
+            </div>
+            <div class="admin-media__row">
+              <div class="field">
+                <label class="field__label" for="video-place">Lugar <span class="field__optional">(opcional)</span></label>
+                <input class="input" id="video-place" name="place" type="text" maxlength="80" list="place-options">
+              </div>
+              <div class="field">
+                <label class="field__label" for="video-date">Fecha <span class="field__optional">(opcional)</span></label>
+                <input class="input" id="video-date" name="takenAt" type="date">
+              </div>
             </div>
             <button class="btn btn--dark" type="submit">
               <span class="btn__spinner" aria-hidden="true"></span>
@@ -277,6 +288,35 @@
       </div>
     </section>
   </main>
+
+  <!-- Sugerencias para "Lugar": las ciudades de la zona de servicio -->
+  <datalist id="place-options">
+    <option value="Phoenix"></option>
+    <option value="Avondale"></option>
+    <option value="Cashion"></option>
+  </datalist>
+
+  <!-- Recortar la foto a la forma exacta del espacio (js/admin/cropper.js) -->
+  <dialog class="admin-dialog admin-crop" data-crop aria-labelledby="crop-title" aria-describedby="crop-help">
+    <form method="dialog" class="admin-dialog__body">
+      <h2 class="admin-h2" id="crop-title">Acomoda la foto</h2>
+      <p class="admin-muted" id="crop-help"><span data-crop-shape></span> Arrastra para moverla y usa "Acercar" para elegir qué parte queda.</p>
+      <div class="admin-crop__stage" data-crop-stage tabindex="0" role="img" aria-label="Recorte de la foto. Usa las flechas para moverla y + o − para acercar.">
+        <img data-crop-img alt="" draggable="false">
+      </div>
+      <p class="admin-crop__warn" data-crop-warn hidden></p>
+      <label class="admin-crop__zoom">
+        <span>Acercar</span>
+        <input type="range" min="1" max="4" step="0.01" value="1" data-crop-zoom>
+      </label>
+      <p class="admin-hint" data-crop-count></p>
+      <div class="admin-dialog__actions">
+        <button class="btn btn--secondary" value="cancel">Cancelar</button>
+        <button class="btn btn--secondary" value="skip" data-crop-skip hidden>Saltar esta foto</button>
+        <button class="btn btn--dark" value="ok">Usar este recorte</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- Confirmar acciones que no se pueden deshacer -->
   <dialog class="admin-dialog" data-confirm aria-labelledby="confirm-title" aria-describedby="confirm-text">

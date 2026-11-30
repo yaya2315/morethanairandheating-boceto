@@ -1,4 +1,93 @@
-/* Zona de servicio: lista de ciudades en una tarjeta */
+/* Zona de servicio: mapa + lista de ciudades en una tarjeta */
+.area-layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 60em) {
+  .area-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.area-map {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.area-map__canvas {
+  position: relative;
+  z-index: 0; /* los paneles de Leaflet no se suben sobre el encabezado fijo */
+  min-height: 20rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  /* Mientras carga: rejilla tenue del color del sitio, no un hueco blanco */
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
+    var(--surface-alt);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 60em) {
+  .area-map__canvas {
+    min-height: 26rem;
+  }
+}
+
+/* Calles un poco menos saturadas, para que se lean las zonas */
+.area-map__canvas .leaflet-tile-pane {
+  filter: saturate(0.55) contrast(0.95);
+}
+
+.area-map__canvas.is-failed::after {
+  content: "Map unavailable";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.area-map__canvas .leaflet-control-attribution {
+  font-size: var(--fs-xs);
+}
+
+.area-map__canvas .leaflet-bar a {
+  width: 2.75rem;
+  height: 2.75rem;
+  line-height: 2.75rem;
+  color: var(--ink);
+}
+
+/* Nombre de cada ciudad sobre su punto */
+.area-map__label {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.area-map__label::before {
+  display: none;
+}
+
+.area-map__caption {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+
 .area-card {
   position: relative;
   isolation: isolate;

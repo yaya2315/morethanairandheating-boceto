@@ -11,6 +11,7 @@ import { initReviews } from './modules/reviews.js';
 import { initAnalytics } from './modules/analytics.js';
 import { initConsent } from './modules/consent.js';
 import { initMedia } from './modules/media.js';
+import { initServiceMap } from './modules/service-map.js';
 
 initLoader();
 initI18n();
@@ -23,6 +24,7 @@ initContactLinks();
 initQuoteForm();
 initReviews();
 initMedia();
+initServiceMap();
 initConsent();
 
 document.querySelectorAll('[data-year]').forEach((el) => {

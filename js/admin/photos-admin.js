@@ -1,14 +1,16 @@
 /* Panel → Fotos del sitio: las fotos fijas del diseño (inicio y servicios).
    Firestore: un documento site/photos con un campo por espacio.
    Storage: site/{espacio}-{fecha}.webp */
-import { say, setBusy, el, button, confirmAction, friendlyError, compressImage } from './ui.js';
+import { say, setBusy, el, button, confirmAction, friendlyError } from './ui.js';
+import { cropImage } from './cropper.js';
 
-// Los mismos espacios que tienen data-site-photo en index.html
+// Los mismos espacios que tienen data-site-photo en index.html. Los dos son
+// marcos verticales 4:5 (css/components/photo-slot.css)
+const PORTRAIT = { ratio: [4, 5], shape: 'Vertical 4:5', outputs: [{ width: 1200, height: 1500, quality: 0.82 }] };
 export const SLOTS = [
-  { key: 'hero', label: 'Inicio', where: 'Junto al termostato, en la primera pantalla.', tip: 'Vertical (4:5). Por ejemplo: el técnico trabajando, un equipo instalado o la camioneta.' },
-  { key: 'services', label: 'Servicios', where: 'Al lado de la lista de servicios.', tip: 'Vertical (4:5). Por ejemplo: un trabajo terminado.' },
+  { key: 'hero', label: 'Inicio', where: 'Junto al termostato, en la primera pantalla.', tip: 'Por ejemplo: el técnico trabajando, un equipo instalado o la camioneta.', ...PORTRAIT },
+  { key: 'services', label: 'Servicios', where: 'Al lado de la lista de servicios (solo se ve en computadora).', tip: 'Por ejemplo: un trabajo terminado.', ...PORTRAIT },
 ];
-const MAX_SIDE = 1400;
 
 export function initPhotosAdmin({ db, fs, st, storage }) {
   const list = document.querySelector('[data-photos-list]');
@@ -17,10 +19,18 @@ export function initPhotosAdmin({ db, fs, st, storage }) {
   let photos = {};
 
   async function upload(slot, file, trigger) {
+    let crop;
+    try {
+      crop = await cropImage(file, slot);
+    } catch {
+      say(status, 'No se pudo abrir esa foto. Prueba con una JPG o PNG.', 'error');
+      return;
+    }
+    if (!crop || crop === 'skip') return;
+    const [img] = crop;
     setBusy(trigger, true);
     say(status, `Subiendo la foto de ${slot.label}…`);
     try {
-      const img = await compressImage(file, MAX_SIDE, 0.82);
       const path = `site/${slot.key}-${Date.now()}.${img.ext}`;
       const fileRef = st.ref(storage, path);
       await st.uploadBytes(fileRef, img.blob, { contentType: img.type, cacheControl: 'public, max-age=31536000, immutable' });
@@ -33,7 +43,7 @@ export function initPhotosAdmin({ db, fs, st, storage }) {
       say(status, `Foto de ${slot.label} lista. Ya sale en el sitio; revisa que tenga descripción.`, 'success');
       render();
     } catch (error) {
-      say(status, error.message === 'decode' ? 'No se pudo abrir esa foto. Prueba con una JPG o PNG.' : friendlyError(error), 'error');
+      say(status, friendlyError(error), 'error');
       setBusy(trigger, false);
     }
   }
@@ -101,7 +111,11 @@ export function initPhotosAdmin({ db, fs, st, storage }) {
     }
 
     const body = el('div', 'admin-slot__body');
-    body.append(el('h2', 'admin-h2', slot.label), el('p', 'admin-muted', `${slot.where} ${slot.tip}`));
+    body.append(
+      el('h2', 'admin-h2', slot.label),
+      el('p', 'admin-muted', `${slot.where} ${slot.tip}`),
+      el('p', 'admin-size', `Medidas: ${slot.shape.toLowerCase()}, se guarda en ${slot.outputs[0].width} × ${slot.outputs[0].height} px. Al subirla eliges qué parte queda.`),
+    );
 
     const actions = el('div', 'admin-media__actions');
     const label = el('label', 'btn btn--dark admin-btn--sm admin-file-btn', photo ? 'Cambiar foto' : 'Subir foto');
@@ -109,7 +123,9 @@ export function initPhotosAdmin({ db, fs, st, storage }) {
     input.type = 'file';
     input.accept = 'image/*';
     input.addEventListener('change', () => {
-      if (input.files[0]) upload(slot, input.files[0], input);
+      const file = input.files[0];
+      input.value = '';
+      if (file) upload(slot, file, input);
     });
     label.append(input);
     actions.append(label);

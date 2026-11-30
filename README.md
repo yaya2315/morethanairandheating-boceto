@@ -133,8 +133,9 @@ En Analytics, dentro del flujo de datos **Sitio web**, entrar a **Medición mejo
 En `/admin/` (no aparece en buscadores). Se entra con una cuenta de Firebase Authentication.
 
 - **Reseñas:** aprobar, rechazar, volver a pendiente o borrar.
-- **Galería:** subir varias fotos a la vez (se achican y pasan a WebP en el navegador), agregar videos con el enlace de YouTube, editar descripciones en español e inglés, ordenar, cambiar la foto y borrar. En el sitio sale en Servicios → "Our work"; mientras esté vacía no se muestra. El video se carga hasta que le dan play (`youtube-nocookie.com`).
+- **Galería:** subir varias fotos a la vez, agregar videos con el enlace de YouTube, editar descripción (español e inglés), **lugar** y **fecha**, ordenar, cambiar la foto y borrar. En el sitio sale en **Zonas de servicio**, debajo del mapa ("Our work"); mientras esté vacía no se muestra. El video se carga hasta que le dan play (`youtube-nocookie.com`).
 - **Fotos del sitio:** la foto del inicio y la de servicios (`data-site-photo` en `index.html`), con su descripción para lectores de pantalla.
+- **Recortador:** antes de subir, cada foto se acomoda en un recuadro con la forma exacta de su espacio (`js/admin/cropper.js`): galería horizontal 4:3 (1600 × 1200 y miniatura 640 × 480), fotos del sitio vertical 4:5 (1200 × 1500). Avisa si la foto es muy chica y nunca la agranda.
 - **Miembros (solo el dueño):** agregar con el correo (se crea la cuenta y le llega un correo para elegir contraseña) o con el UID si ya tiene cuenta, y quitar acceso.
 - **¿Olvidaste tu contraseña?:** manda un enlace al correo; si en Firebase se configuró el panel como URL de acción, la contraseña nueva se crea dentro del panel.
 
@@ -143,6 +144,10 @@ En `/admin/` (no aparece en buscadores). Se entra con una cuenta de Firebase Aut
 **App instalable:** el panel se instala como app (`admin/manifest.webmanifest`, íconos en `admin/icons/`, `admin/sw.js`). La página **`admin/instalar.html`** detecta el teléfono y muestra sus pasos: en iPhone, Safari → Compartir → Agregar a pantalla de inicio (Apple no permite un botón de instalar); en Android y computadora, un botón "Instalar Panel MTA". Tiene botones para copiar el enlace o mandarlo por WhatsApp. El service worker siempre pide la versión nueva a internet y solo usa la copia guardada sin señal.
 
 Reglas y ajustes de Firebase: `firebase/README.md`.
+
+## Mapa de la zona de servicio
+
+`js/modules/service-map.js`: Leaflet 1.9.4 (desde unpkg, con verificación de integridad) y mapas de OpenStreetMap, sin clave. Se carga cuando el mapa aparece en pantalla. Las ciudades y sus coordenadas están en `CITIES`; si cambian las zonas, editar ahí y la lista de `index.html`. En teléfono no se arrastra con un dedo (para no atrapar el scroll); se acerca con + y −.
 
 ## Formulario de cotización
 

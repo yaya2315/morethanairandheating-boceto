@@ -15,6 +15,37 @@ let galleryItems = [];
 const caption = (item, en = 'captionEn', es = 'captionEs') =>
   (getLang() === 'es' ? item[es] || item[en] : item[en] || item[es]) || '';
 
+/** "2026-11-29" → fecha en el idioma del sitio (sin cambiar de día por la zona horaria). */
+function formatDay(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+  if (!match) return '';
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return new Intl.DateTimeFormat(getLang() === 'es' ? 'es' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+}
+
+/** Lugar y fecha del trabajo, como dos datos separados. */
+function metaLine(item) {
+  if (!item.place && !item.takenAt) return null;
+  const meta = document.createElement('p');
+  meta.className = 'work__meta';
+  if (item.place) {
+    const place = document.createElement('span');
+    place.className = 'work__place';
+    place.innerHTML = '<svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>';
+    place.append(document.createTextNode(item.place));
+    meta.append(place);
+  }
+  const day = formatDay(item.takenAt);
+  if (day) {
+    const time = document.createElement('time');
+    time.className = 'work__date';
+    time.dateTime = item.takenAt;
+    time.textContent = day;
+    meta.append(time);
+  }
+  return meta;
+}
+
 /* ------------------------------------------------------------ Fotos del sitio */
 
 function applySitePhotos() {
@@ -109,10 +140,17 @@ function renderGallery() {
     const figure = document.createElement('figure');
     figure.append(item.type === 'video' ? videoCard(item) : photoCard(item, index));
     const cap = caption(item);
-    if (cap) {
+    const meta = metaLine(item);
+    if (cap || meta) {
       const figcaption = document.createElement('figcaption');
       figcaption.className = 'work__caption';
-      figcaption.textContent = cap;
+      if (cap) {
+        const text = document.createElement('p');
+        text.className = 'work__text';
+        text.textContent = cap;
+        figcaption.append(text);
+      }
+      if (meta) figcaption.append(meta);
       figure.append(figcaption);
     }
     li.append(figure);
@@ -139,7 +177,10 @@ function showInViewer() {
   img.width = item.width || 1600;
   img.height = item.height || 1200;
   img.alt = caption(item);
-  dialog.querySelector('[data-viewer-caption]').textContent = caption(item);
+  const captionEl = dialog.querySelector('[data-viewer-caption]');
+  captionEl.textContent = caption(item);
+  const meta = metaLine(item);
+  if (meta) captionEl.append(meta);
   dialog.querySelector('[data-viewer-count]').textContent = t('{n} of {total}', { n: viewerIndex + 1, total: photos.length });
   const many = photos.length > 1;
   dialog.querySelectorAll('[data-viewer-step]').forEach((b) => { b.hidden = !many; });

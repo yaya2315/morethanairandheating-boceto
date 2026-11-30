@@ -1,10 +1,19 @@
-/* Panel → Galería: subir fotos, agregar videos de YouTube, editar, ordenar y borrar.
+/* Panel → Galería: subir fotos (recortadas a 4:3), agregar videos de YouTube,
+   editar descripción, lugar y fecha, ordenar y borrar.
    Firestore guarda cada elemento en media/{id}; las fotos van a Storage en
    media/{id}/ (una grande para verla completa y una chica para la cuadrícula). */
-import { say, setBusy, el, button, confirmAction, friendlyError, compressImage, youTubeId, youTubeThumb } from './ui.js';
+import { say, setBusy, el, button, confirmAction, friendlyError, youTubeId, youTubeThumb } from './ui.js';
+import { cropImage } from './cropper.js';
 
-const FULL_SIDE = 1600;
-const THUMB_SIDE = 640;
+// Forma de las fotos de la galería: la cuadrícula del sitio es 4:3
+export const GALLERY_SHAPE = {
+  ratio: [4, 3],
+  shape: 'Horizontal 4:3',
+  outputs: [
+    { width: 1600, height: 1200, quality: 0.82 },
+    { width: 640, height: 480, quality: 0.78 },
+  ],
+};
 
 export function initMediaAdmin(ctx) {
   const { db, fs, st, storage } = ctx;
@@ -33,12 +42,8 @@ export function initMediaAdmin(ctx) {
     await Promise.all(paths.filter(Boolean).map((path) => st.deleteObject(st.ref(storage, path)).catch(() => {})));
   }
 
-  /** Comprime y sube una foto; devuelve los campos de imagen para Firestore. */
-  async function processPhoto(id, file, onProgress) {
-    const [full, thumb] = await Promise.all([
-      compressImage(file, FULL_SIDE, 0.82),
-      compressImage(file, THUMB_SIDE, 0.78),
-    ]);
+  /** Sube el recorte (grande y chica); devuelve los campos de imagen para Firestore. */
+  async function uploadCrop(id, [full, thumb], onProgress) {
     const stamp = Date.now();
     const fullPath = `media/${id}/full-${stamp}.${full.ext}`;
     const thumbPath = `media/${id}/thumb-${stamp}.${thumb.ext}`;
@@ -68,18 +73,27 @@ export function initMediaAdmin(ctx) {
     uploadInput.value = '';
     if (!files.length) return;
     uploadInput.disabled = true;
-    progress.hidden = false;
     let done = 0;
     let failed = 0;
     for (const [index, file] of files.entries()) {
+      let crop;
+      try {
+        crop = await cropImage(file, { ...GALLERY_SHAPE, remaining: files.length - index - 1 });
+      } catch {
+        failed += 1;
+        say(uploadStatus, `No se pudo abrir "${file.name}". Prueba con una foto JPG o PNG.`, 'error');
+        continue;
+      }
+      if (crop === null) break; // Cancelar: no sigue con las demás
+      if (crop === 'skip') continue;
+
+      progress.hidden = false;
       say(uploadStatus, `Subiendo foto ${index + 1} de ${files.length}…`);
       try {
         const id = fs.doc(fs.collection(db, 'media')).id;
-        const photo = await processPhoto(id, file, (part) => {
-          progress.value = Math.round(((index + part) / files.length) * 100);
-        });
+        const photo = await uploadCrop(id, crop, (part) => { progress.value = Math.round(part * 100); });
         const data = {
-          type: 'image', order: firstOrder(), captionEn: '', captionEs: '', ...photo,
+          type: 'image', order: firstOrder(), captionEn: '', captionEs: '', place: '', takenAt: '', ...photo,
           createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp(),
         };
         try {
@@ -94,18 +108,18 @@ export function initMediaAdmin(ctx) {
       } catch (error) {
         console.error('Subir foto:', error);
         failed += 1;
-        const why = error.message === 'decode'
-          ? `No se pudo abrir "${file.name}". Prueba con una foto JPG o PNG.`
-          : friendlyError(error);
-        say(uploadStatus, why, 'error');
+        say(uploadStatus, friendlyError(error), 'error');
+      } finally {
+        progress.hidden = true;
+        progress.value = 0;
       }
     }
-    progress.hidden = true;
-    progress.value = 0;
     uploadInput.disabled = false;
     if (done) {
       const extra = failed ? ` ${failed} no se pudieron subir.` : '';
-      say(uploadStatus, `${done === 1 ? 'Se subió 1 foto' : `Se subieron ${done} fotos`}. Ya salen en el sitio; agrégales una descripción abajo.${extra}`, failed ? 'info' : 'success');
+      say(uploadStatus, `${done === 1 ? 'Se subió 1 foto' : `Se subieron ${done} fotos`}. Ya salen en el sitio; agrégales descripción, lugar y fecha abajo.${extra}`, failed ? 'info' : 'success');
+    } else if (!failed) {
+      say(uploadStatus, 'No se subió ninguna foto.', 'info');
     }
   });
 
@@ -116,7 +130,7 @@ export function initMediaAdmin(ctx) {
 
   videoForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const { url, captionEs, captionEn } = videoForm.elements;
+    const { url, captionEs, captionEn, place, takenAt } = videoForm.elements;
     const error = document.getElementById('video-url-error');
     const videoId = youTubeId(url.value);
     if (!videoId) {
@@ -134,6 +148,7 @@ export function initMediaAdmin(ctx) {
       const data = {
         type: 'video', order: firstOrder(), videoId,
         captionEs: captionEs.value.trim(), captionEn: captionEn.value.trim(),
+        place: place.value.trim(), takenAt: takenAt.value,
         createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp(),
       };
       await fs.setDoc(ref, data);
@@ -150,15 +165,18 @@ export function initMediaAdmin(ctx) {
 
   /* ------------------------------------------------------- Editar y ordenar */
 
-  async function saveCaptions(item, es, en, trigger) {
+  async function saveDetails(item, fields, trigger) {
     setBusy(trigger, true);
+    const next = {
+      captionEs: fields.es.value.trim(),
+      captionEn: fields.en.value.trim(),
+      place: fields.place.value.trim(),
+      takenAt: fields.date.value,
+    };
     try {
-      await fs.updateDoc(fs.doc(db, 'media', item.id), {
-        captionEs: es.value.trim(), captionEn: en.value.trim(), updatedAt: fs.serverTimestamp(),
-      });
-      item.captionEs = es.value.trim();
-      item.captionEn = en.value.trim();
-      say(status, 'Descripción guardada.', 'success');
+      await fs.updateDoc(fs.doc(db, 'media', item.id), { ...next, updatedAt: fs.serverTimestamp() });
+      Object.assign(item, next);
+      say(status, 'Cambios guardados.', 'success');
     } catch (error) {
       say(status, friendlyError(error), 'error');
     } finally {
@@ -187,17 +205,25 @@ export function initMediaAdmin(ctx) {
   }
 
   async function replacePhoto(item, file, trigger) {
+    let crop;
+    try {
+      crop = await cropImage(file, GALLERY_SHAPE);
+    } catch {
+      say(status, 'No se pudo abrir esa foto. Prueba con una JPG o PNG.', 'error');
+      return;
+    }
+    if (!crop || crop === 'skip') return;
     setBusy(trigger, true);
     say(status, 'Cambiando la foto…');
     try {
-      const photo = await processPhoto(item.id, file);
+      const photo = await uploadCrop(item.id, crop);
       await fs.updateDoc(fs.doc(db, 'media', item.id), { ...photo, updatedAt: fs.serverTimestamp() });
       await removeFiles(item.fullPath, item.thumbPath);
       Object.assign(item, photo);
       say(status, 'Foto cambiada.', 'success');
       render();
     } catch (error) {
-      say(status, error.message === 'decode' ? 'No se pudo abrir esa foto. Prueba con una JPG o PNG.' : friendlyError(error), 'error');
+      say(status, friendlyError(error), 'error');
       setBusy(trigger, false);
     }
   }
@@ -206,7 +232,7 @@ export function initMediaAdmin(ctx) {
     const what = item.type === 'video' ? 'este video' : 'esta foto';
     const ok = await confirmAction({
       title: `¿Borrar ${what}?`,
-      text: `Se quita del sitio y se borra para siempre. No se puede deshacer.`,
+      text: 'Se quita del sitio y se borra para siempre. No se puede deshacer.',
       ok: 'Borrar',
     });
     if (!ok) return;
@@ -221,16 +247,17 @@ export function initMediaAdmin(ctx) {
     }
   }
 
-  function captionField(item, lang, label) {
-    const id = `cap-${lang}-${item.id}`;
+  function field(item, key, label, { type = 'text', max = 200, value = '', list: datalist } = {}) {
+    const id = `${key}-${item.id}`;
     const wrap = el('div', 'field');
     const lab = el('label', 'field__label', label);
     lab.htmlFor = id;
     const input = el('input', 'input');
     input.id = id;
-    input.type = 'text';
-    input.maxLength = 200;
-    input.value = lang === 'es' ? item.captionEs || '' : item.captionEn || '';
+    input.type = type;
+    if (type === 'text') input.maxLength = max;
+    if (datalist) input.setAttribute('list', datalist);
+    input.value = value || '';
     wrap.append(lab, input);
     return { wrap, input };
   }
@@ -249,11 +276,19 @@ export function initMediaAdmin(ctx) {
     figure.append(img, el('span', 'admin-media__type', isVideo ? 'Video' : 'Foto'));
 
     const body = el('div', 'admin-media__body');
-    const es = captionField(item, 'es', 'Descripción');
-    const en = captionField(item, 'en', 'En inglés');
-    const save = button('Guardar descripción');
-    save.addEventListener('click', () => saveCaptions(item, es.input, en.input, save));
-    body.append(es.wrap, en.wrap, save);
+    const fields = {
+      es: field(item, 'cap-es', 'Descripción', { value: item.captionEs }),
+      en: field(item, 'cap-en', 'En inglés', { value: item.captionEn }),
+      place: field(item, 'place', 'Lugar', { max: 80, value: item.place, list: 'place-options' }),
+      date: field(item, 'date', 'Fecha del trabajo', { type: 'date', value: item.takenAt }),
+    };
+    const row = el('div', 'admin-media__row');
+    row.append(fields.place.wrap, fields.date.wrap);
+    const save = button('Guardar cambios');
+    save.addEventListener('click', () => saveDetails(item, {
+      es: fields.es.input, en: fields.en.input, place: fields.place.input, date: fields.date.input,
+    }, save));
+    body.append(fields.es.wrap, fields.en.wrap, row, save);
 
     const actions = el('div', 'admin-media__actions');
     const before = button('Antes', 'btn btn--secondary admin-btn--sm', { 'aria-label': `Mover antes (posición ${index + 1})`, 'data-move': '-1' });
@@ -276,7 +311,9 @@ export function initMediaAdmin(ctx) {
       input.type = 'file';
       input.accept = 'image/*';
       input.addEventListener('change', () => {
-        if (input.files[0]) replacePhoto(item, input.files[0], input);
+        const file = input.files[0];
+        input.value = '';
+        if (file) replacePhoto(item, file, input);
       });
       label.append(input);
       actions.append(label);

@@ -7,7 +7,7 @@ Proyecto: `more-than-air-and-heating` (plan Blaze, con Storage en `us-west1`). S
 | Dónde | Qué | Quién lo ve | Quién lo cambia |
 |---|---|---|---|
 | Firestore `reviews` | Reseñas (`status`: `pending`, `approved`, `rejected`) | Todos las aprobadas; administradores todas | Visitantes crean pendientes; administradores cambian el estado o borran |
-| Firestore `media` | Galería: fotos y videos de YouTube, con `order` | Todos | Administradores |
+| Firestore `media` | Galería: fotos y videos de YouTube, con `order`, `place` (lugar) y `takenAt` (fecha AAAA-MM-DD) | Todos | Administradores |
 | Firestore `site/photos` | Fotos fijas del sitio (`hero`, `services`) | Todos | Administradores |
 | Firestore `admins` | Miembros del panel (un documento por UID) | El dueño (y cada miembro el suyo) | Solo el dueño |
 | Storage `media/` y `site/` | Las imágenes (WebP, comprimidas en el navegador) | Todos | Administradores |

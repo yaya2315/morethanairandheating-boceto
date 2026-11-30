@@ -213,7 +213,14 @@ export const ES = {
 
   // Galería
   'Our work': 'Nuestros trabajos',
-  'Photos and videos of recent jobs.': 'Fotos y videos de trabajos recientes.',
+  'Recent jobs, with where and when we did them.': 'Trabajos recientes, con dónde y cuándo los hicimos.',
+
+  // Mapa de la zona de servicio
+  'Map of our service area': 'Mapa de nuestra zona de servicio',
+  'Approximate area. The circles mark each city and its surroundings.':
+    'Zona aproximada. Los círculos marcan cada ciudad y sus alrededores.',
+  'Zoom in': 'Acercar',
+  'Zoom out': 'Alejar',
   'Photo of our work': 'Foto de nuestro trabajo',
   'Video of our work': 'Video de nuestro trabajo',
   'Play video': 'Reproducir video',

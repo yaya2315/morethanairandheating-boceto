@@ -36,6 +36,17 @@ service cloud.firestore {
       return value is string && value.size() <= max;
     }
 
+    // Campo opcional: si viene, tiene que ser texto corto
+    function optionalText(data, key, max) {
+      return !(key in data) || isShortText(data[key], max);
+    }
+
+    // Fecha opcional del trabajo: vacía o AAAA-MM-DD
+    function optionalDay(data) {
+      return !('takenAt' in data) || data.takenAt == ''
+        || (data.takenAt is string && data.takenAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'));
+    }
+
     // ---------------------------------------------------------------- Miembros
     match /admins/{uid} {
       // Cada miembro puede leer su propio documento (así el panel sabe si tiene permiso)
@@ -76,7 +87,7 @@ service cloud.firestore {
     }
 
     // ---------------------------------------------------------------- Galería
-    // Fotos (subidas a Storage) y videos (enlace de YouTube)
+    // Fotos (subidas a Storage) y videos (enlace de YouTube), con lugar y fecha
     match /media/{itemId} {
       allow read: if true;
 
@@ -85,14 +96,16 @@ service cloud.firestore {
         && request.resource.data.order is number
         && isShortText(request.resource.data.captionEn, 200)
         && isShortText(request.resource.data.captionEs, 200)
+        && optionalText(request.resource.data, 'place', 80)
+        && optionalDay(request.resource.data)
         && (
           (request.resource.data.type == 'video'
-            && request.resource.data.keys().hasOnly(['type', 'order', 'captionEn', 'captionEs', 'videoId', 'createdAt', 'updatedAt'])
+            && request.resource.data.keys().hasOnly(['type', 'order', 'captionEn', 'captionEs', 'place', 'takenAt', 'videoId', 'createdAt', 'updatedAt'])
             && request.resource.data.videoId is string
             && request.resource.data.videoId.matches('^[A-Za-z0-9_-]{11}$'))
           ||
           (request.resource.data.type == 'image'
-            && request.resource.data.keys().hasOnly(['type', 'order', 'captionEn', 'captionEs', 'fullUrl', 'thumbUrl', 'fullPath', 'thumbPath', 'width', 'height', 'createdAt', 'updatedAt'])
+            && request.resource.data.keys().hasOnly(['type', 'order', 'captionEn', 'captionEs', 'place', 'takenAt', 'fullUrl', 'thumbUrl', 'fullPath', 'thumbPath', 'width', 'height', 'createdAt', 'updatedAt'])
             && request.resource.data.fullUrl.matches('^https://firebasestorage[.]googleapis[.]com/.*')
             && request.resource.data.thumbUrl.matches('^https://firebasestorage[.]googleapis[.]com/.*'))
         );
