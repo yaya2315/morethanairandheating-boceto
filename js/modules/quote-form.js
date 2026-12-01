@@ -50,7 +50,7 @@ function validate(form) {
 }
 
 /**
- * Enlaces "Request a quote": llevan al formulario y, si traen un servicio,
+ * Enlaces "Request an estimate": llevan al formulario y, si traen un servicio,
  * lo dejan marcado. El foco va a la opción (no abre el teclado en móvil).
  */
 function initQuoteLinks(form) {
@@ -80,7 +80,7 @@ function buildMessage(form) {
   const radio = form.querySelector(`input[name="service"][value="${CSS.escape(service.value)}"]`);
   const serviceLabel = radio ? form.querySelector(`label[for="${radio.id}"]`).textContent.trim() : service.value;
   const lines = [
-    t('Hi! I would like a quote.'),
+    t('Hello, I would like to request an estimate.'),
     '',
     `${t('Service')}: ${serviceLabel}`,
     `${t('Name')}: ${cleanText(name.value, 80)}`,
@@ -102,7 +102,7 @@ function initSendDialog(form) {
   const chosen = (method) => {
     dialog.close();
     setStatus(form, 'success', method === 'whatsapp'
-      ? t('Your message opened in WhatsApp. Tap send there to finish.')
+      ? t('Your message opened in WhatsApp. Press send there to finish.')
       : t('Your message opened in your email app. Send it there to finish.'));
     document.dispatchEvent(new CustomEvent('quote:sent', { detail: { service: form.elements.service.value, method } }));
   };

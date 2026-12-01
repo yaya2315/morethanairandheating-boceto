@@ -9,12 +9,12 @@ export const SITE = {
 
   // WhatsApp: el mismo número del teléfono (solo dígitos, con el 1 de EE. UU.)
   whatsappNumber: '16029192703',
-  whatsappMessage: 'Hi! I would like a quote for heating or air conditioning.',
+  whatsappMessage: 'Hello, I would like to request an estimate for heating or air conditioning.',
 
   // Correo del negocio (Google Workspace). También recibe las cotizaciones
   // que el cliente elige mandar por correo.
   email: 'info@mtaheat.com',
-  emailSubject: 'Quote request: heating or air conditioning',
+  emailSubject: 'Estimate request: heating or air conditioning',
 };
 
 // Panel de administración (admin/). Solo para mostrar u ocultar opciones en

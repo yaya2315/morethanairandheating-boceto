@@ -214,7 +214,7 @@ function initForm(form) {
     }
 
     const done = () => {
-      setStatus(form, 'success', t("Thanks! Your review will appear once it's approved."));
+      setStatus(form, 'success', t('Thank you. Your review will appear once it is approved.'));
       form.reset();
       ratingText.textContent = t(RATING_TEXT[0]);
     };
@@ -226,17 +226,17 @@ function initForm(form) {
 
     if (!isConfigured()) {
       // [FIREBASE_CONFIG] pendiente
-      setStatus(form, 'info', t("Reviews aren't connected yet. This is a preview."));
+      setStatus(form, 'info', t('Reviews are not connected yet. This is a preview.'));
       return;
     }
 
     if (isOffline()) {
-      setStatus(form, 'error', t("You're offline. Check your connection and try again."));
+      setStatus(form, 'error', t('You are offline. Check your connection and try again.'));
       return;
     }
 
     if (tooManySends()) {
-      setStatus(form, 'error', t("You've already sent a review recently. Please try again later."));
+      setStatus(form, 'error', t('You have already submitted a review recently. Please try again later.'));
       return;
     }
 
@@ -263,8 +263,8 @@ function initForm(form) {
     } catch (error) {
       console.error('Review submit:', error);
       const message = error?.status === 429
-        ? t("You've already sent a review recently. Please try again later.")
-        : t("Your review didn't go through. Check your connection and try again.");
+        ? t('You have already submitted a review recently. Please try again later.')
+        : t('Your review could not be submitted. Check your connection and try again.');
       setStatus(form, 'error', message);
     } finally {
       setBusy(button, false);

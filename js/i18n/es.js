@@ -1,7 +1,8 @@
 /* Diccionario inglés → español.
    El HTML está en inglés (clientes en EE. UU.). Cada texto se busca por su
    contenido exacto; lo que no está aquí se deja como está.
-   Las claves con {nombre} reciben valores desde js/modules/i18n.js (t()). */
+   Las claves con {nombre} reciben valores desde js/modules/i18n.js (t()).
+   Tono: formal moderado en los dos idiomas. El español trata de "usted". */
 export const ES = {
   // Pantalla de carga
   'Loading…': 'Cargando…',
@@ -13,21 +14,21 @@ export const ES = {
   'Why us': 'Por qué elegirnos',
   'Service area': 'Zona de servicio',
   'Contact': 'Contacto',
-  'Request a quote': 'Pedir cotización',
+  'Request an estimate': 'Solicitar cotización',
   'Menu': 'Menú',
 
   // Hero y termostato
   'Heating & air conditioning': 'Calefacción y aire acondicionado',
   'Cool in summer.': 'Fresco en verano.',
   'Warm in winter.': 'Cálido en invierno.',
-  'Installation, repair and service. Insured and bonded, in the industry since 1994.':
-    'Instalación, reparación y servicio. Con seguro y fianza, en el rubro desde 1994.',
+  'Professional heating and air conditioning installation, repair and maintenance. Licensed, insured and bonded, in the industry since 1994.':
+    'Instalación, reparación y mantenimiento profesional de calefacción y aire acondicionado. Con licencia, seguro y fianza, en el rubro desde 1994.',
   'Call (602) 919-2703': 'Llamar al (602) 919-2703',
   'Summer': 'Verano',
   'Winter': 'Invierno',
   'Inside': 'Adentro',
   'degrees Fahrenheit': 'grados Fahrenheit',
-  'Checking the weather near you…': 'Revisando el clima cerca de ti…',
+  'Checking the weather near you…': 'Revisando el clima cerca de usted…',
   'Use my location': 'Usar mi ubicación',
   'Show live weather': 'Ver clima en vivo',
   'Air conditioning installation, repair and service.': 'Instalación, reparación y servicio de aire acondicionado.',
@@ -35,7 +36,7 @@ export const ES = {
   'Air conditioning and heating: installation, repair and service.':
     'Aire acondicionado y calefacción: instalación, reparación y servicio.',
   'Outside': 'Afuera',
-  'Your location': 'Tu ubicación',
+  'Your location': 'Su ubicación',
   'Right now': 'Ahora mismo',
   'Clear': 'Despejado',
   'Clear night': 'Noche despejada',
@@ -51,25 +52,25 @@ export const ES = {
   'Reviews': 'Reseñas',
   'from': 'de',
   'Customer reviews': 'Reseñas de clientes',
-  "Real reviews from our customers. Every review is checked before it's published.":
+  'Real reviews from our customers. Every review is checked before it is published.':
     'Reseñas reales de nuestros clientes. Cada reseña se revisa antes de publicarse.',
   'No reviews yet': 'Aún no hay reseñas',
-  "Reviews didn't load": 'No se cargaron las reseñas',
-  'Check your connection and try again.': 'Revisa tu conexión e inténtalo de nuevo.',
+  'Reviews could not be loaded': 'No se pudieron cargar las reseñas',
+  'Check your connection and try again.': 'Revise su conexión e inténtelo de nuevo.',
   'Try again': 'Intentar de nuevo',
-  'Had work done with us? Be the first to share how it went.':
-    '¿Te hicimos un trabajo? Sé la primera persona en contar cómo te fue.',
+  'Have we worked with you? Be the first to share your experience.':
+    '¿Hemos trabajado con usted? Sea la primera persona en compartir su experiencia.',
   'Write a review': 'Escribir una reseña',
-  'Leave a review': 'Deja una reseña',
-  "Your review will appear here after it's approved.": 'Tu reseña aparecerá aquí cuando sea aprobada.',
-  'Your name': 'Tu nombre',
+  'Leave a review': 'Deje una reseña',
+  'Your review will appear here after it is approved.': 'Su reseña aparecerá aquí cuando sea aprobada.',
+  'Your name': 'Su nombre',
   'Rating': 'Calificación',
   '1 star': '1 estrella',
   '2 stars': '2 estrellas',
   '3 stars': '3 estrellas',
   '4 stars': '4 estrellas',
   '5 stars': '5 estrellas',
-  'Select 1 to 5 stars': 'Elige de 1 a 5 estrellas',
+  'Select 1 to 5 stars': 'Elija de 1 a 5 estrellas',
   'Poor': 'Mala',
   'Fair': 'Regular',
   'Good': 'Buena',
@@ -81,17 +82,17 @@ export const ES = {
   '{n} reviews': '{n} reseñas',
   '{avg} out of 5': '{avg} de 5',
   'from customers': 'de clientes',
-  'Your review': 'Tu reseña',
+  'Your review': 'Su reseña',
   'Website': 'Sitio web',
   'Post review': 'Publicar reseña',
-  'Enter your name (at least 2 letters).': 'Escribe tu nombre (al menos 2 letras).',
-  'Write at least 10 characters about your service.': 'Escribe al menos 10 caracteres sobre el servicio.',
-  'Choose a rating from 1 to 5 stars.': 'Elige una calificación de 1 a 5 estrellas.',
-  "Thanks! Your review will appear once it's approved.": '¡Gracias! Tu reseña aparecerá cuando sea aprobada.',
-  "Reviews aren't connected yet. This is a preview.": 'Las reseñas aún no están conectadas. Esto es una vista previa.',
-  "You're offline. Check your connection and try again.": 'No tienes conexión. Revisa tu internet e inténtalo de nuevo.',
-  "Your review didn't go through. Check your connection and try again.":
-    'Tu reseña no se envió. Revisa tu conexión e inténtalo de nuevo.',
+  'Enter your name (at least 2 letters).': 'Escriba su nombre (al menos 2 letras).',
+  'Write at least 10 characters about your service.': 'Escriba al menos 10 caracteres sobre el servicio.',
+  'Choose a rating from 1 to 5 stars.': 'Elija una calificación de 1 a 5 estrellas.',
+  'Thank you. Your review will appear once it is approved.': 'Gracias. Su reseña aparecerá cuando sea aprobada.',
+  'Reviews are not connected yet. This is a preview.': 'Las reseñas aún no están conectadas. Esto es una vista previa.',
+  'You are offline. Check your connection and try again.': 'No tiene conexión. Revise su internet e inténtelo de nuevo.',
+  'Your review could not be submitted. Check your connection and try again.':
+    'No se pudo enviar su reseña. Revise su conexión e inténtelo de nuevo.',
 
   // Paginador
   'Next': 'Siguiente',
@@ -100,8 +101,8 @@ export const ES = {
 
   // Servicios
   'What we do': 'Qué hacemos',
-  'Heating and cooling work for homes, from a single repair to a full new system.':
-    'Trabajos de calefacción y aire acondicionado para casas, desde una reparación hasta un sistema nuevo completo.',
+  'Residential heating and cooling services, from a single repair to a complete system replacement.':
+    'Servicios residenciales de calefacción y aire acondicionado, desde una reparación hasta el reemplazo completo del sistema.',
   'In the industry since': 'En el rubro desde',
   'Installation': 'Instalación',
   'for Installation': 'para Instalación',
@@ -119,21 +120,21 @@ export const ES = {
   'for Remodels': 'para Remodelaciones',
   'Retrofits': 'Cambio de equipos',
   'for Retrofits': 'para Cambio de equipos',
-  "Not sure what you need? Call and describe the problem. We'll tell you what it takes.":
-    '¿No sabes qué necesitas? Llama y cuéntanos el problema. Te decimos qué hace falta.',
+  'Not certain what your system needs? Call us and describe the issue. We will advise you on the next steps.':
+    '¿No está seguro de lo que necesita su sistema? Llámenos y describa el problema. Le indicaremos los pasos a seguir.',
 
   // Confianza y por qué elegirnos
   'Trust': 'Confianza',
   'Licensed, insured and bonded.': 'Con licencia, seguro y fianza.',
-  "Here's what that means for you.": 'Esto es lo que significa para ti.',
+  'What each credential means for you.': 'Lo que significa cada credencial para usted.',
   'Insured': 'Asegurados',
   'Liability insurance covers damage to your home if something goes wrong during the job.':
-    'El seguro de responsabilidad cubre los daños a tu casa si algo sale mal durante el trabajo.',
+    'El seguro de responsabilidad cubre los daños a su casa si algo sale mal durante el trabajo.',
   'Bonded': 'Con fianza',
-  "A surety bond backs our work, so you're protected if a job isn't completed as agreed.":
-    'Una fianza respalda nuestro trabajo: estás protegido si un trabajo no se termina como se acordó.',
+  'A surety bond backs our work, so you are protected if a job is not completed as agreed.':
+    'Una fianza respalda nuestro trabajo, de modo que usted está protegido si un trabajo no se termina como se acordó.',
   'Our Registrar of Contractors license number. Look it up before you hire anyone.':
-    'Nuestro número de licencia del Registro de Contratistas. Búscalo antes de contratar a cualquiera.',
+    'Nuestro número de licencia del Registro de Contratistas. Búsquelo antes de contratar a cualquiera.',
   'Look up this license': 'Consultar esta licencia',
   '(opens the Arizona Registrar of Contractors site in a new tab)':
     '(abre el sitio del Registro de Contratistas de Arizona en una pestaña nueva)',
@@ -142,28 +143,29 @@ export const ES = {
   'Surety bond': 'Fianza',
   'Since 1994': 'Desde 1994',
   'More than 30 years in heating and cooling.': 'Más de 30 años en calefacción y aire acondicionado.',
-  "We've been in the industry since 1994, and the goal hasn't changed: bring comfort to homeowners.":
-    'Estamos en el rubro desde 1994 y la meta no ha cambiado: llevar comodidad a las familias.',
-  'Your home and your money are protected on every job.': 'Tu casa y tu dinero están protegidos en cada trabajo.',
-  'Talk to us in English or Spanish, whichever is easier for you.':
-    'Habla con nosotros en inglés o en español, lo que te quede más fácil.',
+  'We have been in the industry since 1994, and our commitment has not changed: to bring comfort to homeowners.':
+    'Estamos en el rubro desde 1994 y nuestro compromiso no ha cambiado: llevar comodidad a las familias.',
+  'Your home and your money are protected on every job.': 'Su casa y su dinero están protegidos en cada trabajo.',
+  'Speak with us in English or Spanish, whichever you prefer.':
+    'Hable con nosotros en inglés o en español, el que usted prefiera.',
   'Authorized Trane dealer': 'Distribuidor autorizado Trane',
-  "We're an authorized Trane dealer. Ask us about Trane equipment for your home.":
-    'Somos distribuidor autorizado de Trane. Pregúntanos por equipos Trane para tu hogar.',
+  'We are an authorized Trane dealer. Ask us about Trane equipment for your home.':
+    'Somos distribuidor autorizado de Trane. Pregúntenos por equipos Trane para su hogar.',
   'Warranty on equipment and installation': 'Garantía en equipos e instalación',
   "New equipment includes the manufacturer's warranty: 10 years on parts and compressor. Our installation is covered for 2 years, as the ROC requires.":
     'Los equipos nuevos incluyen la garantía del fabricante: 10 años en piezas y compresor. Nuestra instalación tiene 2 años de garantía, como lo exige el ROC.',
-  'We repair all brands in the industry. Emergency and after-hours service available.':
-    'Reparamos todas las marcas del mercado. Servicio de emergencia fuera de horario disponible.',
+  'We repair all brands. Emergency and after-hours service is available.':
+    'Reparamos todas las marcas. Servicio de emergencia fuera de horario disponible.',
   'We service all brands.': 'Damos servicio a todas las marcas.',
-  'Installed to industry standards, with high-quality materials.': 'Instalación según los estándares de la industria, con materiales de alta calidad.',
+  'Installed in accordance with industry standards, using quality materials.':
+    'Instalación conforme a los estándares de la industria, con materiales de calidad.',
   'Preventive maintenance for all brands.': 'Mantenimiento preventivo para todas las marcas.',
-  "Not sure what you need? Call and describe the problem. We'll tell you what it takes. Estimates are free and given on the spot.":
-    '¿No sabes qué necesitas? Llama y cuéntanos el problema. Te decimos qué hace falta. El presupuesto es gratis y te lo damos al momento.',
-  "Tell us what's going on and how to reach you. Estimates are free. For faster help, call us.":
-    'Cuéntanos qué pasa y cómo contactarte. El presupuesto es gratis. Para una respuesta más rápida, llámanos.',
-  "Our Arizona Registrar of Contractors license. We can't legally work without it, so look it up before you hire anyone.":
-    'Nuestra licencia del Registro de Contratistas de Arizona (ROC). Sin ella no podemos trabajar legalmente, así que verifícala antes de contratar a cualquiera.',
+  'Not certain what your system needs? Call us and describe the issue. We will advise you on the next steps. Estimates are free and provided on the spot.':
+    '¿No está seguro de lo que necesita su sistema? Llámenos y describa el problema. Le indicaremos los pasos a seguir. La cotización es gratuita y se la entregamos en el momento.',
+  'Please describe your service needs and how we may reach you. Estimates are free. For faster assistance, please call us.':
+    'Describa el servicio que necesita y cómo podemos comunicarnos con usted. La cotización es gratuita. Para una atención más rápida, llámenos.',
+  'Our Arizona Registrar of Contractors license. Arizona law requires it to perform this work. We encourage you to verify it before hiring any contractor.':
+    'Nuestra licencia del Registro de Contratistas de Arizona (ROC). La ley de Arizona la exige para realizar este trabajo. Le recomendamos verificarla antes de contratar a cualquier contratista.',
   'No HVAC company should work without a license, insurance and a bond. We keep all three current.':
     'Ninguna empresa de aire acondicionado y calefacción debería trabajar sin licencia, seguro y fianza. Nosotros mantenemos los tres al día.',
 
@@ -171,13 +173,14 @@ export const ES = {
   'Where we work': 'Dónde trabajamos',
   'We serve the Phoenix metropolitan area and surrounding cities.': 'Atendemos el área metropolitana de Phoenix y las ciudades cercanas.',
   'And nearby cities': 'Y ciudades cercanas',
-  "Don't see your city? Call": '¿No ves tu ciudad? Llama al',
-  'and ask.': 'y pregunta.',
-  'Depending on your area, a technician can arrive in 1 to 4 hours.': 'Según tu zona, un técnico puede llegar en 1 a 4 horas.',
+  'Is your city not listed? Please call': '¿No aparece su ciudad? Llame al',
+  'to confirm availability.': 'para confirmar disponibilidad.',
+  'Depending on your location, a technician can typically arrive within 1 to 4 hours.':
+    'Según su ubicación, un técnico suele llegar en 1 a 4 horas.',
 
   // Contacto y cotización
-  "Tell us what's going on and how to reach you. For faster help, call us.":
-    'Cuéntanos qué pasa y cómo contactarte. Para una respuesta más rápida, llámanos.',
+  'Please describe your service needs and how we may reach you. For faster assistance, please call us.':
+    'Describa el servicio que necesita y cómo podemos comunicarnos con usted. Para una atención más rápida, llámenos.',
   'Phone': 'Teléfono',
   'Email': 'Correo',
   'Hours': 'Horario',
@@ -186,38 +189,40 @@ export const ES = {
   'Emergency service after hours': 'Servicio de emergencia fuera de horario',
   'Phoenix metro area and surrounding cities': 'Área metropolitana de Phoenix y ciudades cercanas',
   'Location': 'Ubicación',
-  'Email us': 'Escríbenos',
+  'Email us': 'Escríbanos',
   'Response time': 'Tiempo de respuesta',
   'Right away, by phone, WhatsApp or email': 'Inmediata, por teléfono, WhatsApp o correo',
-  'A technician can arrive in 1 to 4 hours, depending on your area': 'Un técnico puede llegar en 1 a 4 horas, según tu zona',
-  'We answer right away. We only use your information to answer your request.': 'Respondemos de inmediato. Solo usamos tu información para responder tu solicitud.',
-  'What do you need?': '¿Qué necesitas?',
+  'A technician can typically arrive within 1 to 4 hours, depending on your location':
+    'Un técnico suele llegar en 1 a 4 horas, según su ubicación',
+  'We respond right away. We use your information only to answer your request.':
+    'Respondemos de inmediato. Solo usamos su información para responder a su solicitud.',
+  'Which service do you need?': '¿Qué servicio necesita?',
   'Something else': 'Otra cosa',
-  "What's going on?": '¿Qué está pasando?',
+  'Describe the issue': 'Describa el problema',
   '(optional)': '(opcional)',
   'Name': 'Nombre',
   'Company': 'Empresa',
   'Send request': 'Enviar solicitud',
-  'Choose the service you need.': 'Elige el servicio que necesitas.',
-  'Enter your name.': 'Escribe tu nombre.',
-  'Enter a phone number we can call, with area code.': 'Escribe un teléfono al que podamos llamar, con código de área.',
-  'Enter a valid email, or leave it empty.': 'Escribe un correo válido, o déjalo vacío.',
+  'Choose the service you need.': 'Elija el servicio que necesita.',
+  'Enter your name.': 'Escriba su nombre.',
+  'Enter a phone number we can call, with area code.': 'Escriba un teléfono al que podamos llamar, con código de área.',
+  'Enter a valid email, or leave it empty.': 'Escriba un correo válido, o déjelo vacío.',
   // Enviar la solicitud por WhatsApp o correo
-  'How do you want to send it?': '¿Cómo quieres enviarla?',
-  'Your request is ready. Choose where to send it. The message opens already written; you just tap send.':
-    'Tu solicitud está lista. Elige por dónde enviarla. El mensaje se abre ya escrito; solo tocas enviar.',
+  'How would you like to send it?': '¿Cómo desea enviarla?',
+  'Your request is ready. Choose how to send it. The message opens already written; you only need to press send.':
+    'Su solicitud está lista. Elija cómo enviarla. El mensaje se abre ya escrito; solo debe presionar enviar.',
   'Send by WhatsApp': 'Enviar por WhatsApp',
   'Send by email': 'Enviar por correo',
   'Cancel': 'Cancelar',
-  'Hi! I would like a quote.': '¡Hola! Quiero una cotización.',
-  'Your message opened in WhatsApp. Tap send there to finish.':
-    'Tu mensaje se abrió en WhatsApp. Toca enviar ahí para terminar.',
+  'Hello, I would like to request an estimate.': 'Hola, quisiera solicitar una cotización.',
+  'Your message opened in WhatsApp. Press send there to finish.':
+    'Su mensaje se abrió en WhatsApp. Presione enviar allí para terminar.',
   'Your message opened in your email app. Send it there to finish.':
-    'Tu mensaje se abrió en tu app de correo. Envíalo desde ahí para terminar.',
+    'Su mensaje se abrió en su app de correo. Envíelo desde allí para terminar.',
 
   // Galería
   'Our work': 'Nuestros trabajos',
-  'Recent jobs, with where and when we did them.': 'Trabajos recientes, con dónde y cuándo los hicimos.',
+  'Recent projects, with the location and date of each.': 'Proyectos recientes, con el lugar y la fecha de cada uno.',
 
   // Mapa de la zona de servicio
   'Map of our service area': 'Mapa de nuestra zona de servicio',
@@ -238,8 +243,8 @@ export const ES = {
   'Privacy policy': 'Aviso de privacidad',
   'Cookie settings': 'Preferencias de cookies',
   'Cookies on this site': 'Cookies en este sitio',
-  "With your OK, we use Google Analytics cookies to count visits and see which sections help most. We don't send your name, phone or email.":
-    'Si estás de acuerdo, usamos cookies de Google Analytics para contar visitas y ver qué secciones ayudan más. No enviamos tu nombre, teléfono ni correo.',
+  'With your consent, we use Google Analytics cookies to count visits and understand which sections are most useful. We do not send your name, phone number or email address.':
+    'Con su consentimiento, usamos cookies de Google Analytics para contar visitas y saber qué secciones son más útiles. No enviamos su nombre, teléfono ni correo electrónico.',
   'Accept': 'Aceptar',
   'Decline': 'Rechazar',
 
@@ -249,7 +254,7 @@ export const ES = {
     'More Than Air and Heating LLC. Con seguro y fianza. ROC 330581.',
   'Website by': 'Sitio web por',
   'Call': 'Llamar',
-  'Quote': 'Cotizar',
+  'Estimate': 'Cotizar',
 
   // Atributos (aria-label, placeholder, title)
   'Credentials': 'Credenciales',
@@ -265,14 +270,14 @@ export const ES = {
     'Por ejemplo: el aire funciona pero no enfría, casa de 2 pisos…',
 
   // Reseñas: límite de envíos
-  "You've already sent a review recently. Please try again later.": 'Ya enviaste una reseña hace poco. Intenta de nuevo más tarde.',
+  'You have already submitted a review recently. Please try again later.': 'Ya envió una reseña hace poco. Inténtelo de nuevo más tarde.',
 
   // Bento y datos del inicio
   'More services': 'Más servicios',
-  'Tap one to request a quote.': 'Toca uno para pedir cotización.',
+  'Select a service to request an estimate.': 'Elija un servicio para solicitar una cotización.',
   'See the map': 'Ver el mapa',
   'See all credentials': 'Ver todas las credenciales',
-  "Who you're hiring.": 'A quién contratas.',
+  'Who you are hiring.': 'A quién está contratando.',
   'Phoenix, Avondale, Buckeye, Surprise, Tonopah and Cashion.': 'Phoenix, Avondale, Buckeye, Surprise, Tonopah y Cashion.',
 
   // Título de la página
