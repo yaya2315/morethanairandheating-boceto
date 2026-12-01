@@ -5,6 +5,9 @@ data/
 # Carpeta original entregada por el cliente (la copia está en assets/img/logo/)
 /Logo/
 
+# Piezas para redes sociales (Facebook, Instagram): se quedan en la computadora, no van al sitio
+/redes sociales/
+
 # Secretos y llaves: nunca al repositorio (la plantilla .env.example sí se sube)
 .env
 .env.*
