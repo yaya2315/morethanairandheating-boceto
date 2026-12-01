@@ -1,7 +1,8 @@
 /* Scramble: los titulares y cifras gruesos aparecen "descifrándose".
    Cada letra muestra caracteres al azar (de su mismo tipo: mayúscula, minúscula o
    número, para que el ancho cambie poco) y se va fijando de izquierda a derecha
-   hasta quedar el texto real. Dura entre 0,7 y 1,3 s según el largo.
+   hasta quedar el texto real. Es una animación calmada: dura entre 1,4 y 3 s
+   según el largo, y al principio todo el texto se ve revuelto un momento.
    Cómo respeta el resto del sitio:
    - Traducción: se anima sobre el mismo nodo de texto, y si se cambia de idioma
      a mitad de la animación se termina al instante (evento beforelangchange de
@@ -26,7 +27,7 @@ const POOLS = {
   lower: 'abcdefghijklmnopqrstuvwxyz',
   digit: '0123456789',
 };
-const STEP_MS = 45; // cada cuánto cambian los caracteres al azar
+const STEP_MS = 70; // cada cuánto cambian los caracteres al azar (más espaciado: se alcanzan a ver)
 
 const running = new Map(); // elemento → { nodes, raf, settle }
 const done = new WeakSet(); // elementos ya animados en esta visita a su sección
@@ -72,14 +73,16 @@ function scramble(el) {
   const letters = nodes.reduce((sum, { final }) => sum + [...final].filter((c) => poolOf(c)).length, 0);
   if (!letters) return;
 
-  const duration = Math.min(1300, Math.max(700, 500 + letters * 18));
-  // Cada letra se fija en su momento: de izquierda a derecha, con un poco de azar
+  const duration = Math.min(3000, 1100 + letters * 40);
+  // Primero todo el texto se ve revuelto un momento; luego cada letra se fija en su turno,
+  // de izquierda a derecha, con un poco de azar
+  const lead = duration * 0.2;
   let order = 0;
   nodes.forEach((entry) => {
     entry.chars = [...entry.final];
     entry.fixAt = entry.chars.map((c) => {
       if (!poolOf(c)) return 0;
-      const at = (order / letters) * duration * 0.72 + Math.random() * duration * 0.28;
+      const at = lead + (order / letters) * duration * 0.58 + Math.random() * duration * 0.22;
       order += 1;
       return at;
     });
