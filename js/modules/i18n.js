@@ -77,6 +77,8 @@ function syncToggle() {
 }
 
 export function setLang(next) {
+  // Las animaciones de texto (scramble.js) terminan antes de traducir
+  document.dispatchEvent(new CustomEvent('beforelangchange'));
   lang = next === 'es' ? 'es' : 'en';
   document.documentElement.lang = lang;
   try {

@@ -43,30 +43,37 @@
 }
 
 @media (min-width: 48em) {
+  /* 12 columnas, alineado a la izquierda como el resto del sitio:
+     marca en 5, una vacía, "Explore" en 3 y "Contact" en 3 */
   .footer__grid {
-    grid-template-columns: repeat(2, minmax(0, 16rem));
-    justify-content: center;
-    gap: var(--space-7) var(--space-8);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    align-items: start;
+  }
+
+  .footer__grid > .footer__brand {
+    grid-column: 1 / 6;
+  }
+
+  .footer__grid > nav {
+    grid-column: 7 / 10;
+  }
+
+  .footer__grid > :last-child {
+    grid-column: 10 / 13;
   }
 }
 
 .footer__brand {
   display: grid;
-  grid-column: 1 / -1;
   gap: var(--space-5);
-  justify-items: center;
-  text-align: center;
-}
-
-.footer__brand .creds {
-  justify-content: center;
+  justify-items: start;
 }
 
 /* Logo "O del nombre" para fondo oscuro: va directo sobre el azul, sin caja */
 .footer__logo {
   display: block;
   width: fit-content;
-  margin-inline: auto;
   line-height: 0;
   border-radius: var(--r-sm);
 }

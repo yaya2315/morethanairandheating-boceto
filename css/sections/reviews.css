@@ -6,9 +6,18 @@
 
 @media (min-width: 60em) {
   .reviews {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-8);
+    /* 12 columnas: lista en 6, una vacía, formulario en 5 */
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
     align-items: start;
+  }
+
+  .reviews > :first-child {
+    grid-column: 1 / 7;
+  }
+
+  .reviews > :last-child {
+    grid-column: 8 / 13;
   }
 }
 

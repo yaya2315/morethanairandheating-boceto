@@ -115,7 +115,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(2.25rem, 6svh, 4rem) calc(var(--wave-h) + clamp(1.25rem, 3svh, 2.5rem));
+  padding-block: clamp(3rem, 8svh, 5.5rem) calc(var(--wave-h) + clamp(1.75rem, 4svh, 3rem));
   color: #fff;
 }
 
@@ -148,7 +148,7 @@
 
 /* Cuerpo de cada sección, debajo del banner */
 .view__body {
-  padding-top: var(--space-7);
+  padding-top: clamp(3.5rem, 2rem + 4vw, 6rem);
 }
 
 @media (prefers-reduced-motion: reduce) {

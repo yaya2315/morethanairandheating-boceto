@@ -48,10 +48,9 @@
   --stretch-ui: 108%;         /* navegación, botones, títulos de lista y del pie */
   --stretch-display: 112%;    /* titulares */
   --stretch-numeral: 125%;    /* cifras grandes: año, temperatura, puntuación */
-  /* Pareja tipográfica: Bricolage Grotesque (700) para títulos y cifras grandes, la misma
-     de "Warm in winter" en el hero; Schibsted Grotesk (600) para frases y datos cortos */
+  /* Dos familias, ninguna más: Archivo (texto, interfaz, frases y datos) y Bricolage
+     Grotesque 700 (titulares y cifras grandes, la de "Warm in winter" en el hero) */
   --font-heading: "Bricolage Grotesque", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-editorial: "Schibsted Grotesk", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Escala tipográfica fluida (tercera mayor, 1.25). Meta 12 · secundario 14 · cuerpo 16 */
   --fs-xs: 0.75rem;           /* solo meta: leyendas mínimas del termostato */
@@ -64,7 +63,7 @@
   --fs-display: clamp(2.375rem, 1.3rem + 3.2vw, 4.5rem); /* ≥1.25× sobre h2 en todo ancho */
   --fs-hero: clamp(2rem, 0.6rem + 4.4vw, 3.75rem);        /* titular del inicio: cabe en el primer cuadro */
   --fs-banner: clamp(1.875rem, 1rem + 3vw, 3.25rem);      /* titular de cada sección */
-  /* Titulares editoriales (Schibsted Grotesk) */
+  /* Titulares y cifras (Bricolage Grotesque) */
   --fs-ed-banner: clamp(2.125rem, 1.1rem + 3.3vw, 3.5rem);  /* título de cada sección */
   --fs-ed-xl: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);        /* celda grande del bento */
   --fs-ed-lg: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);         /* celdas medianas */
@@ -92,21 +91,27 @@
   --space-7: 3rem;     /* 48 */
   --space-8: 4rem;     /* 64 */
   --space-9: 6rem;     /* 96 */
-  --section-y: clamp(4rem, 2.8rem + 5vw, 7rem);
+  --section-y: clamp(5rem, 3rem + 6vw, 9rem);
+  /* Rejilla de 12 columnas: el hueco entre columnas es el mismo en todo el sitio */
+  --grid-gap: clamp(1rem, 0.5rem + 1.6vw, 2rem);
 
   /* Layout */
   --container: 74rem;
   --measure: 65ch;
-  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
   --header-h: 4.5rem;
   --mobile-bar-h: 4rem;
 
   /* Radios: jerarquía, no el mismo en todo */
-  --r-xs: 4px;    /* chips de credenciales */
-  --r-sm: 8px;    /* botones e inputs */
-  --r-md: 14px;   /* paneles */
-  --r-lg: 28px;   /* termostato */
+  /* Radios: tres niveles y nada más.
+     sm = controles pequeños (campos, chips) · md = todo lo que es tarjeta, celda, panel,
+     foto y diálogo · pill = botones y selectores. xs, lg y xl son alias de esos. */
+  --r-sm: 8px;
+  --r-md: 16px;
   --r-pill: 999px;
+  --r-xs: var(--r-sm);
+  --r-lg: var(--r-md);
+  --r-xl: var(--r-md);
 
   /* Sombras (tinte azul marino, no gris neutro) */
   /* Sombras suaves: alfa < 0.08 sobre claro. La profundidad la da primero el borde de 1 px. */
@@ -143,7 +148,6 @@
   --shadow-xl: 0 24px 60px -30px rgb(15 42 74 / 0.07);
   /* Sobre fondo oscuro la sombra puede ser más densa, pero sigue difusa */
   --shadow-dark: 0 30px 60px -30px rgb(0 0 0 / 0.45);
-  --r-xl: 40px;
 
   /* Movimiento: curvas suaves (entradas, desplazamientos) y de resorte (pulsar, elegir) */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);

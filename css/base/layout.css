@@ -25,17 +25,37 @@
   margin-bottom: var(--space-7);
 }
 
-/* Rejilla de dos columnas: encabezado a la izquierda, contenido a la derecha */
+/* Rejilla de 12 columnas: la base de toda la composición. Las divisiones de dos
+   columnas del sitio (hero, reseñas, por qué elegirnos, zona, contacto, credenciales,
+   pie y bento) usan esta misma rejilla y el mismo hueco (--grid-gap), así todo cae
+   sobre las mismas líneas. Una columna se deja vacía a propósito entre las dos
+   mitades: es el respiro. */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+}
+
+/* Dos mitades: apiladas en móvil; desde 60 em, 5 columnas + 1 vacía + 6 columnas */
 .split {
   display: grid;
-  gap: var(--space-7);
+  gap: var(--space-8);
 }
 
 @media (min-width: 60em) {
   .split {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-8);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
     align-items: start;
+  }
+
+  /* Por clase y no por posición: dentro hay también un <dialog> (el de enviar cotización) */
+  .split > .split__aside {
+    grid-column: 1 / 6;
+  }
+
+  .split > :not(.split__aside):not(dialog) {
+    grid-column: 7 / 13;
   }
 
   .split__aside {

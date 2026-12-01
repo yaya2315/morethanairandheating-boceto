@@ -45,7 +45,7 @@ html.is-swapping .views {
   align-items: stretch;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-top: var(--space-8);
+  margin-top: var(--space-9);
   padding-top: var(--space-6);
   border-top: 1px solid var(--line);
 }

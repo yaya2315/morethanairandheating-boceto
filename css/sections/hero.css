@@ -27,9 +27,18 @@
 }
 
 @media (min-width: 60em) {
+  /* 12 columnas: texto en 7, termostato y foto en 5 */
   .hero__grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-6);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .hero__copy {
+    grid-column: 1 / 8;
+  }
+
+  .hero__visual {
+    grid-column: 8 / 13;
   }
 }
 
@@ -234,11 +243,11 @@
     display: grid;
     position: absolute;
     top: -7%;
-    right: calc(var(--gutter) * -1);
+    right: 0;
     height: 124%;
     aspect-ratio: 4 / 5;
     place-items: start end;
-    border-radius: 8rem var(--r-lg) var(--r-lg) var(--r-lg);
+    border-radius: var(--r-md);
   }
 
   /* Más específico que .thermo (que viene después y fija 21.5rem) */
@@ -260,7 +269,7 @@
   max-width: 21.5rem;
   padding: var(--space-5);
   border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 22px;
+  border-radius: var(--r-md);
   background: linear-gradient(180deg, #0C213A, #05101F);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.06),

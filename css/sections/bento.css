@@ -3,8 +3,8 @@
    - Se usa en Servicios (los siete servicios + foto + ayuda) y en Inicio
      (datos confirmados del negocio).
    - Pareja tipográfica: los títulos y las cifras van en Bricolage Grotesque
-     (700) y las frases y datos cortos en Schibsted Grotesk (600); el texto
-     corrido y los enlaces siguen en Archivo.
+     (700) y las frases y datos cortos en Archivo (600), la misma del texto:
+     solo dos familias en todo el sitio.
    - Las celdas se alinean a una rejilla de 12 columnas desde 60 em; en tablet
      son dos columnas y en móvil una. La aparición escalonada la hace
      js/modules/reveal.js (data-reveal) y la elevación al señalar vive en
@@ -14,7 +14,7 @@
 .bento {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--grid-gap);
 }
 
 @media (min-width: 40em) {
@@ -33,18 +33,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-5);
+  padding: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--surface);
   color: var(--text);
-}
-
-@media (min-width: 60em) {
-  .bento__cell {
-    padding: var(--space-6);
-  }
 }
 
 /* Tonos: claro (por defecto), suave, tinte azul y tinta (fondo oscuro, texto claro) */
@@ -87,9 +81,10 @@
 /* Frases y datos cortos: la segunda tipografía de la pareja */
 .bento__title--md,
 .bento__title--fit {
-  font-family: var(--font-editorial);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font);
+  font-weight: var(--fw-semibold);
+  font-stretch: var(--stretch-ui);
+  letter-spacing: -0.015em;
 }
 
 .bento__title--md {
@@ -268,7 +263,7 @@
 }
 
 .home-facts__head {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-7);
 }
 
 .home-facts__title {

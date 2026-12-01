@@ -9,7 +9,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  padding: 0.3em 0.7em;
+  padding: 0.5em 0.9em;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-xs);
   background: var(--surface);

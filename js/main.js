@@ -5,6 +5,7 @@ import { initRouter } from './modules/router.js';
 import { initHeader } from './modules/header.js';
 import { initThermostat } from './modules/thermostat.js';
 import { initReveal } from './modules/reveal.js';
+import { initScramble } from './modules/scramble.js';
 import { initContactLinks } from './modules/contact-links.js';
 import { initQuoteForm } from './modules/quote-form.js';
 import { initReviews } from './modules/reviews.js';
@@ -20,6 +21,7 @@ initAnalytics(); // después del router: necesita saber en qué sección se abri
 initHeader();
 initThermostat();
 initReveal();
+initScramble(); // después de i18n: anima el texto ya traducido
 initContactLinks();
 initQuoteForm();
 initReviews();

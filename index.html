@@ -43,12 +43,11 @@
   <!-- Tipografía: Archivo variable alojada en assets/fonts (se precarga el subconjunto principal) -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/schibsted-grotesk-latin.woff2" crossorigin>
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261201b">
-  <script type="module" src="js/main.js?v=20261201b"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261201c">
+  <script type="module" src="js/main.js?v=20261201c"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -169,7 +168,7 @@
             <span class="lang-toggle__opt" aria-hidden="true">ES</span>
           </button>
           <a class="btn btn--secondary header__quote" href="#contact" data-quote-service="">Request a quote</a>
-          <a class="btn btn--primary header__call" href="tel:+16029192703">
+          <a class="btn btn--secondary header__call" href="tel:+16029192703">
             <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
             <span class="header__call-text">(602) 919-2703</span>
           </a>
@@ -320,7 +319,7 @@
             </li>
             <li class="bento__cell bento__cell--ink bento__cell--call" data-reveal>
               <p class="bento__title bento__title--md">Not sure what you need? Call and describe the problem. We'll tell you what it takes.</p>
-              <a class="btn btn--primary" href="tel:+16029192703">
+              <a class="btn btn--glass" href="tel:+16029192703">
                 <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
                 Call (602) 919-2703
               </a>
@@ -935,7 +934,7 @@
 
   <!-- Barra fija en móvil -->
   <nav class="mobile-bar" aria-label="Quick contact">
-    <a class="btn btn--primary" href="tel:+16029192703">
+    <a class="btn btn--dark" href="tel:+16029192703">
       <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
       Call
     </a>
@@ -943,7 +942,7 @@
       <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>
       WhatsApp
     </a>
-    <a class="btn btn--dark" href="#contact" data-quote-service="">
+    <a class="btn btn--secondary" href="#contact" data-quote-service="">
       <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-doc"/></svg>
       Quote
     </a>

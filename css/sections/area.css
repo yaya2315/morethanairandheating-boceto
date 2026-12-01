@@ -6,8 +6,18 @@
 
 @media (min-width: 60em) {
   .area-layout {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    /* 12 columnas: mapa en 7, lista de ciudades en 5 */
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
     align-items: stretch;
+  }
+
+  .area-layout > :first-child {
+    grid-column: 1 / 8;
+  }
+
+  .area-layout > :last-child {
+    grid-column: 8 / 13;
   }
 }
 
@@ -54,11 +64,25 @@
   font-size: var(--fs-sm);
 }
 
+/* Leaflet trae su propia tipografía: aquí se usa la del sitio (solo dos familias) */
+/* Leaflet carga su hoja sin capas (@layer) y le gana a estas reglas, por eso llevan !important */
+.area-map__canvas.leaflet-container {
+  font-family: var(--font) !important;
+}
+
+/* Crédito de OpenStreetMap (obligatorio) y rótulos de las ciudades, con aire para el texto */
 .area-map__canvas .leaflet-control-attribution {
+  padding: 0.5rem 0.75rem !important;
   font-size: var(--fs-xs);
 }
 
+.area-map__canvas .leaflet-tooltip {
+  padding: 0.375rem 0.75rem !important;
+}
+
+/* Los botones + y − de Leaflet traen "Lucida Console": aquí también la fuente del sitio */
 .area-map__canvas .leaflet-bar a {
+  font-family: var(--font) !important;
   width: 2.75rem;
   height: 2.75rem;
   line-height: 2.75rem;

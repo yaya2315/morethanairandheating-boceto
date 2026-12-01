@@ -8,7 +8,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  max-width: calc(var(--container) + 2 * var(--space-6));
+  /* Los bordes del panel caen en las mismas líneas que la placa de credenciales y el
+     resto de bloques; el texto va dentro, con su propio margen */
+  max-width: calc(var(--container) - 2 * var(--gutter));
   margin-inline: auto;
   padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
   border-radius: var(--r-xl);
@@ -51,9 +53,18 @@
 
 @media (min-width: 60em) {
   .why {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-8);
+    /* 12 columnas: introducción en 5, una vacía, lista en 6 */
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
     align-items: center;
+  }
+
+  .why > :first-child {
+    grid-column: 1 / 6;
+  }
+
+  .why > :last-child {
+    grid-column: 7 / 13;
   }
 }
 
