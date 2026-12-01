@@ -79,6 +79,37 @@
   white-space: pre-line;
 }
 
+/* Reseña traída de Facebook: etiqueta en lugar de estrellas (Facebook no usa estrellas) */
+.review__source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--ink);
+}
+
+.review__source .icon {
+  width: 1.15em;
+  height: 1.15em;
+  color: #1877F2; /* azul de Facebook, solo en el ícono */
+}
+
+.reviews__fb {
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+.reviews__fb a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  color: var(--blue-600);
+  font-weight: var(--fw-medium);
+  text-underline-offset: 0.2em;
+}
+
 /* Estado vacío */
 .reviews-empty {
   display: grid;

@@ -46,8 +46,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261201h">
-  <script type="module" src="js/main.js?v=20261201e"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261201i">
+  <script type="module" src="js/main.js?v=20261201i"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -385,6 +385,12 @@
             </div>
 
             <ul class="review-list" role="list" data-reviews-list></ul>
+            <p class="reviews__fb">
+              <a href="https://www.facebook.com/profile.php?id=100092092897661&amp;sk=reviews" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-facebook"/></svg>
+                See all recommendations on Facebook<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </p>
           </div>
 
           <div class="panel reviews__form" data-reveal>

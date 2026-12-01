@@ -135,3 +135,94 @@ exports.submitReview = onRequest(
     }
   },
 );
+
+/* ------------------------------------------------------------------------
+   Función syncFacebookReviews: trae las recomendaciones de la página de
+   Facebook (las que ya están y las nuevas) y las guarda en reviews, junto a
+   las del sitio. Corre sola cada 12 horas; la primera vez se puede forzar
+   desde Cloud Scheduler. Guía paso a paso: firebase/FACEBOOK.md
+   - FB_PAGE_TOKEN: token de la página (Secret Manager, nunca en el código).
+   - FB_PAGE_ID: número de la página (functions/.env).
+   - Positivas salen solas; negativas quedan pendientes en el panel. El estado
+     que ponga el dueño (aprobar, quitar) no se pisa en las siguientes vueltas.
+   ------------------------------------------------------------------------ */
+const { onSchedule } = require('firebase-functions/v2/scheduler');
+const { toReviews } = require('./lib/facebook');
+
+const FB_PAGE_TOKEN = defineSecret('FB_PAGE_TOKEN');
+const FB_PAGE_ID = defineString('FB_PAGE_ID', { default: '' });
+const GRAPH_VERSION = defineString('GRAPH_VERSION', { default: 'v23.0' });
+const FB_MAX_PAGES = 10; // 10 × 100 opiniones: de sobra para un negocio local
+
+/** Pide todas las recomendaciones, página por página. Si Facebook no deja leer el
+    nombre de quien opinó, se vuelve a pedir sin ese campo. */
+async function fetchRatings(pageId, token, version) {
+  const base = ['created_time', 'recommendation_type', 'review_text', 'rating', 'open_graph_story{id}'];
+  const attempt = async (fields) => {
+    const items = [];
+    let url = `https://graph.facebook.com/${version}/${encodeURIComponent(pageId)}/ratings?`
+      + new URLSearchParams({ fields: fields.join(','), limit: '100', access_token: token });
+    for (let page = 0; url && page < FB_MAX_PAGES; page += 1) {
+      const response = await fetch(url);
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok || body.error) {
+        const error = new Error(body.error?.message || `HTTP ${response.status}`);
+        error.code = body.error?.code;
+        throw error;
+      }
+      items.push(...(Array.isArray(body.data) ? body.data : []));
+      url = body.paging?.next || '';
+    }
+    return items;
+  };
+  try {
+    return await attempt([...base, 'reviewer{name}']);
+  } catch (error) {
+    // 100 = campo no permitido, 200/10 = permiso: se intenta sin el nombre
+    if ([100, 200, 10].includes(error.code)) return attempt(base);
+    throw error;
+  }
+}
+
+exports.syncFacebookReviews = onSchedule(
+  { schedule: 'every 12 hours', region: 'us-central1', secrets: [FB_PAGE_TOKEN], maxInstances: 1, memory: '256MiB', timeoutSeconds: 120 },
+  async () => {
+    const pageId = FB_PAGE_ID.value().trim();
+    const token = FB_PAGE_TOKEN.value().trim();
+    if (!/^\d{5,25}$/.test(pageId) || !token) {
+      logger.warn('syncFacebookReviews: falta FB_PAGE_ID o FB_PAGE_TOKEN (ver firebase/FACEBOOK.md)');
+      return;
+    }
+
+    let items;
+    try {
+      items = await fetchRatings(pageId, token, GRAPH_VERSION.value() || 'v23.0');
+    } catch (error) {
+      // 190 = token vencido o revocado: hay que generar uno nuevo (FACEBOOK.md, paso 5)
+      logger.error('syncFacebookReviews: Facebook respondió con error', { code: error.code, message: error.message });
+      return;
+    }
+
+    const reviews = toReviews(items);
+    if (!reviews.length) {
+      logger.info('syncFacebookReviews: sin recomendaciones con texto', { received: items.length });
+      return;
+    }
+
+    const refs = reviews.map((r) => db.collection('reviews').doc(r.id));
+    const snaps = await db.getAll(...refs);
+    const batch = db.batch();
+    let created = 0;
+    reviews.forEach((review, i) => {
+      if (snaps[i].exists) {
+        // Ya estaba: se actualiza el texto (si la persona lo editó), nunca el estado
+        batch.set(refs[i], review.data, { merge: true });
+      } else {
+        batch.set(refs[i], { ...review.data, status: review.status });
+        created += 1;
+      }
+    });
+    await batch.commit();
+    logger.info('syncFacebookReviews: listo', { received: items.length, saved: reviews.length, created });
+  },
+);

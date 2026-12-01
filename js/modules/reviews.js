@@ -2,6 +2,9 @@
    Reseñas con Firebase Firestore y moderación
    - Las reseñas nuevas se guardan con status "pending".
    - Solo se muestran las que tienen status "approved".
+   - Las de Facebook (source "facebook") las trae la función syncFacebookReviews
+     (firebase/FACEBOOK.md). Facebook no usa estrellas: salen con la etiqueta
+     "Recommended on Facebook" y no cuentan para el promedio.
    - Para aprobar: Firebase Console > Firestore > reviews > cambiar status.
    - Si FIREBASE_CONFIG está vacío, se muestra el estado vacío y el
      formulario avisa que aún no está conectado (boceto).
@@ -51,6 +54,9 @@ const COLLECTION = 'reviews';
 const MAX_SHOWN = 20;
 const HERO_MIN_REVIEWS = 3;
 const ICON = 'assets/icons/sprite.svg#i-star';
+const FB_ICON = 'assets/icons/sprite.svg#i-facebook';
+
+const hasStars = (review) => Number.isInteger(review.rating) && review.rating >= 1 && review.rating <= 5;
 
 function starsMarkup(container, rating) {
   container.replaceChildren();
@@ -78,7 +84,7 @@ function renderReview(review) {
   head.className = 'review__head';
   const name = document.createElement('p');
   name.className = 'review__name';
-  name.textContent = review.name;
+  name.textContent = review.name || t('Facebook user');
   head.append(name);
 
   if (review.createdAt?.toDate) {
@@ -90,17 +96,34 @@ function renderReview(review) {
     head.append(time);
   }
 
-  const stars = document.createElement('span');
-  stars.className = 'stars';
-  stars.setAttribute('role', 'img');
-  stars.setAttribute('aria-label', t('{n} out of 5 stars', { n: review.rating }));
-  starsMarkup(stars, review.rating);
-
   const text = document.createElement('p');
   text.className = 'review__text';
   text.textContent = review.comment;
 
-  li.append(head, stars, text);
+  const parts = [head];
+  if (hasStars(review)) {
+    const stars = document.createElement('span');
+    stars.className = 'stars';
+    stars.setAttribute('role', 'img');
+    stars.setAttribute('aria-label', t('{n} out of 5 stars', { n: review.rating }));
+    starsMarkup(stars, review.rating);
+    parts.push(stars);
+  }
+  if (review.source === 'facebook') {
+    const badge = document.createElement('p');
+    badge.className = 'review__source';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', FB_ICON);
+    svg.append(use);
+    const label = document.createElement('span');
+    label.textContent = t(review.recommended === false ? 'Review on Facebook' : 'Recommended on Facebook');
+    badge.append(svg, label);
+    parts.push(badge);
+  }
+  li.append(...parts, text);
   return li;
 }
 
@@ -125,17 +148,21 @@ async function loadReviews(ui) {
     ui.empty.hidden = reviews.length > 0;
 
     if (reviews.length) {
-      const avg = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+      // El promedio solo con las que tienen estrellas (las de Facebook son "recomienda", sin número)
+      const rated = reviews.filter(hasStars);
+      const avg = rated.length ? rated.reduce((sum, r) => sum + r.rating, 0) / rated.length : 0;
       const countText = t(reviews.length === 1 ? '{n} review' : '{n} reviews', { n: reviews.length });
-      ui.avg.textContent = avg.toFixed(1);
-      starsMarkup(ui.stars, avg);
+      ui.avg.hidden = !rated.length;
+      ui.stars.hidden = !rated.length;
+      ui.avg.textContent = rated.length ? avg.toFixed(1) : '';
+      if (rated.length) starsMarkup(ui.stars, avg);
       ui.count.textContent = countText;
       ui.summary.hidden = false;
 
-      // Prueba social en el hero, solo con datos reales y suficientes
-      if (ui.hero && reviews.length >= HERO_MIN_REVIEWS) {
+      // Prueba social en el hero, solo con datos reales y suficientes (reseñas con estrellas)
+      if (ui.hero && rated.length >= HERO_MIN_REVIEWS) {
         ui.heroAvg.textContent = t('{avg} out of 5', { avg: avg.toFixed(1) });
-        ui.heroCount.textContent = `${countText} ${t('from customers')}`;
+        ui.heroCount.textContent = `${t(rated.length === 1 ? '{n} review' : '{n} reviews', { n: rated.length })} ${t('from customers')}`;
         starsMarkup(ui.heroStars, avg);
         ui.hero.hidden = false;
       }

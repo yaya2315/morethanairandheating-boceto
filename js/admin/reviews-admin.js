@@ -17,6 +17,7 @@ export function initReviewsAdmin({ db, fs }) {
   let filter = 'pending';
 
   function stars(rating) {
+    if (!Number.isInteger(rating)) return el('span', 'admin-item__meta', 'Sin estrellas');
     const wrap = el('span', 'admin-stars');
     wrap.setAttribute('role', 'img');
     wrap.setAttribute('aria-label', `${rating} de 5 estrellas`);
@@ -57,7 +58,11 @@ export function initReviewsAdmin({ db, fs }) {
   function card(review) {
     const li = el('li', 'admin-item');
     const head = el('div', 'admin-item__head');
-    head.append(el('p', 'admin-item__title', review.name), stars(review.rating));
+    const fromFacebook = review.source === 'facebook';
+    head.append(el('p', 'admin-item__title', review.name || 'Usuario de Facebook'), stars(review.rating));
+    if (fromFacebook) {
+      head.append(el('p', 'admin-item__meta', review.recommended === false ? 'De Facebook · no recomienda' : 'De Facebook · recomienda'));
+    }
     const date = formatDate(review.createdAt);
     if (date) head.append(el('p', 'admin-item__meta', date));
 
@@ -79,9 +84,13 @@ export function initReviewsAdmin({ db, fs }) {
       back.addEventListener('click', () => setStatus(review, 'pending', back));
       actions.append(back);
     }
-    const del = button('Borrar', 'btn btn--secondary admin-btn--sm admin-btn--quiet-danger');
-    del.addEventListener('click', () => remove(review));
-    actions.append(del);
+    // Las de Facebook no se borran: volverían en la siguiente sincronización. Para que no
+    // salgan en el sitio se usa "Quitar del sitio" (el estado se respeta siempre).
+    if (!fromFacebook) {
+      const del = button('Borrar', 'btn btn--secondary admin-btn--sm admin-btn--quiet-danger');
+      del.addEventListener('click', () => remove(review));
+      actions.append(del);
+    }
 
     li.append(head, text, actions);
     return li;
