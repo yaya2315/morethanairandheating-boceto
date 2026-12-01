@@ -208,6 +208,15 @@ Pendientes de la cuenta del negocio:
 - Fotos reales: las sube el cliente desde el panel (Fotos del sitio y Galería).
 - Antes de cambiar el contenido, volver a verificar que la licencia ROC 330581 siga activa.
 
+## Seguridad
+
+Reglas de Firestore y Storage con validación en el servidor, sesión del panel con vencimiento, política de
+seguridad de contenido (CSP) en cada página, limpieza de entradas y una función con límite por IP para las
+reseñas. Qué hay, qué falta activar y los comandos: [`firebase/SEGURIDAD.md`](firebase/SEGURIDAD.md).
+
+Antes de subir cambios: `python tools/scan_secrets.py`, `python tools/build_csp.py --check`,
+`node --test tests/*.test.mjs` y, en `functions/`, `npm test`.
+
 ## Subir cambios
 
 ```powershell

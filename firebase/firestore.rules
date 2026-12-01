@@ -9,11 +9,23 @@ rules_version = '2';
 //   quita miembros del panel (colección admins).
 // - Administradores (dueño, desarrollador y miembros de admins): moderan
 //   reseñas y editan la galería y las fotos del sitio.
+//
+// Seguridad por filas (lo que en una base SQL sería RLS): cada documento se
+// valida aquí, en el servidor, sin confiar en lo que mande el navegador:
+// lista blanca de campos, tipos, tamaños y formato. Lo que no está permitido
+// aquí queda cerrado. Ver firebase/SEGURIDAD.md.
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Sesión con vencimiento: el servidor rechaza al administrador pasadas 12 h
+    // desde que escribió su contraseña (auth_time no cambia al renovarse el
+    // token). El panel cierra la sesión antes, por inactividad (js/admin/session.js).
+    function fresh() {
+      return request.time.toMillis() - request.auth.token.auth_time * 1000 < 12 * 60 * 60 * 1000;
+    }
+
     function signedIn() {
-      return request.auth != null;
+      return request.auth != null && fresh();
     }
 
     // Dueño: fijo aquí; nadie lo puede quitar desde el panel
@@ -41,6 +53,26 @@ service cloud.firestore {
       return !(key in data) || isShortText(data[key], max);
     }
 
+    // Texto que no es solo espacios en blanco
+    function hasContent(value) {
+      return value.matches('[\s\S]*[^\s][\s\S]*');
+    }
+
+    // Foto del sitio: solo las direcciones de nuestro Storage y campos conocidos
+    function validPhoto(p) {
+      return p is map
+        && p.keys().hasOnly(['url', 'path', 'width', 'height', 'altEs', 'altEn'])
+        && p.keys().hasAll(['url'])
+        && p.url is string
+        && p.url.matches('^https://firebasestorage[.]googleapis[.]com/.*')
+        && p.url.size() <= 600
+        && optionalText(p, 'path', 200)
+        && optionalText(p, 'altEs', 200)
+        && optionalText(p, 'altEn', 200)
+        && (!('width' in p) || (p.width is number && p.width > 0 && p.width <= 10000))
+        && (!('height' in p) || (p.height is number && p.height > 0 && p.height <= 10000));
+    }
+
     // Fecha opcional del trabajo: vacía o AAAA-MM-DD
     function optionalDay(data) {
       return !('takenAt' in data) || data.takenAt == ''
@@ -64,17 +96,21 @@ service cloud.firestore {
     match /reviews/{reviewId} {
       allow read: if resource.data.status == 'approved' || isAdmin();
 
+      // Si se despliega la función submitReview (functions/, con límite por IP),
+      // cerrar la creación directa cambiando esta condición por:  allow create: if false;
       allow create: if request.resource.data.keys().hasOnly(['name', 'rating', 'comment', 'status', 'createdAt'])
         && request.resource.data.keys().hasAll(['name', 'rating', 'comment', 'status', 'createdAt'])
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 2
         && request.resource.data.name.size() <= 60
+        && hasContent(request.resource.data.name)
         && request.resource.data.rating is int
         && request.resource.data.rating >= 1
         && request.resource.data.rating <= 5
         && request.resource.data.comment is string
         && request.resource.data.comment.size() >= 10
         && request.resource.data.comment.size() <= 1000
+        && hasContent(request.resource.data.comment)
         && request.resource.data.status == 'pending'
         && request.resource.data.createdAt == request.time;
 
@@ -97,6 +133,8 @@ service cloud.firestore {
         && isShortText(request.resource.data.captionEn, 200)
         && isShortText(request.resource.data.captionEs, 200)
         && optionalText(request.resource.data, 'place', 80)
+        && optionalText(request.resource.data, 'fullPath', 200)
+        && optionalText(request.resource.data, 'thumbPath', 200)
         && optionalDay(request.resource.data)
         && (
           (request.resource.data.type == 'video'
@@ -117,7 +155,13 @@ service cloud.firestore {
     // Un solo documento, site/photos, con un campo por espacio (hero, services)
     match /site/{docId} {
       allow read: if true;
-      allow write: if isAdmin() && docId == 'photos';
+
+      allow create, update: if isAdmin() && docId == 'photos'
+        && request.resource.data.keys().hasOnly(['hero', 'services'])
+        && (!('hero' in request.resource.data) || validPhoto(request.resource.data.hero))
+        && (!('services' in request.resource.data) || validPhoto(request.resource.data.services));
+
+      allow delete: if isAdmin() && docId == 'photos';
     }
 
     // Todo lo demás está cerrado

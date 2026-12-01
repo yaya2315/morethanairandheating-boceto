@@ -5,6 +5,7 @@
 import { SITE } from '../config.js';
 import { goTo } from './router.js';
 import { t } from './i18n.js';
+import { cleanText } from './sanitize.js';
 import { setFieldError, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, validateOnBlur } from './form-utils.js';
 
 const MESSAGES = {
@@ -82,11 +83,12 @@ function buildMessage(form) {
     t('Hi! I would like a quote.'),
     '',
     `${t('Service')}: ${serviceLabel}`,
-    `${t('Name')}: ${name.value.trim()}`,
-    `${t('Phone')}: ${phone.value.trim()}`,
+    `${t('Name')}: ${cleanText(name.value, 80)}`,
+    `${t('Phone')}: ${cleanText(phone.value, 30)}`,
   ];
-  if (email.value.trim()) lines.push(`${t('Email')}: ${email.value.trim()}`);
-  if (message.value.trim()) lines.push('', message.value.trim());
+  if (cleanText(email.value, 120)) lines.push(`${t('Email')}: ${cleanText(email.value, 120)}`);
+  const note = cleanText(message.value, 1500, { multiline: true });
+  if (note) lines.push('', note);
   return lines.join('\n');
 }
 

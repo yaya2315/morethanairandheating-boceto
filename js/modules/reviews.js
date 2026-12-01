@@ -6,14 +6,46 @@
    - Si FIREBASE_CONFIG está vacío, se muestra el estado vacío y el
      formulario avisa que aún no está conectado (boceto).
    ========================================================================== */
-import { isConfigured, getDb } from './firebase.js';
+import { REVIEWS } from '../config.js';
+import { isConfigured, getDb, getAppCheckToken } from './firebase.js';
 import { t, getLang } from './i18n.js';
+import { cleanText } from './sanitize.js';
 import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, isOffline, validateOnBlur } from './form-utils.js';
 
+const NAME_MAX = 60;
+const COMMENT_MAX = 1000;
+
 const REVIEW_VALIDATORS = {
-  name: (field) => (field.value.trim().length >= 2 ? '' : t('Enter your name (at least 2 letters).')),
-  comment: (field) => (field.value.trim().length >= 10 ? '' : t('Write at least 10 characters about your service.')),
+  name: (field) => (cleanText(field.value, NAME_MAX).length >= 2 ? '' : t('Enter your name (at least 2 letters).')),
+  comment: (field) =>
+    (cleanText(field.value, COMMENT_MAX, { multiline: true }).length >= 10 ? '' : t('Write at least 10 characters about your service.')),
 };
+
+/* Límite por navegador: como mucho 3 reseñas por día y una cada 2 minutos. No frena
+   a un bot (borra el almacenamiento); frena el doble clic y el envío repetido. El
+   límite que sí importa es el del servidor: ver functions/ y firebase/SEGURIDAD.md. */
+const LOG_KEY = 'mtah-review-log';
+const DAY = 24 * 60 * 60 * 1000;
+
+function recentSends() {
+  try {
+    const list = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+    return Array.isArray(list) ? list.filter((time) => Number.isFinite(time) && Date.now() - time < DAY) : [];
+  } catch {
+    return [];
+  }
+}
+
+function tooManySends() {
+  const list = recentSends();
+  return list.length >= 3 || (list.length > 0 && Date.now() - Math.max(...list) < 2 * 60 * 1000);
+}
+
+function logSend() {
+  try {
+    localStorage.setItem(LOG_KEY, JSON.stringify([...recentSends(), Date.now()]));
+  } catch { /* sin almacenamiento */ }
+}
 
 const COLLECTION = 'reviews';
 const MAX_SHOWN = 20;
@@ -120,6 +152,21 @@ async function loadReviews(ui) {
 
 const RATING_TEXT = ['Select 1 to 5 stars', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
 
+/** Envío por la función del servidor (límite por IP, validación y CORS del lado del servidor). */
+async function sendToFunction(review) {
+  const headers = { 'Content-Type': 'application/json' };
+  const token = await getAppCheckToken();
+  if (token) headers['X-Firebase-AppCheck'] = token;
+  const response = await fetch(REVIEWS.endpoint, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(review),
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+  });
+  if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status });
+}
+
 function initForm(form) {
   const startedAt = Date.now();
   const button = form.querySelector('[type="submit"]');
@@ -188,20 +235,37 @@ function initForm(form) {
       return;
     }
 
+    if (tooManySends()) {
+      setStatus(form, 'error', t("You've already sent a review recently. Please try again later."));
+      return;
+    }
+
+    const clean = {
+      name: cleanText(name.value, NAME_MAX),
+      rating,
+      comment: cleanText(comment.value, COMMENT_MAX, { multiline: true }),
+    };
+
     setBusy(button, true);
     try {
-      const { db, fs } = await getDb();
-      await fs.addDoc(fs.collection(db, COLLECTION), {
-        name: name.value.trim().slice(0, 60),
-        rating,
-        comment: comment.value.trim().slice(0, 1000),
-        status: 'pending',
-        createdAt: fs.serverTimestamp(),
-      });
+      if (REVIEWS.endpoint) {
+        await sendToFunction(clean);
+      } else {
+        const { db, fs } = await getDb();
+        await fs.addDoc(fs.collection(db, COLLECTION), {
+          ...clean,
+          status: 'pending',
+          createdAt: fs.serverTimestamp(),
+        });
+      }
+      logSend();
       done();
     } catch (error) {
       console.error('Review submit:', error);
-      setStatus(form, 'error', t("Your review didn't go through. Check your connection and try again."));
+      const message = error?.status === 429
+        ? t("You've already sent a review recently. Please try again later.")
+        : t("Your review didn't go through. Check your connection and try again.");
+      setStatus(form, 'error', message);
     } finally {
       setBusy(button, false);
     }

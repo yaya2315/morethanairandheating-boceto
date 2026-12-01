@@ -22,6 +22,27 @@ export const SITE = {
 export const ADMIN = {
   ownerUid: 'oUzP5Xdb9db5J1pzxKcbCbIsog63',
   developerUid: '13Sb3Gp4rPMDCRAeJ2DfGwJefBg2',
+  // Vencimiento de la sesión del panel (js/admin/session.js): se cierra sola
+  // tras estos minutos sin tocar nada, y en todo caso a las horas indicadas
+  // desde que se escribió la contraseña. El servidor aplica el mismo tope de
+  // 12 h en firebase/firestore.rules y storage.rules: si se cambia aquí,
+  // cambiarlo allá también.
+  session: { idleMinutes: 30, maxHours: 12 },
+};
+
+// Reseñas. Con endpoint vacío el formulario guarda directo en Firestore
+// (validado por las reglas). Con la dirección de la función submitReview
+// (functions/, ver firebase/SEGURIDAD.md) pasa por ella: límite por IP,
+// validación en el servidor y CORS. La dirección no es secreta.
+export const REVIEWS = {
+  endpoint: '',
+};
+
+// Firebase App Check (reCAPTCHA v3): comprueba que las peticiones vienen de este
+// sitio y no de un script. La clave de sitio es pública; vacía = desactivado.
+// Se obtiene en Google reCAPTCHA y se registra en Firebase > App Check.
+export const APP_CHECK = {
+  siteKey: '',
 };
 
 // Google Analytics 4. Solo mide en el dominio real (hosts): en el boceto de

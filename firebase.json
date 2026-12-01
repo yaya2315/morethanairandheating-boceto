@@ -6,6 +6,13 @@
   "storage": {
     "rules": "firebase/storage.rules"
   },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": ["node_modules", ".git", "*.log", "test", ".env.example"]
+    }
+  ],
   "hosting": {
     "public": ".",
     "ignore": [
@@ -15,10 +22,23 @@
       "docs/**",
       "data/**",
       "firebase/**",
+      "functions/**",
+      "tests/**",
+      "tools/**",
       "Logo/**",
       "README.md"
     ],
     "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "X-Frame-Options", "value": "DENY" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "Permissions-Policy", "value": "camera=(), microphone=(), payment=(), geolocation=(self)" },
+          { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+        ]
+      },
       {
         "source": "**/*.@(css|js|png|jpg|jpeg|svg|webp|woff2)",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]

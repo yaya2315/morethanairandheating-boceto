@@ -1,0 +1,44 @@
+# Revisiones automáticas en cada cambio. Solo leen el código: no despliegan nada y
+# no usan ningún secreto (permisos mínimos). Si una falla, aparece una cruz roja en
+# el commit en GitHub.
+name: Revisiones de seguridad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sin secretos en el repositorio
+        run: python tools/scan_secrets.py
+
+      - name: La política de seguridad (CSP) está al día
+        run: python tools/build_csp.py --check
+
+      - name: Pruebas del sitio (limpieza de texto y sesión del panel)
+        run: node --test tests/*.test.mjs
+
+      - name: Pruebas de la función de reseñas
+        working-directory: functions
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test

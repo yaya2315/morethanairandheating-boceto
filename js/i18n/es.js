@@ -264,6 +264,9 @@ export const ES = {
   'For example: AC is running but not cooling, 2-story home…':
     'Por ejemplo: el aire funciona pero no enfría, casa de 2 pisos…',
 
+  // Reseñas: límite de envíos
+  "You've already sent a review recently. Please try again later.": 'Ya enviaste una reseña hace poco. Intenta de nuevo más tarde.',
+
   // Bento y datos del inicio
   'More services': 'Más servicios',
   'Tap one to request a quote.': 'Toca uno para pedir cotización.',

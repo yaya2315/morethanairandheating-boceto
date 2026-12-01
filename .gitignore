@@ -5,6 +5,17 @@ data/
 # Carpeta original entregada por el cliente (la copia está en assets/img/logo/)
 /Logo/
 
+# Secretos y llaves: nunca al repositorio (la plantilla .env.example sí se sube)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+.runtimeconfig.json
+
 # Herramientas
 .claude/
 .impeccable/

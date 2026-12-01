@@ -1,0 +1,12 @@
+# Nunca se suben: dependencias, variables locales y llaves
+node_modules/
+.env
+.env.*
+!.env.example
+.runtimeconfig.json
+*.log
+*-debug.log
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key

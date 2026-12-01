@@ -1,0 +1,137 @@
+/* Función submitReview: recibe las reseñas del sitio y las guarda como
+   "pending" en Firestore. Existe para poner del lado del servidor lo que un
+   sitio estático no puede hacer solo:
+   - Validación y limpieza del texto (lib/review.js), sin confiar en el navegador.
+   - Límite por IP (3 por hora y 5 por día) y tope global diario.
+   - CORS: solo responde a los orígenes de ALLOWED_ORIGINS, sin comodines.
+   - App Check opcional (REQUIRE_APP_CHECK=true).
+   - La IP nunca se guarda tal cual: se guarda su hash con una sal secreta
+     (IP_HASH_SALT, en Secret Manager), que no se puede revertir.
+   Para activarla: firebase/SEGURIDAD.md. */
+'use strict';
+
+const crypto = require('node:crypto');
+const { onRequest } = require('firebase-functions/v2/https');
+const { defineSecret, defineString } = require('firebase-functions/params');
+const logger = require('firebase-functions/logger');
+const admin = require('firebase-admin');
+const { validateReview, parseOrigins, originAllowed, clientIp, checkRate } = require('./lib/review');
+
+admin.initializeApp();
+const db = admin.firestore();
+
+const DEFAULT_ORIGINS = 'https://mtaheat.com,https://www.mtaheat.com';
+const IP_HASH_SALT = defineSecret('IP_HASH_SALT');
+const ALLOWED_ORIGINS = defineString('ALLOWED_ORIGINS', { default: DEFAULT_ORIGINS });
+const REQUIRE_APP_CHECK = defineString('REQUIRE_APP_CHECK', { default: 'false' });
+
+const MAX_BODY_BYTES = 4096;
+const GLOBAL_PER_DAY = 200; // tope general: si algo se sale de control, no crece la factura ni la bandeja
+
+function cors(req, res, origins) {
+  const origin = req.get('origin');
+  res.set('Vary', 'Origin');
+  if (!originAllowed(origin, origins)) return false;
+  res.set('Access-Control-Allow-Origin', origin);
+  res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, X-Firebase-AppCheck');
+  res.set('Access-Control-Max-Age', '3600');
+  return true;
+}
+
+/** Cuenta este envío contra la IP y contra el total del día, en una transacción. */
+async function consumeRate(ipHash) {
+  const now = Date.now();
+  const ipRef = db.collection('rateLimits').doc(ipHash);
+  const globalRef = db.collection('rateLimits').doc('_global');
+  return db.runTransaction(async (tx) => {
+    const [ipSnap, globalSnap] = await Promise.all([tx.get(ipRef), tx.get(globalRef)]);
+    const ip = checkRate(ipSnap.exists ? ipSnap.data().hits : [], now);
+    if (!ip.allowed) return { allowed: false, retryAfterSec: ip.retryAfterSec };
+    const total = checkRate(globalSnap.exists ? globalSnap.data().hits : [], now, { perHour: GLOBAL_PER_DAY, perDay: GLOBAL_PER_DAY });
+    if (!total.allowed) return { allowed: false, retryAfterSec: total.retryAfterSec };
+    // expireAt: con una política TTL en Firestore (campo expireAt) los registros se borran solos
+    const expireAt = new Date(now + 25 * 60 * 60 * 1000);
+    tx.set(ipRef, { hits: ip.hits, expireAt });
+    tx.set(globalRef, { hits: total.hits, expireAt });
+    return { allowed: true, retryAfterSec: 0 };
+  });
+}
+
+exports.submitReview = onRequest(
+  { region: 'us-central1', secrets: [IP_HASH_SALT], maxInstances: 5, memory: '256MiB', timeoutSeconds: 15, cors: false },
+  async (req, res) => {
+    // Si el parámetro llegara vacío, se usa la lista del sitio: nunca queda abierta a cualquiera
+    const origins = parseOrigins(ALLOWED_ORIGINS.value() || DEFAULT_ORIGINS);
+    const corsOk = cors(req, res, origins);
+    res.set('Cache-Control', 'no-store');
+    res.set('X-Content-Type-Options', 'nosniff');
+
+    if (!corsOk) {
+      res.status(403).json({ error: 'origin_not_allowed' });
+      return;
+    }
+    if (req.method === 'OPTIONS') {
+      res.status(204).send('');
+      return;
+    }
+    if (req.method !== 'POST') {
+      res.set('Allow', 'POST, OPTIONS').status(405).json({ error: 'method_not_allowed' });
+      return;
+    }
+    if (!req.is('application/json')) {
+      res.status(415).json({ error: 'unsupported_media_type' });
+      return;
+    }
+    if ((req.rawBody ? req.rawBody.length : 0) > MAX_BODY_BYTES) {
+      res.status(413).json({ error: 'payload_too_large' });
+      return;
+    }
+
+    try {
+      if (REQUIRE_APP_CHECK.value() === 'true') {
+        const token = req.get('X-Firebase-AppCheck');
+        if (!token) {
+          res.status(401).json({ error: 'app_check_required' });
+          return;
+        }
+        try {
+          await admin.appCheck().verifyToken(token);
+        } catch {
+          res.status(401).json({ error: 'app_check_invalid' });
+          return;
+        }
+      }
+
+      const result = validateReview(req.body);
+      if (!result.ok) {
+        res.status(400).json({ error: result.error });
+        return;
+      }
+      if (result.spam) {
+        // Al bot se le responde "ok" para que no sepa que fue detectado; no se guarda nada
+        res.status(201).json({ ok: true });
+        return;
+      }
+
+      const ip = clientIp(req.get('x-forwarded-for'), req.ip);
+      const ipHash = crypto.createHash('sha256').update(`${IP_HASH_SALT.value()}:${ip}`).digest('hex');
+      const rate = await consumeRate(ipHash);
+      if (!rate.allowed) {
+        res.set('Retry-After', String(rate.retryAfterSec)).status(429).json({ error: 'rate_limited' });
+        return;
+      }
+
+      await db.collection('reviews').add({
+        ...result.value,
+        status: 'pending',
+        createdAt: admin.firestore.FieldValue.serverTimestamp(),
+      });
+      res.status(201).json({ ok: true });
+    } catch (error) {
+      // Sin datos de la persona en el registro: solo el tipo de error
+      logger.error('submitReview failed', { message: error && error.message });
+      res.status(500).json({ error: 'server_error' });
+    }
+  },
+);

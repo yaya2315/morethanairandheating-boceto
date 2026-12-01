@@ -7,6 +7,7 @@
      persona le da play (youtube-nocookie, sin cookies antes del play). */
 import { isConfigured, getDb } from './firebase.js';
 import { t, getLang } from './i18n.js';
+import { safeStorageUrl } from './sanitize.js';
 
 const CACHE_KEY = 'mtah-site-photos';
 let sitePhotos = {};
@@ -14,6 +15,18 @@ let galleryItems = [];
 
 const caption = (item, en = 'captionEn', es = 'captionEs') =>
   (getLang() === 'es' ? item[es] || item[en] : item[en] || item[es]) || '';
+
+/** Solo se muestra lo que viene de nuestro Storage (o un video de YouTube con ID válido):
+    aunque alguien lograra escribir otra cosa en la base, aquí se descarta. */
+function trustedItem(item) {
+  if (item?.type === 'video') return /^[A-Za-z0-9_-]{11}$/.test(item.videoId || '') ? item : null;
+  if (item?.type === 'image') {
+    const fullUrl = safeStorageUrl(item.fullUrl);
+    const thumbUrl = safeStorageUrl(item.thumbUrl);
+    return fullUrl && thumbUrl ? { ...item, fullUrl, thumbUrl } : null;
+  }
+  return null;
+}
 
 /** "2026-11-29" → fecha en el idioma del sitio (sin cambiar de día por la zona horaria). */
 function formatDay(value) {
@@ -51,9 +64,10 @@ function metaLine(item) {
 function applySitePhotos() {
   document.querySelectorAll('[data-site-photo]').forEach((slot) => {
     const photo = sitePhotos[slot.dataset.sitePhoto];
+    const photoUrl = safeStorageUrl(photo?.url);
     let img = slot.querySelector(':scope > img');
     const decorative = slot.closest('[data-photo-a11y]');
-    if (!photo?.url) {
+    if (!photoUrl) {
       img?.remove();
       slot.querySelectorAll('.photo-slot__ph, .photo-slot__icon').forEach((n) => { n.hidden = false; });
       if (decorative) decorative.setAttribute('aria-hidden', 'true');
@@ -64,7 +78,7 @@ function applySitePhotos() {
       img.decoding = 'async';
       slot.prepend(img);
     }
-    if (img.getAttribute('src') !== photo.url) img.src = photo.url;
+    if (img.getAttribute('src') !== photoUrl) img.src = photoUrl;
     if (photo.width) img.width = photo.width;
     if (photo.height) img.height = photo.height;
     const alt = caption(photo, 'altEn', 'altEs');
@@ -238,7 +252,7 @@ async function load() {
       localStorage.setItem(CACHE_KEY, JSON.stringify(sitePhotos));
     } catch { /* sin almacenamiento */ }
     applySitePhotos();
-    galleryItems = mediaSnap.docs.map((doc) => doc.data());
+    galleryItems = mediaSnap.docs.map((doc) => trustedItem(doc.data())).filter(Boolean);
     renderGallery();
   } catch (error) {
     // Sin conexión o sin permiso: el sitio sigue con lo que ya tenía

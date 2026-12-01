@@ -2,22 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- csp:start (lo escribe tools/build_csp.py; no editar a mano) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QrRXPPD5WcDaQ6j4jgXpxODoXB83R6lZrCVXoueXMG4=' https://www.gstatic.com https://www.googletagmanager.com https://unpkg.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com/ccm/collect; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://firebaseappcheck.googleapis.com https://api.open-meteo.com https://ipwho.is https://api.bigdatacloud.net https://*.cloudfunctions.net https://*.a.run.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com/g/collect https://www.google.com/ccm/collect; frame-src https://www.youtube-nocookie.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- csp:end -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | More Than Air and Heating LLC</title>
   <meta name="robots" content="noindex">
   <!-- El servidor muestra esta página en cualquier ruta (/a/b/c); <base> hace que css/ y assets/ carguen igual.
        En GitHub Pages de proyecto la raíz es /<repositorio>/; con dominio propio es / -->
-  <script>
-    (function () {
-      var seg = location.pathname.split("/")[1];
-      var root = location.hostname.slice(-10) === ".github.io" && seg ? "/" + seg + "/" : "/";
-      document.write('<base href="' + root + '">');
-    })();
-  </script>
+  <script>(function(){var seg=location.pathname.split("/")[1];var root=location.hostname.slice(-10)===".github.io"&&seg?"/"+seg+"/":"/";document.write('<base href="'+root+'">');})();</script>
   <link rel="icon" type="image/svg+xml" href="assets/img/logo/logo-mark-small.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.min.css?v=20261201a">
+  <link rel="stylesheet" href="css/styles.min.css?v=20261201b">
 </head>
 <body>
   <main class="section">

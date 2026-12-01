@@ -4,10 +4,18 @@
 import { ADMIN } from '../config.js';
 import { isConfigured, getApp, getDb, sdk } from '../modules/firebase.js';
 import { say, setBusy, friendlyError } from './ui.js';
+import { startSessionGuard, stopSessionGuard, markActive, clearActivity, EXPIRED_MESSAGES } from './session.js';
 import { initReviewsAdmin } from './reviews-admin.js';
 import { initMediaAdmin } from './media-admin.js';
 import { initPhotosAdmin } from './photos-admin.js';
 import { initMembersAdmin } from './members-admin.js';
+
+/* Anti-clickjacking: la página no puede mostrarse dentro de un marco de otro sitio
+   (GitHub Pages no deja poner la cabecera frame-ancestors; esto es el respaldo). */
+if (window.top !== window.self) {
+  document.documentElement.hidden = true;
+  throw new Error('framed');
+}
 
 const screens = [...document.querySelectorAll('[data-screen]')];
 const PANEL_URL = `${location.origin}${location.pathname}`;
@@ -15,6 +23,12 @@ const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 let authApi = null; // { auth, a } con a = funciones del SDK de Auth
 let started = false;
+
+// Freno ante contraseñas equivocadas (Firebase también limita los intentos por su lado)
+const MAX_FAILS = 5;
+const LOCK_MS = 60 * 1000;
+let fails = 0;
+let lockedUntil = 0;
 
 function show(name) {
   screens.forEach((screen) => {
@@ -53,12 +67,24 @@ function initLogin() {
       (emailMsg ? email : password).focus();
       return;
     }
+    if (Date.now() < lockedUntil) {
+      const seconds = Math.ceil((lockedUntil - Date.now()) / 1000);
+      say(status, `Demasiados intentos. Espera ${seconds} segundos y vuelve a intentar.`, 'error');
+      return;
+    }
     say(status, '');
     setBusy(submit, true);
     try {
+      markActive(); // entrar cuenta como actividad: así no pesa la actividad de una sesión anterior
       await authApi.a.signInWithEmailAndPassword(authApi.auth, email.value.trim(), password.value);
+      fails = 0;
       password.value = '';
     } catch (error) {
+      fails += 1;
+      if (fails >= MAX_FAILS) {
+        fails = 0;
+        lockedUntil = Date.now() + LOCK_MS;
+      }
       say(status, friendlyError(error), 'error');
     } finally {
       setBusy(submit, false);
@@ -283,10 +309,33 @@ async function start() {
 
   document.querySelectorAll('[data-sign-out]').forEach((b) => {
     b.addEventListener('click', async () => {
+      stopSessionGuard();
+      clearActivity();
       await a.signOut(authApi.auth);
       location.replace(PANEL_URL); // recarga limpia: no queda nada del panel en memoria
     });
   });
+
+  // La sesión venció (inactividad o tope de horas): se cierra y se avisa al volver a la pantalla de entrada
+  const expireSession = async (reason) => {
+    try {
+      sessionStorage.setItem('mta-session-msg', EXPIRED_MESSAGES[reason] || EXPIRED_MESSAGES.expired);
+    } catch { /* sin almacenamiento: se cierra igual, sin aviso */ }
+    clearActivity();
+    try {
+      await a.signOut(authApi.auth);
+    } finally {
+      location.replace(PANEL_URL);
+    }
+  };
+
+  try {
+    const notice = sessionStorage.getItem('mta-session-msg');
+    if (notice) {
+      sessionStorage.removeItem('mta-session-msg');
+      say(document.querySelector('[data-login-form] [data-form-status]'), notice, 'info');
+    }
+  } catch { /* sin almacenamiento */ }
 
   // Enlace del correo de recuperación (si en Firebase se puso el panel como URL de acción)
   const params = new URLSearchParams(location.search);
@@ -297,6 +346,7 @@ async function start() {
 
   a.onAuthStateChanged(authApi.auth, async (user) => {
     if (!user) {
+      stopSessionGuard();
       document.querySelector('[data-user-box]').hidden = true;
       show('login');
       return;
@@ -310,6 +360,7 @@ async function start() {
       return;
     }
     openApp(user, role, dbApi);
+    startSessionGuard(user, expireSession);
   });
 }
 
