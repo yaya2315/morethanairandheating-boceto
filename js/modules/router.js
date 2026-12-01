@@ -86,14 +86,17 @@ async function swap(fromKey, toKey) {
       if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in');
     });
     if (animate) {
+      // El borde rasgado vive en dos capas (::before fibra, ::after papel), cada una con su máscara
       to.querySelectorAll('.wave').forEach((el) => {
-        el.animate(
-          [
-            { maskPosition: `${waveFrom}px 0`, webkitMaskPosition: `${waveFrom}px 0` },
-            { maskPosition: `${waveX}px 0`, webkitMaskPosition: `${waveX}px 0` },
-          ],
-          { duration: SLAT_MS * 0.5, easing: EASE },
-        );
+        ['::before', '::after'].forEach((pseudoElement) => {
+          el.animate(
+            [
+              { maskPosition: `${waveFrom}px 0`, webkitMaskPosition: `${waveFrom}px 0` },
+              { maskPosition: `${waveX}px 0`, webkitMaskPosition: `${waveX}px 0` },
+            ],
+            { duration: SLAT_MS * 0.5, easing: EASE, pseudoElement },
+          );
+        });
       });
     }
   };

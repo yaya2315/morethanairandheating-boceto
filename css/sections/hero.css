@@ -5,7 +5,7 @@
      components/atmosphere.css y se comparten con los banners de cada sección.
    ========================================================================== */
 .hero {
-  --wave-h: clamp(2.5rem, 7svh, 6rem);
+  --wave-h: clamp(2rem, 1rem + 2.8vw, 3.25rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -14,7 +14,16 @@
   min-height: calc(100vh - var(--chrome-h) - var(--bar-h));
   min-height: calc(100svh - var(--chrome-h) - var(--bar-h));
   padding-block: clamp(1rem, 3svh, 2.5rem) clamp(5.5rem, 14svh, 9rem);
-  color: #fff;
+  color: var(--text);
+}
+
+/* Estilo claro: eyebrow en cobalto (el HTML usa la variante para fondo oscuro) */
+.hero .eyebrow--light {
+  color: var(--cobalt-600);
+}
+
+.hero .eyebrow--light::before {
+  background: var(--cobalt-600);
 }
 
 /* Contenido -------------------------------------------------------------- */
@@ -54,13 +63,13 @@
      aire que sale de una rejilla.
    - "Warm in winter." en Bricolage Grotesque gruesa y compacta, de curvas blandas:
      algo que guarda el calor.
-   Se enciende la frase de la temporada en color sólido (en verano el hielo, en
-   invierno la brasa); la otra queda en blanco. --mix (0 afuera frío, 1 afuera calor)
-   lo escribe el termostato y ya tiene transición. */
+   Se enciende la frase de la temporada (en verano el azul cobalto, en invierno la
+   brasa); la otra queda en azul marino, como el titular del volante. --mix (0 afuera
+   frío, 1 afuera calor) lo escribe el termostato y ya tiene transición. */
 .hero__title {
   font-size: var(--fs-hero);
   line-height: 1;
-  color: #fff;
+  color: var(--ink);
 }
 
 .hero__line {
@@ -74,7 +83,7 @@
   font-weight: 300;
   font-stretch: 125%;
   letter-spacing: -0.02em;
-  color: color-mix(in srgb, #9BDCF8 calc(var(--mix) * 100%), #FFFFFF);
+  color: color-mix(in srgb, var(--cobalt-600) calc(var(--mix) * 100%), var(--ink));
 }
 
 /* Menos de 360 px: un poco menos ancha para que "Fresco en verano." quede en una línea */
@@ -91,12 +100,12 @@
   font-weight: 800;
   font-variation-settings: "opsz" 96;
   letter-spacing: -0.035em;
-  color: color-mix(in srgb, #FF9A4D calc((1 - var(--mix)) * 100%), #FFFFFF);
+  color: color-mix(in srgb, var(--orange-700) calc((1 - var(--mix)) * 100%), var(--ink));
 }
 
 .hero__copy .lead {
   max-width: 34ch;
-  color: rgb(255 255 255 / 0.84);
+  color: var(--text);
 }
 
 .hero__actions {
@@ -119,20 +128,32 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.3),
     inset 0 -2px 0 rgb(0 0 0 / 0.18),
-    0 10px 24px -14px rgb(0 0 0 / 0.6);
+    0 14px 28px -16px rgb(194 65 12 / 0.7);
   font-variant-numeric: tabular-nums;
 }
 
+/* Segundo botón: blanco con borde marino (el HTML usa la variante de vidrio para fondo oscuro) */
 .hero__actions .btn--glass {
-  --btn-bg: rgb(255 255 255 / 0.08);
-  --btn-border: rgb(255 255 255 / 0.4);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+  --btn-bg: #fff;
+  --btn-fg: var(--ink);
+  --btn-border: var(--navy-900);
+  box-shadow: 0 12px 26px -18px rgb(15 42 74 / 0.45);
 }
 
 .hero__actions .btn--glass:hover {
-  --btn-bg: rgb(255 255 255 / 0.14);
-  --btn-border: rgb(255 255 255 / 0.75);
+  --btn-bg: var(--sky-50);
+  --btn-border: var(--navy-900);
   filter: none;
+}
+
+.hero__actions .btn--glass .btn__chip {
+  background: var(--sky-100);
+  box-shadow: none;
+  color: var(--cobalt-600);
+}
+
+.hero__actions .btn--glass:hover .btn__chip {
+  background: var(--sky-200);
 }
 
 /* Calificación real (aparece con 3+ reseñas aprobadas) */
@@ -141,13 +162,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  color: rgb(255 255 255 / 0.85);
+  color: var(--text);
 }
 
-.hero__rating strong { color: #fff; }
+.hero__rating strong { color: var(--ink); }
 
 .hero__rating a {
-  color: var(--frost-200);
+  color: var(--cobalt-600);
   text-underline-offset: 0.2em;
 }
 
@@ -218,44 +239,98 @@
   }
 }
 
-/* Composición de la derecha: foto + termostato ---------------------------- */
+/* Composición de la derecha: foto redonda + insignia + termostato -------- */
 .hero__visual {
   position: relative;
   display: grid;
   justify-items: center;
 }
 
-.hero__photo {
+.hero__photo,
+.hero__badge {
   display: none;
 }
 
 @media (min-width: 60em) {
   .hero__visual {
+    /* Diámetro y posición de la foto: la insignia se coloca con los mismos valores */
+    --photo-d: clamp(19rem, 27vw, 26rem);
+    --photo-r: clamp(-6.5rem, (var(--container) - 100vw) / 2.4, -0.5rem);
+    --photo-t: -2.5rem;
     justify-items: start;
+    align-items: end;
+    min-height: calc(var(--photo-d) + 7rem);
   }
 
-  /* La foto es el protagonista del lado derecho: más alta que el termostato y
-     pegada a la derecha (sale un poco hacia el margen). El termostato, más
-     angosto, solo le tapa una esquina, así se ve más de la mitad de la foto.
-     Forma 4:5 = la misma que recorta el panel (js/admin/photos-admin.js),
-     así lo que se sube es lo que se ve. */
+  /* Foto redonda con aro blanco y sombra suave, como en el volante. Va arriba a
+     la derecha (sale un poco hacia el margen) y el termostato, abajo a la
+     izquierda, le tapa solo el borde. El panel recorta en 4:5
+     (js/admin/photos-admin.js); el círculo muestra el centro de ese recorte,
+     un poco cargado hacia arriba (donde suele estar la cara). */
   .hero__photo {
+    --slot-a: var(--cobalt-600);
+    --slot-b: var(--sky-300);
     display: grid;
     position: absolute;
-    top: -7%;
-    right: 0;
-    height: 124%;
-    aspect-ratio: 4 / 5;
-    place-items: start end;
-    border-radius: var(--r-md);
+    top: var(--photo-t);
+    right: var(--photo-r);
+    width: var(--photo-d);
+    aspect-ratio: 1;
+    border: 10px solid #fff;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1px rgb(15 42 74 / 0.06),
+      0 36px 60px -30px rgb(15 42 74 / 0.5);
+  }
+
+  .hero__photo > img {
+    object-position: 50% 30%;
+  }
+
+  /* Insignia redonda azul sobre el borde de la foto ("Desde 1994"), abajo a la
+     derecha, a 45° del centro: d × 0.146 es lo que ese punto se separa del borde */
+  .hero__badge {
+    --b: 7.25rem;
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--photo-t) + var(--photo-d) * 0.854 - var(--b) / 2);
+    right: calc(var(--photo-r) + var(--photo-d) * 0.146 - var(--b) / 2);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.15rem;
+    width: var(--b);
+    aspect-ratio: 1;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #3B82F6, var(--cobalt-600) 55%, var(--cobalt-700));
+    box-shadow: 0 18px 34px -16px rgb(16 72 184 / 0.75);
+    color: #fff;
+    text-align: center;
+    rotate: -10deg;
   }
 
   /* Más específico que .thermo (que viene después y fija 21.5rem) */
   .hero__visual .thermo {
     position: relative;
     z-index: 1;
-    max-width: 18rem;
+    max-width: 16rem;
   }
+}
+
+.hero__badge-top {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  line-height: 1;
+}
+
+.hero__badge-num {
+  font-family: var(--font-heading);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 /* Termostato: instrumento de precisión, no un juguete --------------------
@@ -270,10 +345,11 @@
   padding: var(--space-5);
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: var(--r-md);
-  background: linear-gradient(180deg, #0C213A, #05101F);
+  /* Azul marino de la marca (el del titular), no negro: sobre el fondo claro pesa menos */
+  background: linear-gradient(180deg, var(--navy-800), var(--night-900));
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.06),
-    0 28px 56px -32px rgb(0 0 0 / 0.75);
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 30px 56px -28px rgb(15 42 74 / 0.6);
   color: #fff;
 }
 
@@ -630,10 +706,10 @@
   gap: var(--space-2);
   min-height: 2.75rem;
   padding: 0 var(--space-4) 0 var(--space-3);
-  border: 1px solid rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(15 42 74 / 0.22);
   border-radius: var(--r-pill);
-  background: rgb(255 255 255 / 0.1);
-  color: rgb(255 255 255 / 0.92);
+  background: rgb(255 255 255 / 0.75);
+  color: var(--ink);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   text-decoration: none;
@@ -652,8 +728,8 @@
 }
 
 .hero__reviews:hover {
-  background: rgb(255 255 255 / 0.2);
-  border-color: rgb(255 255 255 / 0.55);
+  background: #fff;
+  border-color: var(--navy-900);
 }
 
 .hero__reviews:active {

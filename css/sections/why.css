@@ -1,4 +1,5 @@
-/* Por qué elegirnos: panel nocturno con el año 1994 como pieza tipográfica */
+/* Por qué elegirnos: panel de escarcha (como el volante) con el año 1994 en cobalto
+   y la lista con palomitas en círculo azul */
 .why-wrap {
   padding-inline: var(--gutter);
   padding-block: 0 var(--space-4);
@@ -13,36 +14,45 @@
   max-width: calc(var(--container) - 2 * var(--gutter));
   margin-inline: auto;
   padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
+  border: 1px solid var(--sky-100);
   border-radius: var(--r-xl);
   background:
-    radial-gradient(50% 60% at 0% 0%, rgb(43 181 181 / 0.42), transparent 65%),
-    radial-gradient(55% 70% at 100% 100%, rgb(226 80 26 / 0.45), transparent 65%),
-    linear-gradient(155deg, #0B2748 0%, #06162B 60%, #1B1020 100%);
-  color: rgb(255 255 255 / 0.82);
+    radial-gradient(40% 60% at 100% 100%, rgb(143 193 245 / 0.7), transparent 72%),
+    radial-gradient(30% 50% at 100% 100%, rgb(22 89 214 / 0.22), transparent 72%),
+    radial-gradient(35% 50% at 0% 0%, rgb(188 216 250 / 0.6), transparent 72%),
+    linear-gradient(160deg, #FFFFFF 0%, var(--sky-50) 100%);
+  color: var(--text);
   box-shadow: var(--shadow-xl);
 }
 
-/* Niebla de escarcha muy suave desde la esquina fría */
+/* Manchas de escarcha blanca dentro de las nubes de las esquinas */
 .why-panel::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background-image: var(--frost-patches);
-  background-size: 640px 640px;
-  opacity: 0.1;
-  -webkit-mask: radial-gradient(60% 80% at 0% 0%, #000 0%, transparent 70%);
-  mask: radial-gradient(60% 80% at 0% 0%, #000 0%, transparent 70%);
+  background-size: 520px 520px;
+  opacity: 0.9;
+  -webkit-mask:
+    radial-gradient(38% 55% at 100% 100%, #000, transparent 75%),
+    radial-gradient(30% 45% at 0% 0%, #000, transparent 75%);
+  mask:
+    radial-gradient(38% 55% at 100% 100%, #000, transparent 75%),
+    radial-gradient(30% 45% at 0% 0%, #000, transparent 75%);
   pointer-events: none;
 }
 
+/* Copos finos sobre la nube de abajo */
 .why-panel::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: var(--grain);
-  opacity: 0.07;
+  background: var(--snow);
+  background-size: var(--snow-size);
+  -webkit-mask: radial-gradient(36% 50% at 100% 100%, #000 30%, transparent 80%);
+  mask: radial-gradient(36% 50% at 100% 100%, #000 30%, transparent 80%);
   pointer-events: none;
 }
 
@@ -74,8 +84,8 @@
   min-width: 0;
 }
 
-.why__intro .h2 { color: #fff; }
-.why__intro .lead { color: rgb(255 255 255 / 0.82); }
+.why__intro .h2 { color: var(--ink); }
+.why__intro .lead { color: var(--text); }
 
 .why__year {
   font-size: clamp(4.5rem, 2rem + 8vw, 8rem);
@@ -83,12 +93,12 @@
   font-stretch: var(--stretch-numeral);
   line-height: var(--lh-numeral);
   letter-spacing: -0.04em;
-  color: #fff;
+  color: var(--cobalt-600);
 }
 
 .why__list {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-6) var(--space-5);
 }
 
 @media (min-width: 40em) {
@@ -97,19 +107,32 @@
   }
 }
 
+/* Cada punto: palomita blanca en un círculo cobalto, título y texto a su derecha */
 .why__item {
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
   align-content: start;
-  padding: var(--space-5);
-  border: 1px solid var(--glass-line);
-  border-radius: var(--r-md);
-  background: rgb(255 255 255 / 0.06);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
 }
 
-.why__item .h3 { color: #fff; }
+.why__item::before {
+  content: "";
+  grid-row: 1 / span 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--check) center / 1.1rem no-repeat, var(--cobalt-600);
+  box-shadow: 0 8px 16px -8px rgb(22 89 214 / 0.8);
+}
+
+.why__item .h3 {
+  grid-column: 2;
+  align-self: center;
+  color: var(--ink);
+}
 
 .why__item p {
-  color: rgb(255 255 255 / 0.8);
+  grid-column: 2;
+  color: var(--text);
 }

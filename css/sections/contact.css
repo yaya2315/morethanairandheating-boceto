@@ -26,8 +26,10 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: var(--r-sm);
-  background: var(--grad-cool);
+  /* Círculo marino con el ícono en blanco, como el "Contact Now!" del volante */
+  border-radius: 50%;
+  background: var(--navy-900);
+  box-shadow: 0 8px 16px -10px rgb(15 42 74 / 0.7);
   color: #fff;
 }
 

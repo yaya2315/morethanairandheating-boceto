@@ -46,8 +46,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261201c">
-  <script type="module" src="js/main.js?v=20261201c"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261201d">
+  <script type="module" src="js/main.js?v=20261201d"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -217,6 +217,8 @@
           <div class="hero__visual hero__in" style="--n:2">
             <!-- FOTO: la sube el cliente desde el panel (admin/ → Fotos del sitio → Inicio). Mientras no haya foto se ve el fondo de color, sin etiquetas. Ver js/modules/media.js -->
             <figure class="photo-slot hero__photo photo-slot--ring" aria-hidden="true" data-site-photo="hero" data-photo-a11y></figure>
+            <!-- Insignia redonda sobre la foto, como la del volante (el dato ya está en el texto: se oculta a lectores) -->
+            <p class="hero__badge hero__in" style="--n:4" aria-hidden="true"><span class="hero__badge-top">Since</span><span class="hero__badge-num">1994</span></p>
 
             <!-- Termostato interactivo con el clima real del visitante -->
             <div class="thermo" data-thermo>

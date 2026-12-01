@@ -142,6 +142,7 @@ export const ES = {
   'Liability insurance': 'Seguro de responsabilidad',
   'Surety bond': 'Fianza',
   'Since 1994': 'Desde 1994',
+  'Since': 'Desde',
   'More than 30 years in heating and cooling.': 'Más de 30 años en calefacción y aire acondicionado.',
   'We have been in the industry since 1994, and our commitment has not changed: to bring comfort to homeowners.':
     'Estamos en el rubro desde 1994 y nuestro compromiso no ha cambiado: llevar comodidad a las familias.',

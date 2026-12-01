@@ -1,12 +1,15 @@
 /* ==========================================================================
    Atmósfera compartida: fondo del hero y de los banners de cada sección
+   Estilo "escarcha", el mismo de los volantes y las redes de la marca:
+   - Fondo blanco con nubes de hielo azul hacia los bordes, manchas de escarcha
+     blanca dentro de las nubes y copos finos.
    - --mix va de 0 (frío) a 1 (calor). La escribe el termostato según el clima
-     real; todo el sitio (hero, banners, acentos) lo sigue.
-   - Sin rayos, copos ni círculos: solo color, una niebla de escarcha muy
-     suave y grano fino.
-   - La onda (.wave) se repite en hero y banners y comparte --wave-x: al
-     cambiar de sección el router la desplaza en el sentido del movimiento,
-     así la onda "sigue fluyendo" de una sección a la otra.
+     real. El azul siempre está (es la marca); con calor afuera aparece además un
+     brillo de sol cálido en la esquina superior derecha.
+   - Entre el banner y el contenido, el contenido entra como una hoja de papel
+     rasgada (.wave). El borde comparte --wave-x: al cambiar de sección el router
+     lo desplaza en el sentido del movimiento, así cada sección muestra otro tramo
+     del mismo papel.
    ========================================================================== */
 @property --mix {
   syntax: "<number>";
@@ -15,16 +18,14 @@
 }
 
 :root {
-  /* Acento y colores del arco: siguen a --mix (en el punto medio: lila y azul-brasa) */
+  /* Acento y colores del arco del termostato: siguen a --mix */
   --accent: color-mix(in oklch longer hue, var(--ember-400) calc(var(--mix) * 100%), var(--frost-300));
   --arc-1: color-mix(in srgb, #FF8A3D calc(clamp(0, (var(--mix) - 0.5) * 2, 1) * 100%), #2BB5B5);
   --arc-2: color-mix(in srgb, #FFB04D calc(clamp(0, var(--mix) * 2, 1) * 100%), #8FD3E8);
   transition: --mix var(--dur-4) var(--ease-smooth);
 
-  /* Forma de la onda, compartida por el hero, los banners y la pantalla de carga */
+  /* Desplazamiento del borde rasgado (lo mueve js/modules/router.js) */
   --wave-x: 0px;
-  --wave-w: clamp(760px, 125vw, 1700px);
-  --wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C240 0 480 0 720 60S1200 120 1440 60V120H0z'/%3E%3C/svg%3E");
 }
 
 /* Fondo ------------------------------------------------------------------ */
@@ -33,12 +34,7 @@
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  /* Base oscura compartida: de azul noche a granate según --mix */
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, #3B1810 calc(var(--mix) * 100%), #0B2748) 0%,
-    color-mix(in srgb, #1D0F15 calc(var(--mix) * 100%), #06162B) 72%
-  );
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--sky-50) 100%);
 }
 
 .atmo__layer {
@@ -46,77 +42,111 @@
   inset: 0;
 }
 
-/* Cada capa pesa 1.9× su parte: en el punto medio las dos están casi al 100 % y se suman */
+/* Nubes de hielo: abajo a la izquierda y a la derecha, como en el volante.
+   Con calor afuera bajan un poco, nunca desaparecen */
 .atmo__layer--cool {
-  opacity: clamp(0, calc((1 - var(--mix)) * 1.9), 1);
+  opacity: calc(1 - var(--mix) * 0.35);
   background:
-    radial-gradient(55% 70% at 8% 0%, rgb(43 181 181 / 0.55), transparent 62%),
-    radial-gradient(70% 85% at 100% 15%, rgb(31 95 173 / 0.8), transparent 62%),
-    radial-gradient(60% 55% at 62% 112%, rgb(143 211 232 / 0.28), transparent 62%);
+    radial-gradient(34% 58% at 0% 100%, rgb(22 89 214 / 0.34), transparent 72%),
+    radial-gradient(26% 42% at 6% 82%, rgb(143 193 245 / 0.75), transparent 70%),
+    radial-gradient(30% 62% at 100% 46%, rgb(143 193 245 / 0.7), transparent 72%),
+    radial-gradient(22% 40% at 100% 62%, rgb(22 89 214 / 0.22), transparent 72%),
+    radial-gradient(40% 40% at 50% 120%, rgb(188 216 250 / 0.55), transparent 70%);
 }
 
-.atmo__layer--heat {
-  opacity: clamp(0, calc(var(--mix) * 1.9), 1);
-  background:
-    radial-gradient(55% 70% at 6% 0%, rgb(255 154 77 / 0.34), transparent 62%),
-    radial-gradient(70% 85% at 100% 22%, rgb(226 80 26 / 0.72), transparent 62%),
-    radial-gradient(65% 55% at 58% 114%, rgb(245 179 11 / 0.36), transparent 62%);
-}
-
-/* Escarcha: solo una niebla suave de hielo hacia los bordes (sin cristales ni copos) */
+/* Escarcha: manchas blancas dentro de las nubes (lo que les da textura de nieve) */
 .atmo__layer--cool::before {
   content: "";
   position: absolute;
   inset: -2%;
   background-image: var(--frost-patches);
-  background-size: 640px 640px;
-  opacity: 0.14;
-  -webkit-mask: radial-gradient(120% 95% at 50% 45%, transparent 40%, #000 95%);
-  mask: radial-gradient(120% 95% at 50% 45%, transparent 40%, #000 95%);
+  background-size: 520px 520px;
+  opacity: 0.9;
+  -webkit-mask:
+    radial-gradient(30% 55% at 0% 100%, #000, transparent 75%),
+    radial-gradient(26% 60% at 100% 50%, #000, transparent 75%);
+  mask:
+    radial-gradient(30% 55% at 0% 100%, #000, transparent 75%),
+    radial-gradient(26% 60% at 100% 50%, #000, transparent 75%);
 }
 
-/* Brillo de brasa suave en el borde inferior */
-.atmo__layer--heat::after {
+/* Copos: puntos blancos finos, solo sobre las nubes */
+.atmo__layer--cool::after {
   content: "";
   position: absolute;
-  inset: auto -10% -30% -10%;
-  height: 70%;
-  background: radial-gradient(60% 70% at 50% 100%, rgb(255 140 60 / 0.42), transparent 70%);
-}
-
-.atmo__grain {
-  position: absolute;
   inset: 0;
-  background-image: var(--grain);
-  opacity: 0.07;
+  background: var(--snow);
+  background-size: var(--snow-size);
+  -webkit-mask:
+    radial-gradient(28% 50% at 0% 100%, #000 30%, transparent 80%),
+    radial-gradient(24% 55% at 100% 50%, #000 30%, transparent 80%);
+  mask:
+    radial-gradient(28% 50% at 0% 100%, #000 30%, transparent 80%),
+    radial-gradient(24% 55% at 100% 50%, #000 30%, transparent 80%);
 }
 
-/* Onda: se repite en horizontal y se desplaza con --wave-x ------------------- */
+/* Sol: brillo cálido arriba a la derecha cuando afuera hace calor */
+.atmo__layer--heat {
+  opacity: calc(var(--mix) * 0.7);
+  background:
+    radial-gradient(26% 40% at 100% 0%, rgb(255 154 77 / 0.26), transparent 72%),
+    radial-gradient(14% 24% at 96% 2%, rgb(245 179 11 / 0.2), transparent 70%);
+}
+
+/* Sin grano en el estilo claro: sobre blanco solo ensucia */
+.atmo__grain {
+  display: none;
+}
+
+/* Papel rasgado: el contenido de abajo entra como una hoja sobre el banner ----
+   El contenedor lleva la sombra (sigue la forma del borde) y dos capas con
+   máscara: la fibra gris claro y, encima, el papel del color de la sección. */
 .wave {
   position: absolute;
+  z-index: 1;
   left: 0;
   right: 0;
   bottom: -1px;
-  height: var(--wave-h, clamp(2.5rem, 7svh, 6rem));
-  background: var(--surface);
-  -webkit-mask-image: var(--wave-shape);
-  mask-image: var(--wave-shape);
-  -webkit-mask-size: var(--wave-w) 100%;
-  mask-size: var(--wave-w) 100%;
+  height: var(--wave-h, clamp(1.75rem, 1rem + 2.4vw, 2.75rem));
+  pointer-events: none;
+  filter:
+    drop-shadow(0 -2px 2px rgb(15 42 74 / 0.08))
+    drop-shadow(0 -6px 10px rgb(15 42 74 / 0.1));
+}
+
+.wave::before,
+.wave::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask-size: var(--torn-w) 100%;
+  mask-size: var(--torn-w) 100%;
   -webkit-mask-repeat: repeat-x;
   mask-repeat: repeat-x;
   -webkit-mask-position: var(--wave-x) 0;
   mask-position: var(--wave-x) 0;
 }
 
-/* Banner de cada sección: mismo fondo y onda que el hero ------------------- */
+.wave::before {
+  background: linear-gradient(180deg, #DCE5F0 0%, #EEF2F7 60%);
+  -webkit-mask-image: var(--torn-fiber);
+  mask-image: var(--torn-fiber);
+}
+
+.wave::after {
+  background: var(--wave-bg, var(--surface));
+  -webkit-mask-image: var(--torn-paper);
+  mask-image: var(--torn-paper);
+}
+
+/* Banner de cada sección: mismo fondo y borde que el hero ------------------- */
 .view-banner {
-  --wave-h: clamp(2.5rem, 6svh, 4.5rem);
+  --wave-h: clamp(1.75rem, 1rem + 2.4vw, 2.75rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(3rem, 8svh, 5.5rem) calc(var(--wave-h) + clamp(1.75rem, 4svh, 3rem));
-  color: #fff;
+  padding-block: clamp(3rem, 8svh, 5.5rem) calc(var(--wave-h) + clamp(2rem, 5svh, 3.5rem));
+  color: var(--text);
 }
 
 .view-banner__inner {
@@ -125,7 +155,8 @@
   justify-items: start;
 }
 
-/* Título de cada sección en la tipografía editorial (el hero conserva su propio titular) */
+/* Título de cada sección en la tipografía editorial (el hero conserva su propio titular).
+   Azul marino como el titular del volante; una barra cobalto corta lo presenta */
 .view-banner__title {
   font-family: var(--font-heading);
   font-weight: 700;
@@ -133,12 +164,20 @@
   font-size: var(--fs-ed-banner);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--ink);
+}
+
+.view-banner__inner::before {
+  content: "";
+  width: 3rem;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--cobalt-600);
 }
 
 .view-banner .lead {
   max-width: 44ch;
-  color: rgb(255 255 255 / 0.86);
+  color: var(--text);
 }
 
 .view-banner__in {
@@ -150,6 +189,9 @@
 .view__body {
   padding-top: clamp(3.5rem, 2rem + 4vw, 6rem);
 }
+
+/* La hoja rasgada toma el color de arriba del cuerpo que le sigue */
+.view-banner:has(+ .section--alt) { --wave-bg: var(--surface-alt); }
 
 @media (prefers-reduced-motion: reduce) {
   .view-banner__in {

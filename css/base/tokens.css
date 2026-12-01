@@ -168,4 +168,27 @@
   /* Escarcha: manchas de hielo (ruido fractal) y cristales finos */
   --frost-patches: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .018' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .96 0 0 0 0 1 3.4 0 0 0 -1.5'/%3E%3C/filter%3E%3Crect width='640' height='640' filter='url(%23f)'/%3E%3C/svg%3E");
 
+  /* ------------------------------------------------------------------
+     Estilo "escarcha" (volante de la marca): fondo blanco, nubes de hielo
+     azul en los bordes, papel rasgado entre secciones y un azul cobalto vivo.
+     ------------------------------------------------------------------ */
+  --cobalt-600: #1659D6;  /* Azul vivo del volante: acentos, insignias, palomitas. 6.1:1 sobre blanco */
+  --cobalt-700: #1048B8;
+  --sky-300: #8FC1F5;     /* Nube de hielo (decorativo) */
+  --sky-200: #BCD8FA;
+  --sky-100: #E2EEFD;
+  --sky-50:  #F3F8FF;
+  /* Borde del papel rasgado (se repite cada --torn-w sin costura). Dos capas:
+     la fibra (gris claro, un poco más arriba) y el papel blanco encima */
+  --torn-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 29.4L9.9 27.9L22.2 28.3L36.8 28.9L50.1 29.8L60.9 28.8L68.4 28.3L84.6 28.3L96.8 28.5L110.2 26.5L126.3 25.3L141.7 25.3L151.6 26L168 27.2L183.8 25.2L196.4 28L205.3 34.9L215.8 29.4L227.9 27L237.7 28.1L248.1 28.8L257.4 30.5L273 28.4L285.2 27L301.6 25L311.1 25.1L321.4 23.1L337.2 19.9L345 20.7L352.7 22.9L366.1 17.3L379 16.2L394.8 19.2L410.9 18L418 15.3L425 17.2L439.5 16.8L448.8 19.2L459.6 19.8L471.5 15.9L484.8 28.2L493.7 22.4L507.5 19.7L516.6 28L530.6 23.5L537.9 20.7L546.2 24L553.6 25.2L570.5 25.9L581.7 22.2L597.6 22.8L608.6 25.2L619.1 23.6L629.5 23.9L638.5 21.5L655.4 23L671.6 20.7L679.9 22.4L694.6 25.2L703.5 23L717.1 24.2L729.2 26.2L743.7 23.6L756.1 25.7L766 26.7L777.3 26.9L792.6 32.4L806.4 39.6L819.4 32.8L826.8 30L834.8 35.2L851.3 30.2L860.3 32.5L871.9 33.5L885.6 31.5L896.8 26.9L911.9 30.3L928.1 26.3L937.2 26L945 23.6L957.6 23.6L965.3 22.7L972.4 20.2L980.3 21L995 23.2L1010.6 23.9L1024.2 21.9L1035.3 21.6L1048 23.1L1061.3 23.4L1076.7 25.2L1088.6 25.2L1099.2 20.8L1115 24L1131.6 24.1L1140.9 23.9L1157.1 23.2L1171.2 21L1186.9 20.2L1196.6 20.2L1207.6 16.9L1216.9 20.1L1227.3 18.5L1235.4 16.3L1242.5 15.2L1249.7 18L1258.4 15.5L1272.4 15.5L1285.7 15.2L1298.6 19.8L1308.9 20.5L1321.4 20.9L1335.4 23.1L1343.4 20.4L1352.6 24.2L1361.9 25.4L1377 24.9L1384.5 27.9L1399.5 28.9L1407.5 30.7L1422.7 28.7L1437.6 30.6L1440 29.4V48H0z'/%3E%3C/svg%3E");
+  --torn-fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 26.2L10.3 27.7L21.8 24.6L32.5 22.8L39.4 26.1L50.4 23L60.3 27L72.3 24L82 20.4L89.5 23.4L100.2 25.2L111.4 21.7L122.5 23.2L128.8 21.2L136.6 24.6L143.7 23.7L152.2 25.2L162.5 23.4L167.6 24.9L174.5 25.2L183.1 23.2L195 21.7L206.6 23.3L213.4 26.7L225.1 23.7L231.5 24.1L240.4 24.3L247.7 24.9L257.3 22.1L269.2 21.6L280.3 22.3L291.9 24.6L303.8 22.2L312.3 23.3L321.4 18.1L333.3 19.1L342.7 17.3L348.4 23.8L357.8 16.9L363 18.5L375 13.7L383.1 15.2L393.9 13.8L403.9 12.6L408.9 11L417.3 12.9L428.9 14.7L438.2 13.5L444.5 16.4L456.2 14.1L464.4 14.6L469.7 13.6L476.6 16L485.5 15.3L493.9 23.6L505.4 15.8L517 19L527.3 18.8L532.5 17.9L540.5 21.6L549.8 21.7L558.9 22.4L569.3 19.3L574.5 21.2L585 17.5L594.1 29.1L605.4 22.1L613.6 18.7L624.3 19L632.7 25.8L638.4 16.9L645.5 19.2L654.9 20.8L666.4 21.8L676.7 16.4L684.6 21.2L693.1 20.7L698.3 20.5L708.5 22.4L713.6 20.9L720.2 19.4L732 21.1L737.4 19.7L743.7 23.4L755.2 25.1L763.8 24.1L771.9 25.6L780.1 25.7L787.8 27.7L796.1 27.3L807 29.2L815.2 29.5L820.4 28.2L826.8 29.3L833.4 30L841.1 27.8L848.9 27.1L860.7 30L868 27.1L879.4 28.2L887.5 33.5L897.3 25.2L905.2 25.3L917 21L923.1 27.8L929.9 24.5L935.5 21L941.6 20L951.4 22.7L958.5 19.1L964.4 21L970.3 19.9L977.4 19.9L988.9 19.1L1000.2 15.7L1009.2 15.9L1019 21.4L1026 18.8L1033.6 21.3L1043.5 18.8L1050.4 18.5L1056.5 18.8L1061.6 19.9L1069.4 25.4L1076 18.2L1085.3 20.1L1091 18.2L1097.4 18.2L1107.4 20.3L1113.7 17.1L1121.9 20.6L1127.3 22.6L1132.4 19.5L1143.3 18.6L1154.2 18.2L1163.5 20.1L1172.6 25.3L1180.9 17.7L1190.4 24L1197.5 16.5L1203.4 13.9L1210.9 12.9L1220.6 13.7L1228.7 12.7L1239.3 12.3L1248.3 11.4L1259.5 12.4L1266.7 15.9L1273.5 15L1284.8 15.2L1294.7 13.5L1301.3 13.1L1310.3 17L1317.7 18.7L1322.8 17.7L1331.3 18.6L1337 17.3L1346.9 18.7L1352 23.7L1362.1 24.7L1368.4 26.4L1375.6 26L1381.9 22.8L1392.6 24.1L1400.5 22.3L1409.3 24.3L1416.9 30L1423.1 32.6L1429.4 28.6L1436.1 24.6L1440 26.2V48H0z'/%3E%3C/svg%3E");
+  --torn-w: 1200px;
+  /* Palomita blanca para las listas con círculo azul */
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  /* Copos: puntos blancos finos sobre las nubes de hielo */
+  --snow:
+    radial-gradient(circle at 20% 30%, #fff 0 1.4px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgb(255 255 255 / 0.85) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 45% 85%, rgb(255 255 255 / 0.7) 0 2px, transparent 2.6px);
+  --snow-size: 97px 89px, 61px 73px, 151px 131px;
 }
