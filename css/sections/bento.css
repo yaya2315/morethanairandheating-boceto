@@ -51,9 +51,13 @@
   border-color: var(--blue-100);
 }
 
+/* Celdas oscuras: azul marino siempre; en verano se enciende una brasa en la esquina */
 .bento__cell--ink {
   border-color: transparent;
-  background: var(--navy-900);
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgb(242 107 29 / calc(var(--mix) * 0.38)), transparent 70%),
+    radial-gradient(70% 90% at 100% 0%, rgb(43 181 181 / calc((1 - var(--mix)) * 0.22)), transparent 70%),
+    var(--navy-900);
   color: rgb(255 255 255 / 0.82);
 }
 

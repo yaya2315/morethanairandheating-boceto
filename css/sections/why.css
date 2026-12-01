@@ -124,7 +124,7 @@
   height: 2.25rem;
   border-radius: 50%;
   background: var(--check) center / 1.1rem no-repeat, var(--cobalt-600);
-  box-shadow: 0 8px 16px -8px rgb(22 89 214 / 0.8);
+  box-shadow: 0 8px 16px -8px color-mix(in srgb, var(--season) 80%, transparent);
 }
 
 .why__item .h3 {

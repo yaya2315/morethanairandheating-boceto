@@ -83,7 +83,7 @@
   font-weight: 300;
   font-stretch: 125%;
   letter-spacing: -0.02em;
-  color: color-mix(in srgb, var(--cobalt-600) calc(var(--mix) * 100%), var(--ink));
+  color: color-mix(in srgb, #1659D6 calc(var(--mix) * 100%), var(--ink));
 }
 
 /* Menos de 360 px: un poco menos ancha para que "Fresco en verano." quede en una línea */
@@ -268,8 +268,8 @@
      (js/admin/photos-admin.js); el círculo muestra el centro de ese recorte,
      un poco cargado hacia arriba (donde suele estar la cara). */
   .hero__photo {
-    --slot-a: var(--cobalt-600);
-    --slot-b: var(--sky-300);
+    --slot-a: var(--season);
+    --slot-b: var(--season-line);
     display: grid;
     position: absolute;
     top: var(--photo-t);
@@ -303,8 +303,8 @@
     aspect-ratio: 1;
     border: 5px solid #fff;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, #3B82F6, var(--cobalt-600) 55%, var(--cobalt-700));
-    box-shadow: 0 18px 34px -16px rgb(16 72 184 / 0.75);
+    background: radial-gradient(circle at 30% 25%, var(--season-bright), var(--season) 55%, var(--season-700));
+    box-shadow: 0 18px 34px -16px color-mix(in srgb, var(--season-700) 75%, transparent);
     color: #fff;
     text-align: center;
     rotate: -10deg;

@@ -21,9 +21,10 @@
   box-shadow: var(--shadow-xl);
 }
 
+/* Sigue la estación: brasa y sol en verano, cobalto y hielo en invierno */
 .photo-slot--heat {
-  --slot-a: #C2410C;
-  --slot-b: #F5B30B;
+  --slot-a: var(--season);
+  --slot-b: color-mix(in srgb, #F5B30B calc(var(--mix) * 100%), #8FC1F5);
 }
 
 .photo-slot--wide { aspect-ratio: 16 / 10; }

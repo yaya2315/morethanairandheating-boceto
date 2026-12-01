@@ -34,6 +34,33 @@
      verano. Las tarjetas, paneles y formularios siguen blancos y resaltan encima.
      Texto sobre estos tonos: --text 9.6:1 y --text-muted 5.3:1 (AA) */
   --page: color-mix(in srgb, #FBEADB calc(var(--mix) * 100%), #E8F0FA);
+
+  /* Acentos de temporada: en invierno azul cobalto, en verano naranja brasa.
+     Todo lo que antes era acento azul (enlaces, íconos, palomitas, celdas
+     teñidas, menú activo, insignia, año, barras de los títulos) los usa, así
+     cambia junto con el fondo al elegir Verano / Invierno o con el clima real.
+     Contraste como texto: cobalto 6.1:1 y brasa 5.2:1 sobre blanco; en el punto
+     medio (lila oscuro) más de 7:1. */
+  --season: color-mix(in srgb, #C2410C calc(var(--mix) * 100%), #1659D6);
+  --season-700: color-mix(in srgb, #9A3412 calc(var(--mix) * 100%), #1048B8);
+  --season-bright: color-mix(in srgb, #F2803A calc(var(--mix) * 100%), #3B82F6); /* solo decorativo */
+  --season-soft: color-mix(in srgb, #FFF1E6 calc(var(--mix) * 100%), #E8F1FD);  /* fondo de celdas */
+  --season-line: color-mix(in srgb, #F7CDB0 calc(var(--mix) * 100%), #BCD8FA);  /* bordes */
+  --season-light: color-mix(in srgb, #FFC9A0 calc(var(--mix) * 100%), #BFE6F2); /* texto sobre oscuro */
+
+  /* Los acentos de la paleta pasan a ser de temporada (este archivo va después
+     de los tokens, así que estos valores ganan) */
+  --blue-600: var(--season);
+  --teal-600: var(--season);
+  --cobalt-600: var(--season);
+  --cobalt-700: var(--season-700);
+  --blue-50: var(--season-soft);
+  --blue-100: var(--season-line);
+  --sky-100: var(--season-soft);
+  --sky-200: var(--season-line);
+  --frost-200: var(--season-light);
+  --surface-alt: color-mix(in srgb, #FCF5EF calc(var(--mix) * 100%), #F3F6FA);  /* celdas y filas suaves */
+  --grad-cool: linear-gradient(135deg, var(--season-700) 0%, var(--season-bright) 100%);
 }
 
 /* Fondo ------------------------------------------------------------------ */
