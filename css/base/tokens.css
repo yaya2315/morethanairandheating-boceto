@@ -48,7 +48,9 @@
   --stretch-ui: 108%;         /* navegación, botones, títulos de lista y del pie */
   --stretch-display: 112%;    /* titulares */
   --stretch-numeral: 125%;    /* cifras grandes: año, temperatura, puntuación */
-  /* Titulares editoriales del bento y de cada sección (solo titulares grandes y cifras; un solo peso, 600) */
+  /* Pareja tipográfica: Bricolage Grotesque (700) para títulos y cifras grandes, la misma
+     de "Warm in winter" en el hero; Schibsted Grotesk (600) para frases y datos cortos */
+  --font-heading: "Bricolage Grotesque", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-editorial: "Schibsted Grotesk", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Escala tipográfica fluida (tercera mayor, 1.25). Meta 12 · secundario 14 · cuerpo 16 */

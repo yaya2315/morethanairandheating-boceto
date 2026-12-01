@@ -2,8 +2,9 @@
    Bento: cuadrícula asimétrica de celdas de distinto tamaño
    - Se usa en Servicios (los siete servicios + foto + ayuda) y en Inicio
      (datos confirmados del negocio).
-   - Tipografía editorial: los títulos y las cifras van en Schibsted Grotesk
-     (un solo peso, 600); el texto corrido y los enlaces siguen en Archivo.
+   - Pareja tipográfica: los títulos y las cifras van en Bricolage Grotesque
+     (700) y las frases y datos cortos en Schibsted Grotesk (600); el texto
+     corrido y los enlaces siguen en Archivo.
    - Las celdas se alinean a una rejilla de 12 columnas desde 60 em; en tablet
      son dos columnas y en móvil una. La aparición escalonada la hace
      js/modules/reveal.js (data-reveal) y la elevación al señalar vive en
@@ -65,8 +66,8 @@
 /* Títulos y cifras en la tipografía editorial */
 .bento__title,
 .bento__num {
-  font-family: var(--font-editorial);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   font-stretch: 100%;
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -81,6 +82,14 @@
 .bento__title--xl {
   font-size: var(--fs-ed-xl);
   line-height: 1.1;
+}
+
+/* Frases y datos cortos: la segunda tipografía de la pareja */
+.bento__title--md,
+.bento__title--fit {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .bento__title--md {
@@ -264,8 +273,8 @@
 
 .home-facts__title {
   max-width: 20ch;
-  font-family: var(--font-editorial);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   font-stretch: 100%;
   font-size: var(--fs-ed-banner);
   line-height: 1.1;

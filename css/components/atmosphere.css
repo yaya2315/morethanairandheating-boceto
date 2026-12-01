@@ -127,8 +127,8 @@
 
 /* Título de cada sección en la tipografía editorial (el hero conserva su propio titular) */
 .view-banner__title {
-  font-family: var(--font-editorial);
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-weight: 700;
   font-stretch: 100%;
   font-size: var(--fs-ed-banner);
   line-height: 1.1;
