@@ -125,8 +125,14 @@
   justify-items: start;
 }
 
+/* Título de cada sección en la tipografía editorial (el hero conserva su propio titular) */
 .view-banner__title {
-  font-size: var(--fs-banner);
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-stretch: 100%;
+  font-size: var(--fs-ed-banner);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: #fff;
 }
 

@@ -32,23 +32,32 @@ html.is-loading {
   flex-direction: column;
 }
 
+/* Azul noche liso y mate: sin relieve ni brillos. Cada listón se distingue solo
+   por una línea fina, para que la rejilla se lea como metal, no como plástico. */
 .loader__slat {
   flex: 1 0 0;
   margin-bottom: -1px;
-  background: linear-gradient(180deg, #123A63 0 3px, var(--night-950) 3px 100%);
-  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.3);
+  background: var(--night-950);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.05);
   transition: transform 0.45s var(--ease-inout);
   transition-delay: calc(var(--i, 0) * 45ms);
 }
 
-/* Resplandor frío detrás del dibujo */
+/* Viñeta neutra: aclara apenas el centro y oscurece las orillas; el grano
+   rompe la planitud del color. Sin tonos turquesa ni azul brillante. */
 .loader__glow {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(55% 48% at 50% 46%, rgb(43 181 181 / 0.24), transparent 70%),
-    radial-gradient(50% 45% at 88% 100%, rgb(31 95 173 / 0.3), transparent 70%);
+  background: radial-gradient(75% 65% at 50% 46%, rgb(255 255 255 / 0.045), transparent 72%);
   transition: opacity 0.3s linear;
+}
+
+.loader__glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.05;
 }
 
 .loader__ac {

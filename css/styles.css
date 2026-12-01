@@ -29,7 +29,8 @@
 
 @import url("sections/hero.css?v=20261129j") layer(sections);
 @import url("sections/credentials.css?v=20261129j") layer(sections);
-@import url("sections/services.css?v=20261129j") layer(sections);
+@import url("sections/services.css?v=20261201a") layer(sections);
+@import url("sections/bento.css?v=20261201a") layer(sections);
 @import url("sections/work.css?v=20261130a") layer(sections);
 @import url("sections/why.css?v=20261129j") layer(sections);
 @import url("sections/area.css?v=20261129j") layer(sections);

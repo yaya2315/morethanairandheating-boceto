@@ -48,6 +48,8 @@
   --stretch-ui: 108%;         /* navegación, botones, títulos de lista y del pie */
   --stretch-display: 112%;    /* titulares */
   --stretch-numeral: 125%;    /* cifras grandes: año, temperatura, puntuación */
+  /* Titulares editoriales del bento y de cada sección (solo titulares grandes y cifras; un solo peso, 600) */
+  --font-editorial: "Schibsted Grotesk", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Escala tipográfica fluida (tercera mayor, 1.25). Meta 12 · secundario 14 · cuerpo 16 */
   --fs-xs: 0.75rem;           /* solo meta: leyendas mínimas del termostato */
@@ -60,6 +62,11 @@
   --fs-display: clamp(2.375rem, 1.3rem + 3.2vw, 4.5rem); /* ≥1.25× sobre h2 en todo ancho */
   --fs-hero: clamp(2rem, 0.6rem + 4.4vw, 3.75rem);        /* titular del inicio: cabe en el primer cuadro */
   --fs-banner: clamp(1.875rem, 1rem + 3vw, 3.25rem);      /* titular de cada sección */
+  /* Titulares editoriales (Schibsted Grotesk) */
+  --fs-ed-banner: clamp(2.125rem, 1.1rem + 3.3vw, 3.5rem);  /* título de cada sección */
+  --fs-ed-xl: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);        /* celda grande del bento */
+  --fs-ed-lg: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);         /* celdas medianas */
+  --fs-ed-num: clamp(4.5rem, 2rem + 8vw, 8.5rem);          /* cifra grande (1994) */
 
   /* Pesos: tres en todo el sitio (la skill de tipografía pide máximo 3 y ninguno sobre 700) */
   --fw-regular: 400;   /* texto */

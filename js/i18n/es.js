@@ -264,6 +264,14 @@ export const ES = {
   'For example: AC is running but not cooling, 2-story home…':
     'Por ejemplo: el aire funciona pero no enfría, casa de 2 pisos…',
 
+  // Bento y datos del inicio
+  'More services': 'Más servicios',
+  'Tap one to request a quote.': 'Toca uno para pedir cotización.',
+  'See the map': 'Ver el mapa',
+  'See all credentials': 'Ver todas las credenciales',
+  "Who you're hiring.": 'A quién contratas.',
+  'Phoenix, Avondale, Buckeye, Surprise, Tonopah and Cashion.': 'Phoenix, Avondale, Buckeye, Surprise, Tonopah y Cashion.',
+
   // Título de la página
   'AC & Heating Installation and Repair | More Than Air and Heating LLC':
     'Instalación y reparación de aire acondicionado y calefacción | More Than Air and Heating LLC',

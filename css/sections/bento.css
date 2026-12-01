@@ -1,0 +1,310 @@
+/* ==========================================================================
+   Bento: cuadrícula asimétrica de celdas de distinto tamaño
+   - Se usa en Servicios (los siete servicios + foto + ayuda) y en Inicio
+     (datos confirmados del negocio).
+   - Tipografía editorial: los títulos y las cifras van en Schibsted Grotesk
+     (un solo peso, 600); el texto corrido y los enlaces siguen en Archivo.
+   - Las celdas se alinean a una rejilla de 12 columnas desde 60 em; en tablet
+     son dos columnas y en móvil una. La aparición escalonada la hace
+     js/modules/reveal.js (data-reveal) y la elevación al señalar vive en
+     components/motion.css.
+   - Una celda con enlace es clicable entera (el enlace se estira con ::before).
+   ========================================================================== */
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 40em) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento__cell--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.bento__cell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+}
+
+@media (min-width: 60em) {
+  .bento__cell {
+    padding: var(--space-6);
+  }
+}
+
+/* Tonos: claro (por defecto), suave, tinte azul y tinta (fondo oscuro, texto claro) */
+.bento__cell--soft {
+  background: var(--surface-alt);
+}
+
+.bento__cell--tint {
+  background: var(--blue-50);
+  border-color: var(--blue-100);
+}
+
+.bento__cell--ink {
+  border-color: transparent;
+  background: var(--navy-900);
+  color: rgb(255 255 255 / 0.82);
+}
+
+/* Títulos y cifras en la tipografía editorial */
+.bento__title,
+.bento__num {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.bento__title {
+  font-size: var(--fs-ed-lg);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.bento__title--xl {
+  font-size: var(--fs-ed-xl);
+  line-height: 1.1;
+}
+
+.bento__title--md {
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+  line-height: 1.3; /* frases de varias líneas: más aire que los titulares */
+}
+
+.bento__num {
+  font-size: var(--fs-ed-num);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+
+.bento__cell--ink .bento__title,
+.bento__cell--ink .bento__num {
+  color: #fff;
+}
+
+/* Etiqueta pequeña sobre una cifra o un dato (en Archivo, sin mayúsculas forzadas) */
+.bento__label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  color: var(--text-muted);
+}
+
+.bento__cell--ink .bento__label {
+  color: var(--frost-200);
+}
+
+.bento__text {
+  max-width: 38ch;
+  color: var(--text-muted);
+}
+
+.bento__cell--ink .bento__text {
+  color: rgb(255 255 255 / 0.82);
+}
+
+.bento__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--blue-600);
+}
+
+.bento__cell--ink .bento__icon {
+  color: var(--frost-300);
+}
+
+/* Enlace al pie de la celda; clicable en toda la celda */
+.bento__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  align-self: flex-start;
+  min-height: 2.75rem;
+  margin-top: auto;
+  color: var(--blue-600);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  text-underline-offset: 0.2em;
+}
+
+.bento__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.bento__link::after {
+  content: "";
+  width: 1.1em;
+  height: 1.1em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.bento__link:hover {
+  color: var(--navy-900);
+}
+
+.bento__cell--ink .bento__link {
+  color: var(--frost-200);
+}
+
+.bento__cell--ink .bento__link:hover {
+  color: #fff;
+}
+
+.bento__cell--link:hover {
+  border-color: var(--blue-600);
+}
+
+.bento__cell:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Foto: llena la celda. La foto real la sube el cliente (Fotos del sitio → Servicios) */
+.bento__cell--photo {
+  padding: 0;
+  border: 0;
+  min-height: 14rem;
+  background: none;
+}
+
+.bento__cell--photo .photo-slot {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Lista de servicios chicos: cada uno lleva directo a pedir cotización */
+.bento__mini {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: var(--space-1) var(--space-4);
+  margin-top: auto;
+}
+
+.bento__mini-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  text-decoration: none;
+  transition: color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+
+.bento__mini-link .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--blue-600);
+}
+
+.bento__mini-link:hover {
+  color: var(--blue-600);
+  border-color: var(--blue-600);
+}
+
+/* Botones dentro de una celda: sin estirarse */
+.bento__cell .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* ---------------------------------------------------------------- Servicios */
+@media (min-width: 60em) {
+  .bento--services {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: minmax(11rem, auto);
+  }
+
+  .bento--services .bento__cell--install { grid-column: 1 / 8; grid-row: 1 / 3; }
+  .bento--services .bento__cell--repairs { grid-column: 8 / 13; grid-row: 1; }
+  .bento--services .bento__cell--service { grid-column: 8 / 13; grid-row: 2; }
+  .bento--services .bento__cell--photo { grid-column: 1 / 6; grid-row: 3 / 5; }
+  .bento--services .bento__cell--more { grid-column: 6 / 13; grid-row: 3; }
+  .bento--services .bento__cell--help { grid-column: 6 / 13; grid-row: 4; }
+}
+
+/* ------------------------------------------------------------------- Inicio */
+.home-facts {
+  padding-block: var(--section-y);
+}
+
+.home-facts__head {
+  margin-bottom: var(--space-6);
+}
+
+.home-facts__title {
+  max-width: 20ch;
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-stretch: 100%;
+  font-size: var(--fs-ed-banner);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+@media (min-width: 60em) {
+  .bento--home {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: minmax(10rem, auto);
+  }
+
+  .bento--home .bento__cell--since { grid-column: 1 / 6; grid-row: 1 / 3; justify-content: space-between; }
+  .bento--home .bento__cell--license { grid-column: 6 / 10; grid-row: 1; }
+  .bento--home .bento__cell--insured { grid-column: 10 / 13; grid-row: 1; }
+  .bento--home .bento__cell--spanish { grid-column: 6 / 13; grid-row: 2; }
+  .bento--home .bento__cell--where { grid-column: 1 / 8; grid-row: 3; }
+  .bento--home .bento__cell--call { grid-column: 8 / 13; grid-row: 3; }
+}
+
+/* Cifra grande de la celda "desde 1994": la cifra abajo, como pie de una portada */
+.bento__cell--since {
+  justify-content: space-between;
+  min-height: 11rem;
+}
+
+/* Reduce el tamaño de la celda de licencia para que "ROC 330581" quepa en una línea */
+.bento__title--fit {
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+  white-space: nowrap;
+}
+
+/* Celda grande de Instalación: título arriba, texto y enlace abajo (sin hueco en medio) */
+.bento__cell--install .bento__text {
+  margin-top: auto;
+}
+
+.bento__cell--install .bento__link {
+  margin-top: var(--space-3);
+}

@@ -35,12 +35,15 @@
   transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s;
 }
 
-.js .service[data-reveal] {
+/* Celdas del bento: aparecen escalonadas y se elevan al señalarlas (el retraso
+   solo afecta a la aparición) */
+.js .bento__cell[data-reveal] {
   transition:
     opacity 0.9s var(--ease-smooth),
     translate 0.9s var(--ease-smooth),
-    background-color var(--dur-2) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s;
+    transform 0.5s var(--ease-smooth),
+    border-color var(--dur-2) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s;
 }
 
 /* Tarjetas: se elevan al señalarlas */
@@ -65,21 +68,17 @@
 
 }
 
-/* Servicios: el ícono gira un poco, la flecha avanza, el número se enciende */
-.service__icon {
-  transition: transform 0.55s var(--ease-spring), background-color var(--dur-2) var(--ease-out);
-}
-
-.service__link::after {
+/* Bento: la flecha del enlace avanza y la celda se eleva al señalarla */
+.bento__link::after {
   transition: translate 0.4s var(--ease-spring);
 }
 
 @media (hover: hover) {
-  .service:hover .service__icon {
-    transform: scale(1.12) rotate(-7deg);
+  .bento__cell--link:hover {
+    transform: translateY(-4px);
   }
 
-  .service__link:hover::after {
+  .bento__cell--link:hover .bento__link::after {
     translate: 6px 0;
   }
 }
@@ -229,7 +228,7 @@ input:checked + .choice::before {
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal],
   .js .why__item[data-reveal],
-  .js .service[data-reveal] {
+  .js .bento__cell[data-reveal] {
     translate: none;
     transition: opacity 0.15s linear;
     transition-delay: 0s;
@@ -243,11 +242,11 @@ input:checked + .choice::before {
   .choice:active,
   .review:hover,
   .why__item:hover,
-  .service:hover .service__icon {
+  .bento__cell--link:hover {
     transform: none;
   }
 
-  .service__link:hover::after {
+  .bento__cell--link:hover .bento__link::after {
     translate: none;
   }
 

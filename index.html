@@ -39,11 +39,12 @@
   <!-- Tipografía: Archivo variable alojada en assets/fonts (se precarga el subconjunto principal) -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/schibsted-grotesk-latin.woff2" crossorigin>
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261130j">
-  <script type="module" src="js/main.js?v=20261130j"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261201a">
+  <script type="module" src="js/main.js?v=20261201a"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -104,8 +105,8 @@
     <svg class="loader__ac" viewBox="0 0 220 200" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="loader-ac-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#F3FAFD"/>
-          <stop offset="1" stop-color="#CDEBF5"/>
+          <stop offset="0" stop-color="#E8EFF5"/>
+          <stop offset="1" stop-color="#D3DFE9"/>
         </linearGradient>
         <linearGradient id="loader-air" gradientUnits="userSpaceOnUse" x1="0" y1="108" x2="0" y2="188">
           <stop offset="0" stop-color="#BFE6F2"/>
@@ -284,6 +285,46 @@
         </a>
       </section>
 
+      <!-- Datos del negocio en celdas: solo lo confirmado por el cliente -->
+      <section class="home-facts" aria-labelledby="facts-title">
+        <div class="container">
+          <div class="home-facts__head" data-reveal>
+            <h2 class="home-facts__title" id="facts-title">Who you&#39;re hiring.</h2>
+          </div>
+          <ul class="bento bento--home" role="list">
+            <li class="bento__cell bento__cell--ink bento__cell--since" data-reveal>
+              <p class="bento__label">In the industry since</p>
+              <p class="bento__num">1994</p>
+            </li>
+            <li class="bento__cell bento__cell--link bento__cell--license" data-reveal>
+              <p class="bento__label">License</p>
+              <p class="bento__title bento__title--fit">ROC 330581</p>
+              <a class="bento__link" href="#why-us">See all credentials</a>
+            </li>
+            <li class="bento__cell bento__cell--soft bento__cell--insured" data-reveal>
+              <svg class="icon bento__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shield"/></svg>
+              <p class="bento__title bento__title--md">Insured &amp; Bonded</p>
+            </li>
+            <li class="bento__cell bento__cell--tint bento__cell--spanish" data-reveal>
+              <p class="bento__title" lang="es">Hablamos español</p>
+              <p class="bento__text">Talk to us in English or Spanish, whichever is easier for you.</p>
+            </li>
+            <li class="bento__cell bento__cell--link bento__cell--where" data-reveal>
+              <p class="bento__label">Where we work</p>
+              <p class="bento__title bento__title--md">Phoenix, Avondale, Buckeye, Surprise, Tonopah and Cashion.</p>
+              <a class="bento__link" href="#area">See the map</a>
+            </li>
+            <li class="bento__cell bento__cell--ink bento__cell--call" data-reveal>
+              <p class="bento__title bento__title--md">Not sure what you need? Call and describe the problem. We'll tell you what it takes.</p>
+              <a class="btn btn--primary" href="tel:+16029192703">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
+                Call (602) 919-2703
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
     </div>
 
     <!-- ============================= RESEÑAS (a la izquierda de Inicio) ============================= -->
@@ -417,65 +458,48 @@
         <div class="wave" aria-hidden="true"></div>
       </header>
       <div class="section services view__body">
-      <div class="container split">
-        <div class="split__aside services__aside">
+      <div class="container">
+        <ul class="bento bento--services" role="list">
+          <li class="bento__cell bento__cell--link bento__cell--install" data-reveal>
+            <svg class="icon bento__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-install"/></svg>
+            <h3 class="bento__title bento__title--xl">Installation</h3>
+            <p class="bento__text">Installed to industry standards, with high-quality materials.</p>
+            <a class="bento__link" href="#contact" data-quote-service="Installation">Request a quote<span class="visually-hidden"> for Installation</span></a>
+          </li>
+          <li class="bento__cell bento__cell--link bento__cell--soft bento__cell--repairs" data-reveal>
+            <svg class="icon bento__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-wrench"/></svg>
+            <h3 class="bento__title">Repairs</h3>
+            <p class="bento__text">We repair all brands in the industry. Emergency and after-hours service available.</p>
+            <a class="bento__link" href="#contact" data-quote-service="Repairs">Request a quote<span class="visually-hidden"> for Repairs</span></a>
+          </li>
+          <li class="bento__cell bento__cell--link bento__cell--service" data-reveal>
+            <svg class="icon bento__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-thermostat"/></svg>
+            <h3 class="bento__title">Service</h3>
+            <p class="bento__text">Preventive maintenance for all brands.</p>
+            <a class="bento__link" href="#contact" data-quote-service="Service">Request a quote<span class="visually-hidden"> for Service</span></a>
+          </li>
           <!-- FOTO: la sube el cliente desde el panel (admin/ → Fotos del sitio → Servicios). Mientras no haya foto se ve el fondo de color, sin etiquetas. Ver js/modules/media.js -->
-          <figure class="services__figure" data-reveal aria-hidden="true" data-photo-a11y>
+          <li class="bento__cell bento__cell--photo" data-reveal aria-hidden="true" data-photo-a11y>
             <div class="photo-slot photo-slot--heat" data-site-photo="services"></div>
-            <p class="services__badge"><strong>1994</strong>In the industry since</p>
-          </figure>
-        </div>
-
-        <div>
-          <ul class="service-list" role="list">
-            <li class="service" data-reveal>
-              <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-install"/></svg></span>
-              <div class="service__body">
-                <h3 class="service__name">Installation</h3>
-                <p class="service__desc">Installed to industry standards, with high-quality materials.</p>
-                <a class="service__link" href="#contact" data-quote-service="Installation">Request a quote<span class="visually-hidden"> for Installation</span></a>
-              </div>
-            </li>
-            <li class="service" data-reveal>
-              <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-wrench"/></svg></span>
-              <div class="service__body">
-                <h3 class="service__name">Repairs</h3>
-                <p class="service__desc">We repair all brands in the industry. Emergency and after-hours service available.</p>
-                <a class="service__link" href="#contact" data-quote-service="Repairs">Request a quote<span class="visually-hidden"> for Repairs</span></a>
-              </div>
-            </li>
-            <li class="service" data-reveal>
-              <span class="service__icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-thermostat"/></svg></span>
-              <div class="service__body">
-                <h3 class="service__name">Service</h3>
-                <p class="service__desc">Preventive maintenance for all brands.</p>
-                <a class="service__link" href="#contact" data-quote-service="Service">Request a quote<span class="visually-hidden"> for Service</span></a>
-              </div>
-            </li>
-          </ul>
-
-          <!-- Servicios sin descripción del cliente: solo el nombre, plegados -->
-          <details class="more-services" data-reveal>
-            <summary class="more-services__toggle">
-              <span class="more-services__closed">See more services</span>
-              <span class="more-services__open">Show fewer services</span>
-            </summary>
-            <ul class="more-services__list" role="list">
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-condenser"/></svg>Sales</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-newbuild"/></svg>New construction</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-duct"/></svg>Remodels</li>
-              <li><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-retrofit"/></svg>Retrofits</li>
+          </li>
+          <li class="bento__cell bento__cell--soft bento__cell--more" data-reveal>
+            <h3 class="bento__title">More services</h3>
+            <p class="bento__text">Tap one to request a quote.</p>
+            <ul class="bento__mini" role="list">
+              <li><a class="bento__mini-link" href="#contact" data-quote-service="Sales"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-condenser"/></svg>Sales</a></li>
+              <li><a class="bento__mini-link" href="#contact" data-quote-service="New construction"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-newbuild"/></svg>New construction</a></li>
+              <li><a class="bento__mini-link" href="#contact" data-quote-service="Remodels"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-duct"/></svg>Remodels</a></li>
+              <li><a class="bento__mini-link" href="#contact" data-quote-service="Retrofits"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-retrofit"/></svg>Retrofits</a></li>
             </ul>
-          </details>
-
-          <div class="services__help" data-reveal>
-            <p>Not sure what you need? Call and describe the problem. We'll tell you what it takes. Estimates are free and given on the spot.</p>
-            <a class="btn btn--dark" href="tel:+16029192703">
+          </li>
+          <li class="bento__cell bento__cell--ink bento__cell--help" data-reveal>
+            <p class="bento__title bento__title--md">Not sure what you need? Call and describe the problem. We'll tell you what it takes. Estimates are free and given on the spot.</p>
+            <a class="btn btn--primary" href="tel:+16029192703">
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
               Call (602) 919-2703
             </a>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
 
       <!-- Galería de trabajos: el dueño la llena desde el panel (descripción, lugar y fecha). Oculta mientras esté vacía -->
