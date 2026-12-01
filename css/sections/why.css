@@ -16,11 +16,12 @@
   padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
   border: 1px solid var(--sky-100);
   border-radius: var(--r-xl);
+  /* Nubes de las esquinas: hielo en invierno, sol en verano (siguen a --mix) */
   background:
-    radial-gradient(40% 60% at 100% 100%, rgb(143 193 245 / 0.7), transparent 72%),
-    radial-gradient(30% 50% at 100% 100%, rgb(22 89 214 / 0.22), transparent 72%),
-    radial-gradient(35% 50% at 0% 0%, rgb(188 216 250 / 0.6), transparent 72%),
-    linear-gradient(160deg, #FFFFFF 0%, var(--sky-50) 100%);
+    radial-gradient(40% 60% at 100% 100%, color-mix(in srgb, rgb(255 180 120 / 0.8) calc(var(--mix) * 100%), rgb(143 193 245 / 0.7)), transparent 72%),
+    radial-gradient(30% 50% at 100% 100%, color-mix(in srgb, rgb(242 107 29 / 0.3) calc(var(--mix) * 100%), rgb(22 89 214 / 0.22)), transparent 72%),
+    radial-gradient(35% 50% at 0% 0%, color-mix(in srgb, rgb(255 205 165 / 0.6) calc(var(--mix) * 100%), rgb(188 216 250 / 0.6)), transparent 72%),
+    linear-gradient(160deg, #FFFFFF 0%, color-mix(in srgb, #FFF3E8 calc(var(--mix) * 100%), var(--sky-50)) 100%);
   color: var(--text);
   box-shadow: var(--shadow-xl);
 }

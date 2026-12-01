@@ -10,12 +10,14 @@
   padding-block: var(--section-y);
 }
 
+/* Las secciones dejan ver el fondo de la página (--page, sigue la estación);
+   las variantes solo suman un velo muy leve para separar bloques */
 .section--alt {
-  background: linear-gradient(180deg, #fff 0%, var(--surface-alt) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgb(15 42 74 / 0.025) 100%);
 }
 
 .section--wash {
-  background: var(--grad-wash);
+  background: transparent;
 }
 
 .section__head {

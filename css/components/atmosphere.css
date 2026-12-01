@@ -29,6 +29,11 @@
 
   /* Desplazamiento del borde rasgado (lo mueve js/modules/router.js) */
   --wave-x: 0px;
+
+  /* Fondo de la página: nunca blanco puro. Hielo claro en invierno, durazno claro en
+     verano. Las tarjetas, paneles y formularios siguen blancos y resaltan encima.
+     Texto sobre estos tonos: --text 9.6:1 y --text-muted 5.3:1 (AA) */
+  --page: color-mix(in srgb, #FBEADB calc(var(--mix) * 100%), #E8F0FA);
 }
 
 /* Fondo ------------------------------------------------------------------ */
@@ -39,8 +44,8 @@
   overflow: hidden;
   background: linear-gradient(
     180deg,
-    #FFFFFF 0%,
-    color-mix(in srgb, #FFF3E8 calc(var(--mix) * 100%), var(--sky-50)) 100%
+    color-mix(in srgb, #FFF2E6 calc(var(--mix) * 100%), #F2F7FE) 0%,
+    color-mix(in srgb, #FFDDBF calc(var(--mix) * 100%), #DCEAFB) 100%
   );
 }
 
@@ -96,13 +101,13 @@
 .atmo__layer--heat {
   opacity: var(--mix);
   background:
-    radial-gradient(22% 36% at 100% 0%, rgb(255 179 71 / 0.55), transparent 72%),
-    radial-gradient(34% 52% at 100% 0%, rgb(255 154 77 / 0.3), transparent 74%),
-    radial-gradient(34% 58% at 0% 100%, rgb(242 107 29 / 0.26), transparent 72%),
-    radial-gradient(26% 42% at 6% 82%, rgb(255 197 143 / 0.75), transparent 70%),
-    radial-gradient(30% 62% at 100% 52%, rgb(255 206 160 / 0.6), transparent 72%),
-    radial-gradient(22% 40% at 100% 64%, rgb(245 179 11 / 0.16), transparent 72%),
-    radial-gradient(40% 40% at 50% 120%, rgb(255 222 196 / 0.55), transparent 70%);
+    radial-gradient(20% 34% at 100% 0%, rgb(255 176 64 / 0.85), transparent 72%),
+    radial-gradient(38% 60% at 100% 0%, rgb(255 140 60 / 0.42), transparent 74%),
+    radial-gradient(38% 62% at 0% 100%, rgb(242 107 29 / 0.48), transparent 72%),
+    radial-gradient(28% 46% at 6% 82%, rgb(255 180 120 / 0.85), transparent 70%),
+    radial-gradient(32% 64% at 100% 56%, rgb(255 190 135 / 0.8), transparent 72%),
+    radial-gradient(24% 42% at 100% 66%, rgb(242 107 29 / 0.3), transparent 72%),
+    radial-gradient(45% 45% at 50% 120%, rgb(255 205 165 / 0.7), transparent 70%);
 }
 
 /* Bruma blanca dentro de las nubes de sol (la misma textura de la escarcha) */
@@ -162,7 +167,7 @@
 }
 
 .wave::after {
-  background: var(--wave-bg, var(--surface));
+  background: var(--wave-bg, var(--page));
   -webkit-mask-image: var(--torn-paper);
   mask-image: var(--torn-paper);
 }
@@ -217,9 +222,6 @@
 .view__body {
   padding-top: clamp(3.5rem, 2rem + 4vw, 6rem);
 }
-
-/* La hoja rasgada toma el color de arriba del cuerpo que le sigue */
-.view-banner:has(+ .section--alt) { --wave-bg: var(--surface-alt); }
 
 @media (prefers-reduced-motion: reduce) {
   .view-banner__in {

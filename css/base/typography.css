@@ -21,7 +21,7 @@ body {
   font-synthesis: none;
   line-height: var(--lh-body);
   color: var(--text);
-  background: var(--surface);
+  background: var(--page);
   -webkit-font-smoothing: antialiased;
 }
 
