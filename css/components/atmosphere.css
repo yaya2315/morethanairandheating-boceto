@@ -3,9 +3,12 @@
    Estilo "escarcha", el mismo de los volantes y las redes de la marca:
    - Fondo blanco con nubes de hielo azul hacia los bordes, manchas de escarcha
      blanca dentro de las nubes y copos finos.
-   - --mix va de 0 (frío) a 1 (calor). La escribe el termostato según el clima
-     real. El azul siempre está (es la marca); con calor afuera aparece además un
-     brillo de sol cálido en la esquina superior derecha.
+   - --mix va de 0 (invierno) a 1 (verano). La escribe el termostato según el
+     clima real o el botón Verano / Invierno, y el fondo la sigue:
+     invierno = nubes de hielo azul con escarcha y copos (el volante);
+     verano  = nubes de sol color durazno, un sol arriba a la derecha y bruma
+     blanca. Mismas formas en los mismos lugares: solo cambia la temperatura
+     del color, con un fundido de 1.2 s (la transición de --mix).
    - Entre el banner y el contenido, el contenido entra como una hoja de papel
      rasgada (.wave). El borde comparte --wave-x: al cambiar de sección el router
      lo desplaza en el sentido del movimiento, así cada sección muestra otro tramo
@@ -34,7 +37,11 @@
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: linear-gradient(180deg, #FFFFFF 0%, var(--sky-50) 100%);
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    color-mix(in srgb, #FFF3E8 calc(var(--mix) * 100%), var(--sky-50)) 100%
+  );
 }
 
 .atmo__layer {
@@ -42,10 +49,9 @@
   inset: 0;
 }
 
-/* Nubes de hielo: abajo a la izquierda y a la derecha, como en el volante.
-   Con calor afuera bajan un poco, nunca desaparecen */
+/* Invierno: nubes de hielo abajo a la izquierda y a la derecha, como en el volante */
 .atmo__layer--cool {
-  opacity: calc(1 - var(--mix) * 0.35);
+  opacity: calc(1 - var(--mix));
   background:
     radial-gradient(34% 58% at 0% 100%, rgb(22 89 214 / 0.34), transparent 72%),
     radial-gradient(26% 42% at 6% 82%, rgb(143 193 245 / 0.75), transparent 70%),
@@ -85,12 +91,34 @@
     radial-gradient(24% 55% at 100% 50%, #000 30%, transparent 80%);
 }
 
-/* Sol: brillo cálido arriba a la derecha cuando afuera hace calor */
+/* Verano: las mismas nubes en tonos de sol (durazno y naranja) y un sol arriba
+   a la derecha */
 .atmo__layer--heat {
-  opacity: calc(var(--mix) * 0.7);
+  opacity: var(--mix);
   background:
-    radial-gradient(26% 40% at 100% 0%, rgb(255 154 77 / 0.26), transparent 72%),
-    radial-gradient(14% 24% at 96% 2%, rgb(245 179 11 / 0.2), transparent 70%);
+    radial-gradient(22% 36% at 100% 0%, rgb(255 179 71 / 0.55), transparent 72%),
+    radial-gradient(34% 52% at 100% 0%, rgb(255 154 77 / 0.3), transparent 74%),
+    radial-gradient(34% 58% at 0% 100%, rgb(242 107 29 / 0.26), transparent 72%),
+    radial-gradient(26% 42% at 6% 82%, rgb(255 197 143 / 0.75), transparent 70%),
+    radial-gradient(30% 62% at 100% 52%, rgb(255 206 160 / 0.6), transparent 72%),
+    radial-gradient(22% 40% at 100% 64%, rgb(245 179 11 / 0.16), transparent 72%),
+    radial-gradient(40% 40% at 50% 120%, rgb(255 222 196 / 0.55), transparent 70%);
+}
+
+/* Bruma blanca dentro de las nubes de sol (la misma textura de la escarcha) */
+.atmo__layer--heat::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background-image: var(--frost-patches);
+  background-size: 520px 520px;
+  opacity: 0.7;
+  -webkit-mask:
+    radial-gradient(30% 55% at 0% 100%, #000, transparent 75%),
+    radial-gradient(26% 60% at 100% 55%, #000, transparent 75%);
+  mask:
+    radial-gradient(30% 55% at 0% 100%, #000, transparent 75%),
+    radial-gradient(26% 60% at 100% 55%, #000, transparent 75%);
 }
 
 /* Sin grano en el estilo claro: sobre blanco solo ensucia */

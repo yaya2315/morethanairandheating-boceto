@@ -19,6 +19,9 @@ const SELECTOR = [
   'main h1', 'main h2', 'main h3',
   '.bento__title', '.bento__num', '.why__year',
 ].join(',');
+// Largo máximo (en caracteres) de un texto que se anima: "1994", "ROC 330581",
+// "Who you are hiring." sí; los titulares de dos líneas y las frases de las celdas, no
+const MAX_CHARS = 24;
 // Lo que no se anima: diálogos, avisos y el visor de fotos
 const EXCLUDE = 'dialog, .consent, .viewer, [data-no-scramble]';
 
@@ -69,6 +72,9 @@ function settle(el) {
 
 function scramble(el) {
   settle(el);
+  // Solo textos cortos: en frases largas las letras al azar se ven como ruido.
+  // Se mide al animar (no al iniciar) porque el largo cambia con el idioma.
+  if (el.textContent.replace(/\s+/g, ' ').trim().length > MAX_CHARS) return;
   const nodes = textNodes(el).map((node) => ({ node, final: node.nodeValue }));
   const letters = nodes.reduce((sum, { final }) => sum + [...final].filter((c) => poolOf(c)).length, 0);
   if (!letters) return;
