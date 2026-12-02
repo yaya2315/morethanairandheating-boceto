@@ -176,6 +176,40 @@ function renderGallery() {
 
 let viewerIndex = 0;
 let viewerOpener = null;
+let viewerTurn = 0; // cada cambio de foto tiene su número: si la persona da clic rápido, gana el último
+
+/* Rebote al cambiar de foto. dir: 1 = siguiente (entra por la derecha), -1 = anterior,
+   0 = al abrir o cerrar el visor (crece o se encoge en su lugar).
+   Con "reducir movimiento" activado no se anima nada. */
+const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function bounceOut(el, dir) {
+  const x = (n) => `${n * (dir || 0)}px`;
+  return el.animate([
+    { opacity: 1, transform: 'none' },
+    // Pequeño impulso hacia atrás antes de salir
+    { opacity: 1, transform: `translateX(${x(14)}) scale(1.03)`, offset: 0.35 },
+    { opacity: 0, transform: `translateX(${x(-90)}) scale(${dir ? 0.9 : 0.82})` },
+  ], { duration: 280, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' });
+}
+
+function bounceIn(el, dir) {
+  const x = (n) => `${n * (dir || 0)}px`;
+  return el.animate([
+    { opacity: 0, transform: `translateX(${x(90)}) scale(${dir ? 0.9 : 0.82})` },
+    // Se pasa un poco, regresa y se asienta
+    { opacity: 1, transform: `translateX(${x(-16)}) scale(1.04)`, offset: 0.55 },
+    { transform: `translateX(${x(6)}) scale(0.985)`, offset: 0.78 },
+    { transform: `translateX(${x(-2)}) scale(1.005)`, offset: 0.9 },
+    { opacity: 1, transform: 'none' },
+  ], { duration: 620, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+}
+
+/** Espera a que la foto nueva esté lista para pintarse (máximo 1.5 s). */
+function imageReady(img) {
+  const ready = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+  return Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
+}
 
 function photosOnly() {
   return galleryItems.filter((item) => item.type === 'image');
@@ -208,20 +242,70 @@ function openViewer(galleryIndex, opener) {
   }
   viewerIndex = photosOnly().indexOf(galleryItems[galleryIndex]);
   viewerOpener = opener;
+  viewerTurn += 1;
   showInViewer();
   dialog.showModal();
   dialog.querySelector('[data-viewer-close]').focus();
+  if (!calm()) bounceIn(dialog.querySelector('.viewer__figure'), 0);
+}
+
+/** Cierra con la foto encogiéndose; sin animación si la persona la desactivó. */
+async function closeViewer(dialog) {
+  if (!dialog.open || dialog.dataset.closing) return;
+  if (calm()) {
+    dialog.close();
+    return;
+  }
+  dialog.dataset.closing = '1';
+  const figure = dialog.querySelector('.viewer__figure');
+  figure.getAnimations().forEach((a) => a.cancel());
+  const out = bounceOut(figure, 0);
+  dialog.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, delay: 60, easing: 'ease-in', fill: 'forwards' });
+  try {
+    await out.finished;
+  } catch { /* cancelada */ }
+  dialog.close();
+  dialog.getAnimations().forEach((a) => a.cancel());
+  figure.getAnimations().forEach((a) => a.cancel());
+  delete dialog.dataset.closing;
 }
 
 function initViewer() {
   const dialog = document.querySelector('[data-viewer]');
   if (!dialog) return;
-  const step = (n) => {
+  const figure = dialog.querySelector('.viewer__figure');
+  const img = dialog.querySelector('[data-viewer-img]');
+  const step = async (n) => {
     const total = photosOnly().length;
+    if (total < 2 || dialog.dataset.closing) return;
     viewerIndex = (viewerIndex + n + total) % total;
+    if (calm()) {
+      showInViewer();
+      return;
+    }
+    const turn = ++viewerTurn;
+    const dir = Math.sign(n);
+    // La que está se va (aunque estuviera a medio entrar)
+    const current = figure.getAnimations();
+    const out = bounceOut(figure, dir);
+    current.forEach((a) => a.cancel());
+    try {
+      await out.finished;
+    } catch { /* cancelada por un clic más nuevo */ }
+    if (turn !== viewerTurn) return;
     showInViewer();
+    await imageReady(img);
+    if (turn !== viewerTurn) return;
+    // La nueva llega rebotando
+    bounceIn(figure, dir);
+    out.cancel();
   };
-  dialog.querySelector('[data-viewer-close]').addEventListener('click', () => dialog.close());
+  dialog.querySelector('[data-viewer-close]').addEventListener('click', () => closeViewer(dialog));
+  // Escape: el navegador cerraría de golpe; se cierra con la animación
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeViewer(dialog);
+  });
   dialog.querySelectorAll('[data-viewer-step]').forEach((b) => {
     b.addEventListener('click', () => step(Number(b.dataset.viewerStep)));
   });
@@ -231,7 +315,7 @@ function initViewer() {
   });
   // Clic fuera de la foto (en el fondo) cierra
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) closeViewer(dialog);
   });
   dialog.addEventListener('close', () => {
     if (viewerOpener?.isConnected) viewerOpener.focus();
