@@ -1,8 +1,10 @@
 /* Termostato del hero.
    Dos vistas:
    - En vivo: el dial marca la temperatura real de afuera donde está la
-     persona. El color es una mezcla continua entre frío (azul hielo) y
-     calor (brasa): con clima templado se ven los dos tonos fundidos.
+     persona. Los colores del sitio toman una sola temporada, la misma que
+     queda marcada en el termostato: verano (brasa) desde coolFrom, invierno
+     (azul hielo) por debajo. No se mezclan a medias: en días templados la
+     mezcla daba un malva y un café que no eran de ninguna temporada.
    - Muestra: al elegir Summer o Winter se ve el termostato programado
      dentro de casa (76°F con aire / 70°F con calefacción).
    Al usar la ubicación exacta el arco hace un barrido y el color se
@@ -20,7 +22,6 @@ const BOTH_CAPTION = 'Air conditioning and heating: installation, repair and ser
 const clamp01 = (n) => Math.max(0, Math.min(1, n));
 // Escala del arco: 75 de 100 = arco de 270°
 const toArc = (temp, min, max) => clamp01((temp - min) / (max - min)) * 75;
-const mixFromTemp = (temp) => clamp01((temp - 45) / 50); // 45°F = frío total, 95°F = calor total
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -129,7 +130,7 @@ export function initThermostat() {
     press(hot ? 'summer' : 'winter');
     const between = Math.abs(data.temp - coolFrom) <= 6;
     caption.textContent = t(between ? BOTH_CAPTION : hot ? SEASONS.summer.caption : SEASONS.winter.caption);
-    setClimate(mixFromTemp(data.temp));
+    setClimate(hot ? SEASONS.summer.mix : SEASONS.winter.mix);
 
     const from = Number(value.textContent) || 0;
     const arcValue = toArc(data.temp, 30, 110);

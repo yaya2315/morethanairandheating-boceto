@@ -189,40 +189,24 @@
   from { opacity: 0; }
 }
 
-/* Móvil: botones en una fila para ganar altura */
+/* Móvil: cada botón mide lo que su texto (nunca se corta). Si los dos caben
+   lado a lado van en una fila; si no (según el ancho y el idioma), el segundo
+   baja a otra fila y los dos ocupan todo el ancho. */
 @media (max-width: 39.99em) {
   .hero__actions {
-    flex-wrap: nowrap;
-  }
-
-  .hero__actions .btn {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 3.25rem;
-    padding-inline: var(--space-2);
-    font-size: var(--fs-sm);
-    /* Ancho normal (no el de interfaz): "Llamar al (602) 919-2703" cabe a 375 px */
-    font-stretch: var(--stretch-body);
-  }
-
-  .hero__actions .btn--primary {
-    flex-grow: 1.5;
-  }
-
-  .hero__actions .btn__chip {
-    display: none;
-  }
-}
-
-/* Menos de 375 px: el teléfono completo y "Solicitar cotización" no caben lado a lado; se apilan */
-@media (max-width: 23.43em) {
-  .hero__actions {
-    flex-wrap: wrap;
     gap: var(--space-2);
   }
 
   .hero__actions .btn {
-    flex: 1 1 100%;
+    flex: 1 1 auto;
+    min-height: 3.25rem;
+    padding-inline: var(--space-4);
+    font-size: var(--fs-sm);
+    font-stretch: var(--stretch-body);
+  }
+
+  .hero__actions .btn__chip {
+    display: none;
   }
 }
 
