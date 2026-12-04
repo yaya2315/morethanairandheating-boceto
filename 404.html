@@ -12,8 +12,11 @@
   <!-- El servidor muestra esta página en cualquier ruta (/a/b/c); <base> hace que css/ y assets/ carguen igual.
        En GitHub Pages de proyecto la raíz es /<repositorio>/; con dominio propio es / -->
   <script>(function(){var seg=location.pathname.split("/")[1];var root=location.hostname.slice(-10)===".github.io"&&seg?"/"+seg+"/":"/";document.write('<base href="'+root+'">');})();</script>
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo/logo-mark-small.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <!-- Bing y Google no usan el SVG: buscan /favicon.ico y PNG de 48 px o más (múltiplos de 48) -->
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo/logo-mark-small.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.min.css?v=20261201c">
 </head>
