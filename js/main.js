@@ -15,6 +15,7 @@ import { initMedia } from './modules/media.js';
 import { initServiceMap } from './modules/service-map.js';
 import { initGlow } from './modules/glow.js';
 import { initStory } from './modules/story.js';
+import { initScrub } from './modules/scrub.js';
 
 initLoader();
 initI18n();
@@ -31,6 +32,7 @@ initMedia();
 initServiceMap();
 initGlow();
 initStory();
+initScrub();
 initConsent();
 
 document.querySelectorAll('[data-year]').forEach((el) => {

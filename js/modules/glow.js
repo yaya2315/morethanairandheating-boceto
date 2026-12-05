@@ -5,7 +5,8 @@
      (grados) en el marco de la escena y story.css gira el equipo hacia el cursor.
    En teléfonos no hay cursor que seguir. */
 const CARD = '.bento__cell--link';
-const FLOAT = '.story__frame';
+// Marco de la historia y el equipo 3D del hero (en el hero se usa la columna derecha)
+const FLOAT = '.story__frame, .hero__visual, .chapter__visual';
 const MAX_TILT = 7; // grados
 
 export function initGlow() {

@@ -235,6 +235,21 @@
   display: none;
 }
 
+/* Equipo en 3D (components/unit3d.css). En teléfono va centrado encima del
+   termostato, que le tapa la base */
+.hero__visual .unit3d {
+  --w: 7rem;
+  --d: 5.6rem;
+  --h: 8rem;
+  z-index: 0;
+  margin: var(--space-2) auto -3.5rem;
+}
+
+.hero__visual .thermo {
+  position: relative;
+  z-index: 1;
+}
+
 @media (min-width: 60em) {
   .hero__visual {
     /* Diámetro y posición de la foto: la insignia se coloca con los mismos valores */
@@ -269,6 +284,17 @@
 
   .hero__photo > img {
     object-position: 50% 30%;
+  }
+
+  /* Equipo en 3D donde iba la foto: arriba a la derecha, detrás del termostato */
+  .hero__visual .unit3d {
+    --w: clamp(11rem, 13.5vw, 14rem);
+    --d: calc(var(--w) * 0.8);
+    --h: calc(var(--w) * 1.15);
+    position: absolute;
+    top: 1.5rem;
+    right: calc(var(--photo-r) - 2.5rem);
+    margin: 0;
   }
 
   /* Insignia redonda azul sobre el borde de la foto ("Desde 1994"), abajo a la

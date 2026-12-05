@@ -316,6 +316,18 @@ export const ES = {
   'City': 'Ciudad',
   'Contact me by': 'Contactarme por',
 
+  // Capítulos del inicio (licencia, ubicación, llamada)
+  'Who you are hiring': 'A quién contrata',
+  'Heating and air conditioning installation, repair and maintenance for your home. In the industry since 1994.': 'Instalación, reparación y mantenimiento de calefacción y aire acondicionado para su casa. En la industria desde 1994.',
+  'ROC 330581. Your home and your money are protected on every job.': 'ROC 330581. Su casa y su dinero están protegidos en cada trabajo.',
+  'Contractor license': 'Licencia de contratista',
+  'On every job': 'En cada trabajo',
+  'We come to you.': 'Vamos a su casa.',
+  'Not sure what your system needs?': '¿No sabe qué necesita su sistema?',
+  'Call us and describe the issue. We will advise you on the next steps.': 'Llámenos y cuéntenos el problema. Le orientamos sobre los siguientes pasos.',
+  'From the estimate to a comfortable home.': 'De la cotización a una casa cómoda.',
+  'The equipment you see is cut out from photos of our own jobs.': 'Los equipos que ve están recortados de fotos de nuestros propios trabajos.',
+
   // Cómo trabajamos: historia al bajar (inicio)
   'How it works': 'Cómo trabajamos',
   'From your call to a comfortable home.': 'De su llamada a una casa cómoda.',

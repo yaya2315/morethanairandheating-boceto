@@ -12,7 +12,7 @@ import { SITE } from '../config.js';
 import { goTo } from './router.js';
 import { t } from './i18n.js';
 import { cleanText } from './sanitize.js';
-import { setFieldError, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, validateOnBlur } from './form-utils.js';
+import { setFieldError, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, validateOnBlur, flash } from './form-utils.js';
 
 // Pregunta de cada paso (name del grupo de botones) y su mensaje si falta
 const STEPS = [
@@ -50,6 +50,8 @@ function setGroupError(form, name, message) {
   });
   const errorEl = form.querySelector(`#qf-${name}-error`);
   if (errorEl) errorEl.textContent = message || '';
+  // Sin respuesta: los botones vibran (cada vez que se intenta seguir)
+  if (message) flash(form.querySelector(`input[name="${name}"]`)?.closest('.qf__options'), 'bad');
 }
 
 /** El texto visible de la opción elegida (ya traducido). */

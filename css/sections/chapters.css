@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Capítulos del inicio (scrollytelling repartido por la página)
+   Licencia → Ubicación → Llamada. Cada capítulo: texto corto a un lado y una
+   escena que se arma al bajar (--p, js/modules/scrub.js). Las escenas de mapa y
+   conversación usan las piezas de story.css (.scene, .route, .chat).
+   Jerarquía de texto (igual en todo el inicio):
+   - Rótulo (terciario): Archivo ancha, pequeña, en el color de la estación.
+   - Título (primario): Bricolage grande.
+   - Texto (secundario): una o dos líneas.
+   - Datos y enlace (terciario): pequeños y discretos.
+   ========================================================================== */
+.chapter {
+  padding-block: var(--section-y) 0;
+}
+
+.chapter__grid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 60em) {
+  .chapter__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--space-8);
+  }
+
+  .chapter--flip .chapter__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .chapter--flip .chapter__text {
+    order: 2;
+  }
+}
+
+.chapter__text {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+/* Rótulo de sección (terciario): también lo usa "How it works" (proof.css) */
+.chapter__kicker,
+.proof__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--season);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-numeral);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chapter__kicker::before,
+.proof__kicker::before {
+  content: "";
+  width: 2.5rem;
+  height: 3px;
+  border-radius: var(--r-pill);
+  background: currentColor;
+}
+
+.chapter__title {
+  max-width: 16ch;
+  font-family: var(--font-heading);
+  font-size: var(--fs-ed-banner);
+  font-weight: 700;
+  font-stretch: 100%;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.chapter__lead {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-lg);
+}
+
+.chapter__meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-stretch: var(--stretch-ui);
+}
+
+.chapter__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--season);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  text-underline-offset: 0.25em;
+}
+
+.chapter__link::after {
+  content: "→";
+  transition: translate var(--dur-2) var(--ease-out);
+}
+
+.chapter__link:hover::after {
+  translate: 3px 0;
+}
+
+.chapter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* Marco de las escenas de mapa y conversación (mismo fondo que la historia) */
+.chapter__frame {
+  position: relative;
+  height: clamp(19rem, 40vw, 26rem);
+  overflow: hidden;
+  border: 1px solid var(--season-line);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(55% 45% at 50% 42%, rgb(255 255 255 / 0.95), transparent 72%),
+    radial-gradient(110% 60% at 50% 108%, var(--season-line), transparent 62%),
+    var(--season-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.chapter__frame .scene {
+  padding: var(--space-5);
+}
+
+/* --- Credencial de licencia en 3D -------------------------------------------
+   Al bajar: entra inclinada y se endereza (--enter), se dibuja la palomita
+   (--ck) y al final gira para mostrar la vuelta: asegurados y afianzados (--flip).
+   Sin JS se ve el frente con la palomita; con "reducir movimiento", igual. */
+.license {
+  --p: 0.6;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(17rem, 34vw, 24rem);
+  perspective: 1200px;
+}
+
+.license__card {
+  --enter: clamp(0, var(--p) / 0.45, 1);
+  --ck: clamp(0, (var(--p) - 0.42) / 0.2, 1);
+  --flip: clamp(0, (var(--p) - 0.82) / 0.18, 1);
+  position: relative;
+  width: min(100%, 23rem);
+  aspect-ratio: 1.586;
+  transform-style: preserve-3d;
+  transform:
+    translateY(calc((1 - var(--enter)) * 3rem))
+    rotateX(calc((1 - var(--enter)) * 28deg + var(--rx, 0deg)))
+    rotateY(calc((1 - var(--enter)) * -26deg + var(--flip) * 180deg + var(--ry, 0deg)));
+  opacity: calc(0.25 + var(--enter) * 0.75);
+}
+
+.license__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: space-between;
+  padding: clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+  border-radius: 1.1rem;
+  backface-visibility: hidden;
+  box-shadow: 0 30px 50px -30px rgb(15 42 74 / 0.55);
+}
+
+/* Frente: papel claro con un fondo de líneas finas (como un documento oficial)
+   y una franja en el color de la estación */
+.license__face--front {
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(var(--season), var(--season)) top / 100% 6px no-repeat,
+    repeating-radial-gradient(circle at 85% 20%, transparent 0 9px, rgb(15 42 74 / 0.035) 9px 10px),
+    #fff;
+}
+
+.license__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.license__top img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.license__label {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-numeral);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.license__num {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.license__name {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* Palomita que se dibuja (círculo y trazo) */
+.license__check {
+  position: absolute;
+  right: clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+  bottom: clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+  width: clamp(2.75rem, 2rem + 2vw, 3.5rem);
+  height: auto;
+  overflow: visible;
+}
+
+.license__check circle {
+  fill: rgb(232 245 236 / var(--ck));
+  stroke: var(--success-ink);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--ck));
+}
+
+.license__check path {
+  fill: none;
+  stroke: var(--success-ink);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, (var(--ck) - 0.4) / 0.6, 1));
+}
+
+/* Vuelta: asegurados y afianzados */
+.license__face--back {
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  background:
+    radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--season-bright) 35%, transparent), transparent 70%),
+    var(--navy-900);
+  color: #fff;
+  text-align: center;
+  transform: rotateY(180deg);
+}
+
+.license__shield {
+  width: 3rem;
+  height: 3rem;
+  color: var(--season-light);
+}
+
+.license__back-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.license__back-text {
+  margin: 0;
+  color: rgb(255 255 255 / 0.72);
+  font-size: var(--fs-sm);
+}
+
+.license__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: min(80%, 19rem);
+  height: 1.5rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(15 42 74 / 0.28), transparent);
+  filter: blur(6px);
+  translate: -50% 0;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .license__card {
+    --flip: 0;
+  }
+}

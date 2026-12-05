@@ -280,53 +280,6 @@
   .bento--services .bento__cell--help { grid-column: 6 / 13; grid-row: 4; }
 }
 
-/* ------------------------------------------------------------------- Inicio */
-.home-facts {
-  padding-block: var(--section-y);
-}
-
-.home-facts__head {
-  margin-bottom: var(--space-7);
-}
-
-.home-facts__title {
-  max-width: 20ch;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-stretch: 100%;
-  font-size: var(--fs-ed-banner);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-@media (min-width: 60em) {
-  .bento--home {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-auto-rows: minmax(10rem, auto);
-  }
-
-  .bento--home .bento__cell--since { grid-column: 1 / 6; grid-row: 1 / 3; justify-content: space-between; }
-  .bento--home .bento__cell--license { grid-column: 6 / 10; grid-row: 1; }
-  .bento--home .bento__cell--insured { grid-column: 10 / 13; grid-row: 1; }
-  .bento--home .bento__cell--spanish { grid-column: 6 / 13; grid-row: 2; }
-  .bento--home .bento__cell--where { grid-column: 1 / 8; grid-row: 3; }
-  .bento--home .bento__cell--call { grid-column: 8 / 13; grid-row: 3; }
-}
-
-/* Cifra grande de la celda "desde 1994": la cifra abajo, como pie de una portada */
-.bento__cell--since {
-  justify-content: space-between;
-  min-height: 11rem;
-}
-
-/* Reduce el tamaño de la celda de licencia para que "ROC 330581" quepa en una línea */
-.bento__title--fit {
-  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
-  white-space: nowrap;
-}
-
 /* Celda grande de Instalación: título arriba, texto y enlace abajo (sin hueco en medio) */
 .bento__cell--install .bento__text {
   margin-top: auto;

@@ -177,11 +177,39 @@ input:checked + .choice::before {
   100% { transform: scale(1); }
 }
 
-/* Campos: sacudida corta cuando hay un error, mensajes que entran desde arriba */
-.input[aria-invalid="true"],
-.textarea[aria-invalid="true"],
+/* Campos (js/modules/form-utils.js y quote-form.js ponen las clases cada vez):
+   - Correcto: la palomita salta y el borde verde brilla una vez (is-ok-flash).
+   - Error: el borde rojo brilla una vez y el campo vibra (is-bad-flash). Se repite
+     cada vez que se intenta enviar con el dato mal o vacío.
+   Los mensajes entran desde arriba. */
+.input.is-ok-flash {
+  animation:
+    valid-pop 0.5s var(--ease-spring) both,
+    glow-ok 0.9s var(--ease-out);
+}
+
+.input.is-bad-flash,
+.textarea.is-bad-flash {
+  animation:
+    glow-bad 0.9s var(--ease-out),
+    shake 0.45s var(--ease-smooth);
+}
+
+.qf__options.is-bad-flash,
 .choice-group:has(input[aria-invalid="true"]) .choice-group__options {
-  animation: shake 0.5s var(--ease-smooth);
+  animation: shake 0.45s var(--ease-smooth);
+}
+
+@keyframes glow-ok {
+  0%   { box-shadow: 0 0 0 0 rgb(31 157 85 / 0.55); }
+  35%  { box-shadow: 0 0 0 5px rgb(31 157 85 / 0.22), 0 0 22px 2px rgb(31 157 85 / 0.45); }
+  100% { box-shadow: 0 0 0 1px #1F9D55; }
+}
+
+@keyframes glow-bad {
+  0%   { box-shadow: 0 0 0 0 rgb(200 40 30 / 0.55); }
+  35%  { box-shadow: 0 0 0 5px rgb(200 40 30 / 0.2), 0 0 22px 2px rgb(200 40 30 / 0.45); }
+  100% { box-shadow: 0 0 0 1px var(--danger); }
 }
 
 @keyframes shake {
@@ -253,8 +281,10 @@ input:checked + .choice::before {
   input:checked + .choice,
   input:checked + .choice::before,
   .stars-input__options input:checked + label,
-  .input[aria-invalid="true"],
-  .textarea[aria-invalid="true"],
+  .input.is-ok-flash,
+  .input.is-bad-flash,
+  .textarea.is-bad-flash,
+  .qf__options.is-bad-flash,
   .choice-group:has(input[aria-invalid="true"]) .choice-group__options,
   .review,
   .mobile-bar {

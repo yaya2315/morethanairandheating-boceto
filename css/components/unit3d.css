@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Equipo de aire acondicionado en 3D (hero) · solo CSS, sin librerías
+   Una caja con seis caras. Las texturas salen del equipo de una foto real de
+   nuestro trabajo (assets/img/work/unit3d-*.webp). Cada cara lleva una capa de
+   luz/sombra para que el volumen se lea.
+   Movimiento:
+   - Al bajar, gira (--p de la sección, js/modules/scrub.js: 0 arriba → 1 al salir).
+   - Se mece despacio y sube y baja apenas (animación continua).
+   - Se inclina hacia el cursor (--rx / --ry, js/modules/glow.js).
+   Con "reducir movimiento" queda quieto en su ángulo inicial.
+   ========================================================================== */
+.unit3d {
+  --w: 13rem;   /* frente */
+  --d: 10.5rem; /* fondo (lado con rejilla) */
+  --h: 15rem;   /* alto */
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--w) * 1.6);
+  height: calc(var(--h) * 1.45);
+  perspective: 1000px;
+  pointer-events: none;
+}
+
+.unit3d__turn {
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc(-16deg + var(--rx, 0deg)))
+    rotateY(calc(-34deg + var(--p, 0) * 80deg + var(--ry, 0deg)));
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+.unit3d__box {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+}
+
+.unit3d__face {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  backface-visibility: hidden;
+}
+
+/* Luz: viene de arriba a la izquierda; cada cara se oscurece según hacia dónde mira */
+.unit3d__face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(10 20 35 / var(--shade, 0));
+}
+
+.unit3d__face--front {
+  background-image: url("../../assets/img/work/unit3d-front.webp");
+  transform: translateZ(calc(var(--d) / 2));
+  --shade: 0.04;
+}
+
+.unit3d__face--back {
+  background-image: url("../../assets/img/work/unit3d-front.webp");
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  --shade: 0.3;
+}
+
+.unit3d__face--right,
+.unit3d__face--left {
+  left: calc((var(--w) - var(--d)) / 2);
+  width: var(--d);
+  background-image: url("../../assets/img/work/unit3d-side.webp");
+}
+
+.unit3d__face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+  --shade: 0.26;
+}
+
+.unit3d__face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  --shade: 0.1;
+}
+
+.unit3d__face--top,
+.unit3d__face--bottom {
+  top: calc((var(--h) - var(--d)) / 2);
+  height: var(--d);
+}
+
+.unit3d__face--top {
+  background-image: url("../../assets/img/work/unit3d-top.webp");
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+  --shade: 0;
+}
+
+.unit3d__face--bottom {
+  background: #3b4148;
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+}
+
+/* Brillo suave en el frente (lámina), se mueve con el giro */
+.unit3d__face--front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.18) 45%, transparent 60%);
+  background-size: 250% 100%;
+  background-position: calc(100% - var(--p, 0) * 100%) 0;
+}
+
+/* Sombra en el piso */
+.unit3d__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: calc(var(--w) * 1.25);
+  height: calc(var(--d) * 0.45);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(15 42 74 / 0.35), transparent);
+  filter: blur(6px);
+  translate: -50% 0;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .unit3d__box {
+    animation: unit3d-sway 7s ease-in-out infinite alternate;
+  }
+
+  .unit3d__shadow {
+    animation: unit3d-shadow 7s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unit3d__turn {
+    transform: rotateX(-16deg) rotateY(-34deg);
+  }
+}
+
+@keyframes unit3d-sway {
+  from { rotate: y -5deg; translate: 0 0; }
+  to   { rotate: y 5deg; translate: 0 -10px; }
+}
+
+@keyframes unit3d-shadow {
+  from { scale: 1; opacity: 1; }
+  to   { scale: 0.9; opacity: 0.75; }
+}

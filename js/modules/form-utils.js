@@ -1,11 +1,25 @@
 /* Utilidades compartidas por los formularios */
 
-/** Muestra u oculta el error de un campo y lo enlaza para lectores de pantalla. */
+/**
+ * Destello de una vez en un campo: is-ok-flash (borde verde que brilla) o
+ * is-bad-flash (borde rojo que brilla y vibra). Se quita y se vuelve a poner
+ * para que la animación se repita cada vez (motion.css).
+ */
+export function flash(el, type) {
+  if (!el) return;
+  el.classList.remove('is-ok-flash', 'is-bad-flash');
+  void el.offsetWidth;
+  el.classList.add(type === 'ok' ? 'is-ok-flash' : 'is-bad-flash');
+}
+
+/** Muestra u oculta el error de un campo y lo enlaza para lectores de pantalla.
+    Con error, el campo brilla en rojo y vibra (también si ya tenía error). */
 export function setFieldError(field, message) {
   const errorEl = document.getElementById(`${field.id}-error`);
   if (message) {
     field.setAttribute('aria-invalid', 'true');
     field.removeAttribute('data-valid');
+    flash(field, 'bad');
   } else field.removeAttribute('aria-invalid');
   if (errorEl) errorEl.textContent = message || '';
 }
@@ -52,8 +66,11 @@ export function validateOnBlur(form, validators) {
     const check = validators[field.name];
     if (!check || field.value.trim() === '') return;
     const message = check(field);
+    const wasValid = field.hasAttribute('data-valid');
     setFieldError(field, message);
     field.toggleAttribute('data-valid', !message);
+    // Brilla en verde una sola vez, al quedar bien
+    if (!message && !wasValid) flash(field, 'ok');
   });
 
   form.addEventListener('input', (event) => {
