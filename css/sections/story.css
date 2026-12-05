@@ -15,10 +15,12 @@
    - La escena es decorativa (aria-hidden); todo lo que dice está en el texto.
    ========================================================================== */
 .story {
-  --s: 0;
+  --s: -1;
   --story-top: var(--chrome-h);
   display: grid;
-  margin-top: var(--space-5);
+  /* En teléfono la escena tapa 3rem por encima de ella (para el texto que pasa
+     debajo): este margen evita que tape el texto de arriba de la sección */
+  margin-top: 3.5rem;
 }
 
 /* --- Escena (pegada) ------------------------------------------------------- */
@@ -26,7 +28,7 @@
   position: sticky;
   top: var(--story-top);
   z-index: 2;
-  height: calc(min(42svh, 24rem) + var(--space-3) * 2);
+  height: calc(min(36svh, 21rem) + var(--space-3) * 2);
   padding-block: var(--space-3);
   /* Tapa el texto que pasa por debajo en teléfono (también la franja entre el
      encabezado y la escena) */
@@ -168,6 +170,7 @@
 /* Computadora: texto a la izquierda, escena a la derecha */
 @media (min-width: 60em) {
   .story {
+    margin-top: var(--space-5);
     --story-top: calc(var(--chrome-h) + var(--space-4));
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     column-gap: var(--space-8);
@@ -372,11 +375,13 @@
 .cub__f--bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); --shade: 0.4; }
 
 /* --- Techo (piso de la escena): textura del techo blanco de la foto --------- */
+/* El techo entra justo antes del paso 1: --s es negativo mientras el lector se acerca */
 .roof3d {
   --w: 30em;
   --d: 21em;
   --h: 1.2em;
-  transform: translateY(0.6em);
+  --alpha: clamp(0, (var(--s) + 0.7) / 0.6, 1);
+  transform: translateY(calc(0.6em + (1 - var(--alpha)) * 3em));
 }
 
 .roof3d .cub__f {
@@ -408,7 +413,8 @@
 
 /* --- 1 · Cotización: tarjeta que entra, se lee y se va hacia arriba ---------- */
 .card3d {
-  --in: clamp(0, (var(--s) + 0.3) / 0.6, 1);
+  /* Aparece solo cuando se empieza a leer el paso 1 (antes no se adelanta) */
+  --in: clamp(0, var(--s) / 0.35, 1);
   --out: clamp(0, (var(--s) - 0.8) / 0.32, 1);
   position: absolute;
   left: -8em;
@@ -755,5 +761,96 @@
 @media (prefers-reduced-motion: reduce) {
   .scene {
     --p: 1 !important;
+  }
+}
+
+/* Teléfono: escena y texto juntos, siempre en pantalla (sin huecos vacíos).
+   La escena va arriba y, justo debajo, el texto del paso que corresponde; los dos
+   se quedan fijos mientras se baja por la sección y el texto cambia con un
+   fundido. La altura de .story da el recorrido (un tramo por paso) y
+   js/modules/story.js calcula --s con ese recorrido. */
+@media (max-width: 59.99em) {
+  .story {
+    --vis-h: calc(min(36svh, 21rem) + var(--space-3) * 2);
+    height: calc(var(--vis-h) + 5 * 55svh + 30svh);
+    align-content: start;
+  }
+
+  .story__visual {
+    align-self: start;
+  }
+
+  .story__steps {
+    position: sticky;
+    top: calc(var(--story-top) + var(--vis-h));
+    display: grid;
+    align-self: start;
+  }
+
+  .story__step {
+    grid-area: 1 / 1;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: var(--space-3) 0 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s var(--ease-smooth);
+  }
+
+  .story__step:first-child,
+  .story__step:last-child {
+    min-height: 0;
+  }
+
+  .story__step.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Teléfono: línea de avance que une la escena con el texto. Se llena con el color
+   de la estación a medida que se baja (1 tramo por paso) */
+@media (max-width: 59.99em) {
+  .story__steps::before,
+  .story__steps::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    border-radius: var(--r-pill);
+  }
+
+  .story__steps::before {
+    right: 0;
+    background: var(--season-line);
+  }
+
+  .story__steps::after {
+    width: calc(clamp(0, var(--s) / 5, 1) * 100%);
+    background: var(--season);
+  }
+
+  .story__step {
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+  }
+
+  .story__num {
+    font-size: var(--fs-xl);
+  }
+
+  .story__title {
+    font-size: var(--fs-xl);
+  }
+
+  .story__step p {
+    font-size: var(--fs-base);
+    line-height: 1.5;
+  }
+
+  /* Los puntos del marco sobran: la línea ya marca el avance */
+  .story__dots {
+    display: none;
   }
 }
