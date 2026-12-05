@@ -420,7 +420,7 @@
   box-shadow: 0 2em 3em -1.5em rgb(15 42 74 / 0.5);
   /* Mira siempre a la cámara (anula el giro de la escena) */
   transform:
-    translate3d(0, calc(-6em - (1 - var(--in)) * 3em - var(--out) * 9em), 0)
+    translate3d(0, calc(-9.5em - (1 - var(--in)) * 3em - var(--out) * 9em), 0)
     rotateY(calc(40deg - var(--s) * 13deg))
     rotateX(calc(22deg + (1 - var(--in)) * 55deg));
   opacity: calc(var(--in) * (1 - var(--out)));
