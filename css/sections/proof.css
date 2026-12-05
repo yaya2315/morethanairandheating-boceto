@@ -229,13 +229,114 @@
 /* Señalar una foto: se acerca apenas (como las de la galería). Usa scale, que se
    suma al transform de la escena al bajar sin pisarlo */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .proof__media img {
+  .proof__media:not(.proof__media--float) img {
     transition: scale 0.6s var(--ease-smooth);
   }
 
-  .proof__shot:hover .proof__media img {
+  .proof__shot:hover .proof__media:not(.proof__media--float) img {
     scale: 1.04;
   }
+}
+
+/* --- Equipo recortado flotando (pasos 01-03) ---------------------------------
+   El equipo se recortó de la foto real (fondo quitado en la computadora, sin
+   retoques). Flota sobre un fondo suave con su sombra en el piso; se mece
+   despacio, gira un poco al bajar y se inclina hacia el cursor
+   (js/modules/glow.js escribe --rx / --ry). La miniatura de la esquina es la
+   foto original. */
+.proof__media--float {
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  background:
+    radial-gradient(55% 45% at 50% 40%, rgb(255 255 255 / 0.95), transparent 72%),
+    radial-gradient(110% 60% at 50% 105%, var(--season-line), transparent 62%),
+    var(--season-soft);
+}
+
+.proof__scene {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 76%;
+  height: 74%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.9s var(--ease-smooth);
+}
+
+/* Llena la escena sin deformarse y se apoya abajo, justo sobre su sombra */
+.proof__media .proof__cutout {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter:
+    drop-shadow(0 28px 26px rgb(15 42 74 / 0.22))
+    drop-shadow(0 6px 8px rgb(15 42 74 / 0.12));
+}
+
+/* Sombra en el piso: se encoge cuando el equipo sube */
+.proof__floor {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -2%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(15 42 74 / 0.3), transparent);
+  filter: blur(4px);
+}
+
+.proof__real {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 4px var(--space-3) 4px 4px;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: 0 8px 18px -12px rgb(15 42 74 / 0.45);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+}
+
+.proof__media .proof__real img {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .proof__media .proof__cutout {
+    animation: float-bob 5.5s ease-in-out infinite alternate;
+  }
+
+  .proof__floor {
+    animation: floor-breathe 5.5s ease-in-out infinite alternate;
+  }
+
+  .proof__shot:nth-child(2) :is(.proof__cutout, .proof__floor) { animation-delay: -1.8s; }
+  .proof__shot:nth-child(3) :is(.proof__cutout, .proof__floor) { animation-delay: -3.6s; }
+}
+
+@keyframes float-bob {
+  from { translate: 0 0; }
+  to   { translate: 0 -10px; }
+}
+
+@keyframes floor-breathe {
+  from { scale: 1; opacity: 1; }
+  to   { scale: 0.86; opacity: 0.7; }
 }
 
 /* --- Barra de avance (solo se ve en la escena fija) ------------------------ */
@@ -354,20 +455,16 @@
       min-height: 0;
     }
 
-    /* La foto de cada paso se acerca despacio mientras está en pantalla */
-    .proof__stage .proof__media img {
-      animation: story-push linear both;
-      animation-timeline: --story;
+    /* El equipo de cada paso gira despacio mientras está en pantalla (además
+       de mecerse): rotate es su propia propiedad y no pisa el vaivén */
+    .proof__stage .proof__media .proof__cutout {
+      animation: float-bob 5.5s ease-in-out infinite alternate, story-turn linear both;
+      animation-timeline: auto, --story;
     }
 
-    .proof__stage .proof__shot:nth-child(1) img { animation-range: contain 0% contain 40%; }
-    .proof__stage .proof__shot:nth-child(2) img { animation-range: contain 26% contain 74%; }
-    .proof__stage .proof__shot:nth-child(3) img { animation-range: contain 60% contain 100%; }
-
-    /* Encimados, el de arriba recibiría el cursor: sin acercamiento al señalar */
-    .proof__stage .proof__shot:hover .proof__media img {
-      scale: none;
-    }
+    .proof__stage .proof__shot:nth-child(1) .proof__cutout { animation-range: normal, contain 0% contain 40%; }
+    .proof__stage .proof__shot:nth-child(2) .proof__cutout { animation-range: normal, contain 26% contain 74%; animation-delay: -1.8s, 0s; }
+    .proof__stage .proof__shot:nth-child(3) .proof__cutout { animation-range: normal, contain 60% contain 100%; animation-delay: -3.6s, 0s; }
 
     .proof__progress {
       display: block;
@@ -472,9 +569,9 @@
   70%, 100% { opacity: 1; }
 }
 
-@keyframes story-push {
-  from { transform: scale(1.12); }
-  to   { transform: none; }
+@keyframes story-turn {
+  from { rotate: y -16deg; scale: 0.94; }
+  to   { rotate: y 10deg; scale: 1; }
 }
 
 /* Textos: sale el anterior (hasta 33 % / 67 %) y entonces sube el siguiente */

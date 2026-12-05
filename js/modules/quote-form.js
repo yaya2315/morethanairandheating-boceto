@@ -1,17 +1,33 @@
-/* Formulario de cotización: validación, preselección de servicio y envío.
-   El sitio no guarda los datos: al enviar, el cliente elige WhatsApp o correo
-   y se le abre el mensaje ya escrito para que lo mande desde su teléfono o
-   su correo. Así la solicitud llega directo al negocio. */
+/* Formulario breve, paso a paso.
+   Cuatro preguntas con botones (qué necesita, qué tan pronto, ciudad, cómo
+   contactarle) y al final solo el nombre y el teléfono o el correo, según cómo
+   prefiera que le contacten.
+   - Al tocar una opción con el dedo o el ratón avanza solo. Con teclado, las
+     flechas cambian la opción sin avanzar; Enter o "Next" pasan al siguiente.
+   - Sin JS (o si algo falla antes de iniciar) se ven todas las preguntas juntas.
+   - El sitio no guarda los datos: al enviar, el cliente elige WhatsApp o correo
+     y se le abre el mensaje ya escrito para que lo mande. Así la solicitud
+     llega directo al negocio. */
 import { SITE } from '../config.js';
 import { goTo } from './router.js';
 import { t } from './i18n.js';
 import { cleanText } from './sanitize.js';
 import { setFieldError, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, validateOnBlur } from './form-utils.js';
 
-const MESSAGES = {
-  get service() {
-    return t('Choose the service you need.');
-  },
+// Pregunta de cada paso (name del grupo de botones) y su mensaje si falta
+const STEPS = [
+  { name: 'need', error: () => t('Choose what you need.') },
+  { name: 'when', error: () => t('Choose how soon you need us.') },
+  { name: 'city', error: () => t('Choose your city.') },
+  { name: 'contactBy', error: () => t('Choose how we should contact you.') },
+];
+
+// Enlaces "Request an estimate" de cada servicio → opción del paso 1
+const LINK_TO_NEED = {
+  Installation: 'New system or replacement',
+  Sales: 'New system or replacement',
+  Retrofits: 'New system or replacement',
+  Service: 'Maintenance',
 };
 
 // Cada función devuelve el mensaje de error, o '' si el campo está bien
@@ -21,74 +37,52 @@ const VALIDATORS = {
     field.checkValidity() && field.value.replace(/\D/g, '').length >= 10
       ? ''
       : t('Enter a phone number we can call, with area code.'),
-  email: (field) => (field.checkValidity() ? '' : t('Enter a valid email, or leave it empty.')),
+  email: (field) => (field.value.trim() && field.checkValidity() ? '' : t('Enter a valid email.')),
 };
 
-/** El grupo de opciones (radio) se valida aparte: comparte un solo error. */
-function setServiceError(form, message) {
-  const radios = form.querySelectorAll('input[name="service"]');
-  radios.forEach((radio) => {
+const wantsEmail = (form) => form.elements.contactBy.value === 'Email';
+
+/** Error compartido de un grupo de botones. */
+function setGroupError(form, name, message) {
+  form.querySelectorAll(`input[name="${name}"]`).forEach((radio) => {
     if (message) radio.setAttribute('aria-invalid', 'true');
     else radio.removeAttribute('aria-invalid');
   });
-  form.querySelector('#quote-service-error').textContent = message || '';
+  const errorEl = form.querySelector(`#qf-${name}-error`);
+  if (errorEl) errorEl.textContent = message || '';
 }
 
-function validate(form) {
-  let valid = true;
-
-  const serviceOk = Boolean(form.elements.service.value);
-  setServiceError(form, serviceOk ? '' : MESSAGES.service);
-  if (!serviceOk) valid = false;
-
-  Object.entries(VALIDATORS).forEach(([name, check]) => {
-    const message = check(form.elements[name]);
-    setFieldError(form.elements[name], message);
-    if (message) valid = false;
-  });
-  return valid;
+/** El texto visible de la opción elegida (ya traducido). */
+function choiceLabel(form, name) {
+  const radio = form.querySelector(`input[name="${name}"]:checked`);
+  if (!radio) return '';
+  return form.querySelector(`label[for="${radio.id}"]`).textContent.trim();
 }
 
-/**
- * Enlaces "Request an estimate": llevan al formulario y, si traen un servicio,
- * lo dejan marcado. El foco va a la opción (no abre el teclado en móvil).
- */
-function initQuoteLinks(form) {
-  document.querySelectorAll('[data-quote-service]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      const value = link.dataset.quoteService;
-      const radios = [...form.querySelectorAll('input[name="service"]')];
-      const target = radios.find((radio) => radio.value === value);
-      if (target) {
-        target.checked = true;
-        setServiceError(form, '');
-      }
-      // Primero se pasa a la sección de contacto; al terminar el deslizamiento
-      // se lleva el foco a la opción (sin abrir el teclado en móvil)
-      goTo('#contact').then(() => {
-        form.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        (target || radios.find((radio) => radio.checked) || radios[0]).focus({ preventScroll: true });
-      });
-    });
-  });
+/** Muestra el campo de teléfono o el de correo según cómo prefiere que le contacten. */
+function syncContactField(form) {
+  const email = wantsEmail(form);
+  form.querySelector('[data-qf-field="phone"]').hidden = email;
+  form.querySelector('[data-qf-field="email"]').hidden = !email;
 }
 
 /** El mensaje que recibe el negocio, en el idioma del cliente. */
 function buildMessage(form) {
-  const { service, name, phone, email, message } = form.elements;
-  const radio = form.querySelector(`input[name="service"][value="${CSS.escape(service.value)}"]`);
-  const serviceLabel = radio ? form.querySelector(`label[for="${radio.id}"]`).textContent.trim() : service.value;
+  const { name, phone, email, interest } = form.elements;
   const lines = [
     t('Hello, I would like to request an estimate.'),
     '',
-    `${t('Service')}: ${serviceLabel}`,
-    `${t('Name')}: ${cleanText(name.value, 80)}`,
-    `${t('Phone')}: ${cleanText(phone.value, 30)}`,
+    `${t('I need')}: ${choiceLabel(form, 'need')}`,
   ];
-  if (cleanText(email.value, 120)) lines.push(`${t('Email')}: ${cleanText(email.value, 120)}`);
-  const note = cleanText(message.value, 1500, { multiline: true });
-  if (note) lines.push('', note);
+  if (interest.value) lines.push(`${t('Service')}: ${t(interest.value)}`);
+  lines.push(
+    `${t('When')}: ${choiceLabel(form, 'when')}`,
+    `${t('City')}: ${choiceLabel(form, 'city')}`,
+    `${t('Contact me by')}: ${choiceLabel(form, 'contactBy')}`,
+    `${t('Name')}: ${cleanText(name.value, 80)}`,
+  );
+  if (wantsEmail(form)) lines.push(`${t('Email')}: ${cleanText(email.value, 120)}`);
+  else lines.push(`${t('Phone')}: ${cleanText(phone.value, 30)}`);
   return lines.join('\n');
 }
 
@@ -98,7 +92,6 @@ function initSendDialog(form) {
   if (!dialog) return null;
   const whatsapp = dialog.querySelector('[data-send="whatsapp"]');
   const email = dialog.querySelector('[data-send="email"]');
-
   const submit = form.querySelector('[type="submit"]');
   let doneTimer = 0;
 
@@ -111,7 +104,7 @@ function initSendDialog(form) {
     setStatus(form, 'success', method === 'whatsapp'
       ? t('Your message opened in WhatsApp. Press send there to finish.')
       : t('Your message opened in your email app. Send it there to finish.'));
-    document.dispatchEvent(new CustomEvent('quote:sent', { detail: { service: form.elements.service.value, method } }));
+    document.dispatchEvent(new CustomEvent('quote:sent', { detail: { service: form.elements.need.value, method } }));
   };
   whatsapp.addEventListener('click', () => chosen('whatsapp'));
   email.addEventListener('click', () => chosen('email'));
@@ -129,22 +122,137 @@ function initSendDialog(form) {
   };
 }
 
+/** Pasos: muestra uno a la vez, con barra de avance y botones Atrás / Siguiente. */
+function initSteps(form) {
+  const steps = [...form.querySelectorAll('[data-qf-step]')];
+  const count = form.querySelector('[data-qf-count]');
+  const bar = form.querySelector('[data-qf-bar]');
+  const back = form.querySelector('[data-qf-back]');
+  const next = form.querySelector('[data-qf-next]');
+  const send = form.querySelector('[data-qf-send]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let advanceTimer = 0;
+
+  form.classList.add('is-stepped');
+
+  const updateCount = () => {
+    count.textContent = t('Step {n} of {total}', { n: current + 1, total: steps.length });
+  };
+  // Al cambiar de idioma, el contador se vuelve a escribir en el idioma nuevo
+  document.addEventListener('langchange', updateCount);
+
+  function show(index, { focus = true, dir = 1 } = {}) {
+    current = Math.max(0, Math.min(index, steps.length - 1));
+    steps.forEach((step, i) => {
+      step.hidden = i !== current;
+    });
+    const step = steps[current];
+    step.dataset.dir = dir > 0 ? 'next' : 'back';
+    // Reinicia la animación de entrada del paso
+    step.classList.remove('is-entering');
+    void step.offsetWidth;
+    step.classList.add('is-entering');
+
+    const last = current === steps.length - 1;
+    back.hidden = current === 0;
+    next.hidden = last;
+    send.hidden = !last;
+    updateCount();
+    bar.style.transform = `scaleX(${(current + 1) / steps.length})`;
+
+    if (focus) {
+      const target = step.querySelector('input:checked') || step.querySelector('input');
+      target?.focus({ preventScroll: true });
+    }
+  }
+
+  /** Revisa que el paso actual tenga respuesta; si no, muestra el error. */
+  function answered(index) {
+    const { name, error } = STEPS[index];
+    const ok = Boolean(form.elements[name].value);
+    setGroupError(form, name, ok ? '' : error());
+    return ok;
+  }
+
+  function goNext() {
+    if (!answered(current)) {
+      form.querySelector(`input[name="${STEPS[current].name}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+    show(current + 1);
+  }
+
+  back.addEventListener('click', () => show(current - 1, { dir: -1 }));
+  next.addEventListener('click', goNext);
+
+  // Con el dedo o el ratón: al elegir, avanza solo (una pausa breve deja ver la selección).
+  // En el último paso, elegir cómo contactarle muestra los campos y lleva el foco al nombre.
+  form.addEventListener('click', (event) => {
+    const label = event.target.closest('.qf__opt');
+    if (!label || event.detail === 0) return; // detail 0: lo activó el teclado
+    clearTimeout(advanceTimer);
+    advanceTimer = setTimeout(() => {
+      if (current < steps.length - 1) show(current + 1);
+      else form.elements.name.focus();
+    }, reduce.matches ? 0 : 320);
+  });
+
+  // Enter sobre una opción: siguiente paso (no envía el formulario antes de tiempo)
+  form.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || !event.target.matches('.qf__step input[type="radio"]')) return;
+    event.preventDefault();
+    if (current < steps.length - 1) goNext();
+    else form.elements.name.focus();
+  });
+
+  form.addEventListener('change', (event) => {
+    const step = STEPS.find((s) => s.name === event.target.name);
+    if (step) setGroupError(form, step.name, '');
+    if (event.target.name === 'contactBy') syncContactField(form);
+  });
+
+  show(0, { focus: false });
+  return { show, answered, get current() { return current; } };
+}
+
+/**
+ * Enlaces "Request an estimate": llevan al formulario y, si traen un servicio
+ * que corresponde a una opción, la dejan marcada y pasan al paso 2.
+ */
+function initQuoteLinks(form, steps) {
+  document.querySelectorAll('[data-quote-service]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const service = link.dataset.quoteService;
+      form.elements.interest.value = service || '';
+      const need = LINK_TO_NEED[service];
+      const radio = need && form.querySelector(`input[name="need"][value="${CSS.escape(need)}"]`);
+      if (radio) {
+        radio.checked = true;
+        setGroupError(form, 'need', '');
+      }
+      goTo('#contact').then(() => {
+        form.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        steps.show(radio ? 1 : 0);
+      });
+    });
+  });
+}
+
 export function initQuoteForm() {
   const form = document.querySelector('[data-quote-form]');
   if (!form) return;
 
   const startedAt = Date.now();
   const openSend = initSendDialog(form);
-  initQuoteLinks(form);
+  const steps = initSteps(form);
+  initQuoteLinks(form, steps);
   validateOnBlur(form, VALIDATORS);
 
   // Quita el error en cuanto la persona corrige el campo
   form.addEventListener('input', (event) => {
     const field = event.target;
-    if (field.name === 'service') {
-      setServiceError(form, '');
-      return;
-    }
     const check = VALIDATORS[field.name];
     if (check && field.getAttribute('aria-invalid') === 'true' && !check(field)) {
       setFieldError(field, '');
@@ -155,7 +263,21 @@ export function initQuoteForm() {
     event.preventDefault();
     clearStatus(form);
 
-    if (!validate(form)) {
+    // Una pregunta sin responder: vuelve a ese paso
+    const missing = STEPS.findIndex((_, i) => !steps.answered(i));
+    if (missing !== -1) {
+      steps.show(missing);
+      return;
+    }
+
+    const fields = ['name', wantsEmail(form) ? 'email' : 'phone'];
+    let valid = true;
+    fields.forEach((name) => {
+      const message = VALIDATORS[name](form.elements[name]);
+      setFieldError(form.elements[name], message);
+      if (message) valid = false;
+    });
+    if (!valid) {
       focusFirstInvalid(form);
       return;
     }

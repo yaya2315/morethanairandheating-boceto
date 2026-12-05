@@ -251,3 +251,227 @@ input:focus-visible + .choice {
   margin-bottom: var(--space-5);
   color: var(--text-muted);
 }
+
+/* ==========================================================================
+   Formulario breve, paso a paso (Contacto · js/modules/quote-form.js)
+   Una pregunta a la vez con botones grandes; al final, nombre y teléfono o
+   correo. Sin JS (.qf sin .is-stepped) se ven todas las preguntas juntas.
+   ========================================================================== */
+.qf {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.qf__top {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.qf__count {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-numeral);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.qf__bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--season-line);
+}
+
+.qf__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--season);
+  transform: scaleX(0.25);
+  transform-origin: left center;
+  transition: transform 0.5s var(--ease-smooth);
+}
+
+.qf__step {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.qf__q {
+  margin-bottom: var(--space-4);
+  padding: 0;
+  font-family: var(--font-heading);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  font-stretch: 100%;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.qf__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-3);
+}
+
+/* Opciones cortas (ciudades, formas de contacto): dos columnas también en teléfono */
+.qf__options--small {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+}
+
+/* Botón de opción: grande y fácil de tocar */
+.qf__opt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    translate var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.qf__opt .icon {
+  color: var(--season);
+  transition: color var(--dur-1) var(--ease-out);
+}
+
+.qf__opt:hover {
+  border-color: var(--season);
+}
+
+input:checked + .qf__opt {
+  border-color: var(--navy-900);
+  background: linear-gradient(135deg, var(--navy-800), var(--night-950));
+  color: #fff;
+  box-shadow: 0 10px 22px -14px rgb(6 22 43 / 0.5);
+}
+
+input:checked + .qf__opt .icon {
+  color: var(--season-light);
+}
+
+/* La elección no depende solo del color: aparece una palomita al final */
+input:checked + .qf__opt::after {
+  content: "";
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: auto;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+input:focus-visible + .qf__opt {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.qf__step:has(input[aria-invalid="true"]) .qf__opt {
+  border-color: var(--danger);
+}
+
+.qf__details {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+/* Navegación: Atrás a la izquierda, Siguiente / Enviar a la derecha */
+.qf__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.qf__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  margin-right: auto;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.qf__back .icon {
+  rotate: 180deg;
+}
+
+.qf__back:hover {
+  color: var(--ink);
+}
+
+.qf__send {
+  flex: 1 1 16rem;
+}
+
+/* Sin JS: todas las preguntas a la vista, sin contador ni "Siguiente" */
+.qf:not(.is-stepped) .qf__top,
+.qf:not(.is-stepped) .qf__next,
+.qf:not(.is-stepped) .qf__back {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .qf__opt:hover {
+      translate: 0 -2px;
+      box-shadow: 0 10px 20px -16px rgb(6 22 43 / 0.45);
+    }
+  }
+
+  input:checked + .qf__opt {
+    animation: chip-pop 0.5s var(--ease-spring);
+  }
+
+  input:checked + .qf__opt::after {
+    animation: check-in 0.45s var(--ease-spring) both;
+  }
+
+  /* Cada paso entra deslizándose desde el lado hacia el que se avanza */
+  .qf__step.is-entering {
+    animation: qf-in 0.45s var(--ease-smooth) both;
+  }
+
+  .qf__step.is-entering[data-dir="back"] {
+    animation-name: qf-in-back;
+  }
+}
+
+@keyframes qf-in {
+  from { opacity: 0; translate: 1.5rem 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes qf-in-back {
+  from { opacity: 0; translate: -1.5rem 0; }
+  to   { opacity: 1; translate: 0 0; }
+}

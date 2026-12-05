@@ -52,8 +52,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261204b">
-  <script type="module" src="js/main.js?v=20261204a"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261204c">
+  <script type="module" src="js/main.js?v=20261204b"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -356,8 +356,12 @@
               <ol class="proof__steps" role="list">
                 <li class="proof__shot" data-reveal>
                   <figure>
-                    <div class="proof__media">
-                      <img src="assets/img/work/job-old-unit-removal-640.webp" srcset="assets/img/work/job-old-unit-removal-640.webp 640w, assets/img/work/job-old-unit-removal-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="480" loading="lazy" decoding="async" alt="Old, rusted rooftop air conditioning unit strapped for removal" style="--pos: 50% 70%">
+                    <div class="proof__media proof__media--float">
+                      <div class="proof__scene" data-tilt>
+                        <img class="proof__cutout" src="assets/img/work/cutout-old-unit-480.webp" srcset="assets/img/work/cutout-old-unit-480.webp 480w, assets/img/work/cutout-old-unit-900.webp 768w" sizes="(min-width: 60em) 40vw, 70vw" width="480" height="525" loading="lazy" decoding="async" alt="Old, rusted rooftop air conditioning unit strapped for removal">
+                        <span class="proof__floor" aria-hidden="true"></span>
+                      </div>
+                      <p class="proof__real"><img src="assets/img/work/job-old-unit-removal-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
                     </div>
                     <figcaption>
                       <span class="proof__num" aria-hidden="true">01</span>
@@ -368,8 +372,12 @@
                 </li>
                 <li class="proof__shot" data-reveal>
                   <figure>
-                    <div class="proof__media">
-                      <img src="assets/img/work/job-crane-lift-640.webp" srcset="assets/img/work/job-crane-lift-640.webp 640w, assets/img/work/job-crane-lift-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="717" loading="lazy" decoding="async" alt="New air conditioning unit lifted by crane over a flat roof" style="--pos: 50% 40%">
+                    <div class="proof__media proof__media--float">
+                      <div class="proof__scene" data-tilt>
+                        <img class="proof__cutout" src="assets/img/work/cutout-crane-lift-480.webp" srcset="assets/img/work/cutout-crane-lift-480.webp 459w" sizes="(min-width: 60em) 40vw, 70vw" width="459" height="812" loading="lazy" decoding="async" alt="New air conditioning unit lifted by crane over a flat roof">
+                        <span class="proof__floor" aria-hidden="true"></span>
+                      </div>
+                      <p class="proof__real"><img src="assets/img/work/job-crane-lift-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
                     </div>
                     <figcaption>
                       <span class="proof__num" aria-hidden="true">02</span>
@@ -380,8 +388,12 @@
                 </li>
                 <li class="proof__shot" data-reveal>
                   <figure>
-                    <div class="proof__media">
-                      <img src="assets/img/work/job-new-installation-640.webp" srcset="assets/img/work/job-new-installation-640.webp 640w, assets/img/work/job-new-installation-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="853" loading="lazy" decoding="async" alt="Newly installed air conditioning unit on a metal stand on a shingle roof" style="--pos: 50% 55%">
+                    <div class="proof__media proof__media--float">
+                      <div class="proof__scene" data-tilt>
+                        <img class="proof__cutout" src="assets/img/work/cutout-new-unit-480.webp" srcset="assets/img/work/cutout-new-unit-480.webp 480w, assets/img/work/cutout-new-unit-900.webp 900w" sizes="(min-width: 60em) 40vw, 70vw" width="480" height="586" loading="lazy" decoding="async" alt="Newly installed air conditioning unit on a metal stand on a shingle roof">
+                        <span class="proof__floor" aria-hidden="true"></span>
+                      </div>
+                      <p class="proof__real"><img src="assets/img/work/job-new-installation-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
                     </div>
                     <figcaption>
                       <span class="proof__num" aria-hidden="true">03</span>
@@ -822,7 +834,7 @@
         </div>
         <div class="container view-banner__inner">
           <h2 class="display view-banner__title view-banner__in" style="--n:1" id="contact-title">Contact</h2>
-          <p class="lead view-banner__in" style="--n:2">Please describe your service needs and how we may reach you. Estimates are free. For faster assistance, please call us.</p>
+          <p class="lead view-banner__in" style="--n:2">Four quick taps and two details, and we will contact you. Estimates are free. For faster assistance, please call us.</p>
         </div>
         <div class="wave" aria-hidden="true"></div>
       </header>
@@ -891,66 +903,120 @@
         </div>
 
         <div class="panel" data-reveal>
-          <form class="form" id="quote-form" novalidate data-quote-form aria-labelledby="contact-title">
-            <!-- Primero lo fácil (qué necesita), luego los datos de contacto -->
-            <fieldset class="choice-group">
-              <legend class="field__label">Which service do you need?</legend>
-              <div class="choice-group__options">
-                <input class="visually-hidden" type="radio" id="svc-repairs" name="service" value="Repairs" required aria-describedby="quote-service-error">
-                <label class="choice" for="svc-repairs">Repairs</label>
-                <input class="visually-hidden" type="radio" id="svc-installation" name="service" value="Installation" aria-describedby="quote-service-error">
-                <label class="choice" for="svc-installation">Installation</label>
-                <input class="visually-hidden" type="radio" id="svc-service" name="service" value="Service" aria-describedby="quote-service-error">
-                <label class="choice" for="svc-service">Service</label>
-                <input class="visually-hidden" type="radio" id="svc-sales" name="service" value="Sales" aria-describedby="quote-service-error">
-                <label class="choice" for="svc-sales">Sales</label>
-                <input class="visually-hidden" type="radio" id="svc-new-construction" name="service" value="New construction" aria-describedby="quote-service-error">
-                <label class="choice" for="svc-new-construction">New construction</label>
-                <input class="visually-hidden" type="radio" id="svc-remodels" name="service" value="Remodels" aria-describedby="quote-service-error">
-                <label class="choice" for="svc-remodels">Remodels</label>
-                <input class="visually-hidden" type="radio" id="svc-retrofits" name="service" value="Retrofits" aria-describedby="quote-service-error">
-                <label class="choice" for="svc-retrofits">Retrofits</label>
-                <input class="visually-hidden" type="radio" id="svc-other" name="service" value="Something else" aria-describedby="quote-service-error">
-                <label class="choice" for="svc-other">Something else</label>
+          <!-- Formulario breve, paso a paso (js/modules/quote-form.js): cuatro preguntas con
+               botones y solo dos datos al final. Al tocar una opción avanza solo; con
+               teclado se usa "Next". Sin JS se ven todas las preguntas juntas. -->
+          <form class="form qf" id="quote-form" novalidate data-quote-form aria-labelledby="contact-title">
+            <div class="qf__top" aria-hidden="true">
+              <p class="qf__count" data-qf-count></p>
+              <div class="qf__bar"><span class="qf__bar-fill" data-qf-bar></span></div>
+            </div>
+
+            <fieldset class="qf__step" data-qf-step>
+              <legend class="qf__q">What do you need?</legend>
+              <div class="qf__options">
+                <input class="visually-hidden" type="radio" id="qf-need-cooling" name="need" value="AC not cooling" aria-describedby="qf-need-error">
+                <label class="qf__opt" for="qf-need-cooling"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-snow"/></svg>AC not cooling</label>
+                <input class="visually-hidden" type="radio" id="qf-need-heating" name="need" value="Heating not working" aria-describedby="qf-need-error">
+                <label class="qf__opt" for="qf-need-heating"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-sun"/></svg>Heating not working</label>
+                <input class="visually-hidden" type="radio" id="qf-need-new" name="need" value="New system or replacement" aria-describedby="qf-need-error">
+                <label class="qf__opt" for="qf-need-new"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-condenser"/></svg>New system or replacement</label>
+                <input class="visually-hidden" type="radio" id="qf-need-maintenance" name="need" value="Maintenance" aria-describedby="qf-need-error">
+                <label class="qf__opt" for="qf-need-maintenance"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-wrench"/></svg>Maintenance</label>
+                <input class="visually-hidden" type="radio" id="qf-need-other" name="need" value="Something else" aria-describedby="qf-need-error">
+                <label class="qf__opt" for="qf-need-other"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-chat"/></svg>Something else</label>
               </div>
-              <p class="field__error" id="quote-service-error"></p>
+              <p class="field__error" id="qf-need-error"></p>
             </fieldset>
 
-            <div class="field">
-              <label class="field__label" for="quote-message">Describe the issue <span class="field__optional">(optional)</span></label>
-              <textarea class="textarea" id="quote-message" name="message" maxlength="1500" placeholder="For example: AC is running but not cooling, 2-story home…"></textarea>
-            </div>
-
-            <div class="form__row form__row--2">
-              <div class="field">
-                <label class="field__label" for="quote-name">Name</label>
-                <input class="input" id="quote-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="quote-name-error">
-                <p class="field__error" id="quote-name-error"></p>
+            <fieldset class="qf__step" data-qf-step>
+              <legend class="qf__q">How soon do you need us?</legend>
+              <div class="qf__options">
+                <input class="visually-hidden" type="radio" id="qf-when-today" name="when" value="Today, it is urgent" aria-describedby="qf-when-error">
+                <label class="qf__opt" for="qf-when-today">Today, it is urgent</label>
+                <input class="visually-hidden" type="radio" id="qf-when-week" name="when" value="This week" aria-describedby="qf-when-error">
+                <label class="qf__opt" for="qf-when-week">This week</label>
+                <input class="visually-hidden" type="radio" id="qf-when-quote" name="when" value="I only want an estimate" aria-describedby="qf-when-error">
+                <label class="qf__opt" for="qf-when-quote">I only want an estimate</label>
               </div>
-              <div class="field">
-                <label class="field__label" for="quote-phone">Phone</label>
-                <input class="input" id="quote-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[\d\(\)\+\.\s\-]{10,20}" aria-describedby="quote-phone-error">
-                <p class="field__error" id="quote-phone-error"></p>
-              </div>
-            </div>
+              <p class="field__error" id="qf-when-error"></p>
+            </fieldset>
 
-            <div class="field">
-              <label class="field__label" for="quote-email">Email <span class="field__optional">(optional)</span></label>
-              <input class="input" id="quote-email" name="email" type="email" spellcheck="false" autocomplete="email" aria-describedby="quote-email-error">
-              <p class="field__error" id="quote-email-error"></p>
-            </div>
+            <fieldset class="qf__step" data-qf-step>
+              <legend class="qf__q">Which city are you in?</legend>
+              <div class="qf__options qf__options--small">
+                <input class="visually-hidden" type="radio" id="qf-city-phoenix" name="city" value="Phoenix" aria-describedby="qf-city-error">
+                <label class="qf__opt" for="qf-city-phoenix">Phoenix</label>
+                <input class="visually-hidden" type="radio" id="qf-city-avondale" name="city" value="Avondale" aria-describedby="qf-city-error">
+                <label class="qf__opt" for="qf-city-avondale">Avondale</label>
+                <input class="visually-hidden" type="radio" id="qf-city-buckeye" name="city" value="Buckeye" aria-describedby="qf-city-error">
+                <label class="qf__opt" for="qf-city-buckeye">Buckeye</label>
+                <input class="visually-hidden" type="radio" id="qf-city-surprise" name="city" value="Surprise" aria-describedby="qf-city-error">
+                <label class="qf__opt" for="qf-city-surprise">Surprise</label>
+                <input class="visually-hidden" type="radio" id="qf-city-tonopah" name="city" value="Tonopah" aria-describedby="qf-city-error">
+                <label class="qf__opt" for="qf-city-tonopah">Tonopah</label>
+                <input class="visually-hidden" type="radio" id="qf-city-cashion" name="city" value="Cashion" aria-describedby="qf-city-error">
+                <label class="qf__opt" for="qf-city-cashion">Cashion</label>
+                <input class="visually-hidden" type="radio" id="qf-city-other" name="city" value="Another city" aria-describedby="qf-city-error">
+                <label class="qf__opt" for="qf-city-other">Another city</label>
+              </div>
+              <p class="field__error" id="qf-city-error"></p>
+            </fieldset>
+
+            <fieldset class="qf__step" data-qf-step>
+              <legend class="qf__q">How should we contact you?</legend>
+              <div class="qf__options qf__options--small">
+                <input class="visually-hidden" type="radio" id="qf-by-call" name="contactBy" value="Call" aria-describedby="qf-contactBy-error">
+                <label class="qf__opt" for="qf-by-call"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>Call</label>
+                <input class="visually-hidden" type="radio" id="qf-by-whatsapp" name="contactBy" value="WhatsApp" aria-describedby="qf-contactBy-error">
+                <label class="qf__opt" for="qf-by-whatsapp"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>WhatsApp</label>
+                <input class="visually-hidden" type="radio" id="qf-by-text" name="contactBy" value="Text message" aria-describedby="qf-contactBy-error">
+                <label class="qf__opt" for="qf-by-text"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-chat"/></svg>Text message</label>
+                <input class="visually-hidden" type="radio" id="qf-by-email" name="contactBy" value="Email" aria-describedby="qf-contactBy-error">
+                <label class="qf__opt" for="qf-by-email"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg>Email</label>
+              </div>
+              <p class="field__error" id="qf-contactBy-error"></p>
+
+              <div class="qf__details" data-qf-details>
+                <div class="field">
+                  <label class="field__label" for="quote-name">Your name</label>
+                  <input class="input" id="quote-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="quote-name-error">
+                  <p class="field__error" id="quote-name-error"></p>
+                </div>
+                <div class="field" data-qf-field="phone">
+                  <label class="field__label" for="quote-phone">Phone number</label>
+                  <input class="input" id="quote-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[\d\(\)\+\.\s\-]{10,20}" aria-describedby="quote-phone-error">
+                  <p class="field__error" id="quote-phone-error"></p>
+                </div>
+                <div class="field" data-qf-field="email" hidden>
+                  <label class="field__label" for="quote-email">Email</label>
+                  <input class="input" id="quote-email" name="email" type="email" spellcheck="false" autocomplete="email" aria-describedby="quote-email-error">
+                  <p class="field__error" id="quote-email-error"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Si llegó desde "Request an estimate" de un servicio, se anota en el mensaje -->
+            <input type="hidden" name="interest" value="">
 
             <div class="hp" aria-hidden="true">
               <label for="quote-company">Company</label>
               <input id="quote-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <button class="btn btn--primary btn--lg btn--block" type="submit">
-              <span class="btn__spinner" aria-hidden="true"></span>
-              Send request
-            </button>
+            <div class="qf__nav">
+              <button class="qf__back" type="button" data-qf-back hidden>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
+                Back
+              </button>
+              <button class="btn btn--dark qf__next" type="button" data-qf-next>Next</button>
+              <button class="btn btn--primary btn--lg qf__send" type="submit" data-qf-send>
+                <span class="btn__spinner" aria-hidden="true"></span>
+                Send request
+              </button>
+            </div>
             <p class="form-status" role="status" aria-live="polite" data-form-status></p>
-            <p class="form__note">We respond right away. We use your information only to answer your request. <a href="privacy.html">Privacy policy</a></p>
+            <p class="form__note">Estimates are free. We use your information only to answer your request. <a href="privacy.html">Privacy policy</a></p>
           </form>
         </div>
 
