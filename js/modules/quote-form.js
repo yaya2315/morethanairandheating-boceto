@@ -5,9 +5,10 @@
    - Al tocar una opción con el dedo o el ratón avanza solo. Con teclado, las
      flechas cambian la opción sin avanzar; Enter o "Next" pasan al siguiente.
    - Sin JS (o si algo falla antes de iniciar) se ven todas las preguntas juntas.
-   - El sitio no guarda los datos: al enviar, el cliente elige WhatsApp o correo
-     y se le abre el mensaje ya escrito para que lo mande. Así la solicitud
-     llega directo al negocio. */
+   - El sitio no guarda los datos: al enviar se abre el mensaje ya escrito en el
+     medio que eligió en el paso 4 (WhatsApp, correo o mensaje de texto) para que
+     lo mande. Solo si no hay forma directa (Llamada o Texto desde una
+     computadora) aparece el diálogo para elegir WhatsApp o correo. */
 import { SITE } from '../config.js';
 import { goTo } from './router.js';
 import { t } from './i18n.js';
@@ -88,25 +89,68 @@ function buildMessage(form) {
   return lines.join('\n');
 }
 
-/** Diálogo para elegir WhatsApp o correo. */
-function initSendDialog(form) {
-  const dialog = document.querySelector('[data-send-dialog]');
-  if (!dialog) return null;
-  const whatsapp = dialog.querySelector('[data-send="whatsapp"]');
-  const email = dialog.querySelector('[data-send="email"]');
+// Enlaces que abren el mensaje ya escrito en cada medio
+const LINKS = {
+  whatsapp: (text) => `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`,
+  email: (text) => `mailto:${SITE.email}?subject=${encodeURIComponent(SITE.emailSubject)}&body=${encodeURIComponent(text)}`,
+  // "?&body=" funciona igual en iPhone y Android
+  sms: (text) => `sms:+${SITE.whatsappNumber}?&body=${encodeURIComponent(text)}`,
+};
+
+const STATUS = {
+  whatsapp: () => t('Your message opened in WhatsApp. Press send there to finish.'),
+  email: () => t('Your message opened in your email app. Send it there to finish.'),
+  sms: () => t('Your message opened in your messages app. Press send there to finish.'),
+};
+
+// Teléfono (puede mandar mensajes de texto); en computadora no hay app de SMS
+const canText = () => window.matchMedia('(pointer: coarse)').matches && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+/**
+ * Medio de envío según lo que eligió en el paso 4, sin volver a preguntar:
+ * WhatsApp → WhatsApp; Correo → correo; Llamada o Mensaje de texto → mensaje
+ * de texto al negocio (en el teléfono). Si no hay forma directa (Llamada o
+ * Texto desde una computadora) devuelve null y se muestra el diálogo.
+ */
+function directMethod(form) {
+  const by = form.elements.contactBy.value;
+  if (by === 'WhatsApp') return 'whatsapp';
+  if (by === 'Email') return 'email';
+  if ((by === 'Call' || by === 'Text message') && canText()) return 'sms';
+  return null;
+}
+
+/** Abre el medio con el mensaje ya escrito. WhatsApp en otra pestaña; correo y SMS en su app. */
+function openLink(method, text) {
+  const url = LINKS[method](text);
+  if (method === 'whatsapp') window.open(url, '_blank', 'noopener');
+  else window.location.href = url;
+}
+
+/** Confirmación después de abrir el mensaje: palomita en el botón y aviso. */
+function initDone(form) {
   const submit = form.querySelector('[type="submit"]');
   let doneTimer = 0;
-
-  const chosen = (method) => {
-    dialog.close();
+  return function done(method) {
     // Palomita en el botón unos segundos (buttons.css, data-done)
     clearTimeout(doneTimer);
     submit?.setAttribute('data-done', '');
     doneTimer = setTimeout(() => submit?.removeAttribute('data-done'), 2800);
-    setStatus(form, 'success', method === 'whatsapp'
-      ? t('Your message opened in WhatsApp. Press send there to finish.')
-      : t('Your message opened in your email app. Send it there to finish.'));
+    setStatus(form, 'success', STATUS[method]());
     document.dispatchEvent(new CustomEvent('quote:sent', { detail: { service: form.elements.need.value, method } }));
+  };
+}
+
+/** Diálogo para elegir WhatsApp o correo (solo si no hay un medio directo). */
+function initSendDialog(form, done) {
+  const dialog = document.querySelector('[data-send-dialog]');
+  if (!dialog) return null;
+  const whatsapp = dialog.querySelector('[data-send="whatsapp"]');
+  const email = dialog.querySelector('[data-send="email"]');
+
+  const chosen = (method) => {
+    dialog.close();
+    done(method);
   };
   whatsapp.addEventListener('click', () => chosen('whatsapp'));
   email.addEventListener('click', () => chosen('email'));
@@ -117,8 +161,8 @@ function initSendDialog(form) {
 
   return function open() {
     const text = buildMessage(form);
-    whatsapp.href = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`;
-    email.href = `mailto:${SITE.email}?subject=${encodeURIComponent(SITE.emailSubject)}&body=${encodeURIComponent(text)}`;
+    whatsapp.href = LINKS.whatsapp(text);
+    email.href = LINKS.email(text);
     dialog.showModal();
     whatsapp.focus();
   };
@@ -247,7 +291,8 @@ export function initQuoteForm() {
   if (!form) return;
 
   const startedAt = Date.now();
-  const openSend = initSendDialog(form);
+  const done = initDone(form);
+  const openSend = initSendDialog(form, done);
   const steps = initSteps(form);
   initQuoteLinks(form, steps);
   validateOnBlur(form, VALIDATORS);
@@ -287,11 +332,13 @@ export function initQuoteForm() {
     // Bot detectado: no se abre nada
     if (looksLikeSpam(form, '_gotcha', startedAt)) return;
 
-    if (openSend) {
-      openSend();
+    // Ya eligió cómo contactarle: se abre ese medio directo, sin volver a preguntar
+    const method = directMethod(form) || (openSend ? null : 'whatsapp');
+    if (method) {
+      openLink(method, buildMessage(form));
+      done(method);
     } else {
-      // Navegador sin <dialog>: va directo a WhatsApp
-      window.open(`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(buildMessage(form))}`, '_blank', 'noopener');
+      openSend();
     }
   });
 }

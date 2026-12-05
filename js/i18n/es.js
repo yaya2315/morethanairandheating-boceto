@@ -225,6 +225,8 @@ export const ES = {
     'Su mensaje se abrió en WhatsApp. Presione enviar allí para terminar.',
   'Your message opened in your email app. Send it there to finish.':
     'Su mensaje se abrió en su app de correo. Envíelo desde allí para terminar.',
+  'Your message opened in your messages app. Press send there to finish.':
+    'Su mensaje se abrió en su app de mensajes. Presione enviar allí para terminar.',
 
   // Galería
   'Our work': 'Nuestros trabajos',
