@@ -1,8 +1,8 @@
 /* ==========================================================================
    Cómo trabajamos (inicio): encabezado de la historia y llamada final.
    La historia al bajar va en story.css; el rótulo (.proof__kicker) en chapters.css.
-   La llamada final es donde termina el recorrido: al llegar se enciende en
-   naranja (--lit, según --p de js/modules/scrub.js) y queda "respirando"
+   La llamada final es donde termina el recorrido: al llegar se enciende en el
+   color del aire elegido en el paso 5 (celeste o naranja) (--lit, según --p de js/modules/scrub.js) y queda "respirando"
    (--breath: brilla y se atenúa despacio) para invitar a cotizar.
    ========================================================================== */
 .proof {
@@ -65,8 +65,10 @@
   inset: -1px;
   z-index: -1;
   border-radius: inherit;
-  background: var(--grad-cta);
+  /* Color del aire elegido en la historia: celeste (frío) o naranja (cálido) */
+  background: var(--cta-grad, var(--grad-cta));
   opacity: var(--lit);
+  transition: background 0.4s var(--ease-out);
   filter: brightness(calc(0.9 + 0.16 * var(--breath)));
 }
 
@@ -76,7 +78,7 @@
   inset: -1px;
   z-index: -2;
   border-radius: inherit;
-  box-shadow: 0 0 calc(1rem + 2.5rem * var(--breath)) calc(0.25rem * var(--breath)) rgb(242 107 29 / 0.55);
+  box-shadow: 0 0 calc(1rem + 2.5rem * var(--breath)) calc(0.25rem * var(--breath)) rgb(var(--cta-halo, 242 107 29) / 0.55);
   opacity: var(--lit);
   pointer-events: none;
 }

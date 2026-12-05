@@ -52,8 +52,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261204e">
-  <script type="module" src="js/main.js?v=20261204e"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261204g">
+  <script type="module" src="js/main.js?v=20261204g"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -360,33 +360,26 @@
             <p class="chapter__kicker">Where we work</p>
             <h2 class="chapter__title" id="ch-area-title">We come to you.</h2>
             <p class="chapter__lead">Depending on your location, a technician can typically arrive within 1 to 4 hours.</p>
-            <p class="chapter__meta">Phoenix · Avondale · Buckeye · Surprise · Tonopah · Cashion</p>
             <a class="chapter__link" href="#area">See the map</a>
           </div>
-          <div class="chapter__visual chapter__frame" aria-hidden="true">
-              <div class="scene scene--route is-on" data-scrub>
-                <svg class="route" viewBox="0 0 400 300">
-                  <g class="route__grid">
-                    <path d="M0 60H400M0 120H400M0 180H400M0 240H400M80 0V300M160 0V300M240 0V300M320 0V300"/>
-                  </g>
-                  <path class="route__road" d="M20 200 C120 190 220 205 390 182"/>
-                  <path class="route__road" d="M250 40 C255 120 262 200 268 290"/>
-                  <path class="route__line" pathLength="1" d="M330 190 C300 150 260 120 222 104"/>
-                  <g class="route__cities">
-                    <g><circle cx="361" cy="185" r="6"/><text x="361" y="172">Phoenix</text></g>
-                    <g><circle cx="257" cy="193" r="6"/><text x="226" y="214">Avondale</text></g>
-                    <g><circle cx="282" cy="200" r="6"/><text x="310" y="219">Cashion</text></g>
-                    <g><circle cx="168" cy="237" r="6"/><text x="168" y="258">Buckeye</text></g>
-                    <g><circle cx="250" cy="64" r="6"/><text x="250" y="51">Surprise</text></g>
-                    <g><circle cx="40" cy="167" r="6"/><text x="44" y="154">Tonopah</text></g>
-                  </g>
-                  <g class="route__home">
-                    <circle cx="222" cy="104" r="17"/>
-                    <path d="M213 106 222 97 231 106M216 104V113H228V104"/>
-                  </g>
+          <div class="chapter__visual chapter__frame chapter__frame--eta" aria-hidden="true">
+            <!-- Medidor de llegada (como el termostato): el arco se llena de 1 a 4 horas al bajar -->
+            <div class="eta" data-scrub>
+              <div class="eta__card">
+                <svg class="eta__dial" viewBox="0 0 200 200">
+                  <g class="eta__ticks"><line class="is-major" x1="45.55" y1="154.45" x2="39.90" y2="160.10"/><line x1="31.79" y1="141.80" x2="27.53" y2="144.41"/><line x1="23.92" y1="124.72" x2="19.16" y2="126.27"/><line x1="20.25" y1="106.28" x2="15.26" y2="106.67"/><line class="is-major" x1="23.95" y1="87.95" x2="16.05" y2="86.70"/><line x1="26.09" y1="69.39" x2="21.47" y2="67.47"/><line x1="35.28" y1="52.98" x2="31.23" y2="50.04"/><line x1="48.04" y1="39.17" x2="44.80" y2="35.37"/><line class="is-major" x1="65.04" y1="31.39" x2="61.41" y2="24.26"/><line x1="81.32" y1="22.21" x2="80.16" y2="17.35"/><line x1="100.00" y1="20.00" x2="100.00" y2="15.00"/><line x1="118.68" y1="22.21" x2="119.84" y2="17.35"/><line class="is-major" x1="134.96" y1="31.39" x2="138.59" y2="24.26"/><line x1="151.96" y1="39.17" x2="155.20" y2="35.37"/><line x1="164.72" y1="52.98" x2="168.77" y2="50.04"/><line x1="173.91" y1="69.39" x2="178.53" y2="67.47"/><line class="is-major" x1="176.05" y1="87.95" x2="183.95" y2="86.70"/><line x1="179.75" y1="106.28" x2="184.74" y2="106.67"/><line x1="176.08" y1="124.72" x2="180.84" y2="126.27"/><line x1="168.21" y1="141.80" x2="172.47" y2="144.41"/><line class="is-major" x1="154.45" y1="154.45" x2="160.10" y2="160.10"/></g>
+                  <g class="eta__labels"><text x="6.2" y="88.6">1h</text><text x="56.9" y="18.9">2h</text><text x="143.1" y="18.9">3h</text><text x="193.8" y="88.6">4h</text></g>
+                  <circle class="eta__track" cx="100" cy="100" r="70" pathLength="100"/>
+                  <circle class="eta__arc" cx="100" cy="100" r="70" pathLength="100"/>
                 </svg>
-                <p class="scene__badge scene__badge--time"><strong>1–4 h</strong><span>Typical arrival, depending on your location</span></p>
+                <p class="eta__read">
+                  <span class="eta__label">Typical arrival</span>
+                  <span class="eta__value">1–4<small>h</small></span>
+                  <span class="eta__note">Depending on your location</span>
+                </p>
               </div>
+              <ul class="eta__cities" role="list"><li style="--t:0.35">Phoenix</li><li style="--t:0.44">Avondale</li><li style="--t:0.53">Buckeye</li><li style="--t:0.62">Surprise</li><li style="--t:0.71">Tonopah</li><li style="--t:0.80">Cashion</li></ul>
+            </div>
           </div>
         </div>
       </section>
@@ -434,7 +427,7 @@
       <!-- Cómo trabajamos: historia al bajar + fotos de nuestros trabajos (assets/img/work).
            Sin caras ni datos de clientes; WebP sin metadatos (sin GPS). Las fotos y
            recortes son de trabajos distintos: no son un "antes y después" de la misma casa. -->
-      <section class="proof" aria-labelledby="proof-title">
+      <section class="proof" data-air="cool" aria-labelledby="proof-title">
         <div class="container">
           <div class="proof__head" data-reveal>
             <p class="proof__kicker">How it works</p>
@@ -452,76 +445,93 @@
             <div class="story__visual" aria-hidden="true">
               <div class="story__frame" data-story-frame>
 
-                <!-- 3 · Cotización gratis en el momento -->
-                <div class="scene scene--estimate is-on" data-scene="1">
-                  <div class="estimate">
-                    <p class="estimate__title">Estimate</p>
-                    <dl class="estimate__rows">
-                      <div style="--t:0.1"><dt>Cost of the estimate</dt><dd>$0</dd></div>
-                      <div style="--t:0.3"><dt>When</dt><dd>On the spot</dd></div>
-                      <div style="--t:0.5"><dt>Brands</dt><dd>All brands</dd></div>
-                    </dl>
-                    <p class="estimate__stamp">Free</p>
+                <!-- Escena 3D única (solo CSS, story.css): techo, cotización, equipo viejo,
+                     base, equipo nuevo y aire. Todo se mueve con --s (paso + avance,
+                     js/modules/story.js), así cada pieza da paso a la siguiente en el orden
+                     de la historia. Texturas sacadas de fotos reales de nuestros trabajos
+                     (assets/img/work/old3d-*, unit3d-*). Decorativa: aria-hidden. -->
+                <div class="stage3d">
+                  <div class="stage3d__cam">
+                    <div class="cub roof3d">
+                      <span class="cub__f cub__f--front"></span>
+                      <span class="cub__f cub__f--back"></span>
+                      <span class="cub__f cub__f--right"></span>
+                      <span class="cub__f cub__f--left"></span>
+                      <span class="cub__f cub__f--top"></span>
+                      <span class="cub__f cub__f--bottom"></span>
+                    </div>
+                    <span class="shadow3d shadow3d--old"></span>
+                    <span class="shadow3d shadow3d--new"></span>
+                    <span class="ring3d"></span>
+                    <div class="card3d">
+                      <p class="card3d__title">Estimate</p>
+                      <p class="card3d__row"><span>Cost of the estimate</span><strong>$0</strong></p>
+                      <p class="card3d__row"><span>When</span><strong>On the spot</strong></p>
+                      <p class="card3d__row"><span>Brands</span><strong>All brands</strong></p>
+                      <span class="card3d__stamp">Free</span>
+                    </div>
+                    <div class="cub old3d">
+                      <span class="cub__f cub__f--front"></span>
+                      <span class="cub__f cub__f--back"></span>
+                      <span class="cub__f cub__f--right"></span>
+                      <span class="cub__f cub__f--left"></span>
+                      <span class="cub__f cub__f--top"></span>
+                      <span class="cub__f cub__f--bottom"></span>
+                      <span class="cable3d"></span>
+                    </div>
+                    <div class="stand3d">
+                    <div class="cub stand3d__frame">
+                      <span class="cub__f cub__f--front"></span>
+                      <span class="cub__f cub__f--back"></span>
+                      <span class="cub__f cub__f--right"></span>
+                      <span class="cub__f cub__f--left"></span>
+                      <span class="cub__f cub__f--top"></span>
+                      <span class="cub__f cub__f--bottom"></span>
+                    </div>
+                    <div class="cub stand3d__leg stand3d__leg--fl">
+                      <span class="cub__f cub__f--front"></span>
+                      <span class="cub__f cub__f--back"></span>
+                      <span class="cub__f cub__f--right"></span>
+                      <span class="cub__f cub__f--left"></span>
+                      <span class="cub__f cub__f--top"></span>
+                      <span class="cub__f cub__f--bottom"></span>
+                    </div>
+                    <div class="cub stand3d__leg stand3d__leg--fr">
+                      <span class="cub__f cub__f--front"></span>
+                      <span class="cub__f cub__f--back"></span>
+                      <span class="cub__f cub__f--right"></span>
+                      <span class="cub__f cub__f--left"></span>
+                      <span class="cub__f cub__f--top"></span>
+                      <span class="cub__f cub__f--bottom"></span>
+                    </div>
+                    <div class="cub stand3d__leg stand3d__leg--bl">
+                      <span class="cub__f cub__f--front"></span>
+                      <span class="cub__f cub__f--back"></span>
+                      <span class="cub__f cub__f--right"></span>
+                      <span class="cub__f cub__f--left"></span>
+                      <span class="cub__f cub__f--top"></span>
+                      <span class="cub__f cub__f--bottom"></span>
+                    </div>
+                    <div class="cub stand3d__leg stand3d__leg--br">
+                      <span class="cub__f cub__f--front"></span>
+                      <span class="cub__f cub__f--back"></span>
+                      <span class="cub__f cub__f--right"></span>
+                      <span class="cub__f cub__f--left"></span>
+                      <span class="cub__f cub__f--top"></span>
+                      <span class="cub__f cub__f--bottom"></span>
+                    </div>
+                    </div>
+                    <div class="cub new3d">
+                      <span class="cub__f cub__f--front"></span>
+                      <span class="cub__f cub__f--back"></span>
+                      <span class="cub__f cub__f--right"></span>
+                      <span class="cub__f cub__f--left"></span>
+                      <span class="cub__f cub__f--top"><span class="fan3d"></span></span>
+                      <span class="cub__f cub__f--bottom"></span>
+                      <span class="cable3d"></span>
+                      <span class="air3d"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></span>
+                    </div>
                   </div>
-                </div>
-
-                <!-- 4 · Sale el equipo viejo (recorte de la foto real) -->
-                <div class="scene scene--old" data-scene="2">
-                  <div class="unit unit--old">
-                    <img class="unit__img" src="assets/img/work/cutout-old-unit-480.webp" srcset="assets/img/work/cutout-old-unit-480.webp 480w, assets/img/work/cutout-old-unit-900.webp 768w" sizes="(min-width: 60em) 40vw, 70vw" width="480" height="525" loading="lazy" decoding="async" alt="">
-                    <span class="unit__floor"></span>
-                  </div>
-                  <p class="scene__real"><img src="assets/img/work/job-old-unit-removal-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
-                </div>
-
-                <!-- 5 · Sube el nuevo con grúa -->
-                <div class="scene scene--crane" data-scene="3">
-                  <div class="unit unit--crane">
-                    <img class="unit__img" src="assets/img/work/cutout-crane-lift-480.webp" width="459" height="812" loading="lazy" decoding="async" alt="">
-                    <span class="unit__floor"></span>
-                  </div>
-                  <p class="scene__real"><img src="assets/img/work/job-crane-lift-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
-                </div>
-
-                <!-- 6 · Instalado y terminado, con las garantías confirmadas -->
-                <div class="scene scene--new" data-scene="4">
-                  <div class="unit unit--new">
-                    <img class="unit__img" src="assets/img/work/cutout-new-unit-480.webp" srcset="assets/img/work/cutout-new-unit-480.webp 480w, assets/img/work/cutout-new-unit-900.webp 900w" sizes="(min-width: 60em) 40vw, 70vw" width="480" height="586" loading="lazy" decoding="async" alt="">
-                    <span class="unit__floor"></span>
-                  </div>
-                  <ul class="scene__tags" role="list">
-                    <li style="--t:0.2"><svg class="icon"><use href="assets/icons/sprite.svg#i-check"/></svg>Industry standards</li>
-                    <li style="--t:0.4"><svg class="icon"><use href="assets/icons/sprite.svg#i-check"/></svg>2-year installation warranty</li>
-                    <li style="--t:0.6"><svg class="icon"><use href="assets/icons/sprite.svg#i-check"/></svg>10 years on parts and compressor</li>
-                  </ul>
-                  <p class="scene__real"><img src="assets/img/work/job-new-installation-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
-                </div>
-
-                <!-- 7 · Confort todo el año: casa con el aire circulando (sigue la estación) -->
-                <div class="scene scene--comfort" data-scene="5">
-                  <svg class="house" viewBox="0 0 400 320">
-                    <path class="house__ground" d="M10 292H390"/>
-                    <path class="house__body" d="M70 150 200 62 330 150V292H70Z"/>
-                    <path class="house__attic" d="M70 150H330"/>
-                    <rect class="house__unit" x="226" y="40" width="58" height="34" rx="5"/>
-                    <path class="house__unit-grill" d="M234 50H276M234 57H276M234 64H276"/>
-                    <path class="house__duct" d="M255 74V128H110"/>
-                    <path class="house__wall" d="M200 150V292"/>
-                    <g class="house__air">
-                      <path d="M135 132C130 170 145 200 132 238"/>
-                      <path d="M150 132C150 175 160 205 154 250"/>
-                      <path d="M245 132C240 170 255 200 242 238"/>
-                      <path d="M262 132C262 175 272 205 266 250"/>
-                    </g>
-                    <g class="house__vents">
-                      <rect x="124" y="128" width="40" height="8" rx="3"/>
-                      <rect x="234" y="128" width="40" height="8" rx="3"/>
-                    </g>
-                  </svg>
-                  <p class="scene__badge scene__badge--season">
-                    <span class="season-sun"><svg class="icon"><use href="assets/icons/sprite.svg#i-sun"/></svg>Cool in summer.</span>
-                    <span class="season-snow"><svg class="icon"><use href="assets/icons/sprite.svg#i-snow"/></svg>Warm in winter.</span>
-                  </p>
                 </div>
 
                 <ol class="story__dots" role="list">
@@ -556,6 +566,16 @@
                 <span class="story__num" aria-hidden="true">05</span>
                 <h3 class="story__title">Comfortable all year</h3>
                 <p>Cool in summer, warm in winter. With preventive maintenance for all brands, we help keep it that way.</p>
+                <div class="air-pick" role="group" aria-label="Air">
+                  <button class="air-pick__btn" type="button" aria-pressed="true" data-air-pick="cool">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-snow"/></svg>
+                    Cool in summer
+                  </button>
+                  <button class="air-pick__btn" type="button" aria-pressed="false" data-air-pick="warm">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-sun"/></svg>
+                    Warm in winter
+                  </button>
+                </div>
               </li>
             </ol>
           </div>
@@ -1097,16 +1117,24 @@
                 <div class="field">
                   <label class="field__label" for="quote-name">Your name</label>
                   <input class="input" id="quote-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="quote-name-error">
+                  <span class="field__ok" aria-hidden="true"></span>
                   <p class="field__error" id="quote-name-error"></p>
                 </div>
                 <div class="field" data-qf-field="phone">
                   <label class="field__label" for="quote-phone">Phone number</label>
-                  <input class="input" id="quote-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[\d\(\)\+\.\s\-]{10,20}" aria-describedby="quote-phone-error">
+                  <!-- Solo números de EE. UU.: el +1 es fijo y no se puede cambiar -->
+                  <div class="phone-input">
+                    <span class="phone-input__cc" aria-hidden="true">US +1</span>
+                    <input class="input" id="quote-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="16" placeholder="(602) 555-0123" aria-describedby="quote-phone-cc quote-phone-error">
+                    <span class="field__ok" aria-hidden="true"></span>
+                  </div>
+                  <p class="visually-hidden" id="quote-phone-cc">United States number, country code +1.</p>
                   <p class="field__error" id="quote-phone-error"></p>
                 </div>
                 <div class="field" data-qf-field="email" hidden>
                   <label class="field__label" for="quote-email">Email</label>
                   <input class="input" id="quote-email" name="email" type="email" spellcheck="false" autocomplete="email" aria-describedby="quote-email-error">
+                  <span class="field__ok" aria-hidden="true"></span>
                   <p class="field__error" id="quote-email-error"></p>
                 </div>
               </div>

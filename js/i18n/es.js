@@ -320,6 +320,14 @@ export const ES = {
 
   // Capítulos del inicio (licencia, ubicación, llamada)
   'Who you are hiring': 'A quién contrata',
+  'Typical arrival': 'Llegada habitual',
+  'We only accept US phone numbers (+1).': 'Solo aceptamos números de EE. UU. (+1).',
+  'Enter a US phone number: 10 digits with area code.': 'Escriba un número de EE. UU.: 10 dígitos con código de área.',
+  'United States number, country code +1.': 'Número de Estados Unidos, código de país +1.',
+  'Depending on your location': 'Según su ubicación',
+  'Air': 'Aire',
+  'Cool in summer': 'Fresco en verano',
+  'Warm in winter': 'Cálido en invierno',
   'Heating and air conditioning installation, repair and maintenance for your home. In the industry since 1994.': 'Instalación, reparación y mantenimiento de calefacción y aire acondicionado para su casa. En la industria desde 1994.',
   'ROC 330581. Your home and your money are protected on every job.': 'ROC 330581. Su casa y su dinero están protegidos en cada trabajo.',
   'Contractor license': 'Licencia de contratista',

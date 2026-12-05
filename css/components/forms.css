@@ -102,8 +102,48 @@
   background-size: 1.25rem;
 }
 
+/* Con el foco puesto sigue verde (antes tomaba el color de la estación y se veía naranja) */
 .input[data-valid]:focus {
-  border-color: var(--blue-600);
+  border-color: #1F9D55;
+  box-shadow: 0 0 0 1px #1F9D55, 0 0 0 4px rgb(31 157 85 / 0.2);
+}
+
+/* Palomita como elemento propio, encima del campo (el autocompletado del navegador
+   pinta su propio fondo y tapaba la imagen). Va en la misma celda que el campo */
+.field:has(> .field__ok) > .input {
+  grid-area: 2 / 1;
+}
+
+.field:has(.field__ok) .input[data-valid] {
+  background-image: none;
+}
+
+.field > .field__ok {
+  grid-area: 2 / 1;
+}
+
+.field__ok {
+  justify-self: end;
+  align-self: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: var(--space-4);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23135C2E'/%3E%3Cpath d='m7 12.5 3.2 3.2L17 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  scale: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out), scale 0.45s var(--ease-spring);
+}
+
+.input[data-valid] + .field__ok {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Autocompletado del navegador: fondo blanco, así el borde verde y la palomita se leen */
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  transition: background-color 9999s ease-out;
 }
 
 @keyframes valid-pop {
@@ -471,4 +511,37 @@ input:focus-visible + .qf__opt {
 @keyframes qf-in-back {
   from { opacity: 0; translate: -1.5rem 0; }
   to   { opacity: 1; translate: 0 0; }
+}
+
+/* Teléfono de EE. UU.: recuadro fijo "+1" pegado al campo (no se puede cambiar) */
+.phone-input {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.phone-input__cc {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--line-strong);
+  border-right: 0;
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.phone-input .input {
+  grid-area: 1 / 2;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.phone-input .field__ok {
+  grid-area: 1 / 2;
+  justify-self: end;
+  align-self: center;
 }

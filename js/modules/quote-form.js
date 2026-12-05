@@ -34,14 +34,41 @@ const LINK_TO_NEED = {
 // Cada función devuelve el mensaje de error, o '' si el campo está bien
 const VALIDATORS = {
   name: (field) => (field.value.trim().length > 1 ? '' : t('Enter your name.')),
-  phone: (field) =>
-    field.checkValidity() && field.value.replace(/\D/g, '').length >= 10
-      ? ''
-      : t('Enter a phone number we can call, with area code.'),
+  phone: (field) => {
+    if (foreignCode(field.value)) return t('We only accept US phone numbers (+1).');
+    return usDigits(field.value) ? '' : t('Enter a US phone number: 10 digits with area code.');
+  },
   email: (field) => (field.value.trim() && field.checkValidity() ? '' : t('Enter a valid email.')),
 };
 
 const wantsEmail = (form) => form.elements.contactBy.value === 'Email';
+
+/* Teléfono: solo EE. UU. (+1 fijo al lado del campo).
+   - Se aceptan 10 dígitos (código de área + número), con o sin el 1 delante.
+   - Si escribe otro código de país (+503, +52…) se rechaza.
+   - Código de área y central no empiezan en 0 ni 1 (regla de los números de EE. UU.). */
+function foreignCode(value) {
+  const raw = value.trim();
+  return raw.startsWith('+') && !/^\+\s*1(\D|$)/.test(raw);
+}
+
+function usDigits(value) {
+  if (foreignCode(value)) return null;
+  let d = value.replace(/\D/g, '');
+  if (d.length === 11 && d.startsWith('1')) d = d.slice(1);
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) ? d : null;
+}
+
+/** (602) 555-0123 mientras escribe (solo si no puso un código de país). */
+function formatUs(value) {
+  if (value.trim().startsWith('+')) return value;
+  let d = value.replace(/\D/g, '');
+  if (d.length === 11 && d.startsWith('1')) d = d.slice(1);
+  d = d.slice(0, 10);
+  if (d.length < 4) return d;
+  if (d.length < 7) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+}
 
 /** Error compartido de un grupo de botones. */
 function setGroupError(form, name, message) {
@@ -85,7 +112,10 @@ function buildMessage(form) {
     `${t('Name')}: ${cleanText(name.value, 80)}`,
   );
   if (wantsEmail(form)) lines.push(`${t('Email')}: ${cleanText(email.value, 120)}`);
-  else lines.push(`${t('Phone')}: ${cleanText(phone.value, 30)}`);
+  else {
+    const d = usDigits(phone.value) || '';
+    lines.push(`${t('Phone')}: +1 (${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`);
+  }
   return lines.join('\n');
 }
 
@@ -296,6 +326,14 @@ export function initQuoteForm() {
   const steps = initSteps(form);
   initQuoteLinks(form, steps);
   validateOnBlur(form, VALIDATORS);
+
+  // Teléfono: le da formato (602) 555-0123 mientras escribe
+  form.elements.phone.addEventListener('input', (event) => {
+    const field = event.target;
+    const atEnd = field.selectionStart === field.value.length;
+    const next = formatUs(field.value);
+    if (next !== field.value && atEnd) field.value = next;
+  });
 
   // Quita el error en cuanto la persona corrige el campo
   form.addEventListener('input', (event) => {

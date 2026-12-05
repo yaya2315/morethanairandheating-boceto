@@ -2,15 +2,20 @@
    Historia al bajar (scrollytelling) · "How it works" en el inicio
    - El texto (.story__steps) se lee bajando normal. La escena (.story__visual)
      se queda a la vista: en teléfono arriba, en computadora a la derecha.
-   - js/modules/story.js marca el paso que se está leyendo (.is-active), enciende
-     su escena (.scene.is-on) y escribe en ella --p: cuánto se ha avanzado dentro
-     de ese paso (0 → 1). Las piezas de cada escena aparecen y se mueven con --p,
-     así la ilustración sigue exactamente al lector.
-   - Sin JS o con "reducir movimiento": --p vale 1 (cada escena ya completa) y
-     solo cambian por fundido.
-   - La escena es ilustración (aria-hidden); todo lo que dice está en el texto.
+   - Es UNA escena 3D (solo CSS) que va cambiando en el orden de la historia:
+     cotización → sale el equipo viejo → aparece la base y baja el nuevo →
+     queda instalado → sale el aire. js/modules/story.js escribe --s en .story:
+     el paso que se lee más su avance (0 = inicio del paso 1, 5 = fin del 5).
+     Cada pieza calcula con --s cuándo entra, se mueve y sale, así una da paso
+     a la siguiente sin cortes.
+   - Las texturas salen de fotos reales de nuestros trabajos (assets/img/work).
+   - Con "reducir movimiento" --s salta al momento clave de cada paso y no hay
+     movimiento continuo.
+   - Las piezas de conversación (.scene, .chat) las usa el capítulo de llamada.
+   - La escena es decorativa (aria-hidden); todo lo que dice está en el texto.
    ========================================================================== */
 .story {
+  --s: 0;
   --story-top: var(--chrome-h);
   display: grid;
   margin-top: var(--space-5);
@@ -203,9 +208,7 @@
 }
 
 /* Aparición de una pieza según --p: cada una tiene su momento (--t) */
-.chat__msg,
-.estimate__rows > div,
-.scene__tags li {
+.chat__msg {
   --show: clamp(0, (var(--p) - var(--t, 0)) * 7, 1);
   opacity: var(--show);
   translate: 0 calc((1 - var(--show)) * 0.9rem);
@@ -298,158 +301,166 @@
   color: var(--season);
 }
 
-/* --- 2 · Mapa y ruta -------------------------------------------------------- */
-.route {
-  width: 100%;
-  height: 100%;
-  max-height: 24rem;
-  overflow: visible;
+
+/* ==========================================================================
+   Escena 3D de la historia
+   ========================================================================== */
+.story__frame {
+  container-type: size;
 }
 
-.route__grid path {
-  fill: none;
-  stroke: var(--season-line);
-  stroke-width: 1;
-  opacity: 0.7;
-}
-
-.route__road {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 7;
-  stroke-linecap: round;
-}
-
-.route__line {
-  fill: none;
-  stroke: var(--season);
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--p));
-}
-
-.route__cities circle {
-  fill: var(--navy-900);
-  stroke: #fff;
-  stroke-width: 2.5;
-}
-
-.route__cities text {
-  fill: var(--ink);
-  font-family: var(--font);
-  font-size: 13px;
-  font-weight: 600;
-  text-anchor: middle;
-  paint-order: stroke;
-  stroke: rgb(255 255 255 / 0.85);
-  stroke-width: 4px;
-}
-
-.route__home {
-  --show: clamp(0, (var(--p) - 0.78) * 6, 1);
-  opacity: var(--show);
-  scale: calc(0.6 + 0.4 * var(--show));
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.route__home circle {
-  fill: var(--season);
-}
-
-.route__home path {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.scene__badge {
+.stage3d {
   position: absolute;
-  margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--r-md);
-  background: #fff;
-  box-shadow: 0 18px 30px -22px rgb(15 42 74 / 0.5);
-}
-
-.scene__badge--time {
-  top: var(--space-4);
-  left: var(--space-4);
+  inset: 0;
   display: grid;
-  max-width: 12rem;
+  place-items: center;
+  overflow: hidden;
+  perspective: 1300px;
+  perspective-origin: 50% 30%;
+  /* Todo se mide en em: la escena crece o se encoge con su marco */
+  font-size: min(3.5cqh, 2.6cqw);
 }
 
-.scene__badge--time strong {
-  color: var(--season);
-  font-family: var(--font-heading);
-  font-size: var(--fs-2xl);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.scene__badge--time span {
-  color: var(--text-muted);
-  font-size: var(--fs-xs);
-  line-height: 1.3;
-}
-
-/* --- 3 · Cotización --------------------------------------------------------- */
-.estimate {
+/* Cámara: mira desde arriba y gira despacio a lo largo de la historia */
+.stage3d__cam {
   position: relative;
-  width: min(100%, 22rem);
-  padding: var(--space-5);
-  border-radius: var(--r-md);
-  background: #fff;
-  box-shadow: 0 24px 40px -28px rgb(15 42 74 / 0.45);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform:
+    translateY(4.5em)
+    rotateX(-22deg)
+    rotateY(calc(-40deg + var(--s) * 13deg));
 }
 
-.estimate__title {
-  margin: 0 0 var(--space-3);
+/* --- Caja 3D genérica (6 caras). --w ancho, --d fondo, --h alto ------------- */
+.cub {
+  --alpha: 1;
+  position: absolute;
+  left: calc(var(--w) / -2);
+  top: calc(var(--h) / -2);
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+}
+
+.cub__f {
+  position: absolute;
+  inset: 0;
+  background: var(--face, #9aa0a7) center / cover no-repeat;
+  backface-visibility: hidden;
+  /* La opacidad va en las caras: en la caja aplanaría el 3D */
+  opacity: var(--alpha);
+}
+
+.cub__f::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(10 20 35 / var(--shade, 0));
+}
+
+.cub__f--front  { transform: translateZ(calc(var(--d) / 2)); --shade: 0.02; }
+.cub__f--back   { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); --shade: 0.3; }
+.cub__f--right,
+.cub__f--left   { left: calc((var(--w) - var(--d)) / 2); width: var(--d); }
+.cub__f--right  { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); --shade: 0.24; }
+.cub__f--left   { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); --shade: 0.1; }
+.cub__f--top,
+.cub__f--bottom { top: calc((var(--h) - var(--d)) / 2); height: var(--d); }
+.cub__f--top    { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); --shade: 0; }
+.cub__f--bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); --shade: 0.4; }
+
+/* --- Techo (piso de la escena): textura del techo blanco de la foto --------- */
+.roof3d {
+  --w: 30em;
+  --d: 21em;
+  --h: 1.2em;
+  transform: translateY(0.6em);
+}
+
+.roof3d .cub__f {
+  background: linear-gradient(#d8d3cb, #bdb7ae);
+}
+
+.roof3d .cub__f--top {
+  background: url("../../assets/img/work/old3d-roof.webp") 0 0 / 9em auto repeat;
+}
+
+/* Sombras sobre el techo */
+.shadow3d,
+.ring3d {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+.shadow3d {
+  width: 14em;
+  height: 11em;
+  margin: -5.5em 0 0 -7em;
+  background: radial-gradient(closest-side, rgb(15 30 45 / 0.42), transparent);
+  filter: blur(0.4em);
+  transform: translateY(-0.02em) rotateX(90deg);
+}
+
+/* --- 1 · Cotización: tarjeta que entra, se lee y se va hacia arriba ---------- */
+.card3d {
+  --in: clamp(0, (var(--s) + 0.3) / 0.6, 1);
+  --out: clamp(0, (var(--s) - 0.8) / 0.32, 1);
+  position: absolute;
+  left: -8em;
+  top: -6em;
+  width: 16em;
+  padding: 1.3em 1.4em;
+  border-radius: 1em;
+  background: #fff;
+  box-shadow: 0 2em 3em -1.5em rgb(15 42 74 / 0.5);
+  /* Mira siempre a la cámara (anula el giro de la escena) */
+  transform:
+    translate3d(0, calc(-6em - (1 - var(--in)) * 3em - var(--out) * 9em), 0)
+    rotateY(calc(40deg - var(--s) * 13deg))
+    rotateX(calc(22deg + (1 - var(--in)) * 55deg));
+  opacity: calc(var(--in) * (1 - var(--out)));
+}
+
+.card3d__title {
+  margin: 0 0 0.6em;
   font-family: var(--font-heading);
-  font-size: var(--fs-xl);
+  font-size: 1.6em;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 
-.estimate__rows {
-  display: grid;
-  margin: 0;
-}
-
-.estimate__rows > div {
+.card3d__row {
   display: flex;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding-block: var(--space-3);
+  gap: 1em;
+  margin: 0;
+  padding: 0.6em 0;
   border-top: 1px dashed var(--line-strong);
-  font-size: var(--fs-sm);
-}
-
-.estimate__rows dt {
+  font-size: 0.95em;
   color: var(--text-muted);
 }
 
-.estimate__rows dd {
-  margin: 0;
+.card3d__row strong {
   color: var(--ink);
   font-weight: var(--fw-medium);
 }
 
-.estimate__stamp {
-  --show: clamp(0, (var(--p) - 0.72) * 6, 1);
+.card3d__stamp {
+  --show: clamp(0, (var(--s) - 0.35) / 0.2, 1);
   position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  margin: 0;
-  padding: 0.2rem 0.7rem;
-  border: 3px solid var(--success-ink);
-  border-radius: 0.5rem;
+  top: 1.1em;
+  right: 1.1em;
+  padding: 0.15em 0.6em;
+  border: 0.18em solid var(--success-ink);
+  border-radius: 0.4em;
   color: var(--success-ink);
-  font-size: var(--fs-sm);
+  font-size: 1em;
   font-weight: 800;
   font-stretch: var(--stretch-numeral);
   letter-spacing: 0.12em;
@@ -459,230 +470,273 @@
   scale: calc(1.5 - 0.5 * var(--show));
 }
 
-/* --- 4 a 6 · Equipos recortados de las fotos reales -------------------------- */
-.unit {
-  position: relative;
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  width: 78%;
-  height: 82%;
-  transform-style: preserve-3d;
-  /* Inclinación hacia el cursor (js/modules/glow.js) */
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.9s var(--ease-smooth);
+/* --- 2 · Equipo viejo: aparece en el techo, la grúa lo levanta y se va ------- */
+.old3d {
+  --w: 10em;
+  --d: 9em;
+  --h: 9.4em;
+  --in: clamp(0, (var(--s) - 0.85) / 0.35, 1);
+  --lift: clamp(0, (var(--s) - 1.3) / 0.7, 1);
+  --gone: clamp(0, (var(--s) - 1.92) / 0.1, 1);
+  --alpha: calc(var(--in) * (1 - var(--gone)));
+  transform:
+    translateY(calc(var(--h) / -2 - var(--lift) * var(--lift) * 26em))
+    rotateZ(calc(var(--lift) * 6deg))
+    rotateY(calc(var(--lift) * 25deg))
+    scale(calc(0.86 + 0.14 * var(--in)));
 }
 
-.unit__img {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
-  filter:
-    drop-shadow(0 28px 26px rgb(15 42 74 / 0.22))
-    drop-shadow(0 6px 8px rgb(15 42 74 / 0.12));
+.old3d .cub__f--front  { --face: url("../../assets/img/work/old3d-front.webp"); }
+.old3d .cub__f--back,
+.old3d .cub__f--right,
+.old3d .cub__f--left   { --face: url("../../assets/img/work/old3d-side.webp"); }
+.old3d .cub__f--top    { --face: url("../../assets/img/work/old3d-top.webp"); }
+.old3d .cub__f--bottom { --face: linear-gradient(#5b5a55, #5b5a55); }
+
+.shadow3d--old {
+  opacity: calc(clamp(0, (var(--s) - 0.85) / 0.35, 1) * (1 - clamp(0, (var(--s) - 1.3) / 0.5, 1)));
 }
 
-.unit__floor {
+/* Cable de la grúa: sale de arriba de cada equipo hacia el cielo */
+.cable3d {
   position: absolute;
-  left: 14%;
-  right: 14%;
-  bottom: -3%;
-  height: 9%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(15 42 74 / 0.3), transparent);
-  filter: blur(4px);
-}
-
-/* 4: al bajar, el equipo viejo se levanta y se inclina (sale) */
-.unit--old {
-  translate: calc(var(--p) * 10%) calc(var(--p) * -14%);
-  rotate: calc(var(--p) * 5deg);
-}
-
-.unit--old .unit__floor {
-  opacity: calc(1 - var(--p) * 0.6);
-  scale: calc(1 - var(--p) * 0.3);
-}
-
-/* 5: el nuevo sube desde abajo hasta su lugar */
-.unit--crane {
-  width: 60%;
-  translate: 0 calc((1 - var(--p)) * 38%);
-}
-
-.unit--crane .unit__floor {
-  opacity: 0.45;
-}
-
-/* 6: el instalado se asienta y aparecen las garantías */
-.unit--new {
-  scale: calc(0.9 + var(--p) * 0.1);
-}
-
-.scene__tags {
-  position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
-  z-index: 2;
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.scene__tags li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  justify-self: start;
-  padding: 0.4rem 0.8rem;
-  border-radius: var(--r-pill);
-  background: #fff;
-  box-shadow: 0 10px 20px -16px rgb(15 42 74 / 0.5);
-  color: var(--ink);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-}
-
-.scene__tags .icon {
-  color: var(--success-ink);
-}
-
-.scene__real {
-  position: absolute;
-  left: var(--space-4);
-  bottom: var(--space-4);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 4px var(--space-3) 4px 4px;
-  border-radius: var(--r-pill);
-  background: rgb(255 255 255 / 0.9);
-  box-shadow: 0 8px 18px -12px rgb(15 42 74 / 0.45);
-  color: var(--ink);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-}
-
-.scene__real img {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-/* --- 7 · Casa con el aire circulando ---------------------------------------- */
-.house {
-  width: 100%;
-  height: 100%;
-  max-height: 24rem;
-}
-
-.house__ground {
-  stroke: var(--season-line);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.house__body {
-  fill: #fff;
-  stroke: var(--navy-900);
-  stroke-width: 3;
-  stroke-linejoin: round;
-}
-
-.house__attic,
-.house__wall {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 2;
-}
-
-.house__unit {
-  fill: var(--navy-900);
-}
-
-.house__unit-grill {
-  fill: none;
-  stroke: rgb(255 255 255 / 0.6);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.house__duct {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 10;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.house__vents rect {
-  fill: var(--navy-900);
-}
-
-/* El aire toma el color de la estación (frío en verano, cálido en invierno) */
-.house__air path {
-  fill: none;
-  stroke: var(--season-bright);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-dasharray: 6 12;
-  opacity: clamp(0, (var(--p) - 0.1) * 4, 1);
-}
-
-.scene__badge--season {
-  bottom: var(--space-4);
   left: 50%;
-  display: flex;
-  gap: var(--space-4);
-  translate: -50% 0;
-  white-space: nowrap;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--ink);
+  bottom: 100%;
+  width: 0.22em;
+  /* Corto y desvanecido hacia arriba: el navegador no pinta bien planos 3D muy largos */
+  height: 16em;
+  margin-left: -0.11em;
+  background: linear-gradient(90deg, #2a2f36, #59606a, #2a2f36);
+  -webkit-mask: linear-gradient(to top, #000 55%, transparent);
+  mask: linear-gradient(to top, #000 55%, transparent);
+  opacity: calc(var(--cable) * var(--alpha));
 }
 
-.scene__badge--season span {
+/* Gancho */
+.cable3d::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.4em;
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: -0.55em;
+  border: 0.22em solid #3a4048;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+
+.old3d .cable3d {
+  --cable: clamp(0, (var(--s) - 1.12) / 0.15, 1);
+}
+
+/* --- 3 · Base metálica y equipo nuevo que baja con la grúa ------------------- */
+.stand3d {
+  --in: clamp(0, (var(--s) - 1.95) / 0.3, 1);
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  transform: translateY(calc((1 - var(--in)) * 0.8em));
+}
+
+.stand3d .cub {
+  --alpha: var(--in);
+}
+
+.stand3d .cub__f {
+  background: linear-gradient(#2b3036, #1c2024);
+}
+
+.stand3d__frame {
+  --w: 9.6em;
+  --d: 7.8em;
+  --h: 0.55em;
+  transform: translateY(-1.95em);
+}
+
+.stand3d__leg {
+  --w: 0.5em;
+  --d: 0.5em;
+  --h: 1.7em;
+}
+
+.stand3d__leg--fl { transform: translate3d(-4.5em, -0.85em, 3.6em); }
+.stand3d__leg--fr { transform: translate3d(4.5em, -0.85em, 3.6em); }
+.stand3d__leg--bl { transform: translate3d(-4.5em, -0.85em, -3.6em); }
+.stand3d__leg--br { transform: translate3d(4.5em, -0.85em, -3.6em); }
+
+.new3d {
+  --w: 9em;
+  --d: 7.2em;
+  --h: 10.35em;
+  --down: clamp(0, (var(--s) - 2.02) / 0.85, 1);
+  --alpha: clamp(0, (var(--s) - 2) / 0.08, 1);
+  transform:
+    translateY(calc(-2.22em - var(--h) / 2 - (1 - var(--down)) * (1 - var(--down)) * 30em))
+    rotateY(calc((1 - var(--down)) * -30deg));
+}
+
+.new3d .cub__f--front,
+.new3d .cub__f--back   { --face: url("../../assets/img/work/unit3d-front.webp"); }
+.new3d .cub__f--right,
+.new3d .cub__f--left   { --face: url("../../assets/img/work/unit3d-side.webp"); }
+.new3d .cub__f--top    { --face: url("../../assets/img/work/unit3d-top.webp"); }
+.new3d .cub__f--bottom { --face: linear-gradient(#3b4148, #3b4148); }
+
+.new3d .cable3d {
+  --cable: calc(var(--alpha) * (1 - clamp(0, (var(--s) - 3) / 0.25, 1)));
+}
+
+.shadow3d--new {
+  width: 12em;
+  height: 9.5em;
+  margin: -4.75em 0 0 -6em;
+  opacity: clamp(0, (var(--s) - 2.3) / 0.6, 1);
+}
+
+/* --- 4 · Instalado: un aro verde suave en el techo marca el trabajo terminado */
+.ring3d {
+  width: 15em;
+  height: 12em;
+  margin: -6em 0 0 -7.5em;
+  border: 0.25em solid rgb(31 157 85 / 0.8);
+  box-shadow: 0 0 1.5em rgb(31 157 85 / 0.5), inset 0 0 1.5em rgb(31 157 85 / 0.35);
+  transform: translateY(-0.05em) rotateX(90deg) scale(calc(0.85 + 0.25 * clamp(0, (var(--s) - 3.05) / 0.6, 1)));
+  opacity: calc(clamp(0, (var(--s) - 3.05) / 0.2, 1) * (1 - clamp(0, (var(--s) - 3.8) / 0.25, 1)));
+}
+
+/* --- 5 · Aire: el ventilador gira y sale aire del color elegido --------------- */
+.fan3d {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(20 24 28 / 0.55) 0 16deg, transparent 16deg 60deg);
+  opacity: calc(0.35 + 0.5 * clamp(0, (var(--s) - 3.9) / 0.3, 1));
+}
+
+.air3d {
+  --on: clamp(0, (var(--s) - 3.95) / 0.3, 1);
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform-style: preserve-3d;
+}
+
+.air3d i {
+  --dx: calc(sin(var(--i) * 51deg) * 5.5em);
+  --dz: calc(cos(var(--i) * 51deg) * 4.5em);
+  position: absolute;
+  left: -1.3em;
+  top: -1.3em;
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--air), transparent);
+  filter: blur(0.3em);
+  opacity: calc(0.5 * var(--on));
+  transform: translate3d(calc(var(--dx) * 0.6), calc(-2em - var(--i) * 0.9em), calc(var(--dz) * 0.6)) scale(1.2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fan3d {
+    animation: fan-spin 0.9s linear infinite;
+  }
+
+  .air3d i {
+    animation: air-rise 2.6s linear infinite;
+    animation-delay: calc(var(--i) * -0.186s);
+  }
+}
+
+@keyframes fan-spin {
+  to { rotate: 360deg; }
+}
+
+@keyframes air-rise {
+  0%   { transform: translate3d(calc(var(--dx) * 0.15), -0.5em, calc(var(--dz) * 0.15)) scale(0.5); opacity: 0; }
+  20%  { opacity: calc(0.6 * var(--on)); }
+  100% { transform: translate3d(var(--dx), -12em, var(--dz)) scale(3); opacity: 0; }
+}
+
+/* --- Elegir aire frío o cálido (paso 5) ----------------------------------- */
+[data-air="cool"] {
+  --air: #5CC8F5;
+  --air-ink: #075E93;
+  --cta-grad: linear-gradient(135deg, #0B7FC4 0%, #075A90 100%);
+  --cta-halo: 14 165 233;
+}
+
+[data-air="warm"] {
+  --air: #FF8A3D;
+  --air-ink: #A93509;
+  --cta-grad: var(--grad-cta);
+  --cta-halo: 242 107 29;
+}
+
+.air-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.air-pick__btn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
 }
 
-/* La estación actual se resalta (--mix lo escribe el termostato) */
-.season-sun {
-  opacity: calc(0.35 + 0.65 * var(--mix));
+.air-pick__btn[data-air-pick="cool"] .icon { color: #0B7FC4; }
+.air-pick__btn[data-air-pick="warm"] .icon { color: #C8460D; }
+
+.air-pick__btn[aria-pressed="true"][data-air-pick="cool"] {
+  border-color: transparent;
+  background: linear-gradient(135deg, #0B7FC4, #075A90);
+  color: #fff;
 }
 
-.season-sun .icon {
-  color: #C2410C;
+.air-pick__btn[aria-pressed="true"][data-air-pick="warm"] {
+  border-color: transparent;
+  background: var(--grad-cta);
+  color: #fff;
 }
 
-.season-snow {
-  opacity: calc(1 - 0.65 * var(--mix));
+.air-pick__btn[aria-pressed="true"] .icon {
+  color: #fff;
 }
 
-.season-snow .icon {
-  color: #1659D6;
+.air-pick__btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
-/* Teléfono: la escena es más baja; piezas más compactas */
+/* --- Conversación del capítulo de llamada: ajustes por tamaño ------------- */
+@media (min-width: 60em) {
+  .scene__chips {
+    display: flex;
+  }
+}
+
 @media (max-width: 59.99em) {
-  /* El texto empieza justo debajo de la escena, donde está la línea de lectura */
-  .story__step {
-    justify-content: flex-start;
-    padding-top: var(--space-4);
-  }
-
-  .scene {
-    padding: var(--space-4) var(--space-6) var(--space-4) var(--space-4);
-  }
-
   .chat {
     gap: 0.4rem;
     padding: var(--space-3);
@@ -696,64 +750,10 @@
     padding: 0.35rem 0.7rem;
     font-size: var(--fs-xs);
   }
-
-  .scene__badge--time {
-    max-width: 9rem;
-    padding: var(--space-2) var(--space-3);
-  }
-
-  .scene__badge--season {
-    gap: var(--space-3);
-    font-size: var(--fs-xs);
-  }
-
-  .estimate {
-    padding: var(--space-4);
-  }
 }
 
-@media (min-width: 60em) {
-  .scene__chips {
-    display: flex;
-  }
-}
-
-/* --- Movimiento continuo (suave) ------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  .unit__img {
-    animation: unit-bob 5.5s ease-in-out infinite alternate;
-  }
-
-  .unit__floor {
-    animation: unit-floor 5.5s ease-in-out infinite alternate;
-  }
-
-  .house__air path {
-    animation: air-flow 1.4s linear infinite;
-  }
-
-  .house__air path:nth-child(even) {
-    animation-duration: 1.9s;
-  }
-}
-
-/* Con "reducir movimiento": cada escena completa, solo fundidos entre ellas */
 @media (prefers-reduced-motion: reduce) {
   .scene {
     --p: 1 !important;
   }
-}
-
-@keyframes unit-bob {
-  from { translate: 0 0; }
-  to   { translate: 0 -10px; }
-}
-
-@keyframes unit-floor {
-  from { scale: 1; opacity: 1; }
-  to   { scale: 0.86; opacity: 0.7; }
-}
-
-@keyframes air-flow {
-  to { stroke-dashoffset: -36; }
 }

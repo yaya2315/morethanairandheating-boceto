@@ -58,7 +58,8 @@ export function isOffline() {
  * Validación en línea: revisa un campo al salir de él, solo si ya tiene
  * texto (no regaña a quien solo pasa con Tab). validators: { nombre: fn → mensaje | '' }
  * Si el campo está bien, lleva data-valid: el CSS (forms.css) muestra una
- * palomita verde que salta. Se quita en cuanto el texto deja de ser válido.
+ * palomita verde que salta y el borde verde. Se pone mientras escribe, en cuanto
+ * el dato queda bien, y se quita en cuanto deja de serlo.
  */
 export function validateOnBlur(form, validators) {
   form.addEventListener('focusout', (event) => {
@@ -73,10 +74,19 @@ export function validateOnBlur(form, validators) {
     if (!message && !wasValid) flash(field, 'ok');
   });
 
+  // Mientras escribe: en cuanto el dato queda bien, se pone verde (con su brillo)
+  // sin esperar a salir del campo. Si deja de estar bien, solo se quita el verde;
+  // el error en rojo se muestra al salir del campo o al intentar enviar.
   form.addEventListener('input', (event) => {
     const field = event.target;
     const check = validators[field.name];
-    if (check && field.hasAttribute('data-valid') && (field.value.trim() === '' || check(field))) {
+    if (!check) return;
+    const ok = field.value.trim() !== '' && !check(field);
+    if (ok && !field.hasAttribute('data-valid')) {
+      setFieldError(field, '');
+      field.setAttribute('data-valid', '');
+      flash(field, 'ok');
+    } else if (!ok && field.hasAttribute('data-valid')) {
       field.removeAttribute('data-valid');
     }
   });
