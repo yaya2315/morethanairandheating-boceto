@@ -52,8 +52,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261204c">
-  <script type="module" src="js/main.js?v=20261204b"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261204d">
+  <script type="module" src="js/main.js?v=20261204c"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -336,79 +336,198 @@
         </div>
       </section>
 
-      <!-- Trabajo real: fotos de nuestros propios trabajos (assets/img/work).
-           Sin caras ni datos de clientes; WebP sin metadatos (sin GPS).
-           Los pies describen solo lo que se ve en cada foto. Son de trabajos
-           distintos: no se presentan como un "antes y después" de la misma casa. -->
+      <!-- Cómo trabajamos: historia al bajar + fotos de nuestros trabajos (assets/img/work).
+           Sin caras ni datos de clientes; WebP sin metadatos (sin GPS). Las fotos y
+           recortes son de trabajos distintos: no son un "antes y después" de la misma casa. -->
       <section class="proof" aria-labelledby="proof-title">
         <div class="container">
           <div class="proof__head" data-reveal>
-            <p class="proof__kicker">Real jobs. Real photos.</p>
-            <h2 class="proof__title" id="proof-title">From the roof to the attic.</h2>
-            <p class="proof__lead">Every photo here comes from one of our own jobs. No stock images.</p>
+            <p class="proof__kicker">How it works</p>
+            <h2 class="proof__title" id="proof-title">From your call to a comfortable home.</h2>
+            <p class="proof__lead">Keep scrolling to follow a job, step by step. The equipment you see is cut out from photos of our own jobs.</p>
           </div>
 
-          <!-- Escena fija (proof.css): la fila de pasos se queda en pantalla y cada
-               paso aparece al bajar. Sin soporte o con "reducir movimiento" es
-               la fila normal de tres fotos -->
-          <div class="proof__story">
-            <div class="proof__stage">
-              <ol class="proof__steps" role="list">
-                <li class="proof__shot" data-reveal>
-                  <figure>
-                    <div class="proof__media proof__media--float">
-                      <div class="proof__scene" data-tilt>
-                        <img class="proof__cutout" src="assets/img/work/cutout-old-unit-480.webp" srcset="assets/img/work/cutout-old-unit-480.webp 480w, assets/img/work/cutout-old-unit-900.webp 768w" sizes="(min-width: 60em) 40vw, 70vw" width="480" height="525" loading="lazy" decoding="async" alt="Old, rusted rooftop air conditioning unit strapped for removal">
-                        <span class="proof__floor" aria-hidden="true"></span>
-                      </div>
-                      <p class="proof__real"><img src="assets/img/work/job-old-unit-removal-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
+          <!-- Historia al bajar (scrollytelling · story.css + js/modules/story.js).
+               El texto se lee bajando normal; la escena de al lado se queda a la vista
+               y cambia según el paso que se está leyendo. Dentro de cada escena las
+               piezas avanzan con el desplazamiento (--p, de 0 a 1).
+               La escena es solo ilustración (aria-hidden): todo lo que dice está en
+               el texto. Solo datos confirmados por el cliente. -->
+          <div class="story" data-story>
+            <div class="story__visual" aria-hidden="true">
+              <div class="story__frame" data-story-frame>
+
+                <!-- 1 · La llamada: conversación ilustrativa -->
+                <div class="scene scene--call is-on" data-scene="1">
+                  <div class="chat">
+                    <div class="chat__head">
+                      <img src="assets/img/logo/logo-mark-small.svg" width="40" height="40" alt="">
+                      <span><strong>More Than Air &amp; Heating</strong><small>Hablamos español</small></span>
                     </div>
-                    <figcaption>
-                      <span class="proof__num" aria-hidden="true">01</span>
-                      <strong class="proof__name">The old unit comes out</strong>
-                      <span class="proof__text">A worn-out rooftop unit, strapped and ready to be lifted off.</span>
-                    </figcaption>
-                  </figure>
-                </li>
-                <li class="proof__shot" data-reveal>
-                  <figure>
-                    <div class="proof__media proof__media--float">
-                      <div class="proof__scene" data-tilt>
-                        <img class="proof__cutout" src="assets/img/work/cutout-crane-lift-480.webp" srcset="assets/img/work/cutout-crane-lift-480.webp 459w" sizes="(min-width: 60em) 40vw, 70vw" width="459" height="812" loading="lazy" decoding="async" alt="New air conditioning unit lifted by crane over a flat roof">
-                        <span class="proof__floor" aria-hidden="true"></span>
-                      </div>
-                      <p class="proof__real"><img src="assets/img/work/job-crane-lift-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
-                    </div>
-                    <figcaption>
-                      <span class="proof__num" aria-hidden="true">02</span>
-                      <strong class="proof__name">The new one goes up</strong>
-                      <span class="proof__text">New equipment lifted onto the roof by crane.</span>
-                    </figcaption>
-                  </figure>
-                </li>
-                <li class="proof__shot" data-reveal>
-                  <figure>
-                    <div class="proof__media proof__media--float">
-                      <div class="proof__scene" data-tilt>
-                        <img class="proof__cutout" src="assets/img/work/cutout-new-unit-480.webp" srcset="assets/img/work/cutout-new-unit-480.webp 480w, assets/img/work/cutout-new-unit-900.webp 900w" sizes="(min-width: 60em) 40vw, 70vw" width="480" height="586" loading="lazy" decoding="async" alt="Newly installed air conditioning unit on a metal stand on a shingle roof">
-                        <span class="proof__floor" aria-hidden="true"></span>
-                      </div>
-                      <p class="proof__real"><img src="assets/img/work/job-new-installation-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
-                    </div>
-                    <figcaption>
-                      <span class="proof__num" aria-hidden="true">03</span>
-                      <strong class="proof__name">Installed and finished</strong>
-                      <span class="proof__text">Set on its stand, connected and cleaned up.</span>
-                    </figcaption>
-                  </figure>
-                </li>
-              </ol>
-              <div class="proof__progress" aria-hidden="true">
-                <span class="proof__progress-fill"></span>
+                    <p class="chat__msg chat__msg--in" style="--t:0.05">Hi! My AC is blowing warm air.</p>
+                    <p class="chat__msg chat__msg--out" style="--t:0.25">We can help. Which city are you in?</p>
+                    <p class="chat__msg chat__msg--in" style="--t:0.45">Buckeye.</p>
+                    <p class="chat__msg chat__msg--out" style="--t:0.65">A technician can typically arrive within 1 to 4 hours.</p>
+                  </div>
+                  <ul class="scene__chips" role="list">
+                    <li><svg class="icon"><use href="assets/icons/sprite.svg#i-phone"/></svg>Call</li>
+                    <li><svg class="icon"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>WhatsApp</li>
+                    <li><svg class="icon"><use href="assets/icons/sprite.svg#i-mail"/></svg>Email</li>
+                  </ul>
+                </div>
+
+                <!-- 2 · Vamos a su casa: mapa simplificado de la zona y la ruta -->
+                <div class="scene scene--route" data-scene="2">
+                  <svg class="route" viewBox="0 0 400 300">
+                    <g class="route__grid">
+                      <path d="M0 60H400M0 120H400M0 180H400M0 240H400M80 0V300M160 0V300M240 0V300M320 0V300"/>
+                    </g>
+                    <path class="route__road" d="M20 200 C120 190 220 205 390 182"/>
+                    <path class="route__road" d="M250 40 C255 120 262 200 268 290"/>
+                    <path class="route__line" pathLength="1" d="M330 190 C300 150 260 120 222 104"/>
+                    <g class="route__cities">
+                      <g><circle cx="361" cy="185" r="6"/><text x="361" y="172">Phoenix</text></g>
+                      <g><circle cx="257" cy="193" r="6"/><text x="226" y="214">Avondale</text></g>
+                      <g><circle cx="282" cy="200" r="6"/><text x="310" y="219">Cashion</text></g>
+                      <g><circle cx="168" cy="237" r="6"/><text x="168" y="258">Buckeye</text></g>
+                      <g><circle cx="250" cy="64" r="6"/><text x="250" y="51">Surprise</text></g>
+                      <g><circle cx="40" cy="167" r="6"/><text x="44" y="154">Tonopah</text></g>
+                    </g>
+                    <g class="route__home">
+                      <circle cx="222" cy="104" r="17"/>
+                      <path d="M213 106 222 97 231 106M216 104V113H228V104"/>
+                    </g>
+                  </svg>
+                  <p class="scene__badge scene__badge--time"><strong>1–4 h</strong><span>Typical arrival, depending on your location</span></p>
+                </div>
+
+                <!-- 3 · Cotización gratis en el momento -->
+                <div class="scene scene--estimate" data-scene="3">
+                  <div class="estimate">
+                    <p class="estimate__title">Estimate</p>
+                    <dl class="estimate__rows">
+                      <div style="--t:0.1"><dt>Cost of the estimate</dt><dd>$0</dd></div>
+                      <div style="--t:0.3"><dt>When</dt><dd>On the spot</dd></div>
+                      <div style="--t:0.5"><dt>Brands</dt><dd>All brands</dd></div>
+                    </dl>
+                    <p class="estimate__stamp">Free</p>
+                  </div>
+                </div>
+
+                <!-- 4 · Sale el equipo viejo (recorte de la foto real) -->
+                <div class="scene scene--old" data-scene="4">
+                  <div class="unit unit--old">
+                    <img class="unit__img" src="assets/img/work/cutout-old-unit-480.webp" srcset="assets/img/work/cutout-old-unit-480.webp 480w, assets/img/work/cutout-old-unit-900.webp 768w" sizes="(min-width: 60em) 40vw, 70vw" width="480" height="525" loading="lazy" decoding="async" alt="">
+                    <span class="unit__floor"></span>
+                  </div>
+                  <p class="scene__real"><img src="assets/img/work/job-old-unit-removal-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
+                </div>
+
+                <!-- 5 · Sube el nuevo con grúa -->
+                <div class="scene scene--crane" data-scene="5">
+                  <div class="unit unit--crane">
+                    <img class="unit__img" src="assets/img/work/cutout-crane-lift-480.webp" width="459" height="812" loading="lazy" decoding="async" alt="">
+                    <span class="unit__floor"></span>
+                  </div>
+                  <p class="scene__real"><img src="assets/img/work/job-crane-lift-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
+                </div>
+
+                <!-- 6 · Instalado y terminado, con las garantías confirmadas -->
+                <div class="scene scene--new" data-scene="6">
+                  <div class="unit unit--new">
+                    <img class="unit__img" src="assets/img/work/cutout-new-unit-480.webp" srcset="assets/img/work/cutout-new-unit-480.webp 480w, assets/img/work/cutout-new-unit-900.webp 900w" sizes="(min-width: 60em) 40vw, 70vw" width="480" height="586" loading="lazy" decoding="async" alt="">
+                    <span class="unit__floor"></span>
+                  </div>
+                  <ul class="scene__tags" role="list">
+                    <li style="--t:0.2"><svg class="icon"><use href="assets/icons/sprite.svg#i-check"/></svg>Industry standards</li>
+                    <li style="--t:0.4"><svg class="icon"><use href="assets/icons/sprite.svg#i-check"/></svg>2-year installation warranty</li>
+                    <li style="--t:0.6"><svg class="icon"><use href="assets/icons/sprite.svg#i-check"/></svg>10 years on parts and compressor</li>
+                  </ul>
+                  <p class="scene__real"><img src="assets/img/work/job-new-installation-640.webp" width="64" height="64" loading="lazy" decoding="async" alt="">Real photo</p>
+                </div>
+
+                <!-- 7 · Confort todo el año: casa con el aire circulando (sigue la estación) -->
+                <div class="scene scene--comfort" data-scene="7">
+                  <svg class="house" viewBox="0 0 400 320">
+                    <path class="house__ground" d="M10 292H390"/>
+                    <path class="house__body" d="M70 150 200 62 330 150V292H70Z"/>
+                    <path class="house__attic" d="M70 150H330"/>
+                    <rect class="house__unit" x="226" y="40" width="58" height="34" rx="5"/>
+                    <path class="house__unit-grill" d="M234 50H276M234 57H276M234 64H276"/>
+                    <path class="house__duct" d="M255 74V128H110"/>
+                    <path class="house__wall" d="M200 150V292"/>
+                    <g class="house__air">
+                      <path d="M135 132C130 170 145 200 132 238"/>
+                      <path d="M150 132C150 175 160 205 154 250"/>
+                      <path d="M245 132C240 170 255 200 242 238"/>
+                      <path d="M262 132C262 175 272 205 266 250"/>
+                    </g>
+                    <g class="house__vents">
+                      <rect x="124" y="128" width="40" height="8" rx="3"/>
+                      <rect x="234" y="128" width="40" height="8" rx="3"/>
+                    </g>
+                  </svg>
+                  <p class="scene__badge scene__badge--season">
+                    <span class="season-sun"><svg class="icon"><use href="assets/icons/sprite.svg#i-sun"/></svg>Cool in summer.</span>
+                    <span class="season-snow"><svg class="icon"><use href="assets/icons/sprite.svg#i-snow"/></svg>Warm in winter.</span>
+                  </p>
+                </div>
+
+                <ol class="story__dots" role="list">
+                  <li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+                </ol>
               </div>
             </div>
+
+            <ol class="story__steps" role="list">
+              <li class="story__step is-active" data-step="1">
+                <span class="story__num" aria-hidden="true">01</span>
+                <h3 class="story__title">It starts with a call</h3>
+                <p>Your AC stops cooling, or the heat will not come on. Call us, send a WhatsApp or write an email. We respond right away, in English or Spanish.</p>
+              </li>
+              <li class="story__step" data-step="2">
+                <span class="story__num" aria-hidden="true">02</span>
+                <h3 class="story__title">We come to you</h3>
+                <p>Depending on your location, a technician can typically arrive within 1 to 4 hours. We work in Phoenix, Avondale, Buckeye, Surprise, Tonopah, Cashion and nearby cities, with emergency and after-hours service.</p>
+              </li>
+              <li class="story__step" data-step="3">
+                <span class="story__num" aria-hidden="true">03</span>
+                <h3 class="story__title">A free estimate, on the spot</h3>
+                <p>We look at your system and advise you on the next steps. The estimate is free and provided on the spot, and we repair all brands.</p>
+              </li>
+              <li class="story__step" data-step="4">
+                <span class="story__num" aria-hidden="true">04</span>
+                <h3 class="story__title">The old unit comes out</h3>
+                <p>When it is time to replace it, the worn-out unit is strapped and lifted off the roof.</p>
+              </li>
+              <li class="story__step" data-step="5">
+                <span class="story__num" aria-hidden="true">05</span>
+                <h3 class="story__title">The new one goes up</h3>
+                <p>New equipment is lifted onto the roof by crane and set in place.</p>
+              </li>
+              <li class="story__step" data-step="6">
+                <span class="story__num" aria-hidden="true">06</span>
+                <h3 class="story__title">Installed and finished</h3>
+                <p>Installed in accordance with industry standards, using quality materials. Our installation is covered for 2 years, as the ROC requires, and new equipment includes the manufacturer&#39;s warranty: 10 years on parts and compressor.</p>
+                <p class="story__note">Photos from different jobs.</p>
+              </li>
+              <li class="story__step" data-step="7">
+                <span class="story__num" aria-hidden="true">07</span>
+                <h3 class="story__title">Comfortable all year</h3>
+                <p>Cool in summer, warm in winter. With preventive maintenance for all brands, we help keep it that way.</p>
+                <div class="story__actions">
+                  <a class="btn btn--primary btn--chip" href="#contact" data-quote-service="">
+                    <span class="btn__chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-doc"/></svg></span>
+                    Request an estimate
+                  </a>
+                  <a class="btn btn--secondary" href="tel:+16029192703">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
+                    (602) 919-2703
+                  </a>
+                </div>
+              </li>
+            </ol>
           </div>
-          <p class="proof__note">Photos from different jobs.</p>
 
           <h3 class="proof__sub" data-reveal>Inside the house, too</h3>
           <ul class="proof__inside" role="list">

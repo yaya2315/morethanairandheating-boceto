@@ -316,6 +316,43 @@ export const ES = {
   'City': 'Ciudad',
   'Contact me by': 'Contactarme por',
 
+  // Cómo trabajamos: historia al bajar (inicio)
+  'How it works': 'Cómo trabajamos',
+  'From your call to a comfortable home.': 'De su llamada a una casa cómoda.',
+  'Keep scrolling to follow a job, step by step. The equipment you see is cut out from photos of our own jobs.':
+    'Siga bajando para ver un trabajo, paso a paso. Los equipos que ve están recortados de fotos de nuestros propios trabajos.',
+  'Hi! My AC is blowing warm air.': '¡Hola! Mi aire está echando aire caliente.',
+  'We can help. Which city are you in?': 'Podemos ayudarle. ¿En qué ciudad está?',
+  'Buckeye.': 'Buckeye.',
+  'A technician can typically arrive within 1 to 4 hours.': 'Un técnico normalmente puede llegar en 1 a 4 horas.',
+  'Typical arrival, depending on your location': 'Llegada habitual, según su ubicación',
+  'Estimate': 'Cotización',
+  'Cost of the estimate': 'Costo de la cotización',
+  'On the spot': 'En el momento',
+  'Brands': 'Marcas',
+  'All brands': 'Todas las marcas',
+  'Free': 'Gratis',
+  'Industry standards': 'Normas de la industria',
+  '2-year installation warranty': 'Garantía de 2 años en la instalación',
+  '10 years on parts and compressor': '10 años en piezas y compresor',
+  'It starts with a call': 'Todo empieza con una llamada',
+  'Your AC stops cooling, or the heat will not come on. Call us, send a WhatsApp or write an email. We respond right away, in English or Spanish.':
+    'Su aire deja de enfriar o la calefacción no prende. Llámenos, mándenos un WhatsApp o escríbanos un correo. Respondemos de inmediato, en inglés o en español.',
+  'We come to you': 'Vamos a su casa',
+  'Depending on your location, a technician can typically arrive within 1 to 4 hours. We work in Phoenix, Avondale, Buckeye, Surprise, Tonopah, Cashion and nearby cities, with emergency and after-hours service.':
+    'Según su ubicación, un técnico normalmente puede llegar en 1 a 4 horas. Trabajamos en Phoenix, Avondale, Buckeye, Surprise, Tonopah, Cashion y ciudades cercanas, con servicio de emergencia y fuera de horario.',
+  'A free estimate, on the spot': 'Cotización gratis, en el momento',
+  'We look at your system and advise you on the next steps. The estimate is free and provided on the spot, and we repair all brands.':
+    'Revisamos su sistema y le orientamos sobre los siguientes pasos. La cotización es gratis y en el momento, y reparamos todas las marcas.',
+  'When it is time to replace it, the worn-out unit is strapped and lifted off the roof.':
+    'Cuando llega la hora de cambiarlo, el equipo desgastado se amarra y se retira del techo.',
+  'New equipment is lifted onto the roof by crane and set in place.': 'El equipo nuevo se sube al techo con grúa y se coloca en su lugar.',
+  'Installed in accordance with industry standards, using quality materials. Our installation is covered for 2 years, as the ROC requires, and new equipment includes the manufacturer\'s warranty: 10 years on parts and compressor.':
+    'Instalado conforme a las normas de la industria, con materiales de calidad. Nuestra instalación tiene 2 años de garantía, como lo exige el ROC, y el equipo nuevo incluye la garantía del fabricante: 10 años en piezas y compresor.',
+  'Comfortable all year': 'Cómodo todo el año',
+  'Cool in summer, warm in winter. With preventive maintenance for all brands, we help keep it that way.':
+    'Fresco en verano, cálido en invierno. Con mantenimiento preventivo para todas las marcas, le ayudamos a que siga así.',
+
   // Trabajo real (fotos de nuestros trabajos, inicio)
   'Real jobs. Real photos.': 'Trabajos reales. Fotos reales.',
   'From the roof to the attic.': 'Del techo al ático.',

@@ -1,16 +1,11 @@
 /* ==========================================================================
-   Trabajo real (inicio): fotos de nuestros propios trabajos
-   - Tres pasos numerados (sale el equipo viejo, sube el nuevo, queda instalado)
-     y una fila "dentro de la casa" (calefacción, ductos, mantenimiento).
-   - En teléfono cada fila se desliza de lado con imán (scroll-snap); en
-     computadora son cuadrículas de tres.
-   - Escena fija (solo navegadores con animation-timeline y sin "reducir
-     movimiento"): los tres pasos se quedan en pantalla mientras se baja; cada
-     uno entra con un fundido y su foto se acerca despacio, y una barra marca
-     el avance del 01 al 03. La fila "dentro de la casa" usa una escena más
-     simple: cada foto se "abre" desde un marco más pequeño.
-   - Sin soporte (Firefox) o con "reducir movimiento": las filas normales,
-     con la aparición de data-reveal.
+   Cómo trabajamos (inicio): encabezado de la sección, fila "dentro de la casa"
+   (calefacción, ductos, mantenimiento) y llamada a cotizar. La historia al
+   bajar va en story.css.
+   - En teléfono la fila se desliza de lado con imán (scroll-snap); en
+     computadora es una cuadrícula de tres.
+   - Con animation-timeline y sin "reducir movimiento", cada foto se "abre"
+     desde un marco más pequeño al bajar; si no, aparece con data-reveal.
    ========================================================================== */
 .proof {
   padding-block: 0 var(--section-y);
@@ -64,7 +59,6 @@
 }
 
 /* --- Filas de fotos ------------------------------------------------------ */
-.proof__steps,
 .proof__inside {
   display: grid;
   grid-auto-flow: column;
@@ -82,7 +76,6 @@
   scrollbar-width: none;
 }
 
-.proof__steps::-webkit-scrollbar,
 .proof__inside::-webkit-scrollbar {
   display: none;
 }
@@ -215,8 +208,7 @@
 
 /* Computadora: cuadrículas de tres, sin deslizar */
 @media (min-width: 60em) {
-  .proof__steps,
-  .proof__inside {
+    .proof__inside {
     grid-auto-flow: row;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-5);
@@ -229,119 +221,13 @@
 /* Señalar una foto: se acerca apenas (como las de la galería). Usa scale, que se
    suma al transform de la escena al bajar sin pisarlo */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .proof__media:not(.proof__media--float) img {
+  .proof__media img {
     transition: scale 0.6s var(--ease-smooth);
   }
 
-  .proof__shot:hover .proof__media:not(.proof__media--float) img {
+  .proof__shot:hover .proof__media img {
     scale: 1.04;
   }
-}
-
-/* --- Equipo recortado flotando (pasos 01-03) ---------------------------------
-   El equipo se recortó de la foto real (fondo quitado en la computadora, sin
-   retoques). Flota sobre un fondo suave con su sombra en el piso; se mece
-   despacio, gira un poco al bajar y se inclina hacia el cursor
-   (js/modules/glow.js escribe --rx / --ry). La miniatura de la esquina es la
-   foto original. */
-.proof__media--float {
-  display: grid;
-  place-items: center;
-  perspective: 1100px;
-  background:
-    radial-gradient(55% 45% at 50% 40%, rgb(255 255 255 / 0.95), transparent 72%),
-    radial-gradient(110% 60% at 50% 105%, var(--season-line), transparent 62%),
-    var(--season-soft);
-}
-
-.proof__scene {
-  position: relative;
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  width: 76%;
-  height: 74%;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.9s var(--ease-smooth);
-}
-
-/* Llena la escena sin deformarse y se apoya abajo, justo sobre su sombra */
-.proof__media .proof__cutout {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
-  filter:
-    drop-shadow(0 28px 26px rgb(15 42 74 / 0.22))
-    drop-shadow(0 6px 8px rgb(15 42 74 / 0.12));
-}
-
-/* Sombra en el piso: se encoge cuando el equipo sube */
-.proof__floor {
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  bottom: -2%;
-  height: 10%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(15 42 74 / 0.3), transparent);
-  filter: blur(4px);
-}
-
-.proof__real {
-  position: absolute;
-  left: var(--space-3);
-  bottom: var(--space-3);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 4px var(--space-3) 4px 4px;
-  border-radius: var(--r-pill);
-  background: rgb(255 255 255 / 0.88);
-  box-shadow: 0 8px 18px -12px rgb(15 42 74 / 0.45);
-  color: var(--ink);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  font-stretch: var(--stretch-ui);
-}
-
-.proof__media .proof__real img {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .proof__media .proof__cutout {
-    animation: float-bob 5.5s ease-in-out infinite alternate;
-  }
-
-  .proof__floor {
-    animation: floor-breathe 5.5s ease-in-out infinite alternate;
-  }
-
-  .proof__shot:nth-child(2) :is(.proof__cutout, .proof__floor) { animation-delay: -1.8s; }
-  .proof__shot:nth-child(3) :is(.proof__cutout, .proof__floor) { animation-delay: -3.6s; }
-}
-
-@keyframes float-bob {
-  from { translate: 0 0; }
-  to   { translate: 0 -10px; }
-}
-
-@keyframes floor-breathe {
-  from { scale: 1; opacity: 1; }
-  to   { scale: 0.86; opacity: 0.7; }
-}
-
-/* --- Barra de avance (solo se ve en la escena fija) ------------------------ */
-.proof__progress {
-  display: none;
 }
 
 /* --- Fila "dentro de la casa": cada foto se abre al bajar -------------------- */
@@ -385,213 +271,4 @@
 @keyframes proof-settle {
   from { transform: scale(1.22); }
   to   { transform: none; }
-}
-
-/* --- Escena fija de los tres pasos ------------------------------------------ */
-/* .proof__story es alta (da el recorrido); .proof__stage se queda pegada bajo el
-   encabezado y los tres pasos ocupan la misma celda, uno encima de otro. El
-   avance de la página dentro de .proof__story (--story) decide cuál se ve:
-   01 hasta ~1/3, 02 en el medio, 03 al final, con fundidos cortos entre ellos */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .proof__story {
-      /* Debajo de todo el encabezado (la franja superior puede seguir a la vista) */
-      --stage-top: calc(var(--chrome-h) + 0.5rem);
-      --stage-h: calc(100svh - var(--stage-top) - var(--mobile-bar-h) - 1rem);
-      height: calc(var(--stage-h) + 190svh);
-      view-timeline: --story block;
-    }
-
-    .proof__stage {
-      position: sticky;
-      top: var(--stage-top);
-      display: grid;
-      grid-template-rows: 1fr auto;
-      gap: var(--space-4);
-      height: var(--stage-h);
-    }
-
-    .proof__stage .proof__steps {
-      display: grid;
-      grid-template-areas: "step";
-      grid-template-columns: minmax(0, 1fr);
-      grid-auto-flow: row;
-      grid-auto-columns: auto;
-      min-height: 0;
-      margin: 0;
-      padding: 0;
-      overflow: visible;
-      scroll-snap-type: none;
-    }
-
-    .proof__stage .proof__shot {
-      grid-area: step;
-      min-height: 0;
-    }
-
-    /* Las fotos se funden una sobre otra; los textos no se enciman: el que sale
-       se va antes de que entre el siguiente */
-    .proof__stage :is(.proof__media, figcaption) {
-      animation: linear both;
-      animation-timeline: --story;
-      animation-range: contain 0% contain 100%;
-    }
-
-    .proof__stage .proof__shot:nth-child(1) .proof__media { animation-name: story-1; }
-    .proof__stage .proof__shot:nth-child(2) .proof__media { animation-name: story-2; }
-    .proof__stage .proof__shot:nth-child(3) .proof__media { animation-name: story-3; }
-    .proof__stage .proof__shot:nth-child(1) figcaption { animation-name: caption-1; }
-    .proof__stage .proof__shot:nth-child(2) figcaption { animation-name: caption-2; }
-    .proof__stage .proof__shot:nth-child(3) figcaption { animation-name: caption-3; }
-
-    /* Teléfono: foto arriba (llena el alto que sobra), pie abajo */
-    .proof__stage .proof__shot figure {
-      grid-template-rows: minmax(0, 1fr) auto;
-      height: 100%;
-    }
-
-    .proof__stage .proof__media {
-      aspect-ratio: auto;
-      min-height: 0;
-    }
-
-    /* El equipo de cada paso gira despacio mientras está en pantalla (además
-       de mecerse): rotate es su propia propiedad y no pisa el vaivén */
-    .proof__stage .proof__media .proof__cutout {
-      animation: float-bob 5.5s ease-in-out infinite alternate, story-turn linear both;
-      animation-timeline: auto, --story;
-    }
-
-    .proof__stage .proof__shot:nth-child(1) .proof__cutout { animation-range: normal, contain 0% contain 40%; }
-    .proof__stage .proof__shot:nth-child(2) .proof__cutout { animation-range: normal, contain 26% contain 74%; animation-delay: -1.8s, 0s; }
-    .proof__stage .proof__shot:nth-child(3) .proof__cutout { animation-range: normal, contain 60% contain 100%; animation-delay: -3.6s, 0s; }
-
-    .proof__progress {
-      display: block;
-      height: 4px;
-      overflow: hidden;
-      border-radius: var(--r-pill);
-      background: var(--season-line);
-    }
-
-    .proof__progress-fill {
-      display: block;
-      height: 100%;
-      border-radius: inherit;
-      background: var(--season);
-      transform-origin: left center;
-      animation: story-fill linear both;
-      animation-timeline: --story;
-      animation-range: contain 0% contain 100%;
-    }
-
-    /* Computadora: pie a la izquierda en grande, foto a la derecha */
-    @media (min-width: 60em) {
-      .proof__story {
-        --stage-h: calc(100svh - var(--stage-top) - 1.5rem);
-      }
-
-      .proof__stage {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        grid-template-rows: 1fr;
-        column-gap: var(--space-7);
-      }
-
-      .proof__stage .proof__steps {
-        grid-column: 1 / -1;
-        grid-row: 1;
-      }
-
-      .proof__stage .proof__shot figure {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        grid-template-rows: 1fr;
-        column-gap: var(--space-7);
-        align-items: center;
-      }
-
-      .proof__stage .proof__media {
-        grid-column: 2;
-        grid-row: 1;
-        height: 100%;
-      }
-
-      .proof__stage .proof__shot figcaption {
-        grid-column: 1;
-        grid-row: 1;
-        grid-template-columns: 1fr;
-        row-gap: var(--space-3);
-        align-self: center;
-        padding-bottom: var(--space-7);
-      }
-
-      .proof__stage .proof__num {
-        grid-row: auto;
-        font-size: clamp(4rem, 2rem + 5vw, 7rem);
-      }
-
-      .proof__stage .proof__name {
-        font-size: var(--fs-ed-banner);
-        line-height: 1.05;
-        letter-spacing: -0.035em;
-      }
-
-      .proof__stage .proof__text {
-        grid-column: 1;
-        max-width: 30ch;
-        font-size: var(--fs-lg);
-      }
-
-      /* La barra va bajo el pie, en la columna izquierda */
-      .proof__progress {
-        grid-column: 1;
-        grid-row: 1;
-        align-self: end;
-        width: 70%;
-        margin-bottom: var(--space-4);
-      }
-    }
-  }
-}
-
-@keyframes story-1 {
-  0%, 30% { opacity: 1; }
-  38%, 100% { opacity: 0; }
-}
-
-@keyframes story-2 {
-  0%, 28% { opacity: 0; }
-  36%, 64% { opacity: 1; }
-  72%, 100% { opacity: 0; }
-}
-
-@keyframes story-3 {
-  0%, 62% { opacity: 0; }
-  70%, 100% { opacity: 1; }
-}
-
-@keyframes story-turn {
-  from { rotate: y -16deg; scale: 0.94; }
-  to   { rotate: y 10deg; scale: 1; }
-}
-
-/* Textos: sale el anterior (hasta 33 % / 67 %) y entonces sube el siguiente */
-@keyframes caption-1 {
-  0%, 28% { opacity: 1; translate: 0 0; }
-  33%, 100% { opacity: 0; translate: 0 -1rem; }
-}
-
-@keyframes caption-2 {
-  0%, 33% { opacity: 0; translate: 0 1.5rem; }
-  38%, 62% { opacity: 1; translate: 0 0; }
-  67%, 100% { opacity: 0; translate: 0 -1rem; }
-}
-
-@keyframes caption-3 {
-  0%, 67% { opacity: 0; translate: 0 1.5rem; }
-  72%, 100% { opacity: 1; translate: 0 0; }
-}
-
-@keyframes story-fill {
-  from { transform: scaleX(0.04); }
-  to   { transform: scaleX(1); }
 }

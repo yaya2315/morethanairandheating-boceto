@@ -1,18 +1,12 @@
 /* Efectos que siguen al cursor (solo con ratón y sin "reducir movimiento"):
    - Brillo en las celdas con enlace (bento de Inicio y Servicios): escribe la
      posición del cursor en --mx / --my; lo pinta bento.css (.bento__cell--link::after).
-   - Inclinación de los equipos flotantes de "Trabajo real": escribe --rx / --ry
-     (grados) y proof.css gira la escena hacia el cursor. En la escena fija los
-     tres pasos están encimados, así que el valor va en la fila entera y lo
-     heredan los tres.
+   - Inclinación de los equipos de la historia ("How it works"): escribe --rx / --ry
+     (grados) en el marco de la escena y story.css gira el equipo hacia el cursor.
    En teléfonos no hay cursor que seguir. */
 const CARD = '.bento__cell--link';
-const FLOAT = '.proof__media--float';
+const FLOAT = '.story__frame';
 const MAX_TILT = 7; // grados
-
-function tiltTarget(media) {
-  return media.closest('.proof__stage')?.querySelector('.proof__steps') || media;
-}
 
 export function initGlow() {
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -52,7 +46,7 @@ export function initGlow() {
       const box = media.getBoundingClientRect();
       const x = (last.clientX - box.left) / box.width - 0.5; // -0.5 … 0.5
       const y = (last.clientY - box.top) / box.height - 0.5;
-      const target = tiltTarget(media);
+      const target = media;
       if (tilted && tilted !== target) resetTilt();
       tilted = target;
       target.style.setProperty('--ry', `${(x * 2 * MAX_TILT).toFixed(2)}deg`);
