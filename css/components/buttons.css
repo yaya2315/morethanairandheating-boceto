@@ -161,3 +161,26 @@
     transform: rotate(360deg);
   }
 }
+
+/* Hecho: tras elegir WhatsApp o correo, el botón de enviar muestra una palomita
+   unos segundos (js/modules/quote-form.js pone data-done). Reutiliza el
+   espacio del spinner, sin cambiar el texto */
+.btn[data-done] .btn__spinner {
+  display: inline-block;
+  border: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn[data-done] .btn__spinner {
+    animation: done-pop 0.55s var(--ease-spring) both;
+  }
+}
+
+@keyframes done-pop {
+  from { transform: scale(0) rotate(-30deg); }
+  to   { transform: none; }
+}

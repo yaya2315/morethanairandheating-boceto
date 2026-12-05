@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Trabajo real (inicio): fotos de nuestros propios trabajos
+   - Tres pasos numerados (sale el equipo viejo, sube el nuevo, queda instalado)
+     y una fila "dentro de la casa" (calefacción, ductos, mantenimiento).
+   - En teléfono cada fila se desliza de lado con imán (scroll-snap); en
+     computadora son cuadrículas de tres.
+   - Escena al bajar (solo navegadores con animation-timeline): cada foto se
+     "abre" desde un marco más pequeño y se acerca un poco. Sin soporte o con "reducir movimiento": fotos fijas
+     con la aparición normal de data-reveal.
+   ========================================================================== */
+.proof {
+  padding-block: 0 var(--section-y);
+}
+
+.proof__head {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  margin-bottom: var(--space-7);
+}
+
+/* Rótulo en Archivo muy ancha y ligera: contraste con el titular grueso en Bricolage */
+.proof__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--season);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-numeral);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.proof__kicker::before {
+  content: "";
+  width: 2.5rem;
+  height: 3px;
+  border-radius: var(--r-pill);
+  background: currentColor;
+}
+
+.proof__title {
+  max-width: 18ch;
+  font-family: var(--font-heading);
+  font-size: var(--fs-ed-banner);
+  font-weight: 700;
+  font-stretch: 100%;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.proof__lead {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-lg);
+}
+
+/* --- Filas de fotos ------------------------------------------------------ */
+.proof__steps,
+.proof__inside {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(80%, 22rem);
+  gap: var(--space-4);
+  /* A todo lo ancho de la pantalla, alineada con el texto */
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter) var(--space-3);
+  list-style: none;
+  /* Deslizar de lado en teléfono, con imán en cada foto */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.proof__steps::-webkit-scrollbar,
+.proof__inside::-webkit-scrollbar {
+  display: none;
+}
+
+.proof__shot {
+  scroll-snap-align: start;
+}
+
+.proof__shot figure {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.proof__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-lg);
+  background: var(--season-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.proof__shot--sm .proof__media {
+  aspect-ratio: 1;
+}
+
+.proof__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+}
+
+/* Pie: número grande en Archivo ancha, nombre en Bricolage, texto corto */
+.proof__shot figcaption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  align-items: baseline;
+}
+
+.proof__num {
+  grid-row: span 2;
+  color: var(--season);
+  font-size: var(--fs-2xl);
+  font-weight: 300;
+  font-stretch: var(--stretch-numeral);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.proof__name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  font-stretch: 100%;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.proof__text {
+  grid-column: 2;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+/* Sin número (fila de adentro): el texto ocupa todo el ancho */
+.proof__shot--sm figcaption {
+  grid-template-columns: 1fr;
+}
+
+.proof__shot--sm .proof__text {
+  grid-column: 1;
+}
+
+.proof__note {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.proof__sub {
+  margin: var(--space-8) 0 var(--space-5);
+  font-family: var(--font-heading);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.proof__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--season-line);
+  border-radius: var(--r-lg);
+  background: var(--season-soft);
+}
+
+.proof__cta-text {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  font-stretch: 100%;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+@media (max-width: 39.99em) {
+  .proof__cta {
+    padding: var(--space-5);
+  }
+
+  .proof__cta .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Computadora: cuadrículas de tres, sin deslizar */
+@media (min-width: 60em) {
+  .proof__steps,
+  .proof__inside {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+}
+
+/* Señalar una foto: se acerca apenas (como las de la galería). Usa scale, que se
+   suma al transform de la escena al bajar sin pisarlo */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .proof__media img {
+    transition: scale 0.6s var(--ease-smooth);
+  }
+
+  .proof__shot:hover .proof__media img {
+    scale: 1.04;
+  }
+}
+
+/* --- Escena al bajar ---------------------------------------------------- */
+/* La línea de tiempo es la fila entera (su desplazamiento en la página), así
+   funciona igual aunque en teléfono la fila se deslice de lado */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .proof__steps,
+    .proof__inside {
+      view-timeline: --proof-row block;
+    }
+
+    .proof__media {
+      animation: proof-open linear both;
+      animation-timeline: --proof-row;
+      animation-range: entry 5% cover 38%;
+    }
+
+    .proof__media img {
+      animation: proof-settle linear both;
+      animation-timeline: --proof-row;
+      animation-range: entry 0% cover 55%;
+    }
+
+    /* Escalonado: cada foto empieza un poco después que la anterior */
+    .proof__shot:nth-child(2) .proof__media { animation-range: entry 15% cover 44%; }
+    .proof__shot:nth-child(3) .proof__media { animation-range: entry 25% cover 50%; }
+
+    /* Mientras corre la escena, la aparición de data-reveal no se suma */
+    .js .proof__shot[data-reveal] {
+      opacity: 1;
+      translate: none;
+      transition: none;
+    }
+  }
+}
+
+@keyframes proof-open {
+  from { clip-path: inset(12% 10% 12% 10% round var(--r-lg)); }
+  to   { clip-path: inset(0 0 0 0 round var(--r-lg)); }
+}
+
+@keyframes proof-settle {
+  from { transform: scale(1.22); }
+  to   { transform: none; }
+}

@@ -106,6 +106,54 @@
   display: none;
 }
 
+/* Escena del mapa (js/modules/service-map.js): al verse, las zonas crecen una
+   tras otra desde Phoenix hacia el oeste (--d = orden en la ola), luego "salta"
+   el punto de cada ciudad y aparece su nombre. Las zonas y puntos son trazos SVG
+   de Leaflet: crecen desde su propio centro (transform-box). Los nombres solo
+   cambian de opacidad, porque Leaflet los coloca con transform. */
+@media (prefers-reduced-motion: no-preference) {
+  .area-map__canvas .area-map__zone,
+  .area-map__canvas .area-map__dot {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .area-map__canvas.is-ready:not(.is-live) :is(.area-map__zone, .area-map__dot, .area-map__label) {
+    opacity: 0;
+  }
+
+  .area-map__canvas.is-live .area-map__zone {
+    animation: zone-grow 1.2s var(--ease-smooth) both;
+    animation-delay: calc(var(--d, 0) * 160ms);
+  }
+
+  .area-map__canvas.is-live .area-map__dot {
+    animation: dot-pop 0.6s var(--ease-spring) both;
+    animation-delay: calc(var(--d, 0) * 160ms + 450ms);
+  }
+
+  .area-map__canvas.is-live .area-map__label {
+    animation: label-in 0.5s var(--ease-out) both;
+    animation-delay: calc(var(--d, 0) * 160ms + 600ms);
+  }
+}
+
+@keyframes zone-grow {
+  from { scale: 0; opacity: 0; }
+  40%  { opacity: 1; }
+  to   { scale: 1; opacity: 1; }
+}
+
+@keyframes dot-pop {
+  from { scale: 0; opacity: 0; }
+  to   { scale: 1; opacity: 1; }
+}
+
+@keyframes label-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 .area-map__caption {
   color: var(--text-muted);
   font-size: var(--fs-sm);

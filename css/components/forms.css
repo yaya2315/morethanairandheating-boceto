@@ -88,6 +88,32 @@
   border-color: var(--danger);
 }
 
+/* Campo correcto (js/modules/form-utils.js pone data-valid al salir de él):
+   palomita verde a la derecha que salta al aparecer */
+.input[data-valid] {
+  padding-right: var(--space-7);
+  border-color: var(--success-line);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23135C2E'/%3E%3Cpath d='m7 12.5 3.2 3.2L17 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: 1.25rem;
+}
+
+.input[data-valid]:focus {
+  border-color: var(--blue-600);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .input[data-valid] {
+    animation: valid-pop 0.5s var(--ease-spring) both;
+  }
+}
+
+@keyframes valid-pop {
+  from { background-size: 0; }
+  to   { background-size: 1.25rem; }
+}
+
 .field__error {
   font-size: var(--fs-sm);
   color: var(--danger);

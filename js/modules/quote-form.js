@@ -99,8 +99,15 @@ function initSendDialog(form) {
   const whatsapp = dialog.querySelector('[data-send="whatsapp"]');
   const email = dialog.querySelector('[data-send="email"]');
 
+  const submit = form.querySelector('[type="submit"]');
+  let doneTimer = 0;
+
   const chosen = (method) => {
     dialog.close();
+    // Palomita en el botón unos segundos (buttons.css, data-done)
+    clearTimeout(doneTimer);
+    submit?.setAttribute('data-done', '');
+    doneTimer = setTimeout(() => submit?.removeAttribute('data-done'), 2800);
     setStatus(form, 'success', method === 'whatsapp'
       ? t('Your message opened in WhatsApp. Press send there to finish.')
       : t('Your message opened in your email app. Send it there to finish.'));

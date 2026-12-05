@@ -13,6 +13,7 @@ import { initAnalytics } from './modules/analytics.js';
 import { initConsent } from './modules/consent.js';
 import { initMedia } from './modules/media.js';
 import { initServiceMap } from './modules/service-map.js';
+import { initGlow } from './modules/glow.js';
 
 initLoader();
 initI18n();
@@ -27,6 +28,7 @@ initQuoteForm();
 initReviews();
 initMedia();
 initServiceMap();
+initGlow();
 initConsent();
 
 document.querySelectorAll('[data-year]').forEach((el) => {

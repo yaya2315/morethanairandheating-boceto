@@ -52,8 +52,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261202a">
-  <script type="module" src="js/main.js?v=20261202a"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261204a">
+  <script type="module" src="js/main.js?v=20261204a"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -333,6 +333,105 @@
               </a>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <!-- Trabajo real: fotos de nuestros propios trabajos (assets/img/work).
+           Sin caras ni datos de clientes; WebP sin metadatos (sin GPS).
+           Los pies describen solo lo que se ve en cada foto. Son de trabajos
+           distintos: no se presentan como un "antes y después" de la misma casa. -->
+      <section class="proof" aria-labelledby="proof-title">
+        <div class="container">
+          <div class="proof__head" data-reveal>
+            <p class="proof__kicker">Real jobs. Real photos.</p>
+            <h2 class="proof__title" id="proof-title">From the roof to the attic.</h2>
+            <p class="proof__lead">Every photo here comes from one of our own jobs. No stock images.</p>
+          </div>
+
+          <ol class="proof__steps" role="list">
+            <li class="proof__shot" data-reveal>
+              <figure>
+                <div class="proof__media">
+                  <img src="assets/img/work/job-old-unit-removal-640.webp" srcset="assets/img/work/job-old-unit-removal-640.webp 640w, assets/img/work/job-old-unit-removal-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="480" loading="lazy" decoding="async" alt="Old, rusted rooftop air conditioning unit strapped for removal" style="--pos: 50% 70%">
+                </div>
+                <figcaption>
+                  <span class="proof__num" aria-hidden="true">01</span>
+                  <strong class="proof__name">The old unit comes out</strong>
+                  <span class="proof__text">A worn-out rooftop unit, strapped and ready to be lifted off.</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="proof__shot" data-reveal>
+              <figure>
+                <div class="proof__media">
+                  <img src="assets/img/work/job-crane-lift-640.webp" srcset="assets/img/work/job-crane-lift-640.webp 640w, assets/img/work/job-crane-lift-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="717" loading="lazy" decoding="async" alt="New air conditioning unit lifted by crane over a flat roof" style="--pos: 50% 40%">
+                </div>
+                <figcaption>
+                  <span class="proof__num" aria-hidden="true">02</span>
+                  <strong class="proof__name">The new one goes up</strong>
+                  <span class="proof__text">New equipment lifted onto the roof by crane.</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="proof__shot" data-reveal>
+              <figure>
+                <div class="proof__media">
+                  <img src="assets/img/work/job-new-installation-640.webp" srcset="assets/img/work/job-new-installation-640.webp 640w, assets/img/work/job-new-installation-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="853" loading="lazy" decoding="async" alt="Newly installed air conditioning unit on a metal stand on a shingle roof" style="--pos: 50% 55%">
+                </div>
+                <figcaption>
+                  <span class="proof__num" aria-hidden="true">03</span>
+                  <strong class="proof__name">Installed and finished</strong>
+                  <span class="proof__text">Set on its stand, connected and cleaned up.</span>
+                </figcaption>
+              </figure>
+            </li>
+          </ol>
+          <p class="proof__note">Photos from different jobs.</p>
+
+          <h3 class="proof__sub" data-reveal>Inside the house, too</h3>
+          <ul class="proof__inside" role="list">
+            <li class="proof__shot proof__shot--sm" data-reveal>
+              <figure>
+                <div class="proof__media">
+                  <img src="assets/img/work/job-attic-furnace-640.webp" srcset="assets/img/work/job-attic-furnace-640.webp 640w, assets/img/work/job-attic-furnace-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="853" loading="lazy" decoding="async" alt="Furnace with metal vent pipe installed in an attic" style="--pos: 50% 40%">
+                </div>
+                <figcaption>
+                  <strong class="proof__name">Heating</strong>
+                  <span class="proof__text">Furnace and venting in the attic.</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="proof__shot proof__shot--sm" data-reveal>
+              <figure>
+                <div class="proof__media">
+                  <img src="assets/img/work/job-ductwork-640.webp" srcset="assets/img/work/job-ductwork-640.webp 640w, assets/img/work/job-ductwork-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="480" loading="lazy" decoding="async" alt="Sheet-metal ductwork installed along a ceiling" style="--pos: 45% 35%">
+                </div>
+                <figcaption>
+                  <strong class="proof__name">Ductwork</strong>
+                  <span class="proof__text">Sheet-metal ductwork along the ceiling.</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="proof__shot proof__shot--sm" data-reveal>
+              <figure>
+                <div class="proof__media">
+                  <img src="assets/img/work/job-coil-cleaning-640.webp" srcset="assets/img/work/job-coil-cleaning-640.webp 640w, assets/img/work/job-coil-cleaning-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="853" loading="lazy" decoding="async" alt="Gloved hand cleaning built-up dirt from an air conditioning coil" style="--pos: 50% 45%">
+                </div>
+                <figcaption>
+                  <strong class="proof__name">Maintenance</strong>
+                  <span class="proof__text">Cleaning built-up dirt from a coil.</span>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <div class="proof__cta" data-reveal>
+            <p class="proof__cta-text">Estimates are free and provided on the spot.</p>
+            <a class="btn btn--primary btn--lg btn--chip" href="#contact" data-quote-service="">
+              <span class="btn__chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-doc"/></svg></span>
+              Request an estimate
+            </a>
+          </div>
         </div>
       </section>
 

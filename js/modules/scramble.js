@@ -14,12 +14,13 @@
    - Se espera a que la pantalla de carga se vaya, y se repite cada vez que una
      sección vuelve a mostrarse, igual que la aparición de js/modules/reveal.js. */
 
-// Titulares de las secciones, títulos y cifras de las celdas, y el año grande
+// Solo los titulares de cada sección y las cifras grandes: si se anima todo, nada
+// destaca. Los subtítulos (h3) y los títulos de las celdas aparecen sin efecto
 const SELECTOR = [
-  'main h1', 'main h2', 'main h3',
-  '.bento__title', '.bento__num', '.why__year',
+  'main h1', 'main h2',
+  '.bento__num', '.why__year',
 ].join(',');
-// Largo máximo (en caracteres) de un texto que se anima: "1994", "ROC 330581",
+// Largo máximo (en caracteres) de un texto que se anima: "1994", "Reviews",
 // "Who you are hiring." sí; los titulares de dos líneas y las frases de las celdas, no
 const MAX_CHARS = 24;
 // Lo que no se anima: diálogos, avisos y el visor de fotos

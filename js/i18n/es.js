@@ -286,6 +286,32 @@ export const ES = {
   'Who you are hiring.': 'A quién está contratando.',
   'Phoenix, Avondale, Buckeye, Surprise, Tonopah and Cashion.': 'Phoenix, Avondale, Buckeye, Surprise, Tonopah y Cashion.',
 
+  // Trabajo real (fotos de nuestros trabajos, inicio)
+  'Real jobs. Real photos.': 'Trabajos reales. Fotos reales.',
+  'From the roof to the attic.': 'Del techo al ático.',
+  'Every photo here comes from one of our own jobs. No stock images.': 'Cada foto aquí es de uno de nuestros propios trabajos. Nada de fotos de catálogo.',
+  'The old unit comes out': 'Sale el equipo viejo',
+  'A worn-out rooftop unit, strapped and ready to be lifted off.': 'Un equipo de techo desgastado, amarrado y listo para retirarse.',
+  'The new one goes up': 'Sube el nuevo',
+  'New equipment lifted onto the roof by crane.': 'El equipo nuevo se sube al techo con grúa.',
+  'Installed and finished': 'Instalado y terminado',
+  'Set on its stand, connected and cleaned up.': 'Sobre su base, conectado y con el área limpia.',
+  'Photos from different jobs.': 'Fotos de distintos trabajos.',
+  'Inside the house, too': 'También dentro de la casa',
+  'Heating': 'Calefacción',
+  'Furnace and venting in the attic.': 'Calentador y su ventilación en el ático.',
+  'Ductwork': 'Ductos',
+  'Sheet-metal ductwork along the ceiling.': 'Ductos de lámina a lo largo del techo.',
+  'Maintenance': 'Mantenimiento',
+  'Cleaning built-up dirt from a coil.': 'Limpieza de la suciedad acumulada en un serpentín.',
+  'Estimates are free and provided on the spot.': 'Las cotizaciones son gratis y en el momento.',
+  'Old, rusted rooftop air conditioning unit strapped for removal': 'Equipo de aire acondicionado de techo, viejo y oxidado, amarrado para retirarlo',
+  'New air conditioning unit lifted by crane over a flat roof': 'Equipo de aire acondicionado nuevo subido con grúa sobre un techo plano',
+  'Newly installed air conditioning unit on a metal stand on a shingle roof': 'Equipo de aire acondicionado recién instalado sobre una base metálica en un techo de tejas',
+  'Furnace with metal vent pipe installed in an attic': 'Calentador con tubo de ventilación metálico instalado en un ático',
+  'Sheet-metal ductwork installed along a ceiling': 'Ductos de lámina instalados a lo largo del techo',
+  'Gloved hand cleaning built-up dirt from an air conditioning coil': 'Mano con guante limpiando la suciedad acumulada de un serpentín de aire acondicionado',
+
   // Título de la página
   'AC & Heating Installation and Repair | More Than Air and Heating LLC':
     'Instalación y reparación de aire acondicionado y calefacción | More Than Air and Heating LLC',
