@@ -52,7 +52,7 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261204a">
+  <link rel="stylesheet" href="css/styles.min.css?v=20261204b">
   <script type="module" src="js/main.js?v=20261204a"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
@@ -348,44 +348,54 @@
             <p class="proof__lead">Every photo here comes from one of our own jobs. No stock images.</p>
           </div>
 
-          <ol class="proof__steps" role="list">
-            <li class="proof__shot" data-reveal>
-              <figure>
-                <div class="proof__media">
-                  <img src="assets/img/work/job-old-unit-removal-640.webp" srcset="assets/img/work/job-old-unit-removal-640.webp 640w, assets/img/work/job-old-unit-removal-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="480" loading="lazy" decoding="async" alt="Old, rusted rooftop air conditioning unit strapped for removal" style="--pos: 50% 70%">
-                </div>
-                <figcaption>
-                  <span class="proof__num" aria-hidden="true">01</span>
-                  <strong class="proof__name">The old unit comes out</strong>
-                  <span class="proof__text">A worn-out rooftop unit, strapped and ready to be lifted off.</span>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="proof__shot" data-reveal>
-              <figure>
-                <div class="proof__media">
-                  <img src="assets/img/work/job-crane-lift-640.webp" srcset="assets/img/work/job-crane-lift-640.webp 640w, assets/img/work/job-crane-lift-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="717" loading="lazy" decoding="async" alt="New air conditioning unit lifted by crane over a flat roof" style="--pos: 50% 40%">
-                </div>
-                <figcaption>
-                  <span class="proof__num" aria-hidden="true">02</span>
-                  <strong class="proof__name">The new one goes up</strong>
-                  <span class="proof__text">New equipment lifted onto the roof by crane.</span>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="proof__shot" data-reveal>
-              <figure>
-                <div class="proof__media">
-                  <img src="assets/img/work/job-new-installation-640.webp" srcset="assets/img/work/job-new-installation-640.webp 640w, assets/img/work/job-new-installation-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="853" loading="lazy" decoding="async" alt="Newly installed air conditioning unit on a metal stand on a shingle roof" style="--pos: 50% 55%">
-                </div>
-                <figcaption>
-                  <span class="proof__num" aria-hidden="true">03</span>
-                  <strong class="proof__name">Installed and finished</strong>
-                  <span class="proof__text">Set on its stand, connected and cleaned up.</span>
-                </figcaption>
-              </figure>
-            </li>
-          </ol>
+          <!-- Escena fija (proof.css): la fila de pasos se queda en pantalla y cada
+               paso aparece al bajar. Sin soporte o con "reducir movimiento" es
+               la fila normal de tres fotos -->
+          <div class="proof__story">
+            <div class="proof__stage">
+              <ol class="proof__steps" role="list">
+                <li class="proof__shot" data-reveal>
+                  <figure>
+                    <div class="proof__media">
+                      <img src="assets/img/work/job-old-unit-removal-640.webp" srcset="assets/img/work/job-old-unit-removal-640.webp 640w, assets/img/work/job-old-unit-removal-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="480" loading="lazy" decoding="async" alt="Old, rusted rooftop air conditioning unit strapped for removal" style="--pos: 50% 70%">
+                    </div>
+                    <figcaption>
+                      <span class="proof__num" aria-hidden="true">01</span>
+                      <strong class="proof__name">The old unit comes out</strong>
+                      <span class="proof__text">A worn-out rooftop unit, strapped and ready to be lifted off.</span>
+                    </figcaption>
+                  </figure>
+                </li>
+                <li class="proof__shot" data-reveal>
+                  <figure>
+                    <div class="proof__media">
+                      <img src="assets/img/work/job-crane-lift-640.webp" srcset="assets/img/work/job-crane-lift-640.webp 640w, assets/img/work/job-crane-lift-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="717" loading="lazy" decoding="async" alt="New air conditioning unit lifted by crane over a flat roof" style="--pos: 50% 40%">
+                    </div>
+                    <figcaption>
+                      <span class="proof__num" aria-hidden="true">02</span>
+                      <strong class="proof__name">The new one goes up</strong>
+                      <span class="proof__text">New equipment lifted onto the roof by crane.</span>
+                    </figcaption>
+                  </figure>
+                </li>
+                <li class="proof__shot" data-reveal>
+                  <figure>
+                    <div class="proof__media">
+                      <img src="assets/img/work/job-new-installation-640.webp" srcset="assets/img/work/job-new-installation-640.webp 640w, assets/img/work/job-new-installation-1200.webp 1200w" sizes="(min-width: 60em) 30vw, 80vw" width="640" height="853" loading="lazy" decoding="async" alt="Newly installed air conditioning unit on a metal stand on a shingle roof" style="--pos: 50% 55%">
+                    </div>
+                    <figcaption>
+                      <span class="proof__num" aria-hidden="true">03</span>
+                      <strong class="proof__name">Installed and finished</strong>
+                      <span class="proof__text">Set on its stand, connected and cleaned up.</span>
+                    </figcaption>
+                  </figure>
+                </li>
+              </ol>
+              <div class="proof__progress" aria-hidden="true">
+                <span class="proof__progress-fill"></span>
+              </div>
+            </div>
+          </div>
           <p class="proof__note">Photos from different jobs.</p>
 
           <h3 class="proof__sub" data-reveal>Inside the house, too</h3>
