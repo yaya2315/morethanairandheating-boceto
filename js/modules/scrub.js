@@ -2,6 +2,8 @@
    Cada elemento con [data-scrub] recibe --p (0 → 1) según su posición:
    - data-scrub="exit": 0 mientras está arriba del todo, 1 cuando ya salió por
      arriba (para el hero, que se ve desde el principio).
+   - data-scrub="through": 0 cuando entra por abajo, 1 cuando sale por arriba
+     (para la tira de fotos, que avanza de lado mientras cruza la pantalla).
    - data-scrub (por defecto): 0 cuando su parte de arriba entra por abajo de la
      pantalla, 1 cuando llega a ~35 % desde arriba. Así la escena se arma
      mientras se lee y queda completa antes de irse.
@@ -21,9 +23,12 @@ export function initScrub() {
   const progress = (el) => {
     const box = el.getBoundingClientRect();
     const vh = window.innerHeight;
-    const p = el.dataset.scrub === 'exit'
+    const mode = el.dataset.scrub;
+    const p = mode === 'exit'
       ? -box.top / Math.max(1, box.height)
-      : (vh - box.top) / (vh * 0.65);
+      : mode === 'through'
+        ? (vh - box.top) / (vh + box.height)
+        : (vh - box.top) / (vh * 0.65);
     return Math.min(1, Math.max(0, p));
   };
 

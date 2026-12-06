@@ -396,7 +396,7 @@ export const ES = {
   'Cleaning built-up dirt from a coil.': 'Limpieza de la suciedad acumulada en un serpentín.',
   'Estimates are free and provided on the spot.': 'Las cotizaciones son gratis y en el momento.',
   'Real work': 'Trabajo real',
-  'From the roof to the attic. Tap a photo to see it larger.': 'Del techo al ático. Toque una foto para verla en grande.',
+  'Real photos from our own jobs. Tap one to see it larger.': 'Fotos reales de nuestros propios trabajos. Toque una para verla en grande.',
   'View larger photo': 'Ver la foto en grande',
   'Old unit removal': 'Retiro del equipo viejo',
   'Rusted rooftop unit': 'Equipo de techo oxidado',
