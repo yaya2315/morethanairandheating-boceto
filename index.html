@@ -52,8 +52,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261205b">
-  <script type="module" src="js/main.js?v=20261205b"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261205c">
+  <script type="module" src="js/main.js?v=20261205c"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -352,13 +352,16 @@
           </div>
         </div>
 
-        <!-- Fotos reales de trabajos propios (sin caras): tira pequeña que avanza de lado
-             al bajar (--p con data-scrub="through", jobs.css). Con "reducir movimiento" o
-             sin JS se desliza con el dedo. Al tocar una foto se abre en grande (jobs.js). -->
+        <!-- Fotos reales de trabajos propios (sin caras): tira pequeña sin fin que avanza
+             sola y al bajar (jobs.css · js/modules/jobs.js). Las fotos que se suben en el
+             panel (admin → Galería) se agregan solas al principio. Con "reducir movimiento"
+             o sin JS se desliza con el dedo. Al tocar una foto se abre en grande.
+             data-in-panel: esa foto ya está subida en la Galería del panel; cuando las
+             fotos del panel cargan, esta copia fija se esconde para no repetirla. -->
         <p class="container jobs__note">Real photos from our own jobs. Tap one to see it larger.</p>
-        <div class="jobs" data-scrub="through">
+        <div class="jobs" data-jobs>
           <ul class="jobs__track" role="list">
-            <li class="jobs__item">
+            <li class="jobs__item" data-in-panel>
               <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-old-unit-removal-1600.webp" data-w="1600" data-h="1200" data-caption="A worn-out rooftop unit, strapped and ready to be lifted off.">
               <img class="jobs__img" src="assets/img/work/job-old-unit-removal-480.webp" srcset="assets/img/work/job-old-unit-removal-480.webp 480w, assets/img/work/job-old-unit-removal-960.webp 960w" sizes="(min-width: 60em) 300px, 240px" width="480" height="360" loading="lazy" decoding="async" alt="">
               <span class="jobs__tag">Old unit removal</span>
@@ -372,7 +375,7 @@
               <span class="visually-hidden">View larger photo</span>
               </button>
             </li>
-            <li class="jobs__item">
+            <li class="jobs__item" data-in-panel>
               <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-crane-lift-1600.webp" data-w="1536" data-h="1720" data-caption="New equipment lifted onto the roof by crane.">
               <img class="jobs__img" src="assets/img/work/job-crane-lift-480.webp" srcset="assets/img/work/job-crane-lift-480.webp 480w, assets/img/work/job-crane-lift-960.webp 960w" sizes="(min-width: 60em) 300px, 240px" width="480" height="538" loading="lazy" decoding="async" alt="">
               <span class="jobs__tag">Crane lift</span>
@@ -393,21 +396,21 @@
               <span class="visually-hidden">View larger photo</span>
               </button>
             </li>
-            <li class="jobs__item">
+            <li class="jobs__item" data-in-panel>
               <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-attic-furnace-1600.webp" data-w="1512" data-h="2016" data-caption="Furnace and venting in the attic.">
               <img class="jobs__img" src="assets/img/work/job-attic-furnace-480.webp" srcset="assets/img/work/job-attic-furnace-480.webp 480w, assets/img/work/job-attic-furnace-960.webp 960w" sizes="(min-width: 60em) 300px, 240px" width="480" height="640" loading="lazy" decoding="async" alt="">
               <span class="jobs__tag">Attic furnace</span>
               <span class="visually-hidden">View larger photo</span>
               </button>
             </li>
-            <li class="jobs__item">
+            <li class="jobs__item" data-in-panel>
               <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-ductwork-1600.webp" data-w="1600" data-h="1200" data-caption="Sheet-metal ductwork along the ceiling.">
               <img class="jobs__img" src="assets/img/work/job-ductwork-480.webp" srcset="assets/img/work/job-ductwork-480.webp 480w, assets/img/work/job-ductwork-960.webp 960w" sizes="(min-width: 60em) 300px, 240px" width="480" height="360" loading="lazy" decoding="async" alt="">
               <span class="jobs__tag">Ductwork</span>
               <span class="visually-hidden">View larger photo</span>
               </button>
             </li>
-            <li class="jobs__item">
+            <li class="jobs__item" data-in-panel>
               <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-coil-cleaning-1600.webp" data-w="1536" data-h="2048" data-caption="Cleaning built-up dirt from a coil.">
               <img class="jobs__img" src="assets/img/work/job-coil-cleaning-480.webp" srcset="assets/img/work/job-coil-cleaning-480.webp 480w, assets/img/work/job-coil-cleaning-960.webp 960w" sizes="(min-width: 60em) 300px, 240px" width="480" height="640" loading="lazy" decoding="async" alt="">
               <span class="jobs__tag">Coil cleaning</span>

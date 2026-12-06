@@ -219,6 +219,7 @@ function imageReady(img) {
 let viewerItems = [];
 
 const galleryPhoto = (item) => ({
+  thumb: item.thumbUrl,
   src: item.fullUrl,
   width: item.width || 1600,
   height: item.height || 1200,
@@ -351,6 +352,10 @@ async function load() {
     applySitePhotos();
     galleryItems = mediaSnap.docs.map((doc) => trustedItem(doc.data())).filter(Boolean);
     renderGallery();
+    // Las fotos de la galería también van en la tira de fotos del inicio (jobs.js)
+    document.dispatchEvent(new CustomEvent('galleryphotos', {
+      detail: galleryItems.filter((item) => item.type === 'image').map(galleryPhoto),
+    }));
   } catch (error) {
     // Sin conexión o sin permiso: el sitio sigue con lo que ya tenía
     console.error('Galería:', error);

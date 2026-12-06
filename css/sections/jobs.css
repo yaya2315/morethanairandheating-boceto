@@ -1,9 +1,8 @@
 /* ==========================================================================
    Fotos reales (inicio): tira pequeña de fotos de trabajos propios, sin caras,
    al final del capítulo "A quién contrata" (licencia). Ocupa poco alto.
-   - Al bajar, la tira avanza de lado y van pasando todas las fotos
-     (--p de js/modules/scrub.js, modo "through": 0 al entrar por abajo,
-     1 al salir por arriba).
+   - Sin fin: avanza sola y al bajar, y después de la última viene la primera.
+   - Las fotos subidas en el panel (admin → Galería) se agregan solas.
    - Con "reducir movimiento" o sin JS no se mueve sola: se desliza con el dedo.
    - Al tocar una foto se abre en grande en el visor (js/modules/jobs.js → media.js).
    ========================================================================== */
@@ -38,16 +37,14 @@
   list-style: none;
 }
 
-/* Con movimiento: la tira sigue al scroll (no se arrastra) */
-@media (prefers-reduced-motion: no-preference) {
-  .js .jobs {
-    overflow: hidden;
-  }
+/* Sin fin (jobs.js): la tira se mueve sola y no se arrastra con el dedo */
+.jobs.is-looping {
+  overflow: hidden;
+  scroll-snap-type: none;
+}
 
-  .js .jobs__track {
-    /* De 0 a todo lo que sobra a la derecha; si cabe entera, no se mueve */
-    translate: min(0px, calc(var(--p, 0) * (100vw - 100%))) 0;
-  }
+.jobs.is-looping .jobs__track {
+  will-change: translate;
 }
 
 .jobs__item {
@@ -115,6 +112,12 @@
   font-stretch: var(--stretch-ui);
   line-height: 1.25;
   text-align: left;
+  /* Máximo dos renglones (las descripciones del panel pueden ser largas) */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
