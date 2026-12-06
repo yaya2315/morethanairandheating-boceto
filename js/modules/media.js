@@ -139,7 +139,10 @@ function photoCard(item, index) {
   img.width = 640;
   img.height = Math.round(640 * ((item.height || 3) / (item.width || 4)));
   open.append(img);
-  open.addEventListener('click', () => openViewer(index, open));
+  open.addEventListener('click', () => {
+    const photos = galleryItems.filter((entry) => entry.type === 'image');
+    openViewer(photos.map(galleryPhoto), photos.indexOf(galleryItems[index]), open);
+  });
   return open;
 }
 
@@ -211,36 +214,46 @@ function imageReady(img) {
   return Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
 }
 
-function photosOnly() {
-  return galleryItems.filter((item) => item.type === 'image');
-}
+/* El visor muestra una lista de fotos: las de la galería de Servicios o las de
+   "Trabajos reales" del inicio. Cada una: { src, width, height, text, meta() }. */
+let viewerItems = [];
+
+const galleryPhoto = (item) => ({
+  src: item.fullUrl,
+  width: item.width || 1600,
+  height: item.height || 1200,
+  text: () => caption(item),
+  meta: () => metaLine(item),
+});
 
 function showInViewer() {
   const dialog = document.querySelector('[data-viewer]');
-  const photos = photosOnly();
-  const item = photos[viewerIndex];
+  const item = viewerItems[viewerIndex];
   if (!dialog || !item) return;
   const img = dialog.querySelector('[data-viewer-img]');
-  img.src = item.fullUrl;
-  img.width = item.width || 1600;
-  img.height = item.height || 1200;
-  img.alt = caption(item);
+  const text = item.text();
+  img.src = item.src;
+  img.width = item.width;
+  img.height = item.height;
+  img.alt = text;
   const captionEl = dialog.querySelector('[data-viewer-caption]');
-  captionEl.textContent = caption(item);
-  const meta = metaLine(item);
+  captionEl.textContent = text;
+  const meta = item.meta?.();
   if (meta) captionEl.append(meta);
-  dialog.querySelector('[data-viewer-count]').textContent = t('{n} of {total}', { n: viewerIndex + 1, total: photos.length });
-  const many = photos.length > 1;
+  dialog.querySelector('[data-viewer-count]').textContent = t('{n} of {total}', { n: viewerIndex + 1, total: viewerItems.length });
+  const many = viewerItems.length > 1;
   dialog.querySelectorAll('[data-viewer-step]').forEach((b) => { b.hidden = !many; });
 }
 
-function openViewer(galleryIndex, opener) {
+/** Abre el visor en la foto `index` de `items`. Lo usan la galería y el inicio. */
+export function openViewer(items, index, opener) {
   const dialog = document.querySelector('[data-viewer]');
   if (!dialog?.showModal) {
-    window.open(galleryItems[galleryIndex].fullUrl, '_blank', 'noopener');
+    window.open(items[index].src, '_blank', 'noopener');
     return;
   }
-  viewerIndex = photosOnly().indexOf(galleryItems[galleryIndex]);
+  viewerItems = items;
+  viewerIndex = index;
   viewerOpener = opener;
   viewerTurn += 1;
   showInViewer();
@@ -276,7 +289,7 @@ function initViewer() {
   const figure = dialog.querySelector('.viewer__figure');
   const img = dialog.querySelector('[data-viewer-img]');
   const step = async (n) => {
-    const total = photosOnly().length;
+    const total = viewerItems.length;
     if (total < 2 || dialog.dataset.closing) return;
     viewerIndex = (viewerIndex + n + total) % total;
     if (calm()) {

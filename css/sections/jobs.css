@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Trabajos reales (inicio): mosaico de fotos de trabajos propios, sin caras.
+   - Orden de las fotos (HTML): sale el viejo → sube el nuevo → instalado →
+     dentro de la casa. El mosaico las acomoda con posiciones fijas.
+   - Al bajar, cada foto se descubre: el recorte se abre, sube un poco y la
+     imagen se aleja de 118 % a 100 % (--p de js/modules/scrub.js).
+     Sin JS o con "reducir movimiento" se ven completas (--p: 1).
+   - Al tocarla se abre en grande en el visor (js/modules/jobs.js → media.js).
+   ========================================================================== */
+.jobs {
+  padding-block: var(--section-y) 0;
+}
+
+.jobs__head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.jobs__note {
+  max-width: 26ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-stretch: var(--stretch-ui);
+}
+
+@media (min-width: 60em) {
+  .jobs__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: var(--space-8);
+  }
+
+  .jobs__note {
+    text-align: right;
+  }
+}
+
+/* --- Mosaico ------------------------------------------------------------- */
+.jobs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(7.25rem, 29vw, 10rem);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Celular y tableta: 2 columnas */
+.jobs__item:nth-child(1) { grid-area: 1 / 1 / 3 / 3; } /* sale el viejo (ancha) */
+.jobs__item:nth-child(2) { grid-area: 3 / 1 / 4 / 2; } /* equipo oxidado */
+.jobs__item:nth-child(3) { grid-area: 3 / 2 / 5 / 3; } /* grúa */
+.jobs__item:nth-child(4) { grid-area: 4 / 1 / 6 / 2; } /* instalación nueva */
+.jobs__item:nth-child(8) { grid-area: 5 / 2 / 6 / 3; } /* limpieza de serpentín */
+.jobs__item:nth-child(5) { grid-area: 6 / 1 / 8 / 3; } /* instalación en techo (ancha) */
+.jobs__item:nth-child(6) { grid-area: 8 / 1 / 10 / 2; } /* calentador en el ático */
+.jobs__item:nth-child(7) { grid-area: 8 / 2 / 10 / 3; } /* ductos */
+
+/* Escritorio: 4 columnas, 5 filas */
+@media (min-width: 60em) {
+  .jobs__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(8rem, 10.5vw, 10.5rem);
+    gap: var(--space-4);
+  }
+
+  .jobs__item:nth-child(1) { grid-area: 1 / 2 / 3 / 4; }
+  .jobs__item:nth-child(2) { grid-area: 3 / 2 / 4 / 3; }
+  .jobs__item:nth-child(3) { grid-area: 1 / 1 / 4 / 2; }
+  .jobs__item:nth-child(4) { grid-area: 1 / 4 / 4 / 5; }
+  .jobs__item:nth-child(8) { grid-area: 3 / 3 / 4 / 4; }
+  .jobs__item:nth-child(5) { grid-area: 4 / 1 / 6 / 3; }
+  .jobs__item:nth-child(6) { grid-area: 4 / 3 / 6 / 4; }
+  .jobs__item:nth-child(7) { grid-area: 4 / 4 / 6 / 5; }
+}
+
+/* --- Cada foto ----------------------------------------------------------- */
+.jobs__item {
+  /* Avance de la foto: completa cuando su borde de arriba llega a ~60 % de la pantalla */
+  --r: clamp(0, var(--p, 1) / 0.55, 1);
+  min-width: 0;
+  clip-path: inset(calc((1 - var(--r)) * 12%) calc((1 - var(--r)) * 5%) round var(--r-md));
+  translate: 0 calc((1 - var(--r)) * 2.5rem);
+}
+
+.jobs__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface-alt);
+  cursor: zoom-in;
+  isolation: isolate;
+}
+
+.jobs__btn:focus-visible {
+  outline: 3px solid var(--season);
+  outline-offset: 3px;
+}
+
+/* Sombra abajo para que la etiqueta se lea sobre cualquier foto */
+.jobs__btn::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgb(8 20 38 / 0.55), transparent);
+  pointer-events: none;
+}
+
+.jobs__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  /* Al bajar: se aleja de 118 % a 100 % (sin transición: sigue al dedo) */
+  scale: calc(1.18 - var(--r) * 0.18);
+  /* Al pasar el cursor: un acercamiento suave aparte */
+  transition: transform var(--dur-3, 0.5s) var(--ease-smooth);
+}
+
+.jobs__btn:hover .jobs__img,
+.jobs__btn:focus-visible .jobs__img {
+  transform: scale(1.05);
+}
+
+/* Etiqueta: qué se ve en la foto */
+.jobs__tag {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 2;
+  max-width: calc(100% - var(--space-3) * 2);
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.9rem;
+  background: rgb(8 20 38 / 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  font-stretch: var(--stretch-ui);
+  line-height: 1.25;
+  text-align: left;
+}
+
+
+@media (max-width: 29.99em) {
+  .jobs__tag {
+    left: var(--space-2);
+    bottom: var(--space-2);
+    padding: 0.25rem 0.55rem;
+    font-size: var(--fs-xs, 0.8125rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jobs__img {
+    transition: none;
+  }
+
+  .jobs__btn:hover .jobs__img,
+  .jobs__btn:focus-visible .jobs__img {
+    transform: none;
+  }
+}

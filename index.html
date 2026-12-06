@@ -52,8 +52,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261204i">
-  <script type="module" src="js/main.js?v=20261204i"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261205a">
+  <script type="module" src="js/main.js?v=20261205a"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -310,6 +310,80 @@
           <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
           <span>Reviews</span>
         </a>
+      </section>
+
+      <!-- Trabajos reales: fotos de trabajos propios, sin caras (jobs.css · js/modules/jobs.js).
+           Van en orden: sale el viejo → sube el nuevo → instalado → dentro de la casa.
+           Cada foto se descubre al bajar (--p, scrub.js) y al tocarla se abre en grande. -->
+      <section class="jobs" aria-labelledby="jobs-title">
+        <div class="container">
+          <div class="jobs__head">
+            <div class="chapter__text" data-reveal>
+              <p class="chapter__kicker">Real work</p>
+              <h2 class="chapter__title" id="jobs-title">Real jobs. Real photos.</h2>
+              <p class="chapter__lead">Every photo here comes from one of our own jobs. No stock images.</p>
+            </div>
+            <p class="jobs__note" data-reveal>From the roof to the attic. Tap a photo to see it larger.</p>
+          </div>
+          <ul class="jobs__grid" role="list">
+          <li class="jobs__item" data-scrub style="--i:0">
+            <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-old-unit-removal-1600.webp" data-w="1600" data-h="1200" data-caption="A worn-out rooftop unit, strapped and ready to be lifted off.">
+              <img class="jobs__img" src="assets/img/work/job-old-unit-removal-480.webp" srcset="assets/img/work/job-old-unit-removal-480.webp 480w, assets/img/work/job-old-unit-removal-960.webp 960w" sizes="(min-width: 60em) 560px, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="">
+              <span class="jobs__tag">Old unit removal</span>
+              <span class="visually-hidden">View larger photo</span>
+            </button>
+          </li>
+          <li class="jobs__item" data-scrub style="--i:1">
+            <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-old-rooftop-unit-960.webp" data-w="848" data-h="594" data-caption="Rust and wear on an old rooftop unit.">
+              <img class="jobs__img" src="assets/img/work/job-old-rooftop-unit-480.webp" srcset="assets/img/work/job-old-rooftop-unit-480.webp 480w, assets/img/work/job-old-rooftop-unit-960.webp 848w" sizes="(min-width: 60em) 290px, 50vw" width="480" height="336" loading="lazy" decoding="async" alt="">
+              <span class="jobs__tag">Rusted rooftop unit</span>
+              <span class="visually-hidden">View larger photo</span>
+            </button>
+          </li>
+          <li class="jobs__item" data-scrub style="--i:2">
+            <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-crane-lift-1600.webp" data-w="1536" data-h="1720" data-caption="New equipment lifted onto the roof by crane.">
+              <img class="jobs__img" src="assets/img/work/job-crane-lift-480.webp" srcset="assets/img/work/job-crane-lift-480.webp 480w, assets/img/work/job-crane-lift-960.webp 960w" sizes="(min-width: 60em) 290px, 50vw" width="480" height="538" loading="lazy" decoding="async" alt="">
+              <span class="jobs__tag">Crane lift</span>
+              <span class="visually-hidden">View larger photo</span>
+            </button>
+          </li>
+          <li class="jobs__item" data-scrub style="--i:3">
+            <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-new-installation-1600.webp" data-w="1536" data-h="2048" data-caption="Newly installed unit on a metal stand on a shingle roof.">
+              <img class="jobs__img" src="assets/img/work/job-new-installation-480.webp" srcset="assets/img/work/job-new-installation-480.webp 480w, assets/img/work/job-new-installation-960.webp 960w" sizes="(min-width: 60em) 290px, 50vw" width="480" height="640" loading="lazy" decoding="async" alt="">
+              <span class="jobs__tag">New installation</span>
+              <span class="visually-hidden">View larger photo</span>
+            </button>
+          </li>
+          <li class="jobs__item" data-scrub style="--i:4">
+            <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-rooftop-installation-1600.webp" data-w="1280" data-h="720" data-caption="A packaged unit set on its stand on a shingle roof.">
+              <img class="jobs__img" src="assets/img/work/job-rooftop-installation-480.webp" srcset="assets/img/work/job-rooftop-installation-480.webp 480w, assets/img/work/job-rooftop-installation-960.webp 960w" sizes="(min-width: 60em) 560px, 100vw" width="480" height="270" loading="lazy" decoding="async" alt="">
+              <span class="jobs__tag">Rooftop installation</span>
+              <span class="visually-hidden">View larger photo</span>
+            </button>
+          </li>
+          <li class="jobs__item" data-scrub style="--i:5">
+            <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-attic-furnace-1600.webp" data-w="1512" data-h="2016" data-caption="Furnace and venting in the attic.">
+              <img class="jobs__img" src="assets/img/work/job-attic-furnace-480.webp" srcset="assets/img/work/job-attic-furnace-480.webp 480w, assets/img/work/job-attic-furnace-960.webp 960w" sizes="(min-width: 60em) 290px, 50vw" width="480" height="640" loading="lazy" decoding="async" alt="">
+              <span class="jobs__tag">Attic furnace</span>
+              <span class="visually-hidden">View larger photo</span>
+            </button>
+          </li>
+          <li class="jobs__item" data-scrub style="--i:6">
+            <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-ductwork-1600.webp" data-w="1600" data-h="1200" data-caption="Sheet-metal ductwork along the ceiling.">
+              <img class="jobs__img" style="--focus: 50% 25%" src="assets/img/work/job-ductwork-480.webp" srcset="assets/img/work/job-ductwork-480.webp 480w, assets/img/work/job-ductwork-960.webp 960w" sizes="(min-width: 60em) 290px, 50vw" width="480" height="360" loading="lazy" decoding="async" alt="">
+              <span class="jobs__tag">Ductwork</span>
+              <span class="visually-hidden">View larger photo</span>
+            </button>
+          </li>
+          <li class="jobs__item" data-scrub style="--i:7">
+            <button class="jobs__btn" type="button" data-job-photo data-full="assets/img/work/job-coil-cleaning-1600.webp" data-w="1536" data-h="2048" data-caption="Cleaning built-up dirt from a coil.">
+              <img class="jobs__img" src="assets/img/work/job-coil-cleaning-480.webp" srcset="assets/img/work/job-coil-cleaning-480.webp 480w, assets/img/work/job-coil-cleaning-960.webp 960w" sizes="(min-width: 60em) 290px, 50vw" width="480" height="640" loading="lazy" decoding="async" alt="">
+              <span class="jobs__tag">Coil cleaning</span>
+              <span class="visually-hidden">View larger photo</span>
+            </button>
+          </li>
+          </ul>
+        </div>
       </section>
 
       <!-- Capítulos del inicio (scrollytelling repartido por la página · chapters.css).
@@ -783,25 +857,6 @@
         <ul class="work__grid" role="list" data-gallery-list></ul>
       </div>
 
-      <dialog class="viewer" data-viewer aria-label="Photo of our work">
-        <div class="viewer__bar">
-          <p class="viewer__count" data-viewer-count></p>
-          <button class="viewer__btn" type="button" data-viewer-close aria-label="Close">
-            <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-close"/></svg>
-          </button>
-        </div>
-        <figure class="viewer__figure">
-          <img data-viewer-img alt="">
-          <figcaption class="viewer__caption" data-viewer-caption></figcaption>
-        </figure>
-        <button class="viewer__btn viewer__btn--prev" type="button" data-viewer-step="-1" aria-label="Previous photo">
-          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
-        </button>
-        <button class="viewer__btn viewer__btn--next" type="button" data-viewer-step="1" aria-label="Next photo">
-          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
-        </button>
-      </dialog>
-
       <div class="container">
         <nav class="pager" aria-label="Section navigation" data-reveal>
           <a class="pager__link pager__link--prev" href="#top">
@@ -1191,6 +1246,25 @@
       </div>
       </div>
     </section>
+  <!-- Visor de fotos (media.js): lo usan la galería de Servicios y "Trabajos reales" del inicio -->
+    <dialog class="viewer" data-viewer aria-label="Photo of our work">
+      <div class="viewer__bar">
+        <p class="viewer__count" data-viewer-count></p>
+        <button class="viewer__btn" type="button" data-viewer-close aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-close"/></svg>
+        </button>
+      </div>
+      <figure class="viewer__figure">
+        <img data-viewer-img alt="">
+        <figcaption class="viewer__caption" data-viewer-caption></figcaption>
+      </figure>
+      <button class="viewer__btn viewer__btn--prev" type="button" data-viewer-step="-1" aria-label="Previous photo">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
+      </button>
+      <button class="viewer__btn viewer__btn--next" type="button" data-viewer-step="1" aria-label="Next photo">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow"/></svg>
+      </button>
+    </dialog>
   </main>
 
   <!-- ============================== FOOTER ============================== -->

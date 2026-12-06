@@ -16,6 +16,7 @@ import { initServiceMap } from './modules/service-map.js';
 import { initGlow } from './modules/glow.js';
 import { initStory } from './modules/story.js';
 import { initScrub } from './modules/scrub.js';
+import { initJobs } from './modules/jobs.js';
 
 initLoader();
 initI18n();
@@ -33,6 +34,7 @@ initServiceMap();
 initGlow();
 initStory();
 initScrub();
+initJobs();
 initConsent();
 
 document.querySelectorAll('[data-year]').forEach((el) => {
