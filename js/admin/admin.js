@@ -31,7 +31,25 @@ const LOCK_MS = 60 * 1000;
 let fails = 0;
 let lockedUntil = 0;
 
+/* Pantalla de carga (admin/index.html): se va con un fundido cuando aparece la
+   primera pantalla de verdad. Se queda al menos 0.9 s desde que abrió la app, para
+   que la animación del logo se vea completa y no parpadee. */
+let splashGone = false;
+function hideSplash() {
+  if (splashGone) return;
+  splashGone = true;
+  const splash = document.querySelector('[data-splash]');
+  if (!splash) return;
+  const wait = Math.max(0, 900 - performance.now());
+  setTimeout(() => {
+    splash.classList.add('is-out');
+    document.documentElement.classList.add('splash-done');
+    setTimeout(() => splash.remove(), 600);
+  }, wait);
+}
+
 function show(name) {
+  if (name !== 'loading') hideSplash();
   screens.forEach((screen) => {
     screen.hidden = screen.dataset.screen !== name;
   });

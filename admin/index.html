@@ -21,11 +21,76 @@
   <meta name="theme-color" content="#0F2A4A">
   <meta name="color-scheme" content="light">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/archivo-latin.woff2" crossorigin>
+  <!-- Pantalla de carga de la app: va aquí (no en admin.css) para verse desde el primer instante.
+       Mismo azul marino que el arranque de la app (manifest background_color), sin destello blanco.
+       admin.js la quita cuando aparece la primera pantalla (entrar o el panel). -->
+  <style>
+    html:not(.splash-done) { background: #0F2A4A; }
+    .admin-splash {
+      position: fixed; inset: 0; z-index: 1000;
+      display: grid; place-items: center; align-content: center; gap: 22px;
+      padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+      background:
+        radial-gradient(60% 40% at 50% 36%, rgb(242 100 15 / 0.22), transparent 70%),
+        radial-gradient(60% 40% at 50% 64%, rgb(61 178 234 / 0.2), transparent 70%),
+        linear-gradient(180deg, #12355C 0%, #0F2A4A 55%, #0A1F38 100%);
+      color: #fff;
+      font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.5s;
+      /* Respaldo: si algo fallara, se quita sola a los 12 s */
+      animation: splash-auto 0.5s 12s forwards;
+    }
+    .admin-splash.is-out { opacity: 0; transform: scale(1.04); visibility: hidden; }
+    .admin-splash__logo { width: 112px; height: 112px; overflow: visible; filter: drop-shadow(0 10px 28px rgb(0 0 0 / 0.35)); }
+    .admin-splash__logo g, .admin-splash__logo path, .admin-splash__logo circle { transform-box: view-box; transform-origin: 100px 100px; }
+    .sp-sun { animation: sp-rise 0.8s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .sp-sun-in { animation: sp-glow 2.4s 0.9s ease-in-out infinite; }
+    .sp-snow { animation: sp-drop 0.8s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .sp-snow-in { animation: sp-turn 18s 0.9s linear infinite; }
+    .admin-splash__name, .admin-splash__name strong { color: #fff; }
+    .admin-splash__name { margin: 0; text-align: center; animation: sp-fade 0.6s 0.35s ease-out both; }
+    .admin-splash__name strong { display: block; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
+    .admin-splash__name span { display: block; margin-top: 4px; color: rgb(255 255 255 / 0.65); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .admin-splash__bar { position: relative; width: 132px; height: 3px; overflow: hidden; border-radius: 99px; background: rgb(255 255 255 / 0.14); animation: sp-fade 0.6s 0.5s ease-out both; }
+    .admin-splash__bar::after {
+      content: ""; position: absolute; inset: 0; width: 45%; border-radius: inherit;
+      background: linear-gradient(90deg, #FDA50F, #F2640F 45%, #3DB2EA);
+      animation: sp-load 1.15s ease-in-out infinite;
+    }
+    @keyframes sp-rise { from { opacity: 0; transform: translateY(16px) scale(0.92); } }
+    @keyframes sp-drop { from { opacity: 0; transform: translateY(-16px) rotate(-40deg) scale(0.92); } }
+    @keyframes sp-glow { 50% { transform: scale(1.045); } }
+    @keyframes sp-turn { to { transform: rotate(360deg); } }
+    @keyframes sp-fade { from { opacity: 0; transform: translateY(6px); } }
+    @keyframes sp-load { from { transform: translateX(-110%); } to { transform: translateX(240%); } }
+    @keyframes splash-auto { to { opacity: 0; visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) {
+      .admin-splash, .admin-splash * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+      .admin-splash { animation: splash-auto 0.01ms 12s forwards !important; transition: opacity 0.3s, visibility 0s 0.3s; }
+      .admin-splash.is-out { transform: none; }
+      .admin-splash__bar::after { left: 27%; animation: none !important; }
+    }
+  </style>
   <link rel="stylesheet" href="../css/styles.min.css?v=20261204i">
   <link rel="stylesheet" href="../css/admin.css?v=20261212b">
-  <script type="module" src="../js/admin/admin.js?v=20261213c"></script>
+  <script type="module" src="../js/admin/admin.js?v=20261213d"></script>
 </head>
 <body class="admin">
+  <!-- Pantalla de carga (decorativa: el estado "Cargando el panel…" lo anuncia la sección de abajo) -->
+  <div class="admin-splash" data-splash aria-hidden="true">
+    <svg class="admin-splash__logo" viewBox="10 10.5 180 179" width="112" height="112">
+      <defs>
+        <clipPath id="sp-t"><rect x="0" y="0" width="200" height="95.5"/></clipPath>
+        <clipPath id="sp-b"><rect x="0" y="104.5" width="200" height="95.5"/></clipPath>
+        <linearGradient id="sp-w" gradientUnits="userSpaceOnUse" x1="100" y1="10" x2="100" y2="95.5"><stop offset="0" stop-color="#FDA50F"/><stop offset=".55" stop-color="#F2640F"/><stop offset="1" stop-color="#E3260E"/></linearGradient>
+        <linearGradient id="sp-c" gradientUnits="userSpaceOnUse" x1="100" y1="104.5" x2="100" y2="190"><stop offset="0" stop-color="#3DB2EA"/><stop offset="1" stop-color="#2156AE"/></linearGradient>
+      </defs>
+      <g class="sp-sun"><g clip-path="url(#sp-t)"><g class="sp-sun-in" fill="url(#sp-w)"><circle cx="100" cy="100" r="42"/><path d="M69.83 51.31 L31.63 38.44 L48.42 75.09Z"/><path d="M116 45 L100 6 L84 45Z"/><path d="M151.58 75.09 L168.37 38.44 L130.17 51.31Z"/></g></g></g>
+      <g class="sp-snow"><g clip-path="url(#sp-b)"><g class="sp-snow-in" fill="url(#sp-c)" stroke="url(#sp-c)"><path d="M100 100 L169.28 140 M145.03 126 L165.96 119.2 M145.03 126 L149.61 147.52 M100 100 L100 180 M100 152 L116.35 166.72 M100 152 L83.65 166.72 M100 100 L30.72 140 M54.97 126 L50.39 147.52 M54.97 126 L34.04 119.2 M100 100 L169.28 60 M145.03 74 L165.96 80.8 M145.03 74 L149.61 52.48 M100 100 L100 20 M100 48 L116.35 33.28 M100 48 L83.65 33.28 M100 100 L30.72 60 M54.97 74 L50.39 52.48 M54.97 74 L34.04 80.8" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="100" r="17"/></g></g></g>
+    </svg>
+    <p class="admin-splash__name"><strong>More Than Air &amp; Heating</strong><span>Panel</span></p>
+    <span class="admin-splash__bar"></span>
+  </div>
   <a class="skip-link" href="#admin-main">Saltar al contenido</a>
 
   <header class="admin-bar">
