@@ -196,11 +196,14 @@ export function initSocialAdmin(ctx) {
       }
       const ready = file();
       if (ready && navigator.canShare({ files: [ready] })) {
-        if (item.caption) await copyText(item.caption);
+        // El texto se copia en el mismo toque que abre el menú de compartir (sin esperar:
+        // el celular solo deja compartir justo al tocar). Facebook no deja que otra app
+        // le pegue el texto: queda copiado para pegarlo con un toque.
+        if (item.caption) copyText(item.caption);
         try {
           await navigator.share({ files: [ready] });
           say(note, item.caption
-            ? 'Listo. En Facebook mantén presionado el cuadro de texto y toca Pegar.'
+            ? 'Listo. El texto ya está copiado: en Facebook mantén presionado donde se escribe y toca Pegar.'
             : `Listo. En Facebook agrega: ${item.how || 'el botón de la historia'}.`, 'success');
           btn.textContent = 'Subir a Facebook';
         } catch (error) {
@@ -213,9 +216,10 @@ export function initSocialAdmin(ctx) {
       say(note, 'Preparando el archivo…');
       try {
         await getBlob(item);
-        if (item.caption) await copyText(item.caption);
         btn.textContent = 'Compartir en Facebook';
-        say(note, 'Listo. Toca "Compartir en Facebook" y elige Facebook.', 'success');
+        say(note, item.caption
+          ? 'Listo. Toca "Compartir en Facebook" y elige Facebook. El texto se copia en ese mismo toque.'
+          : 'Listo. Toca "Compartir en Facebook" y elige Facebook.', 'success');
       } catch (error) {
         console.error('Multimedia:', error);
         sayWithLink(note, 'Este celular no puede compartir el archivo directo. Ábrelo, guárdalo y súbelo en Facebook:', item);
