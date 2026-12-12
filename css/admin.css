@@ -1365,3 +1365,10 @@ ul.install-mini {
     max-height: 22rem;
   }
 }
+
+.social-card__open {
+  color: var(--blue-600);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

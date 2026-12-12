@@ -118,13 +118,64 @@ export function initSocialAdmin(ctx) {
   const pending = (item) => !item.done;
   const byDate = (a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.file.localeCompare(b.file);
 
+  /* El celular solo puede compartir el archivo (y la computadora descargarlo con
+     su nombre) si Storage deja leerlo desde mtaheat.com: es el CORS del bucket
+     (firebase/cors.json, paso 7 de firebase/SEGURIDAD.md). Se prueba una vez al
+     cargar. Si no está, la pieza se abre en otra pestaña para guardarla desde ahí. */
+  let direct = null; // null = sin probar, true = se puede, false = no
+
+  async function probe() {
+    const first = items[0];
+    if (!first || direct !== null) return;
+    try {
+      const res = await fetch(first.url, { method: 'HEAD' });
+      direct = res.ok;
+    } catch {
+      direct = false;
+    }
+  }
+
   async function getBlob(item) {
     if (blobs.has(item.id)) return blobs.get(item.id);
-    const res = await fetch(item.url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const blob = await res.blob();
-    blobs.set(item.id, blob);
-    return blob;
+    try {
+      const res = await fetch(item.url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      blobs.set(item.id, blob);
+      direct = true;
+      return blob;
+    } catch (error) {
+      direct = false;
+      throw error;
+    }
+  }
+
+  /** Mensaje con un enlace real para abrir la pieza (un toque de la persona). */
+  function sayWithLink(note, text, item) {
+    say(note, text, 'info');
+    const link = el('a', 'social-card__open', 'Abrir la pieza');
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    note.append(' ', link);
+  }
+
+  const saveTip = (item) => ((item.contentType || '').startsWith('video/')
+    ? 'En la pestaña nueva toca los tres puntos del video y elige Descargar.'
+    : 'En la pestaña nueva mantén presionada la imagen y elige Descargar imagen.');
+
+  /** Sin CORS: abre la pieza en otra pestaña (en el mismo toque) y copia el texto. */
+  function openInstead(item, note, extra = '') {
+    const copying = item.caption ? copyText(item.caption) : Promise.resolve(false);
+    window.open(item.url, '_blank', 'noopener');
+    copying.then((copied) => {
+      const parts = [`Se abrió ${item.file} en otra pestaña. ${saveTip(item)}`];
+      parts.push(`Después súbela en Facebook como ${KINDS[item.kind].label.toLowerCase()}`);
+      if (item.caption) parts.push(copied ? 'y pega el texto, que ya está copiado.' : 'y pega el texto (botón "Copiar texto").');
+      else parts.push(item.how ? `y agrega: ${item.how}.` : '.');
+      if (extra) parts.push(extra);
+      say(note, parts.join(' '), 'success');
+    });
   }
 
   /* -------------------------------------------------------- Subir a Facebook */
@@ -136,7 +187,11 @@ export function initSocialAdmin(ctx) {
       : null;
 
     // Celular: menú de compartir con el archivo → elegir Facebook
-    if (isPhone() && navigator.canShare) {
+    if (isPhone()) {
+      if (direct === false || !navigator.canShare) {
+        openInstead(item, note);
+        return;
+      }
       const ready = file();
       if (ready && navigator.canShare({ files: [ready] })) {
         if (item.caption) await copyText(item.caption);
@@ -147,7 +202,7 @@ export function initSocialAdmin(ctx) {
             : `Listo. En Facebook agrega: ${item.how || 'el botón de la historia'}.`, 'success');
           btn.textContent = 'Subir a Facebook';
         } catch (error) {
-          if (error.name !== 'AbortError') say(note, 'No se pudo abrir el menú de compartir. Usa "Descargar".', 'error');
+          if (error.name !== 'AbortError') sayWithLink(note, 'No se pudo abrir el menú de compartir.', item);
         }
         return;
       }
@@ -161,7 +216,7 @@ export function initSocialAdmin(ctx) {
         say(note, 'Listo. Toca "Compartir en Facebook" y elige Facebook.', 'success');
       } catch (error) {
         console.error('Multimedia:', error);
-        say(note, 'No se pudo preparar el archivo. Revisa tu internet y vuelve a intentar.', 'error');
+        sayWithLink(note, 'Este celular no puede compartir el archivo directo. Ábrelo, guárdalo y súbelo en Facebook:', item);
       } finally {
         setBusy(btn, false);
       }
@@ -171,30 +226,37 @@ export function initSocialAdmin(ctx) {
     // Computadora: copia el texto, abre Meta Business Suite y descarga el archivo
     const copied = item.caption ? await copyText(item.caption) : false;
     window.open(kind.fb, '_blank', 'noopener');
+    const textStep = item.caption
+      ? (copied ? 'y pega el texto con Ctrl + V.' : 'y copia el texto con el botón "Copiar texto".')
+      : (item.how ? `y agrega: ${item.how}.` : '.');
+    if (direct === false) {
+      sayWithLink(note, `Se abrió Facebook en "${kind.fbName}". Abre la pieza, guárdala y súbela ahí ${textStep}`, item);
+      return;
+    }
     setBusy(btn, true);
     try {
       saveBlob(await getBlob(item), item.file);
-      const steps = [`Se abrió Facebook en "${kind.fbName}" y se descargó ${item.file}.`];
-      steps.push('Sube ese archivo en Facebook');
-      if (item.caption) steps.push(copied ? 'y pega el texto con Ctrl + V.' : 'y copia el texto con el botón "Copiar texto".');
-      else steps.push(item.how ? `y agrega: ${item.how}.` : '.');
-      say(note, steps.join(' '), 'success');
+      say(note, `Se abrió Facebook en "${kind.fbName}" y se descargó ${item.file}. Sube ese archivo en Facebook ${textStep}`, 'success');
     } catch (error) {
       console.error('Multimedia:', error);
-      window.open(item.url, '_blank', 'noopener');
-      say(note, 'Se abrió el archivo en otra pestaña: guárdalo y súbelo en Facebook.', 'info');
+      sayWithLink(note, `Se abrió Facebook en "${kind.fbName}". Abre la pieza, guárdala y súbela ahí ${textStep}`, item);
     } finally {
       setBusy(btn, false);
     }
   }
 
   async function download(item, btn, note) {
+    if (direct === false) {
+      window.open(item.url, '_blank', 'noopener');
+      say(note, saveTip(item), 'info');
+      return;
+    }
     setBusy(btn, true);
     try {
       saveBlob(await getBlob(item), item.file);
       say(note, `Se descargó ${item.file}.`, 'success');
     } catch {
-      window.open(item.url, '_blank', 'noopener');
+      sayWithLink(note, 'No se pudo descargar directo.', item);
     } finally {
       setBusy(btn, false);
     }
@@ -340,6 +402,7 @@ export function initSocialAdmin(ctx) {
       items = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() })).filter((i) => KINDS[i.kind]);
       say(status, items.length ? '' : 'Todavía no hay piezas. El diseñador las agrega abajo, en "Agregar piezas nuevas".');
       render();
+      probe();
     } catch (error) {
       console.error('Multimedia:', error);
       say(status, `No se pudieron cargar las piezas. ${friendlyError(error)}`, 'error');
