@@ -2,6 +2,7 @@ rules_version = '2';
 
 // Reglas de Storage para More Than Air and Heating LLC.
 // - media/{id}/...: fotos de la galería. site/...: fotos del sitio (inicio, servicios).
+// - social/...: piezas para Facebook del panel (Multimedia). Solo las ven los administradores.
 // - Cualquiera puede verlas; solo los administradores suben y borran.
 // - Solo imágenes JPG, PNG o WebP de hasta 10 MB (el panel las comprime a WebP antes de subirlas).
 // - Los administradores son los mismos de firebase/firestore.rules: dueño,
@@ -42,6 +43,20 @@ service firebase.storage {
     match /site/{fileName} {
       allow read: if true;
       allow create, update: if isAdmin() && isImage();
+      allow delete: if isAdmin();
+    }
+
+    // Multimedia para Facebook (panel → Multimedia): solo el panel las ve y sube.
+    // Imágenes o video MP4 de hasta 100 MB. No salen en la página.
+    function isSocialFile() {
+      return request.resource.size > 0
+        && request.resource.size < 100 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)|video/mp4');
+    }
+
+    match /social/{fileName} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && isSocialFile();
       allow delete: if isAdmin();
     }
 

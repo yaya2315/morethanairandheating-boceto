@@ -9,6 +9,7 @@ import { initReviewsAdmin } from './reviews-admin.js';
 import { initMediaAdmin } from './media-admin.js';
 import { initPhotosAdmin } from './photos-admin.js';
 import { initMembersAdmin } from './members-admin.js';
+import { initSocialAdmin } from './social-admin.js';
 
 /* Anti-clickjacking: la página no puede mostrarse dentro de un marco de otro sitio
    (GitHub Pages no deja poner la cabecera frame-ancestors; esto es el respaldo). */
@@ -267,6 +268,7 @@ async function openApp(user, role, dbApi) {
   initReviewsAdmin(ctx);
   initMediaAdmin(ctx);
   initPhotosAdmin(ctx);
+  initSocialAdmin(ctx);
   if (role === 'owner') initMembersAdmin(ctx);
 }
 

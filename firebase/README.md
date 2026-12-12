@@ -11,6 +11,16 @@ Proyecto: `more-than-air-and-heating` (plan Blaze, con Storage en `us-west1`). S
 | Firestore `site/photos` | Fotos fijas del sitio (`hero`, `services`) | Todos | Administradores |
 | Firestore `admins` | Miembros del panel (un documento por UID) | El dueño (y cada miembro el suyo) | Solo el dueño |
 | Storage `media/` y `site/` | Las imágenes (WebP, comprimidas en el navegador) | Todos | Administradores |
+| Firestore `social` | Multimedia para Facebook: pieza (`file`), zona (`kind`: `publicacion`, `reel`, `historia`), fecha (`date`), cómo subirla (`how`), texto con etiquetas (`caption`) y si ya se subió (`done`) | Solo administradores (no sale en la página) | Administradores |
+| Storage `social/` | Los archivos de Multimedia (PNG, JPG, WebP o MP4 de hasta 100 MB) | Solo administradores | Administradores |
+
+## Multimedia para Facebook (panel → Multimedia)
+
+Piezas listas para que el dueño las suba a Facebook, separadas por zona (publicaciones, reels, historias), con fecha, texto y etiquetas. **No salen en la página web.**
+
+- **Agregar o actualizar piezas (diseñador):** en la carpeta de redes sociales, `node _plantillas/campana/calendario.js` genera `facebook/multimedia.json`. Luego, en el panel → Multimedia → *Agregar piezas nuevas*, elegir la carpeta `redes sociales/facebook`: sube solo lo nuevo o lo que cambió y respeta lo que ya está marcado como subido.
+- **Subir a Facebook (dueño):** copia el texto y abre Meta Business Suite en el lugar de esa zona (en la computadora también descarga el archivo; en el celular abre el menú de compartir para elegir Facebook). Después se marca *Ya la subí*.
+- Para que funcione hay que publicar las reglas de abajo (incluyen `social`).
 
 ## Quién es administrador
 

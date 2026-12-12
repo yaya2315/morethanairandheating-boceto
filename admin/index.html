@@ -22,8 +22,8 @@
   <meta name="color-scheme" content="light">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="stylesheet" href="../css/styles.min.css?v=20261204i">
-  <link rel="stylesheet" href="../css/admin.css?v=20261201c">
-  <script type="module" src="../js/admin/admin.js?v=20261201c"></script>
+  <link rel="stylesheet" href="../css/admin.css?v=20261212a">
+  <script type="module" src="../js/admin/admin.js?v=20261212a"></script>
 </head>
 <body class="admin">
   <a class="skip-link" href="#admin-main">Saltar al contenido</a>
@@ -156,6 +156,7 @@
           <button class="admin-tab" type="button" role="tab" id="tab-reviews" aria-controls="panel-reviews" aria-selected="true">Reseñas <span class="admin-count" data-pending-count hidden></span></button>
           <button class="admin-tab" type="button" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="false" tabindex="-1">Galería</button>
           <button class="admin-tab" type="button" role="tab" id="tab-photos" aria-controls="panel-photos" aria-selected="false" tabindex="-1">Fotos del sitio</button>
+          <button class="admin-tab" type="button" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false" tabindex="-1">Multimedia <span class="admin-count" data-social-count hidden></span></button>
           <button class="admin-tab" type="button" role="tab" id="tab-members" aria-controls="panel-members" aria-selected="false" tabindex="-1" data-owner-only hidden>Miembros</button>
         </div>
       </nav>
@@ -255,6 +256,46 @@
       </div>
 
       <!-- Miembros (solo el dueño) -->
+      <!-- Multimedia: piezas listas para Facebook. NO salen en la página (js/admin/social-admin.js) -->
+      <div class="admin-panel" role="tabpanel" id="panel-social" aria-labelledby="tab-social" tabindex="0" hidden>
+        <div class="admin-panel__head">
+          <div>
+            <h1 class="admin-h1">Multimedia para Facebook</h1>
+            <p class="admin-muted">Publicaciones, reels e historias ya listas, cada una con su fecha, su texto y sus etiquetas. Esto <strong>no sale en la página web</strong>: es solo para subirlo a Facebook. Toca <strong>Subir a Facebook</strong> y, cuando ya esté en Facebook, marca <strong>Ya la subí</strong>.</p>
+          </div>
+        </div>
+
+        <section class="social-today" data-social-today-box hidden aria-labelledby="social-today-title">
+          <h2 class="admin-h2" id="social-today-title">Hoy toca</h2>
+          <p class="admin-muted">Lo de hoy y lo que quedó pendiente de días anteriores.</p>
+          <ul class="social-grid social-grid--today" role="list" data-social-today-list></ul>
+        </section>
+
+        <h2 class="admin-h2 admin-section-title">Por zona</h2>
+        <div class="social-zones" role="group" aria-label="Elegir zona">
+          <button class="social-zone social-zone--publicacion" type="button" data-zone="publicacion" aria-pressed="true">Publicaciones <span class="social-zone__count" data-zone-count></span></button>
+          <button class="social-zone social-zone--reel" type="button" data-zone="reel" aria-pressed="false">Reels <span class="social-zone__count" data-zone-count></span></button>
+          <button class="social-zone social-zone--historia" type="button" data-zone="historia" aria-pressed="false">Historias <span class="social-zone__count" data-zone-count></span></button>
+        </div>
+        <p class="social-zone-help" data-zone-help></p>
+        <label class="social-show-done"><input type="checkbox" data-social-show-done> Mostrar también las que ya subí</label>
+        <p class="admin-status" role="status" aria-live="polite" data-social-status></p>
+        <ul class="social-grid" role="list" data-social-list></ul>
+        <p class="admin-empty" data-social-empty hidden>No hay piezas pendientes en esta zona.</p>
+
+        <details class="admin-card social-import">
+          <summary class="admin-h2">Agregar piezas nuevas (diseñador)</summary>
+          <p class="admin-muted">Elige la carpeta <code>redes sociales/facebook</code> completa. El panel lee <code>multimedia.json</code> y sube solo las piezas nuevas o las que cambiaron, con su fecha y su texto. Lo que ya está marcado como subido se respeta.</p>
+          <label class="admin-file">
+            <input class="visually-hidden" type="file" webkitdirectory multiple data-social-folder>
+            <span class="btn btn--dark" aria-hidden="true">Elegir carpeta</span>
+            <span class="admin-file__text">La carpeta "facebook", con imagenes/ y multimedia.json</span>
+          </label>
+          <progress class="admin-progress" max="100" value="0" data-social-progress hidden></progress>
+          <p class="admin-status" role="status" aria-live="polite" data-social-import-status></p>
+        </details>
+      </div>
+
       <div class="admin-panel" role="tabpanel" id="panel-members" aria-labelledby="tab-members" tabindex="0" hidden data-owner-only>
         <div class="admin-panel__head">
           <div>

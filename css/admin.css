@@ -1094,3 +1094,274 @@ ul.install-mini {
     transform: translateY(8px);
   }
 }
+
+/* ------------------------------------------------------------- Multimedia
+   Piezas para Facebook (js/admin/social-admin.js). Cada zona tiene su color,
+   el mismo del plan de publicaciones: publicación azul, reel naranja,
+   historia morado. Así no se confunde qué se sube dónde. */
+.social-today {
+  margin-bottom: var(--space-6);
+  padding: var(--space-5);
+  border: 2px solid var(--orange-500);
+  border-radius: var(--r-md);
+  background: var(--orange-50);
+}
+
+.social-today .admin-muted {
+  margin-bottom: var(--space-4);
+}
+
+.social-zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.social-zone {
+  --zone: var(--blue-600);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--zone);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--zone);
+  font: inherit;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.social-zone--reel { --zone: var(--orange-700); }
+.social-zone--historia { --zone: #5B3FA8; }
+
+.social-zone[aria-pressed="true"] {
+  background: var(--zone);
+  color: #fff;
+}
+
+.social-zone:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.social-zone__count:not(:empty) {
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: var(--r-pill);
+  background: rgb(0 0 0 / 0.12);
+  font-size: var(--fs-xs);
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.social-zone-help {
+  max-width: 60ch;
+  margin: 0 0 var(--space-3);
+  color: var(--text);
+}
+
+.social-show-done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.social-grid--today {
+  margin-bottom: 0;
+}
+
+/* Tarjeta: miniatura a la izquierda, datos y botones a la derecha */
+.social-card {
+  --zone: var(--blue-600);
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--zone);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.social-card--reel { --zone: var(--orange-700); }
+.social-card--historia { --zone: #5B3FA8; }
+
+.social-card[data-state="done"] {
+  opacity: 0.7;
+}
+
+.social-card__media {
+  background: #0B1B30;
+}
+
+.social-card__media img,
+.social-card__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 16rem;
+  object-fit: contain;
+}
+
+.social-card__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.social-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.social-card__kind {
+  padding: 1px var(--space-2);
+  border-radius: var(--r-pill);
+  background: var(--zone);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.social-card__date {
+  font-weight: var(--fw-medium);
+}
+
+.social-card[data-state="today"] .social-card__date {
+  color: var(--orange-700);
+}
+
+.social-card[data-state="late"] .social-card__date {
+  color: #B42318;
+}
+
+.social-card__file {
+  justify-self: start;
+  font-size: var(--fs-xs);
+  word-break: break-all;
+}
+
+.social-card__how,
+.social-card__note {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.social-card__how {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--r-sm);
+  background: var(--blue-50);
+}
+
+.social-card__note {
+  color: var(--text-muted);
+}
+
+.social-card__text summary {
+  color: var(--blue-600);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.social-card__text pre {
+  max-height: 16rem;
+  margin: var(--space-2) 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border-radius: var(--r-sm);
+  background: var(--surface-alt);
+  font: inherit;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.social-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-card__tags li {
+  padding: 0 var(--space-2);
+  border-radius: var(--r-pill);
+  background: var(--blue-100);
+  color: var(--blue-600);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
+
+.social-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.social-card__done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.social-card__done input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--zone);
+}
+
+.social-card__status:empty {
+  display: none;
+}
+
+.social-import {
+  margin-top: var(--space-6);
+}
+
+.social-import summary {
+  margin: 0;
+  cursor: pointer;
+}
+
+.social-import[open] summary {
+  margin-bottom: var(--space-3);
+}
+
+@media (max-width: 30em) {
+  .social-card {
+    grid-template-columns: 1fr;
+  }
+
+  .social-card__media img,
+  .social-card__media video {
+    max-height: 22rem;
+  }
+}
