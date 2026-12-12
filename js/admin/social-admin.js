@@ -128,7 +128,7 @@ export function initSocialAdmin(ctx) {
     const first = items[0];
     if (!first || direct !== null) return;
     try {
-      const res = await fetch(first.url, { method: 'HEAD' });
+      const res = await fetch(first.url, { method: 'HEAD', cache: 'no-store' });
       direct = res.ok;
     } catch {
       direct = false;
@@ -138,7 +138,9 @@ export function initSocialAdmin(ctx) {
   async function getBlob(item) {
     if (blobs.has(item.id)) return blobs.get(item.id);
     try {
-      const res = await fetch(item.url);
+      // Sin la memoria del navegador: la copia que guardó al mostrar la miniatura
+      // puede ser de antes del CORS y el navegador la rechazaría
+      const res = await fetch(item.url, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const blob = await res.blob();
       blobs.set(item.id, blob);
