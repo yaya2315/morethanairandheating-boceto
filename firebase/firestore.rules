@@ -55,7 +55,8 @@ service cloud.firestore {
 
     // Texto que no es solo espacios en blanco
     function hasContent(value) {
-      return value.matches('[\s\S]*[^\s][\s\S]*');
+      // Sin barras invertidas: la consola de Firebase no las acepta dentro del texto
+      return value.trim().size() > 0;
     }
 
     // Foto del sitio: solo las direcciones de nuestro Storage y campos conocidos
