@@ -67,22 +67,44 @@ const hashtags = (caption) => [...new Set((caption || '').match(/#[\p{L}\p{N}_]+
 
 const docId = (file) => file.replace(/[^A-Za-z0-9_-]/g, '_');
 
+/* Apple (iPhone, iPad y Mac) o Android: cambian las palabras de las instrucciones
+   y la forma de guardar. El iPad se presenta como Mac, por eso se mira el táctil. */
+const UA = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const isMac = /Macintosh/.test(UA) && !isIOS;
+const PASTE_KEY = isMac ? 'Cmd + V' : 'Ctrl + V';
+const PASTE_TIP = isIOS
+  ? 'en Facebook toca donde se escribe, vuelve a tocar y elige Pegar.'
+  : 'en Facebook mantén presionado donde se escribe y toca Pegar.';
+
+/** Copia con el método viejo (sirve aunque el navegador no tenga el nuevo, y en iPhone). */
+function copyLegacy(text) {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.contentEditable = 'true';
+  area.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.append(area);
+  const range = document.createRange();
+  range.selectNodeContents(area);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+  area.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { /* sin permiso */ }
+  selection.removeAllRanges();
+  area.remove();
+  return ok;
+}
+
+/** Copia el texto. Se llama en el mismo toque: Safari solo deja copiar así. */
 async function copyText(text) {
+  if (!navigator.clipboard?.writeText) return copyLegacy(text);
   try {
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    document.body.append(area);
-    area.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch { /* sin permiso */ }
-    area.remove();
-    return ok;
+    return copyLegacy(text);
   }
 }
 
@@ -162,9 +184,32 @@ export function initSocialAdmin(ctx) {
     note.append(' ', link);
   }
 
-  const saveTip = (item) => ((item.contentType || '').startsWith('video/')
-    ? 'En la pestaña nueva toca los tres puntos del video y elige Descargar.'
-    : 'En la pestaña nueva mantén presionada la imagen y elige Descargar imagen.');
+  const isVideo = (item) => (item.contentType || '').startsWith('video/');
+
+  /** Cómo guardar la pieza abierta en otra pestaña, con las palabras de cada sistema. */
+  const saveTip = (item) => {
+    if (isIOS) {
+      return isVideo(item)
+        ? 'En la pestaña nueva toca el botón de compartir (el cuadro con la flecha) y elige Guardar video.'
+        : 'En la pestaña nueva mantén presionada la imagen y elige Guardar en Fotos.';
+    }
+    if (isPhone()) {
+      return isVideo(item)
+        ? 'En la pestaña nueva toca los tres puntos del video y elige Descargar.'
+        : 'En la pestaña nueva mantén presionada la imagen y elige Descargar imagen.';
+    }
+    return isVideo(item)
+      ? 'En la pestaña nueva haz clic derecho en el video y elige Guardar video como.'
+      : 'En la pestaña nueva haz clic derecho en la imagen y elige Guardar imagen como.';
+  };
+
+  /** El archivo listo para compartir, si ya se descargó y el celular lo acepta. */
+  const shareable = (item) => {
+    if (!blobs.has(item.id) || !navigator.canShare) return null;
+    const blob = blobs.get(item.id);
+    const file = new File([blob], item.file, { type: item.contentType || blob.type });
+    return navigator.canShare({ files: [file] }) ? file : null;
+  };
 
   /** Sin CORS: abre la pieza en otra pestaña (en el mismo toque) y copia el texto. */
   function openInstead(item, note, extra = '') {
@@ -173,7 +218,7 @@ export function initSocialAdmin(ctx) {
     copying.then((copied) => {
       const parts = [`Se abrió ${item.file} en otra pestaña. ${saveTip(item)}`];
       parts.push(`Después súbela en Facebook como ${KINDS[item.kind].label.toLowerCase()}`);
-      if (item.caption) parts.push(copied ? 'y pega el texto, que ya está copiado.' : 'y pega el texto (botón "Copiar texto").');
+      if (item.caption) parts.push(copied ? `y pega el texto, que ya está copiado (${isPhone() ? PASTE_TIP.replace('en Facebook ', '').replace(/\.$/, '') : PASTE_KEY}).` : 'y pega el texto (botón "Copiar texto").');
       else parts.push(item.how ? `y agrega: ${item.how}.` : '.');
       if (extra) parts.push(extra);
       say(note, parts.join(' '), 'success');
@@ -182,33 +227,45 @@ export function initSocialAdmin(ctx) {
 
   /* -------------------------------------------------------- Subir a Facebook */
 
+  const textStep = (item, copied) => {
+    if (!item.caption) return item.how ? `Agrega: ${item.how}.` : '';
+    return copied ? `El texto ya está copiado: ${PASTE_TIP}` : 'Copia el texto con el botón "Copiar texto" y pégalo en Facebook.';
+  };
+
+  /** Abre el menú de compartir del celular (iPhone o Android) con la pieza. */
+  async function shareFile(item, file, note, btn) {
+    // El texto se copia en el mismo toque, antes de compartir (sin esperar: el
+    // celular solo deja compartir justo al tocar). Facebook no deja que otra app
+    // le escriba el texto: queda copiado para pegarlo.
+    const copying = item.caption ? copyText(item.caption) : Promise.resolve(false);
+    try {
+      await navigator.share({ files: [file] });
+      say(note, `Listo. ${textStep(item, await copying)}`, 'success');
+      btn.textContent = 'Subir a Facebook';
+    } catch (error) {
+      if (error.name === 'AbortError') return; // la persona cerró el menú
+      console.error('Multimedia:', error);
+      sayWithLink(note, 'No se pudo abrir el menú de compartir. Abre la pieza, guárdala y súbela en Facebook:', item);
+    }
+  }
+
   async function sendToFacebook(item, btn, note) {
     const kind = KINDS[item.kind];
-    const file = () => blobs.has(item.id)
-      ? new File([blobs.get(item.id)], item.file, { type: item.contentType || blobs.get(item.id).type })
-      : null;
 
-    // Celular: menú de compartir con el archivo → elegir Facebook
+    // Celular (iPhone o Android): menú de compartir con el archivo → elegir Facebook
     if (isPhone()) {
       if (direct === false || !navigator.canShare) {
         openInstead(item, note);
         return;
       }
-      const ready = file();
-      if (ready && navigator.canShare({ files: [ready] })) {
-        // El texto se copia en el mismo toque que abre el menú de compartir (sin esperar:
-        // el celular solo deja compartir justo al tocar). Facebook no deja que otra app
-        // le pegue el texto: queda copiado para pegarlo con un toque.
-        if (item.caption) copyText(item.caption);
-        try {
-          await navigator.share({ files: [ready] });
-          say(note, item.caption
-            ? 'Listo. El texto ya está copiado: en Facebook mantén presionado donde se escribe y toca Pegar.'
-            : `Listo. En Facebook agrega: ${item.how || 'el botón de la historia'}.`, 'success');
-          btn.textContent = 'Subir a Facebook';
-        } catch (error) {
-          if (error.name !== 'AbortError') sayWithLink(note, 'No se pudo abrir el menú de compartir.', item);
-        }
+      const ready = shareable(item);
+      if (ready) {
+        await shareFile(item, ready, note, btn);
+        return;
+      }
+      if (blobs.has(item.id)) {
+        // Ya se descargó pero este celular no acepta compartir ese tipo de archivo
+        openInstead(item, note);
         return;
       }
       // Primero se descarga; después basta otro toque (el celular pide un toque para compartir)
@@ -216,55 +273,107 @@ export function initSocialAdmin(ctx) {
       say(note, 'Preparando el archivo…');
       try {
         await getBlob(item);
+        if (!shareable(item)) {
+          sayWithLink(note, 'Este celular no deja compartir este archivo directo. Ábrelo, guárdalo y súbelo en Facebook:', item);
+          return;
+        }
         btn.textContent = 'Compartir en Facebook';
         say(note, item.caption
           ? 'Listo. Toca "Compartir en Facebook" y elige Facebook. El texto se copia en ese mismo toque.'
           : 'Listo. Toca "Compartir en Facebook" y elige Facebook.', 'success');
       } catch (error) {
         console.error('Multimedia:', error);
-        sayWithLink(note, 'Este celular no puede compartir el archivo directo. Ábrelo, guárdalo y súbelo en Facebook:', item);
+        sayWithLink(note, 'No se pudo preparar el archivo. Ábrelo, guárdalo y súbelo en Facebook:', item);
       } finally {
         setBusy(btn, false);
       }
       return;
     }
 
-    // Computadora: copia el texto, abre Meta Business Suite y descarga el archivo
-    const copied = item.caption ? await copyText(item.caption) : false;
+    // Computadora (Windows o Mac): copia el texto, abre Meta Business Suite y descarga el archivo.
+    // El texto empieza a copiarse antes de abrir la pestaña (después ya no tendría el foco)
+    // y la pestaña se abre sin esperar (Safari bloquea las que se abren después de esperar).
+    const copying = item.caption ? copyText(item.caption) : Promise.resolve(false);
     window.open(kind.fb, '_blank', 'noopener');
-    const textStep = item.caption
-      ? (copied ? 'y pega el texto con Ctrl + V.' : 'y copia el texto con el botón "Copiar texto".')
+    const copied = await copying;
+    const paste = item.caption
+      ? (copied ? `y pega el texto con ${PASTE_KEY}.` : 'y copia el texto con el botón "Copiar texto".')
       : (item.how ? `y agrega: ${item.how}.` : '.');
     if (direct === false) {
-      sayWithLink(note, `Se abrió Facebook en "${kind.fbName}". Abre la pieza, guárdala y súbela ahí ${textStep}`, item);
+      sayWithLink(note, `Se abrió Facebook en "${kind.fbName}". Abre la pieza, guárdala y súbela ahí ${paste}`, item);
       return;
     }
     setBusy(btn, true);
     try {
       saveBlob(await getBlob(item), item.file);
-      say(note, `Se abrió Facebook en "${kind.fbName}" y se descargó ${item.file}. Sube ese archivo en Facebook ${textStep}`, 'success');
+      say(note, `Se abrió Facebook en "${kind.fbName}" y se descargó ${item.file}. Sube ese archivo en Facebook ${paste}`, 'success');
     } catch (error) {
       console.error('Multimedia:', error);
-      sayWithLink(note, `Se abrió Facebook en "${kind.fbName}". Abre la pieza, guárdala y súbela ahí ${textStep}`, item);
+      sayWithLink(note, `Se abrió Facebook en "${kind.fbName}". Abre la pieza, guárdala y súbela ahí ${paste}`, item);
     } finally {
       setBusy(btn, false);
     }
   }
 
+  /* Descargar: en la computadora y en Android baja el archivo. En iPhone el archivo
+     iría a la app Archivos, donde Facebook no lo busca: se abre el menú de compartir
+     para elegir Guardar imagen o Guardar video, que lo deja en Fotos. */
   async function download(item, btn, note) {
     if (direct === false) {
       window.open(item.url, '_blank', 'noopener');
       say(note, saveTip(item), 'info');
       return;
     }
+    if (isIOS) {
+      const ready = shareable(item);
+      if (ready) {
+        try {
+          await navigator.share({ files: [ready] });
+          say(note, 'Listo. Si elegiste Guardar, ya está en Fotos.', 'success');
+          btn.textContent = 'Descargar';
+        } catch (error) {
+          if (error.name !== 'AbortError') sayWithLink(note, 'No se pudo abrir el menú.', item);
+        }
+        return;
+      }
+      setBusy(btn, true);
+      say(note, 'Preparando el archivo…');
+      try {
+        await getBlob(item);
+        if (shareable(item)) {
+          btn.textContent = 'Guardar en Fotos';
+          say(note, `Listo. Toca "Guardar en Fotos" y elige ${isVideo(item) ? 'Guardar video' : 'Guardar imagen'}.`, 'success');
+        } else {
+          sayWithLink(note, saveTip(item), item);
+        }
+      } catch {
+        sayWithLink(note, 'No se pudo preparar el archivo.', item);
+      } finally {
+        setBusy(btn, false);
+      }
+      return;
+    }
     setBusy(btn, true);
     try {
       saveBlob(await getBlob(item), item.file);
-      say(note, `Se descargó ${item.file}.`, 'success');
+      say(note, isPhone()
+        ? `Se descargó ${item.file} en la carpeta Descargas del celular.`
+        : `Se descargó ${item.file}.`, 'success');
     } catch {
       sayWithLink(note, 'No se pudo descargar directo.', item);
     } finally {
       setBusy(btn, false);
+    }
+  }
+
+  /* Lo de hoy se deja preparado al abrir el panel (si hay acceso directo): así en el
+     celular basta un toque para compartir. Máximo 4 piezas, para no gastar datos. */
+  async function prefetchToday() {
+    if (!direct || !isPhone()) return;
+    const now = today();
+    const due = items.filter((i) => pending(i) && i.date === now).slice(0, 4);
+    for (const item of due) {
+      try { await getBlob(item); } catch { return; }
     }
   }
 
@@ -408,7 +517,7 @@ export function initSocialAdmin(ctx) {
       items = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() })).filter((i) => KINDS[i.kind]);
       say(status, items.length ? '' : 'Todavía no hay piezas. El diseñador las agrega abajo, en "Agregar piezas nuevas".');
       render();
-      probe();
+      probe().then(prefetchToday);
     } catch (error) {
       console.error('Multimedia:', error);
       say(status, `No se pudieron cargar las piezas. ${friendlyError(error)}`, 'error');
