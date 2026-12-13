@@ -7,6 +7,8 @@
      mezcla daba un malva y un café que no eran de ninguna temporada.
    - Muestra: al elegir Summer o Winter se ve el termostato programado
      dentro de casa (76°F con aire / 70°F con calefacción).
+   Arrastrar el punto (o usar las flechas del teclado) elige la temperatura
+   de adentro, de 50 a 90 °F, como un termostato de verdad.
    Al usar la ubicación exacta el arco hace un barrido y el color se
    reajusta solo. La variable --mix (0 frío … 1 calor) se escribe en <html>,
    así el hero, los banners y los acentos de todo el sitio la siguen. */
@@ -20,6 +22,9 @@ const SEASONS = {
 const BOTH_CAPTION = 'Air conditioning and heating: installation, repair and service.';
 
 const clamp01 = (n) => Math.max(0, Math.min(1, n));
+// Lo que deja elegir el punto (rango de un termostato de casa)
+const SET_MIN = 50;
+const SET_MAX = 90;
 // Escala del arco: 75 de 100 = arco de 270°
 const toArc = (temp, min, max) => clamp01((temp - min) / (max - min)) * 75;
 
@@ -41,12 +46,15 @@ export function initThermostat() {
   const liveCond = thermo.querySelector('[data-live-cond]');
   const locateBtn = thermo.querySelector('[data-locate]');
   const backBtn = thermo.querySelector('[data-live-back]');
+  const dial = thermo.querySelector('.thermo__dial');
+  const knob = thermo.querySelector('[data-thermo-knob]');
 
   let frame = 0;
   let sweepTimer = 0;
   let weather = null;
   let userChose = false;
   let render = null; // vuelve a pintar los textos al cambiar de idioma
+  let arcNow = 0;
 
   const setClimate = (mix) => {
     document.documentElement.style.setProperty('--mix', mix.toFixed(3));
@@ -54,8 +62,15 @@ export function initThermostat() {
 
   // El arco y el punto que marca el valor se mueven juntos (el punto gira con --arc)
   const setArc = (v) => {
+    arcNow = v;
     arc.style.strokeDasharray = `${v} 100`;
     thermo.style.setProperty('--arc', v.toFixed(2));
+    if (knob) {
+      // La agarradera dice el valor que tendría el punto en la escala de adentro
+      const temp = Math.round(SET_MIN + (v / 75) * (SET_MAX - SET_MIN));
+      knob.setAttribute('aria-valuenow', String(temp));
+      knob.setAttribute('aria-valuetext', `${temp} ${t('degrees Fahrenheit')}`);
+    }
   };
 
   const press = (season) => {
@@ -140,6 +155,68 @@ export function initThermostat() {
       countTo(from, data.temp);
     }
   };
+
+  /* Temperatura elegida con el punto: se ve como "Adentro", sin animar */
+  const setInside = (temp) => {
+    render = () => setInside(temp);
+    userChose = true;
+    cancelAnimationFrame(frame);
+    clearTimeout(sweepTimer);
+    thermo.classList.remove('is-sweeping');
+    label.textContent = t('Inside');
+    value.textContent = String(temp);
+    setArc(toArc(temp, SET_MIN, SET_MAX));
+    backBtn.hidden = !weather;
+  };
+
+  if (knob && dial) {
+    const knobTemp = () => Number(knob.getAttribute('aria-valuenow')) || SET_MIN;
+    let lastFraction = 0;
+
+    // Ángulo del dedo alrededor del centro → lugar en el arco (0 al inicio, 1 al final)
+    const fractionAt = (event) => {
+      const box = dial.getBoundingClientRect();
+      const x = event.clientX - (box.left + box.width / 2);
+      const y = event.clientY - (box.top + box.height / 2);
+      const angle = (Math.atan2(y, x) * 180) / Math.PI;
+      const along = (angle - 135 + 720) % 360; // el arco empieza abajo a la izquierda y abarca 270°
+      let fraction = along <= 270 ? along / 270 : lastFraction > 0.5 ? 1 : 0;
+      // Sin saltos de un extremo al otro por el hueco de abajo
+      if (Math.abs(fraction - lastFraction) > 0.5) fraction = lastFraction > 0.5 ? 1 : 0;
+      return fraction;
+    };
+
+    knob.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      knob.setPointerCapture(event.pointerId);
+      lastFraction = clamp01(arcNow / 75);
+      thermo.classList.add('is-dragging');
+    });
+
+    knob.addEventListener('pointermove', (event) => {
+      if (!knob.hasPointerCapture(event.pointerId)) return;
+      lastFraction = fractionAt(event);
+      const temp = Math.round(SET_MIN + lastFraction * (SET_MAX - SET_MIN));
+      if (temp !== Number(value.textContent) || label.textContent !== t('Inside')) setInside(temp);
+    });
+
+    const stop = () => thermo.classList.remove('is-dragging');
+    knob.addEventListener('pointerup', stop);
+    knob.addEventListener('pointercancel', stop);
+    knob.addEventListener('lostpointercapture', stop);
+
+    knob.addEventListener('keydown', (event) => {
+      const steps = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 };
+      let temp;
+      if (event.key in steps) temp = knobTemp() + steps[event.key];
+      else if (event.key === 'Home') temp = SET_MIN;
+      else if (event.key === 'End') temp = SET_MAX;
+      else return;
+      event.preventDefault();
+      setInside(Math.max(SET_MIN, Math.min(SET_MAX, temp)));
+    });
+  }
 
   buttons.forEach((btn) => btn.addEventListener('click', () => {
     userChose = true;

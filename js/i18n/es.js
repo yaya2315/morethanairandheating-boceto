@@ -270,6 +270,7 @@ export const ES = {
   'More Than Air and Heating LLC, back to top': 'More Than Air and Heating LLC, volver arriba',
   'Main': 'Principal',
   'Season': 'Temporada',
+  'Set the temperature': 'Ajustar la temperatura',
   'Loading reviews': 'Cargando reseñas',
   'Section navigation': 'Navegación entre secciones',
   'Footer': 'Pie de página',
