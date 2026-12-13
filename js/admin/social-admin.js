@@ -573,36 +573,78 @@ export function initSocialAdmin(ctx) {
       if (/(^|\/)imagenes\//.test(f.webkitRelativePath || '') || !byName.has(f.name)) byName.set(f.name, f);
     });
 
-    const plan = entries.map((entry) => {
+    folder.disabled = true;
+    say(importStatus, 'Revisando qué piezas ya están en el panel…');
+    // Lista recién leída: así nunca se vuelve a subir algo que ya está,
+    // aunque la lista de arriba no haya terminado de cargar.
+    let known;
+    try {
+      const snap = await fs.getDocs(fs.collection(db, 'social'));
+      known = new Map(snap.docs.map((d) => [d.id, { id: d.id, ...d.data() }]));
+    } catch (error) {
+      folder.disabled = false;
+      say(importStatus, `No pude revisar las piezas que ya están. ${friendlyError(error)}`, 'error');
+      return;
+    }
+
+    const plan = await Promise.all(entries.map(async (entry) => {
       const file = byName.get(entry.file);
-      const existing = items.find((i) => i.id === docId(entry.file));
-      return { entry, file, existing, send: Boolean(file && (!existing || existing.size !== file.size)) };
-    });
+      const existing = known.get(docId(entry.file));
+      const path = `social/${entry.file}`;
+      let stored = null;
+      // Sin ficha pero con el archivo ya en Storage (una subida que se cortó): se reutiliza
+      if (file && !existing) {
+        try {
+          const ref = st.ref(storage, path);
+          const m = await st.getMetadata(ref);
+          if (m.size === file.size) stored = { url: await st.getDownloadURL(ref), path, size: m.size, contentType: m.contentType };
+        } catch { /* no está: se sube */ }
+      }
+      const send = Boolean(file && !stored && (!existing || existing.size !== file.size));
+      return { entry, file, existing, stored, send };
+    }));
     const missing = plan.filter((p) => !p.file && !p.existing).map((p) => p.entry.file);
-    const total = plan.filter((p) => p.send).reduce((sum, p) => sum + p.file.size, 0) || 1;
+    const metaOf = (entry) => ({
+      file: entry.file,
+      kind: entry.kind,
+      date: entry.date || '',
+      how: String(entry.how || '').slice(0, 200),
+      repeat: Boolean(entry.repeat),
+      caption: String(entry.caption || '').slice(0, 5000),
+    });
+    const work = plan.filter((p) => {
+      if (!p.file && !p.existing) return false;
+      if (!p.existing || p.send) return true;
+      const meta = metaOf(p.entry);
+      return Object.keys(meta).some((k) => p.existing[k] !== meta[k]);
+    });
+    const skipped = plan.filter((p) => p.existing && !p.send).length;
+    const toSend = work.filter((p) => p.send);
+    const total = toSend.reduce((sum, p) => sum + p.file.size, 0) || 1;
     let sentBytes = 0;
     let added = 0;
     let changed = 0;
     let failed = 0;
 
-    folder.disabled = true;
+    if (!work.length) {
+      folder.disabled = false;
+      const parts = [`Todo al día: las ${skipped} piezas ya estaban en el panel, no se subió nada otra vez.`];
+      if (missing.length) parts.push(`Faltan en la carpeta: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`);
+      say(importStatus, parts.join(' '), 'success');
+      return;
+    }
+
     progress.hidden = false;
     progress.value = 0;
-    for (const [index, p] of plan.entries()) {
-      if (!p.file && !p.existing) continue;
+    for (const [index, p] of work.entries()) {
       const { entry } = p;
       const id = docId(entry.file);
-      const meta = {
-        file: entry.file,
-        kind: entry.kind,
-        date: entry.date || '',
-        how: String(entry.how || '').slice(0, 200),
-        repeat: Boolean(entry.repeat),
-        caption: String(entry.caption || '').slice(0, 5000),
-      };
-      say(importStatus, `Pieza ${index + 1} de ${plan.length}: ${entry.file}`);
+      const meta = metaOf(entry);
+      say(importStatus, p.send
+        ? `Subiendo ${toSend.indexOf(p) + 1} de ${toSend.length}: ${entry.file}${skipped ? ` (${skipped} ya estaban y se saltan)` : ''}`
+        : `Actualizando ${index + 1} de ${work.length}: ${entry.file}`);
       try {
-        let fileFields = {};
+        let fileFields = p.stored || {};
         if (p.send) {
           const type = TYPES[entry.file.split('.').pop().toLowerCase()];
           const path = `social/${entry.file}`;
@@ -618,11 +660,8 @@ export function initSocialAdmin(ctx) {
           await fs.setDoc(ref, { ...meta, ...fileFields, done: false, createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp() });
           added += 1;
         } else {
-          const differs = p.send || Object.keys(meta).some((k) => p.existing[k] !== meta[k]);
-          if (differs) {
-            await fs.updateDoc(ref, { ...meta, ...fileFields, updatedAt: fs.serverTimestamp() });
-            changed += 1;
-          }
+          await fs.updateDoc(ref, { ...meta, ...fileFields, updatedAt: fs.serverTimestamp() });
+          changed += 1;
         }
       } catch (error) {
         console.error('Multimedia:', entry.file, error);
@@ -631,8 +670,10 @@ export function initSocialAdmin(ctx) {
     }
     progress.hidden = true;
     folder.disabled = false;
-    const parts = [`Listo: ${added} nuevas, ${changed} actualizadas.`];
-    if (failed) parts.push(`${failed} no se pudieron subir (revisa tu internet y vuelve a elegir la carpeta).`);
+    const parts = [`Listo: ${added} ${added === 1 ? 'nueva' : 'nuevas'}, ${changed} ${changed === 1 ? 'actualizada' : 'actualizadas'}.`];
+    const same = plan.filter((p) => p.existing && !work.includes(p)).length;
+    if (same) parts.push(`${same} ya estaban igual y no se volvieron a subir.`);
+    if (failed) parts.push(`${failed} no se pudieron subir (vuelve a elegir la carpeta: solo se suben las que faltan).`);
     if (missing.length) parts.push(`Faltan en la carpeta: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`);
     say(importStatus, parts.join(' '), failed ? 'error' : 'success');
     await load();
