@@ -6,7 +6,7 @@
    El permiso es el documento admins/{uid}; las reglas solo dejan escribirlo al dueño. */
 import { ADMIN, FIREBASE_CONFIG } from '../config.js';
 import { sdk } from '../modules/firebase.js';
-import { say, setBusy, el, button, formatDate, confirmAction, friendlyError } from './ui.js';
+import { say, setBusy, el, button, formatDate, confirmAction, friendlyError, skeleton, loaded } from './ui.js';
 import { L, lang } from './lang.js';
 
 const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -132,11 +132,14 @@ export function initMembersAdmin({ db, fs, auth, a, user }) {
   });
 
   async function load() {
+    skeleton(list, { count: 2, kind: 'row' });
     try {
       const snap = await fs.getDocs(fs.collection(db, 'admins'));
       members = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
       render();
+      loaded(list);
     } catch (error) {
+      loaded(list);
       say(status, L(`No se pudo cargar la lista. ${friendlyError(error)}`, `The list could not be loaded. ${friendlyError(error)}`), 'error');
     }
   }

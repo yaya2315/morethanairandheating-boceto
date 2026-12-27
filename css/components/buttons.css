@@ -37,27 +37,24 @@
   }
 }
 
-/* Llamar: único elemento naranja de acción. Degradado con brillo superior */
+/* Llamar: único elemento naranja de acción. Color sólido, sin brillo */
 .btn--primary {
-  --btn-bg: var(--grad-cta);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
+  --btn-bg: var(--orange-700);
 }
 
 .btn--primary:hover {
-  filter: brightness(1.08) saturate(1.05);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  --btn-bg: var(--orange-800);
 }
 
-/* Botón de vidrio para fondos oscuros */
+/* Segundo botón del hero: blanco con borde azul marino (plano) */
 .btn--glass {
-  --btn-bg: rgb(255 255 255 / 0.12);
-  --btn-fg: #fff;
-  --btn-border: rgb(255 255 255 / 0.55);
+  --btn-bg: var(--surface);
+  --btn-fg: var(--ink);
+  --btn-border: var(--navy-900);
 }
 
 .btn--glass:hover {
-  --btn-border: #fff;
-  filter: brightness(1.12);
+  --btn-bg: var(--sky-50);
 }
 
 .btn--secondary {
@@ -70,13 +67,41 @@
   --btn-bg: var(--blue-50);
 }
 
+/* Acción de apoyo: sin relleno ni borde, para que en cada sección haya un
+   solo botón principal (el naranja de llamar o el del formulario) */
+.btn--quiet {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-border: transparent;
+  padding-inline: var(--space-3);
+  text-decoration: underline;
+  text-decoration-color: var(--season-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  box-shadow: none;
+}
+
+.btn--quiet:hover {
+  --btn-bg: var(--season-soft);
+  text-decoration-color: var(--season);
+}
+
+.btn--quiet .icon,
+.btn--quiet .btn__chip {
+  color: var(--season);
+}
+
+.btn--quiet .btn__chip {
+  background: var(--season-soft);
+  box-shadow: none;
+}
+
 .btn--dark {
-  --btn-bg: linear-gradient(135deg, var(--night-900), var(--navy-900));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  --btn-bg: var(--navy-900);
 }
 
 .btn--dark:hover {
-  filter: brightness(1.25);
+  --btn-bg: var(--navy-800);
 }
 
 .btn--lg {

@@ -54,7 +54,7 @@ export function initPhotosAdmin({ db, fs, st, storage }) {
     try {
       await fs.setDoc(ref, { [slot.key]: { altEs: es.value.trim(), altEn: en.value.trim() } }, { merge: true });
       Object.assign(photos[slot.key], { altEs: es.value.trim(), altEn: en.value.trim() });
-      say(status, L('Descripción guardada.', 'Description saved.'), 'success');
+      say(status, L(`Descripción de ${slot.label} guardada: "${es.value.trim() || '—'}" (español) y "${en.value.trim() || '—'}" (inglés). La leen los lectores de pantalla y Google.`, `${slot.label} description saved: "${en.value.trim() || '—'}" (English) and "${es.value.trim() || '—'}" (Spanish). Screen readers and Google read it.`), 'success');
     } catch (error) {
       say(status, friendlyError(error), 'error');
     } finally {

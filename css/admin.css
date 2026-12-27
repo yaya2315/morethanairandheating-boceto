@@ -1795,3 +1795,64 @@ ul.install-mini {
     border-color: var(--blue-600);
   }
 }
+
+/* ---------- Esqueletos de carga (en lugar de "Cargando…") ---------- */
+.admin-skel {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  list-style: none;
+}
+
+.admin-skel--card {
+  padding: 0 0 var(--space-4);
+  overflow: hidden;
+}
+
+.admin-skel--card > .admin-skel__line {
+  margin-inline: var(--space-4);
+}
+
+.admin-skel__media,
+.admin-skel__line {
+  display: block;
+  border-radius: var(--r-sm);
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.75) 50%, transparent 70%) 0 0 / 220% 100%,
+    #E6EBF2;
+}
+
+.admin-skel__media {
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+  margin-bottom: var(--space-2);
+}
+
+.admin-skel__line {
+  width: 85%;
+  height: 0.8rem;
+}
+
+.admin-skel__line--title {
+  width: 55%;
+  height: 1.05rem;
+}
+
+.admin-skel__line--short {
+  width: 40%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .admin-skel__media,
+  .admin-skel__line {
+    animation: admin-skel-shine 1.3s ease-in-out infinite;
+  }
+}
+
+@keyframes admin-skel-shine {
+  from { background-position: 120% 0, 0 0; }
+  to { background-position: -120% 0, 0 0; }
+}

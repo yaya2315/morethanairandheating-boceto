@@ -45,12 +45,15 @@
   backface-visibility: hidden;
 }
 
-/* Luz: viene de arriba a la izquierda; cada cara se oscurece según hacia dónde mira */
+/* Luz: viene de arriba a la izquierda; cada cara se oscurece según hacia dónde mira.
+   Abajo, una sombra de contacto (donde el equipo se junta con la base) */
 .unit3d__face::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgb(10 20 35 / var(--shade, 0));
+  background:
+    linear-gradient(to top, rgb(10 20 35 / 0.28), transparent 22%),
+    linear-gradient(rgb(10 20 35 / var(--shade, 0)), rgb(10 20 35 / var(--shade, 0)));
 }
 
 .unit3d__face--front {
@@ -108,6 +111,159 @@
   background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.18) 45%, transparent 60%);
   background-size: 250% 100%;
   background-position: calc(100% - var(--p, 0) * 100%) 0;
+}
+
+/* ---------- Relieves ------------------------------------------------------
+   Cajas pequeñas (.u3b) con sus caras (.u3f), posicionadas desde el centro del
+   equipo: --bx / --by / --bz mueven la caja; --bw / --bh / --bd son su tamaño. */
+.u3b {
+  position: absolute;
+  left: calc(50% - var(--bw) / 2 + var(--bx, 0rem));
+  top: calc(50% - var(--bh) / 2 + var(--by, 0rem));
+  width: var(--bw);
+  height: var(--bh);
+  transform: translateZ(var(--bz, 0rem));
+  transform-style: preserve-3d;
+}
+
+.u3f {
+  position: absolute;
+  inset: 0;
+  background: var(--metal, #cfd3d8);
+  backface-visibility: hidden;
+}
+
+.u3f::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(10 20 35 / var(--shade, 0));
+}
+
+.u3f--front { transform: translateZ(calc(var(--bd) / 2)); --shade: 0.04; }
+.u3f--back  { transform: rotateY(180deg) translateZ(calc(var(--bd) / 2)); --shade: 0.32; }
+.u3f--right,
+.u3f--left  { left: calc((var(--bw) - var(--bd)) / 2); width: var(--bd); }
+.u3f--right { transform: rotateY(90deg) translateZ(calc(var(--bw) / 2)); --shade: 0.28; }
+.u3f--left  { transform: rotateY(-90deg) translateZ(calc(var(--bw) / 2)); --shade: 0.12; }
+.u3f--top   { top: calc((var(--bh) - var(--bd)) / 2); height: var(--bd); transform: rotateX(90deg) translateZ(calc(var(--bh) / 2)); --shade: 0; }
+
+/* Base de plástico oscuro, un poco más ancha que el gabinete */
+.u3-base {
+  --bw: calc(var(--w) + 0.7rem);
+  --bd: calc(var(--d) + 0.7rem);
+  --bh: 0.95rem;
+  --by: calc(var(--h) / 2 - 0.2rem);
+  --metal: #2c3238;
+}
+
+/* Tapa: lámina con borde que sobresale; arriba va el ventilador */
+.u3-cap {
+  --bw: calc(var(--w) + 0.5rem);
+  --bd: calc(var(--d) + 0.5rem);
+  --bh: 0.8rem;
+  --by: calc(var(--h) / -2 + 0.3rem);
+  --metal: #d9dcdf;
+}
+
+.u3-cap .u3f--front,
+.u3-cap .u3f--back,
+.u3-cap .u3f--right,
+.u3-cap .u3f--left {
+  /* Doblez de la lámina: una línea de luz arriba y una de sombra abajo */
+  background:
+    linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.55)) top / 100% 1.5px no-repeat,
+    linear-gradient(rgb(10 20 35 / 0.25), rgb(10 20 35 / 0.25)) bottom / 100% 2px no-repeat,
+    var(--metal);
+}
+
+/* Tapa vista desde arriba: el hueco oscuro donde gira el ventilador */
+.u3-cap .u3f--top {
+  background:
+    radial-gradient(circle at 50% 50%, #15191e 0 38%, #8c9298 38.6% 40.5%, transparent 41%),
+    var(--metal);
+}
+
+/* Postes de esquina: sobresalen un poco del gabinete */
+.u3-post {
+  --bw: 0.95rem;
+  --bd: 0.95rem;
+  --bh: calc(var(--h) - 0.4rem);
+  --metal: #c3c8ce;
+}
+
+.u3-post--fl { --bx: calc(var(--w) / -2 + 0.4rem); --bz: calc(var(--d) / 2 - 0.4rem); }
+.u3-post--fr { --bx: calc(var(--w) / 2 - 0.4rem);  --bz: calc(var(--d) / 2 - 0.4rem); }
+.u3-post--bl { --bx: calc(var(--w) / -2 + 0.4rem); --bz: calc(var(--d) / -2 + 0.4rem); }
+.u3-post--br { --bx: calc(var(--w) / 2 - 0.4rem);  --bz: calc(var(--d) / -2 + 0.4rem); }
+
+/* Ventilador: aspas que giran despacio y, encima, la guarda de alambre (aros y
+   rayos) levantada, así se ve el relieve al girar el equipo */
+.u3-fan {
+  --fan: calc(var(--d) * 0.78);
+  position: absolute;
+  left: calc(50% - var(--fan) / 2);
+  top: calc(50% - var(--fan) / 2);
+  width: var(--fan);
+  height: var(--fan);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.u3-fan--blades {
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 + 0.06rem));
+  background:
+    radial-gradient(circle, #3a4148 0 11%, transparent 11.5%),
+    conic-gradient(from 0deg,
+      #4a525b 0 34deg, transparent 34deg 90deg,
+      #4a525b 90deg 124deg, transparent 124deg 180deg,
+      #4a525b 180deg 214deg, transparent 214deg 270deg,
+      #4a525b 270deg 304deg, transparent 304deg 360deg);
+  -webkit-mask: radial-gradient(circle, #000 0 70%, transparent 71%);
+  mask: radial-gradient(circle, #000 0 70%, transparent 71%);
+}
+
+.u3-fan--guard {
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 + 0.38rem));
+  background:
+    radial-gradient(circle, #2a2f35 0 9%, transparent 9.5%),
+    repeating-radial-gradient(circle, transparent 0 0.42rem, rgb(32 37 43 / 0.9) 0.42rem 0.5rem),
+    repeating-conic-gradient(rgb(32 37 43 / 0.85) 0 1.2deg, transparent 1.2deg 22.5deg);
+  -webkit-mask: radial-gradient(circle, #000 0 69%, transparent 70%);
+  mask: radial-gradient(circle, #000 0 69%, transparent 70%);
+  box-shadow: 0 0 0 2px rgb(32 37 43 / 0.6);
+}
+
+/* Rejilla de alambre sobre los serpentines (lados y atrás), separada del
+   gabinete para que tenga relieve */
+.u3-guard {
+  --gw: calc(var(--d) - 1.9rem);
+  position: absolute;
+  left: calc(50% - var(--gw) / 2);
+  top: calc(50% - (var(--h) - 2.2rem) / 2 + 0.15rem);
+  width: var(--gw);
+  height: calc(var(--h) - 2.2rem);
+  backface-visibility: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgb(28 33 39 / 0.55) 0 1.6px, transparent 1.6px 0.42rem),
+    repeating-linear-gradient(0deg, rgb(28 33 39 / 0.5) 0 2px, transparent 2px 2.6rem);
+}
+
+.u3-guard--right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 + 0.16rem)); }
+.u3-guard--left  { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 + 0.16rem)); }
+.u3-guard--back  {
+  --gw: calc(var(--w) - 1.9rem);
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2 + 0.16rem));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .u3-fan--blades {
+    animation: u3-spin 2.4s linear infinite;
+  }
+}
+
+@keyframes u3-spin {
+  to { rotate: y 360deg; }
 }
 
 /* Sombra en el piso */

@@ -191,18 +191,19 @@
     box-shadow: none;
   }
 
+  /* Pasos más juntos: antes quedaba casi media pantalla vacía entre uno y otro */
   .story__step {
-    min-height: 78svh;
+    min-height: 56svh;
   }
 
   .story__step:first-child {
-    min-height: 60svh;
+    min-height: 46svh;
     justify-content: flex-start;
-    padding-top: 18svh;
+    padding-top: 8svh;
   }
 
   .story__step:last-child {
-    min-height: 70svh;
+    min-height: 56svh;
   }
 
   .scene {

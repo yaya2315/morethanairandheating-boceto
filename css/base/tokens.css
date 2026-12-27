@@ -133,10 +133,12 @@
   --ember-600: #E2501A;
   --heat-night: #2A1410; /* Fondo profundo en modo calefacción */
 
-  --grad-cool: linear-gradient(135deg, #1F5FAD 0%, #2BB5B5 100%);
-  --grad-cta: linear-gradient(135deg, #C8460D 0%, #A93509 100%); /* blanco encima: 4.8:1 en el extremo claro */
-  --grad-surface: linear-gradient(180deg, #FFFFFF 0%, #F3F6FA 100%);
-  --grad-wash: linear-gradient(180deg, #FFFFFF 0%, #F3F8FC 38%, #FFFFFF 68%, #FEF6EF 100%);
+  /* Estilo plano (volante): colores sólidos, sin brillos. Se dejan como
+     "gradientes" de un solo color para que sirvan donde se usan como imagen */
+  --grad-cool: linear-gradient(#1659D6, #1659D6);
+  --grad-cta: linear-gradient(#C2410C, #C2410C); /* blanco encima: 5.2:1 */
+  --grad-surface: linear-gradient(#FFFFFF, #FFFFFF);
+  --grad-wash: linear-gradient(#FFFFFF, #FFFFFF);
 
   /* Grano fino: da textura a los fondos oscuros para que no se vean planos */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");

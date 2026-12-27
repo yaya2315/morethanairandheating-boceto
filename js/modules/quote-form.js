@@ -157,7 +157,69 @@ function openLink(method, text) {
   else window.location.href = url;
 }
 
-/** Confirmación después de abrir el mensaje: palomita en el botón y aviso. */
+const CHANNEL = { whatsapp: 'WhatsApp', email: () => t('Email'), sms: () => t('Text message') };
+
+/** Lo que se mandó, renglón por renglón (para la confirmación). */
+function sentRows(form) {
+  const rows = [
+    [t('I need'), choiceLabel(form, 'need')],
+    [t('When'), choiceLabel(form, 'when')],
+    [t('City'), choiceLabel(form, 'city')],
+    [t('Contact me by'), choiceLabel(form, 'contactBy')],
+    [t('Name'), cleanText(form.elements.name.value, 80)],
+  ];
+  if (wantsEmail(form)) rows.push([t('Email'), cleanText(form.elements.email.value, 120)]);
+  else {
+    const d = usDigits(form.elements.phone.value) || '';
+    rows.push([t('Phone'), `+1 (${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`]);
+  }
+  return rows;
+}
+
+/** Confirmación con detalle: por dónde salió, qué dice y qué sigue. */
+function renderReceipt(form, method) {
+  const box = form.querySelector('[data-qf-receipt]');
+  if (!box) return;
+  const channel = typeof CHANNEL[method] === 'function' ? CHANNEL[method]() : CHANNEL[method];
+  const h = document.createElement('p');
+  h.className = 'qf-receipt__title';
+  h.textContent = t('Your request is ready to send');
+  const via = document.createElement('p');
+  via.className = 'qf-receipt__via';
+  via.textContent = STATUS[method]();
+  const dl = document.createElement('dl');
+  dl.className = 'qf-receipt__list';
+  for (const [k, v] of sentRows(form)) {
+    const row = document.createElement('div');
+    const dt = document.createElement('dt');
+    dt.textContent = k;
+    const dd = document.createElement('dd');
+    dd.textContent = v;
+    row.append(dt, dd);
+    dl.append(row);
+  }
+  const nextTitle = document.createElement('p');
+  nextTitle.className = 'qf-receipt__next-title';
+  nextTitle.textContent = t('What happens next');
+  const next = document.createElement('ol');
+  next.className = 'qf-receipt__next';
+  [
+    t('Press send in {channel} to finish.', { channel }),
+    t('We reply by phone, WhatsApp or email.'),
+    t('Depending on your location, a technician can typically arrive within 1 to 4 hours.'),
+    t('Your estimate is free and provided on the spot.'),
+  ].forEach((text) => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    next.append(li);
+  });
+  box.replaceChildren(h, via, dl, nextTitle, next);
+  box.hidden = false;
+  box.focus({ preventScroll: true });
+  box.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+/** Confirmación después de abrir el mensaje: palomita en el botón y resumen con detalle. */
 function initDone(form) {
   const submit = form.querySelector('[type="submit"]');
   let doneTimer = 0;
@@ -166,7 +228,8 @@ function initDone(form) {
     clearTimeout(doneTimer);
     submit?.setAttribute('data-done', '');
     doneTimer = setTimeout(() => submit?.removeAttribute('data-done'), 2800);
-    setStatus(form, 'success', STATUS[method]());
+    setStatus(form, 'success', '');
+    renderReceipt(form, method);
     document.dispatchEvent(new CustomEvent('quote:sent', { detail: { service: form.elements.need.value, method } }));
   };
 }
@@ -211,6 +274,33 @@ function initSteps(form) {
   let advanceTimer = 0;
 
   form.classList.add('is-stepped');
+  const answers = form.querySelector('[data-qf-answers]');
+
+  /* Respuestas elegidas: una etiqueta por paso respondido; al tocarla vuelve a ese paso */
+  function renderAnswers() {
+    if (!answers) return;
+    const labels = [t('I need'), t('When'), t('City'), t('Contact me by')];
+    const items = STEPS.map((s, i) => [i, labels[i], choiceLabel(form, s.name)]).filter(([, , v]) => v);
+    answers.replaceChildren(...items.map(([i, k, v]) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qf-answers__chip';
+      b.setAttribute('aria-label', t('{label}: {value}. Change', { label: k, value: v }));
+      const kEl = document.createElement('span');
+      kEl.className = 'qf-answers__k';
+      kEl.textContent = k;
+      const vEl = document.createElement('span');
+      vEl.className = 'qf-answers__v';
+      vEl.textContent = v;
+      b.append(kEl, vEl);
+      b.addEventListener('click', () => show(i, { dir: -1 }));
+      li.append(b);
+      return li;
+    }));
+    answers.hidden = items.length === 0;
+  }
+  document.addEventListener('langchange', renderAnswers);
 
   const updateCount = () => {
     count.textContent = t('Step {n} of {total}', { n: current + 1, total: steps.length });
@@ -286,6 +376,9 @@ function initSteps(form) {
     const step = STEPS.find((s) => s.name === event.target.name);
     if (step) setGroupError(form, step.name, '');
     if (event.target.name === 'contactBy') syncContactField(form);
+    if (step) renderAnswers();
+    const receipt = form.querySelector('[data-qf-receipt]');
+    if (receipt) receipt.hidden = true;
   });
 
   show(0, { focus: false });

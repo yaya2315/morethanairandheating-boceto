@@ -52,8 +52,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261213a">
-  <script type="module" src="js/main.js?v=20261213a"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261227a">
+  <script type="module" src="js/main.js?v=20261227a"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -135,17 +135,14 @@
       <div class="container topbar__inner">
         <ul class="topbar__creds" role="list" aria-label="Credentials">
           <li class="topbar__item">
-            <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shield"/></svg>
             Insured &amp; Bonded
           </li>
           <li class="topbar__item">
-            <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-license"/></svg>
             ROC 330581
           </li>
         </ul>
         <div class="topbar__extra">
           <span class="topbar__item" lang="es">
-            <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-chat"/></svg>
             Hablamos español
           </span>
           <a class="topbar__phone" href="tel:+16029192703">(602) 919-2703</a>
@@ -173,8 +170,8 @@
             <span class="lang-toggle__opt" aria-hidden="true">EN</span>
             <span class="lang-toggle__opt" aria-hidden="true">ES</span>
           </button>
-          <a class="btn btn--secondary header__quote" href="#contact" data-quote-service="">Request an estimate</a>
-          <a class="btn btn--secondary header__call" href="tel:+16029192703">
+          <a class="btn btn--quiet header__quote" href="#contact" data-quote-service="">Request an estimate</a>
+          <a class="btn btn--quiet header__call" href="tel:+16029192703">
             <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg>
             <span class="header__call-text">(602) 919-2703</span>
           </a>
@@ -207,7 +204,7 @@
                 <span class="btn__chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg></span>
                 Call (602) 919-2703
               </a>
-              <a class="btn btn--glass btn--lg btn--chip" href="#contact" data-quote-service="">
+              <a class="btn btn--quiet btn--lg btn--chip" href="#contact" data-quote-service="">
                 <span class="btn__chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-doc"/></svg></span>
                 Request an estimate
               </a>
@@ -234,6 +231,19 @@
                   <span class="unit3d__face unit3d__face--left"></span>
                   <span class="unit3d__face unit3d__face--top"></span>
                   <span class="unit3d__face unit3d__face--bottom"></span>
+                  <!-- Relieves del equipo real: base, tapa con borde, postes de esquina,
+                       rejillas de alambre en los serpentines y ventilador con su guarda -->
+                  <span class="u3b u3-base"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                  <span class="u3b u3-cap"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i><i class="u3f u3f--top"></i></span>
+                  <span class="u3-fan u3-fan--blades"></span>
+                  <span class="u3-fan u3-fan--guard"></span>
+                  <span class="u3b u3-post u3-post--fl"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                  <span class="u3b u3-post u3-post--fr"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                  <span class="u3b u3-post u3-post--bl"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                  <span class="u3b u3-post u3-post--br"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                  <span class="u3-guard u3-guard--right"></span>
+                  <span class="u3-guard u3-guard--left"></span>
+                  <span class="u3-guard u3-guard--back"></span>
                 </div>
               </div>
               <span class="unit3d__shadow"></span>
@@ -464,7 +474,7 @@
                 <span class="btn__chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-phone"/></svg></span>
                 Call (602) 919-2703
               </a>
-              <a class="btn btn--secondary" href="https://wa.me/16029192703" data-whatsapp>
+              <a class="btn btn--quiet" href="https://wa.me/16029192703" data-whatsapp>
                 <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>
                 WhatsApp
               </a>
@@ -704,7 +714,7 @@
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star"/></svg>
               <h3 class="h3">No reviews yet</h3>
               <p class="muted">Have we worked with you? Be the first to share your experience.</p>
-              <a class="btn btn--secondary" href="#review-form">Write a review</a>
+              <a class="btn btn--quiet" href="#review-form">Write a review</a>
             </div>
 
             <div class="reviews-empty" data-reviews-error hidden>
@@ -796,6 +806,12 @@
           <h2 class="display view-banner__title view-banner__in" style="--n:1" id="services-title">What we do</h2>
           <p class="lead view-banner__in" style="--n:2">Residential heating and cooling services, from a single repair to a complete system replacement.</p>
         </div>
+        <!-- Fotos reales de nuestros trabajos, en círculo con aro (estilo volante) -->
+        <ul class="banner-photos view-banner__in" style="--n:3" role="list" aria-label="Photos of our work">
+          <li><img src="assets/img/work/job-new-installation-480.webp" width="480" height="640" alt="New rooftop unit installed by our team" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/work/job-coil-cleaning-480.webp" width="480" height="640" alt="Coil cleaning during maintenance" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/work/job-ductwork-480.webp" width="480" height="360" alt="Ductwork installation in a home" loading="lazy" decoding="async"></li>
+        </ul>
         <div class="wave" aria-hidden="true"></div>
       </header>
       <div class="section services view__body">
@@ -980,13 +996,13 @@
         </figure>
         <div class="area-card" data-reveal>
           <ul class="area-list" role="list">
-            <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>Phoenix</li>
-            <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>Avondale</li>
-            <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>Buckeye</li>
-            <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>Surprise</li>
-            <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>Tonopah</li>
-            <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>Cashion</li>
-            <li class="area-chip"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pin"/></svg>And nearby cities</li>
+            <li class="area-chip">Phoenix</li>
+            <li class="area-chip">Avondale</li>
+            <li class="area-chip">Buckeye</li>
+            <li class="area-chip">Surprise</li>
+            <li class="area-chip">Tonopah</li>
+            <li class="area-chip">Cashion</li>
+            <li class="area-chip">And nearby cities</li>
           </ul>
           <p class="area__note area__note--eta">Depending on your location, a technician can typically arrive within 1 to 4 hours.</p>
           <p class="area__note">Is your city not listed? Please call <a href="tel:+16029192703">(602) 919-2703</a> to confirm availability.</p>
@@ -1071,15 +1087,15 @@
           </ul>
 
           <div class="contact__actions" data-reveal>
-            <a class="btn btn--dark" href="mailto:info@mtaheat.com" data-email>
+            <a class="btn btn--quiet" href="mailto:info@mtaheat.com" data-email>
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg>
               Email us
             </a>
-            <a class="btn btn--secondary" href="https://wa.me/16029192703" data-whatsapp>
+            <a class="btn btn--quiet" href="https://wa.me/16029192703" data-whatsapp>
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-whatsapp"/></svg>
               WhatsApp
             </a>
-            <a class="btn btn--secondary" href="https://www.facebook.com/profile.php?id=100092092897661" target="_blank" rel="noopener">
+            <a class="btn btn--quiet" href="https://www.facebook.com/profile.php?id=100092092897661" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-facebook"/></svg>
               Facebook
             </a>
@@ -1094,6 +1110,8 @@
             <div class="qf__top" aria-hidden="true">
               <p class="qf__count" data-qf-count></p>
               <div class="qf__bar"><span class="qf__bar-fill" data-qf-bar></span></div>
+              <!-- Respuestas elegidas hasta ahora: se ven al momento y llevan de vuelta a su paso -->
+              <ul class="qf-answers" role="list" aria-label="Your answers" data-qf-answers hidden></ul>
             </div>
 
             <fieldset class="qf__step" data-qf-step>
@@ -1208,6 +1226,8 @@
               </button>
             </div>
             <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+            <!-- Confirmación con detalle: qué se mandó, por dónde y qué sigue -->
+            <div class="qf-receipt" data-qf-receipt tabindex="-1" hidden></div>
             <p class="form__note">Estimates are free. We use your information only to answer your request. <a href="privacy.html">Privacy policy</a></p>
           </form>
         </div>
@@ -1267,7 +1287,7 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a class="footer__logo" href="#top" aria-label="More Than Air and Heating LLC, back to top">
-            <img src="assets/img/logo/logo-nombre-white.svg" width="1206" height="235" alt="More Than Air and Heating LLC" loading="lazy">
+            <img src="assets/img/logo/logo-white.svg" width="1250" height="179" alt="More Than Air and Heating LLC" loading="lazy">
           </a>
           <ul class="creds" role="list" aria-label="Credentials">
             <li class="cred cred--dark">

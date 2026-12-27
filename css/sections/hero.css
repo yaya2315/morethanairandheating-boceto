@@ -125,10 +125,7 @@
 }
 
 .hero__actions .btn--primary {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    inset 0 -2px 0 rgb(0 0 0 / 0.18),
-    0 14px 28px -16px rgb(194 65 12 / 0.7);
+  box-shadow: none;
   font-variant-numeric: tabular-nums;
 }
 
@@ -205,8 +202,10 @@
     font-stretch: var(--stretch-body);
   }
 
+  /* El ícono se queda (igual que en los demás botones de llamar), más chico */
   .hero__actions .btn__chip {
-    display: none;
+    width: 1.75rem;
+    height: 1.75rem;
   }
 }
 
@@ -324,7 +323,7 @@
   .hero__visual .thermo {
     position: relative;
     z-index: 1;
-    max-width: 16rem;
+    max-width: 13.5rem;
   }
 }
 
@@ -351,8 +350,8 @@
   display: grid;
   gap: var(--space-4);
   width: 100%;
-  max-width: 21.5rem;
-  padding: var(--space-5);
+  max-width: 18rem;
+  padding: var(--space-4);
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: var(--r-md);
   /* Azul marino de la marca (el del titular), no negro: sobre el fondo claro pesa menos */
@@ -425,7 +424,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(100%, 13.5rem, 26svh);
+  width: min(100%, 11rem, 22svh);
   aspect-ratio: 1;
   margin-inline: auto;
   /* La cifra y la leyenda se miden contra el dial (cqi = % de su ancho):

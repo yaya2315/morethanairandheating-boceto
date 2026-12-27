@@ -42,6 +42,7 @@
 @import url("sections/reviews.css?v=20261201i") layer(sections);
 @import url("sections/contact.css?v=20261201f") layer(sections);
 @import url("sections/footer.css?v=20261129j") layer(sections);
+@import url("sections/flat.css?v=20261227a") layer(sections);
 
 /* Movimiento: va después de las secciones para poder ajustar sus transiciones */
 @import url("components/motion.css?v=20261204a") layer(motion);

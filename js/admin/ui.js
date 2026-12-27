@@ -162,3 +162,29 @@ export function youTubeId(input) {
 }
 
 export const youTubeThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+/** Esqueleto de carga: tarjetas grises con un brillo que pasa, con la forma de
+    lo que va a aparecer (en lugar de un texto "Cargando…" o un círculo girando).
+    kind: 'card' (con foto), 'row' (renglón de lista). Lo reemplaza el render. */
+export function skeleton(list, { count = 3, kind = 'card' } = {}) {
+  if (!list) return;
+  const tag = /^(UL|OL)$/.test(list.tagName) ? 'li' : 'div';
+  const items = Array.from({ length: count }, () => {
+    const item = document.createElement(tag);
+    item.className = `admin-skel admin-skel--${kind}`;
+    item.setAttribute('aria-hidden', 'true');
+    if (kind === 'card') item.append(Object.assign(document.createElement('span'), { className: 'admin-skel__media' }));
+    for (const mod of ['title', '', 'short']) {
+      item.append(Object.assign(document.createElement('span'), { className: `admin-skel__line${mod ? ` admin-skel__line--${mod}` : ''}` }));
+    }
+    return item;
+  });
+  list.replaceChildren(...items);
+  list.setAttribute('aria-busy', 'true');
+}
+
+/** Quita el estado de carga de la lista (el render ya puso lo real). */
+export function loaded(list) {
+  list?.removeAttribute('aria-busy');
+  list?.querySelectorAll('.admin-skel').forEach((s) => s.remove());
+}

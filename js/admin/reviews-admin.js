@@ -1,5 +1,5 @@
 /* Panel → Reseñas: aprobar, rechazar o borrar */
-import { say, el, button, formatDate, confirmAction, friendlyError } from './ui.js';
+import { say, el, button, formatDate, confirmAction, friendlyError, skeleton, loaded } from './ui.js';
 import { L } from './lang.js';
 
 const EMPTY = {
@@ -115,13 +115,15 @@ export function initReviewsAdmin({ db, fs }) {
   }
 
   async function load() {
-    say(status, L('Cargando reseñas…', 'Loading reviews…'));
+    say(status, '');
+    skeleton(list, { count: 3, kind: 'row' });
     try {
       const snap = await fs.getDocs(fs.query(fs.collection(db, 'reviews'), fs.orderBy('createdAt', 'desc')));
       reviews = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-      say(status, '');
       render();
+      loaded(list);
     } catch (error) {
+      loaded(list);
       console.error('Reseñas:', error);
       say(status, L(`No se pudieron cargar las reseñas. ${friendlyError(error)}`, `The reviews could not be loaded. ${friendlyError(error)}`), 'error');
     }

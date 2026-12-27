@@ -241,7 +241,11 @@ function initForm(form) {
     }
 
     const done = () => {
-      setStatus(form, 'success', t('Thank you. Your review will appear once it is approved.'));
+      // Confirmación con detalle: quién, cuántas estrellas, qué dijo y qué sigue
+      const who = cleanText(name.value, NAME_MAX);
+      const said = cleanText(comment.value, 90);
+      const more = comment.value.trim().length > 90 ? '…' : '';
+      setStatus(form, 'success', t('Thank you, {name}. We received your {n}-star review: "{text}". It is pending approval and will appear in this list once it is approved.', { name: who, n: rating, text: said + more }));
       form.reset();
       ratingText.textContent = t(RATING_TEXT[0]);
     };

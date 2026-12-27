@@ -33,7 +33,7 @@
   /* Fondo de la página: nunca blanco puro. Hielo claro en invierno, durazno claro en
      verano. Las tarjetas, paneles y formularios siguen blancos y resaltan encima.
      Texto sobre estos tonos: --text 9.6:1 y --text-muted 5.3:1 (AA) */
-  --page: color-mix(in srgb, #FBEADB calc(var(--mix) * 100%), #E8F0FA);
+  --page: color-mix(in srgb, #FFF8F2 calc(var(--mix) * 100%), #F5F8FD);
 
   /* Acentos de temporada: en invierno azul cobalto, en verano naranja brasa.
      Todo lo que antes era acento azul (enlaces, íconos, palomitas, celdas
@@ -60,7 +60,7 @@
   --sky-200: var(--season-line);
   --frost-200: var(--season-light);
   --surface-alt: color-mix(in srgb, #FCF5EF calc(var(--mix) * 100%), #F3F6FA);  /* celdas y filas suaves */
-  --grad-cool: linear-gradient(135deg, var(--season-700) 0%, var(--season-bright) 100%);
+  --grad-cool: linear-gradient(var(--season), var(--season));
 }
 
 /* Fondo ------------------------------------------------------------------ */
@@ -69,11 +69,39 @@
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, #FFF2E6 calc(var(--mix) * 100%), #F2F7FE) 0%,
-    color-mix(in srgb, #FFDDBF calc(var(--mix) * 100%), #DCEAFB) 100%
-  );
+  background: var(--surface);
+}
+
+/* Estilo plano de volante: fondo blanco y una figura sólida del color de la
+   temporada (azul cobalto en invierno, naranja en verano) con un aro fino,
+   como los círculos de foto de los volantes. Sin nubes, escarcha ni brillos. */
+.atmo::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: max(-14rem, -18vw);
+  width: min(58vw, 46rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--season);
+  box-shadow: 0 0 0 0.9rem var(--surface), 0 0 0 1.15rem var(--season-line);
+  transform: translateY(-50%);
+  transition: background-color var(--dur-4) var(--ease-smooth);
+}
+
+.atmo__layer,
+.atmo__grain {
+  display: none;
+}
+
+@media (max-width: 47.99em) {
+  .atmo::before {
+    top: auto;
+    bottom: -18%;
+    right: -30%;
+    width: 120vw;
+    transform: none;
+  }
 }
 
 .atmo__layer {
@@ -161,17 +189,24 @@
 /* Papel rasgado: el contenido de abajo entra como una hoja sobre el banner ----
    El contenedor lleva la sombra (sigue la forma del borde) y dos capas con
    máscara: la fibra gris claro y, encima, el papel del color de la sección. */
+/* Borde entre el banner y el contenido: dos franjas planas (azul y naranja),
+   como las franjas de los volantes. Antes era un papel rasgado. */
 .wave {
   position: absolute;
   z-index: 1;
   left: 0;
   right: 0;
   bottom: -1px;
-  height: var(--wave-h, clamp(1.75rem, 1rem + 2.4vw, 2.75rem));
+  height: 10px;
   pointer-events: none;
-  filter:
-    drop-shadow(0 -2px 2px rgb(15 42 74 / 0.08))
-    drop-shadow(0 -6px 10px rgb(15 42 74 / 0.1));
+  background:
+    linear-gradient(var(--cobalt-fixed, #1659D6), var(--cobalt-fixed, #1659D6)) top / 100% 6px no-repeat,
+    linear-gradient(#F26B1D, #F26B1D) bottom / 100% 4px no-repeat;
+}
+
+.wave::before,
+.wave::after {
+  display: none;
 }
 
 .wave::before,
@@ -201,7 +236,7 @@
 
 /* Banner de cada sección: mismo fondo y borde que el hero ------------------- */
 .view-banner {
-  --wave-h: clamp(1.75rem, 1rem + 2.4vw, 2.75rem);
+  --wave-h: 10px;
   position: relative;
   isolation: isolate;
   overflow: hidden;

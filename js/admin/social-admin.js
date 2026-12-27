@@ -10,7 +10,7 @@
    - Agregar piezas nuevas (diseñador): se elige la carpeta "redes sociales/facebook";
      el panel lee multimedia.json (lo genera _plantillas/campana/calendario.js) y
      sube solo lo nuevo o lo que cambió. */
-import { say, setBusy, el, button, friendlyError } from './ui.js';
+import { say, setBusy, el, button, friendlyError, skeleton, loaded } from './ui.js';
 import { L, locale } from './lang.js';
 
 const KINDS = {
@@ -527,14 +527,17 @@ export function initSocialAdmin(ctx) {
   showDone.addEventListener('change', render);
 
   async function load() {
-    say(status, L('Cargando las piezas…', 'Loading the pieces…'));
+    say(status, '');
+    skeleton(list, { count: 4 });
     try {
       const snap = await fs.getDocs(fs.collection(db, 'social'));
       items = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() })).filter((i) => KINDS[i.kind]);
       say(status, items.length ? '' : L('Todavía no hay piezas. El diseñador las agrega abajo, en "Agregar piezas nuevas".', 'There are no pieces yet. The designer adds them below, in "Add new pieces".'));
       render();
+      loaded(list);
       probe().then(prefetchToday);
     } catch (error) {
+      loaded(list);
       console.error('Multimedia:', error);
       say(status, L(`No se pudieron cargar las piezas. ${friendlyError(error)}`, `The pieces could not be loaded. ${friendlyError(error)}`), 'error');
     }

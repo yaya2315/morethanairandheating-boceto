@@ -2,7 +2,7 @@
    editar descripción, lugar y fecha, ordenar y borrar.
    Firestore guarda cada elemento en media/{id}; las fotos van a Storage en
    media/{id}/ (una grande para verla completa y una chica para la cuadrícula). */
-import { say, setBusy, el, button, confirmAction, friendlyError, youTubeId, youTubeThumb } from './ui.js';
+import { say, setBusy, el, button, confirmAction, friendlyError, youTubeId, youTubeThumb, skeleton, loaded } from './ui.js';
 import { cropImage } from './cropper.js';
 import { L } from './lang.js';
 
@@ -177,7 +177,15 @@ export function initMediaAdmin(ctx) {
     try {
       await fs.updateDoc(fs.doc(db, 'media', item.id), { ...next, updatedAt: fs.serverTimestamp() });
       Object.assign(item, next);
-      say(status, L('Cambios guardados.', 'Changes saved.'), 'success');
+      // Confirmación con detalle: qué pieza y qué quedó guardado
+      const name = next.captionEs || next.captionEn || L('la pieza', 'the item');
+      const saved = [
+        next.captionEs && L('descripción en español', 'Spanish description'),
+        next.captionEn && L('descripción en inglés', 'English description'),
+        next.place && L(`lugar: ${next.place}`, `place: ${next.place}`),
+        next.takenAt && L(`fecha: ${next.takenAt}`, `date: ${next.takenAt}`),
+      ].filter(Boolean);
+      say(status, L(`Guardado en "${name}": ${saved.join(', ') || 'sin datos extra'}. Ya se ve así en el sitio.`, `Saved on "${name}": ${saved.join(', ') || 'no extra details'}. It now looks like this on the site.`), 'success');
     } catch (error) {
       say(status, friendlyError(error), 'error');
     } finally {
@@ -199,7 +207,8 @@ export function initMediaAdmin(ctx) {
       render();
       // El foco sigue al mismo botón en su nueva posición
       list.querySelector(`[data-id="${item.id}"] [data-move="${step}"]`)?.focus();
-      say(status, L('Orden guardado.', 'Order saved.'), 'success');
+      const pos = items.indexOf(item) + 1;
+      say(status, L(`Orden guardado: ahora va en el lugar ${pos} de ${items.length} en la galería del sitio.`, `Order saved: it is now number ${pos} of ${items.length} in the site gallery.`), 'success');
     } catch (error) {
       say(status, friendlyError(error), 'error');
     }
@@ -221,7 +230,7 @@ export function initMediaAdmin(ctx) {
       await fs.updateDoc(fs.doc(db, 'media', item.id), { ...photo, updatedAt: fs.serverTimestamp() });
       await removeFiles(item.fullPath, item.thumbPath);
       Object.assign(item, photo);
-      say(status, L('Foto cambiada.', 'Photo changed.'), 'success');
+      say(status, L(`Foto cambiada${item.captionEs ? ` en "${item.captionEs}"` : ''}. La anterior se borró y la nueva ya sale en el sitio con la misma descripción.`, `Photo changed${item.captionEn ? ` on "${item.captionEn}"` : ''}. The old one was deleted and the new one now appears on the site with the same description.`), 'success');
       render();
     } catch (error) {
       say(status, friendlyError(error), 'error');
@@ -241,7 +250,10 @@ export function initMediaAdmin(ctx) {
       await fs.deleteDoc(fs.doc(db, 'media', item.id));
       if (item.type === 'image') await removeFiles(item.fullPath, item.thumbPath);
       items = items.filter((i) => i !== item);
-      say(status, item.type === 'video' ? L('Video borrado.', 'Video deleted.') : L('Foto borrada.', 'Photo deleted.'), 'success');
+      const label = item.captionEs || item.captionEn || '';
+      say(status, item.type === 'video'
+        ? L(`Video borrado${label ? ` ("${label}")` : ''}. Ya no sale en el sitio. Quedan ${items.length} en la galería.`, `Video deleted${label ? ` ("${label}")` : ''}. It no longer appears on the site. ${items.length} left in the gallery.`)
+        : L(`Foto borrada${label ? ` ("${label}")` : ''}. Ya no sale en el sitio y su archivo se borró. Quedan ${items.length} en la galería.`, `Photo deleted${label ? ` ("${label}")` : ''}. It no longer appears on the site and its file was deleted. ${items.length} left in the gallery.`), 'success');
       render();
     } catch (error) {
       say(status, friendlyError(error), 'error');
@@ -334,13 +346,15 @@ export function initMediaAdmin(ctx) {
   }
 
   async function load() {
-    say(status, L('Cargando la galería…', 'Loading the gallery…'));
+    say(status, '');
+    skeleton(list, { count: 4 });
     try {
       const snap = await fs.getDocs(fs.query(fs.collection(db, 'media'), fs.orderBy('order', 'asc')));
       items = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-      say(status, '');
       render();
+      loaded(list);
     } catch (error) {
+      loaded(list);
       console.error('Galería:', error);
       say(status, L(`No se pudo cargar la galería. ${friendlyError(error)}`, `The gallery could not be loaded. ${friendlyError(error)}`), 'error');
     }
