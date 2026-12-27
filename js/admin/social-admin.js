@@ -626,11 +626,38 @@ export function initSocialAdmin(ctx) {
     let changed = 0;
     let failed = 0;
 
+    /* Atrasadas que nunca se subieron a Facebook y ya no están en el plan nuevo:
+       se quitan del panel (ficha y archivo) para que no estorben. Las marcadas
+       "Ya la subí" y las de fechas que todavía no llegan se quedan. */
+    const inPlan = new Set(entries.map((e) => docId(e.file)));
+    const now = today();
+    const stale = [...known.values()].filter((i) => !i.done && !inPlan.has(i.id) && i.date && i.date < now);
+    let removed = 0;
+    if (stale.length) {
+      const names = stale.slice(0, 6).map((i) => `• ${i.file}`).join('\n');
+      const ok = window.confirm(`Hay ${stale.length} ${stale.length === 1 ? 'pieza atrasada' : 'piezas atrasadas'} que no se subieron a Facebook y ya no están en el plan:\n\n${names}${stale.length > 6 ? '\n…' : ''}\n\n¿Las quito del panel? Las que ya marcaste como subidas no se tocan.`);
+      if (ok) {
+        for (const item of stale) {
+          say(importStatus, `Quitando atrasadas: ${removed + 1} de ${stale.length}`);
+          try {
+            if (item.path) await st.deleteObject(st.ref(storage, item.path)).catch(() => {});
+            await fs.deleteDoc(fs.doc(db, 'social', item.id));
+            removed += 1;
+          } catch (error) {
+            console.error('Multimedia: no se pudo quitar', item.file, error);
+          }
+        }
+      }
+    }
+    const removedNote = removed ? `Se quitaron ${removed} ${removed === 1 ? 'pieza atrasada' : 'piezas atrasadas'} que no se subieron.` : '';
+
     if (!work.length) {
       folder.disabled = false;
       const parts = [`Todo al día: las ${skipped} piezas ya estaban en el panel, no se subió nada otra vez.`];
+      if (removedNote) parts.push(removedNote);
       if (missing.length) parts.push(`Faltan en la carpeta: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`);
       say(importStatus, parts.join(' '), 'success');
+      if (removed) await load();
       return;
     }
 
@@ -673,6 +700,7 @@ export function initSocialAdmin(ctx) {
     const parts = [`Listo: ${added} ${added === 1 ? 'nueva' : 'nuevas'}, ${changed} ${changed === 1 ? 'actualizada' : 'actualizadas'}.`];
     const same = plan.filter((p) => p.existing && !work.includes(p)).length;
     if (same) parts.push(`${same} ya estaban igual y no se volvieron a subir.`);
+    if (removedNote) parts.push(removedNote);
     if (failed) parts.push(`${failed} no se pudieron subir (vuelve a elegir la carpeta: solo se suben las que faltan).`);
     if (missing.length) parts.push(`Faltan en la carpeta: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`);
     say(importStatus, parts.join(' '), failed ? 'error' : 'success');
