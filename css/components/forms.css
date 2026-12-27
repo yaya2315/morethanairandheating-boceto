@@ -89,6 +89,14 @@
   box-shadow: 0 0 0 1px var(--danger);
 }
 
+/* Con error y con el foco: sigue rojo, con el halo para que se note el foco */
+.input[aria-invalid="true"]:focus,
+.select[aria-invalid="true"]:focus,
+.textarea[aria-invalid="true"]:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger), 0 0 0 4px rgb(180 35 24 / 0.18);
+}
+
 /* Campo correcto (js/modules/form-utils.js pone data-valid al salir de él):
    palomita verde a la derecha y borde verde que se queda (el brillo de una vez
    está en motion.css) */
