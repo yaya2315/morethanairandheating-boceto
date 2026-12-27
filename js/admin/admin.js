@@ -9,7 +9,7 @@ import { initReviewsAdmin } from './reviews-admin.js';
 import { initMediaAdmin } from './media-admin.js';
 import { initPhotosAdmin } from './photos-admin.js';
 import { initMembersAdmin } from './members-admin.js';
-import { initSocialAdmin } from './social-admin.js?v=20261227b';
+import { initSocialAdmin } from './social-admin.js?v=20261227c';
 import { L, lang, translatePage, initLangSwitch } from './lang.js';
 import { initInstall } from './install.js';
 
@@ -227,15 +227,40 @@ function initPasswordToggles() {
 
 function initTabs() {
   const tabs = [...document.querySelectorAll('.admin-tab')];
+  const blob = document.querySelector('[data-tab-blob]');
+  /* Píldora líquida: la burbuja sigue a la pestaña activa mientras su nombre se
+     abre (la pestaña cambia de ancho), y se estira hacia donde va. */
+  let current = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+  const place = () => {
+    if (!blob || !current || !current.offsetWidth) return;
+    blob.style.setProperty('--x', `${current.offsetLeft}px`);
+    blob.style.setProperty('--w', `${current.offsetWidth}px`);
+  };
+  if (blob && 'ResizeObserver' in window) {
+    const ro = new ResizeObserver(place);
+    tabs.forEach((t) => ro.observe(t));
+  }
+  window.addEventListener('resize', place);
   const select = (tab, focus = true) => {
+    if (blob && tab !== current) {
+      blob.dataset.dir = tabs.indexOf(tab) > tabs.indexOf(current) ? 'right' : 'left';
+      blob.classList.remove('is-moving');
+      void blob.offsetWidth; // reinicia el estirón
+      blob.classList.add('is-moving');
+    }
+    current = tab;
     tabs.forEach((other) => {
       const active = other === tab;
       other.setAttribute('aria-selected', String(active));
       other.tabIndex = active ? 0 : -1;
       document.getElementById(other.getAttribute('aria-controls')).hidden = !active;
     });
+    place();
+    tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     if (focus) tab.focus();
   };
+  blob?.addEventListener('animationend', () => blob.classList.remove('is-moving'));
+  requestAnimationFrame(place);
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => select(tab, false));
     tab.addEventListener('keydown', (event) => {

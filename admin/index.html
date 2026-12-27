@@ -72,8 +72,8 @@
     }
   </style>
   <link rel="stylesheet" href="../css/styles.min.css?v=20261204i">
-  <link rel="stylesheet" href="../css/admin.css?v=20261227a">
-  <script type="module" src="../js/admin/admin.js?v=20261227b"></script>
+  <link rel="stylesheet" href="../css/admin.css?v=20261227d">
+  <script type="module" src="../js/admin/admin.js?v=20261227d"></script>
 </head>
 <body class="admin">
   <!-- Pantalla de carga (decorativa: el estado "Cargando el panel…" lo anuncia la sección de abajo) -->
@@ -228,11 +228,12 @@
     <section class="admin-screen" data-screen="app" hidden>
       <nav class="admin-tabs" aria-label="Secciones del panel">
         <div class="admin-tabs__list" role="tablist">
-          <button class="admin-tab" type="button" role="tab" id="tab-reviews" aria-controls="panel-reviews" aria-selected="true">Reseñas <span class="admin-count" data-pending-count hidden></span></button>
-          <button class="admin-tab" type="button" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="false" tabindex="-1">Galería</button>
-          <button class="admin-tab" type="button" role="tab" id="tab-photos" aria-controls="panel-photos" aria-selected="false" tabindex="-1">Fotos del sitio</button>
-          <button class="admin-tab" type="button" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false" tabindex="-1">Multimedia <span class="admin-count" data-social-count hidden></span></button>
-          <button class="admin-tab" type="button" role="tab" id="tab-members" aria-controls="panel-members" aria-selected="false" tabindex="-1" data-owner-only hidden>Miembros</button>
+          <span class="admin-tabs__blob" aria-hidden="true" data-tab-blob></span>
+          <button class="admin-tab" type="button" role="tab" id="tab-reviews" aria-controls="panel-reviews" aria-selected="true"><span class="admin-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/></svg><span class="admin-count" data-pending-count hidden></span></span><span class="admin-tab__label">Reseñas</span></button>
+          <button class="admin-tab" type="button" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="false" tabindex="-1"><span class="admin-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><span class="admin-tab__label">Galería</span></button>
+          <button class="admin-tab" type="button" role="tab" id="tab-photos" aria-controls="panel-photos" aria-selected="false" tabindex="-1"><span class="admin-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg></span><span class="admin-tab__label">Fotos del sitio</span></button>
+          <button class="admin-tab" type="button" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false" tabindex="-1"><span class="admin-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.2v5.6l4.8-2.8Z" fill="currentColor"/></svg><span class="admin-count" data-social-count hidden></span></span><span class="admin-tab__label">Multimedia</span></button>
+          <button class="admin-tab" type="button" role="tab" id="tab-members" aria-controls="panel-members" aria-selected="false" tabindex="-1" data-owner-only hidden><span class="admin-tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.8 14.2c2.3.1 4 1.7 4.7 4.8"/></svg></span><span class="admin-tab__label">Miembros</span></button>
         </div>
       </nav>
 
@@ -367,6 +368,10 @@
             <span class="admin-file__text">La carpeta "facebook", con imagenes/ y multimedia.json</span>
           </label>
           <progress class="admin-progress" max="100" value="0" data-social-progress hidden></progress>
+          <div class="social-queue" data-social-queue hidden>
+            <p class="social-queue__head" data-social-queue-head></p>
+            <ol class="social-queue__list" aria-label="Cola de subida" data-social-queue-list></ol>
+          </div>
           <p class="admin-status" role="status" aria-live="polite" data-social-import-status></p>
         </details>
       </div>

@@ -545,6 +545,82 @@ export function initSocialAdmin(ctx) {
   const folder = panel.querySelector('[data-social-folder]');
   const importStatus = panel.querySelector('[data-social-import-status]');
   const progress = panel.querySelector('[data-social-progress]');
+  const queueBox = panel.querySelector('[data-social-queue]');
+  const queueHead = panel.querySelector('[data-social-queue-head]');
+  const queueList = panel.querySelector('[data-social-queue-list]');
+  let queueUrls = [];
+
+  /* Cola visible: una fila por pieza que se va a subir o actualizar, con su
+     miniatura y su estado (en cola → subiendo con % → lista). */
+  const QSTATE = {
+    queued: L('En cola', 'Queued'),
+    update: L('Actualizar texto', 'Update text'),
+    done: L('Lista', 'Done'),
+    error: L('No se pudo', 'Failed'),
+  };
+  function buildQueue(work) {
+    queueUrls.forEach((u) => URL.revokeObjectURL(u));
+    queueUrls = [];
+    queueList.replaceChildren();
+    const rows = work.map((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'social-queue__item';
+      li.dataset.state = p.send ? 'queued' : 'update';
+      li.style.setProperty('--i', String(Math.min(i, 14)));
+      const thumb = document.createElement('span');
+      thumb.className = 'social-queue__thumb';
+      const isVideo = /\.mp4$/i.test(p.entry.file);
+      if (p.file && !isVideo) {
+        const img = document.createElement('img');
+        const url = URL.createObjectURL(p.file);
+        queueUrls.push(url);
+        img.src = url;
+        img.alt = '';
+        img.decoding = 'async';
+        thumb.append(img);
+      } else {
+        thumb.textContent = isVideo ? '▶' : '✎';
+      }
+      const body = document.createElement('span');
+      body.className = 'social-queue__body';
+      const name = document.createElement('span');
+      name.className = 'social-queue__name';
+      name.textContent = p.entry.file;
+      const meta = document.createElement('span');
+      meta.className = 'social-queue__meta';
+      const kind = KINDS[p.entry.kind]?.label || '';
+      const stateText = document.createElement('span');
+      stateText.textContent = QSTATE[li.dataset.state];
+      meta.append(kind ? `${kind} · ` : '', stateText);
+      body.append(name, meta);
+      const mark = document.createElement('span');
+      mark.className = 'social-queue__mark';
+      mark.setAttribute('aria-hidden', 'true');
+      li.append(thumb, body, mark);
+      queueList.append(li);
+      return { li, stateText };
+    });
+    queueBox.hidden = false;
+    return rows;
+  }
+  function setRow(row, state, pct) {
+    row.li.dataset.state = state;
+    if (state === 'active') {
+      row.li.style.setProperty('--p', `${pct}%`);
+      row.stateText.textContent = L(`Subiendo ${pct} %`, `Uploading ${pct}%`);
+    } else {
+      row.stateText.textContent = QSTATE[state] || '';
+    }
+  }
+  function queueCount(rows, current) {
+    const done = rows.filter((r) => r.li.dataset.state === 'done').length;
+    const waiting = rows.filter((r) => ['queued', 'update'].includes(r.li.dataset.state)).length;
+    queueHead.textContent = L(
+      `${done} de ${rows.length} listas${waiting ? ` · ${waiting} en cola` : ''}`,
+      `${done} of ${rows.length} done${waiting ? ` · ${waiting} queued` : ''}`,
+    );
+    if (current) current.li.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
 
   const TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', mp4: 'video/mp4' };
 
@@ -571,6 +647,7 @@ export function initSocialAdmin(ctx) {
     const files = [...folder.files];
     folder.value = '';
     if (!files.length) return;
+    queueBox.hidden = true;
     const manifestFile = files.find((f) => f.name === 'multimedia.json');
     if (!manifestFile) {
       say(importStatus, L('No encontré multimedia.json. Elige la carpeta "redes sociales/facebook" completa.', 'multimedia.json was not found. Choose the complete "redes sociales/facebook" folder.'), 'error');
@@ -679,7 +756,12 @@ export function initSocialAdmin(ctx) {
 
     progress.hidden = false;
     progress.value = 0;
+    const rows = buildQueue(work);
+    queueCount(rows);
     for (const [index, p] of work.entries()) {
+      const row = rows[index];
+      setRow(row, p.send ? 'active' : 'update', 0);
+      queueCount(rows, row);
       const { entry } = p;
       const id = docId(entry.file);
       const meta = metaOf(entry);
@@ -694,6 +776,7 @@ export function initSocialAdmin(ctx) {
           const before = sentBytes;
           const url = await upload(path, p.file, type, (b) => {
             progress.value = Math.round(((before + b) / total) * 100);
+            setRow(row, 'active', Math.min(100, Math.round((b / p.file.size) * 100)));
           });
           sentBytes += p.file.size;
           fileFields = { url, path, size: p.file.size, contentType: type };
@@ -706,10 +789,13 @@ export function initSocialAdmin(ctx) {
           await fs.updateDoc(ref, { ...meta, ...fileFields, updatedAt: fs.serverTimestamp() });
           changed += 1;
         }
+        setRow(row, 'done');
       } catch (error) {
         console.error('Multimedia:', entry.file, error);
         failed += 1;
+        setRow(row, 'error');
       }
+      queueCount(rows);
     }
     progress.hidden = true;
     folder.disabled = false;
