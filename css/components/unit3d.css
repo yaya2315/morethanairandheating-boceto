@@ -10,6 +10,7 @@
    Con "reducir movimiento" queda quieto en su ángulo inicial.
    ========================================================================== */
 .unit3d {
+  --u: 1rem;    /* unidad de los relieves */
   --w: 13rem;   /* frente */
   --d: 10.5rem; /* fondo (lado con rejilla) */
   --h: 15rem;   /* alto */
@@ -19,15 +20,53 @@
   width: calc(var(--w) * 1.6);
   height: calc(var(--h) * 1.45);
   perspective: 1000px;
-  pointer-events: none;
+  /* Se gira arrastrándolo (js/modules/unit-drag.js). En teléfonos, deslizar
+     arriba/abajo sigue moviendo la página */
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.unit3d.is-dragging {
+  cursor: grabbing;
 }
 
 .unit3d__turn {
   transform-style: preserve-3d;
   transform:
-    rotateX(calc(-16deg + var(--rx, 0deg)))
-    rotateY(calc(-34deg + var(--p, 0) * 80deg + var(--ry, 0deg)));
+    rotateX(calc(-16deg + var(--rx, 0deg) + var(--drag-x, 0deg)))
+    rotateY(calc(-34deg + var(--p, 0) * 80deg + var(--ry, 0deg) + var(--drag-y, 0deg)));
   transition: transform 0.6s var(--ease-smooth);
+}
+
+/* Mientras se arrastra (y durante la inercia) sigue al dedo sin retraso */
+.unit3d.is-dragging .unit3d__turn {
+  transition: none;
+}
+
+/* Indicación discreta arriba del equipo (abajo está el sello de 1994); se va después del primer giro */
+.unit3d__hint {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 4px 14px -6px rgb(10 20 35 / 0.35);
+  color: var(--ink);
+  font-size: var(--fs-xs, 0.78rem);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-out), translate 0.4s var(--ease-smooth);
+}
+
+.unit3d.was-dragged .unit3d__hint {
+  opacity: 0;
+  translate: -50% -0.5rem;
 }
 
 .unit3d__box {
@@ -115,14 +154,16 @@
 
 /* ---------- Relieves ------------------------------------------------------
    Cajas pequeñas (.u3b) con sus caras (.u3f), posicionadas desde el centro del
-   equipo: --bx / --by / --bz mueven la caja; --bw / --bh / --bd son su tamaño. */
+   equipo: --bx / --by / --bz mueven la caja; --bw / --bh / --bd son su tamaño.
+   Las medidas van en --u (1rem en el hero; en la historia, a la escala de cada
+   equipo) para reusar las mismas piezas en los equipos de story.css. */
 .u3b {
   position: absolute;
-  left: calc(50% - var(--bw) / 2 + var(--bx, 0rem));
-  top: calc(50% - var(--bh) / 2 + var(--by, 0rem));
+  left: calc(50% - var(--bw) / 2 + var(--bx, calc(0 * var(--u))));
+  top: calc(50% - var(--bh) / 2 + var(--by, calc(0 * var(--u))));
   width: var(--bw);
   height: var(--bh);
-  transform: translateZ(var(--bz, 0rem));
+  transform: translateZ(var(--bz, calc(0 * var(--u))));
   transform-style: preserve-3d;
 }
 
@@ -150,19 +191,19 @@
 
 /* Base de plástico oscuro, un poco más ancha que el gabinete */
 .u3-base {
-  --bw: calc(var(--w) + 0.7rem);
-  --bd: calc(var(--d) + 0.7rem);
-  --bh: 0.95rem;
-  --by: calc(var(--h) / 2 - 0.2rem);
+  --bw: calc(var(--w) + calc(0.7 * var(--u)));
+  --bd: calc(var(--d) + calc(0.7 * var(--u)));
+  --bh: calc(0.95 * var(--u));
+  --by: calc(var(--h) / 2 - calc(0.2 * var(--u)));
   --metal: #2c3238;
 }
 
 /* Tapa: lámina con borde que sobresale; arriba va el ventilador */
 .u3-cap {
-  --bw: calc(var(--w) + 0.5rem);
-  --bd: calc(var(--d) + 0.5rem);
-  --bh: 0.8rem;
-  --by: calc(var(--h) / -2 + 0.3rem);
+  --bw: calc(var(--w) + calc(0.5 * var(--u)));
+  --bd: calc(var(--d) + calc(0.5 * var(--u)));
+  --bh: calc(0.8 * var(--u));
+  --by: calc(var(--h) / -2 + calc(0.3 * var(--u)));
   --metal: #d9dcdf;
 }
 
@@ -186,16 +227,16 @@
 
 /* Postes de esquina: sobresalen un poco del gabinete */
 .u3-post {
-  --bw: 0.95rem;
-  --bd: 0.95rem;
-  --bh: calc(var(--h) - 0.4rem);
+  --bw: calc(0.95 * var(--u));
+  --bd: calc(0.95 * var(--u));
+  --bh: calc(var(--h) - calc(0.4 * var(--u)));
   --metal: #c3c8ce;
 }
 
-.u3-post--fl { --bx: calc(var(--w) / -2 + 0.4rem); --bz: calc(var(--d) / 2 - 0.4rem); }
-.u3-post--fr { --bx: calc(var(--w) / 2 - 0.4rem);  --bz: calc(var(--d) / 2 - 0.4rem); }
-.u3-post--bl { --bx: calc(var(--w) / -2 + 0.4rem); --bz: calc(var(--d) / -2 + 0.4rem); }
-.u3-post--br { --bx: calc(var(--w) / 2 - 0.4rem);  --bz: calc(var(--d) / -2 + 0.4rem); }
+.u3-post--fl { --bx: calc(var(--w) / -2 + calc(0.4 * var(--u))); --bz: calc(var(--d) / 2 - calc(0.4 * var(--u))); }
+.u3-post--fr { --bx: calc(var(--w) / 2 - calc(0.4 * var(--u)));  --bz: calc(var(--d) / 2 - calc(0.4 * var(--u))); }
+.u3-post--bl { --bx: calc(var(--w) / -2 + calc(0.4 * var(--u))); --bz: calc(var(--d) / -2 + calc(0.4 * var(--u))); }
+.u3-post--br { --bx: calc(var(--w) / 2 - calc(0.4 * var(--u)));  --bz: calc(var(--d) / -2 + calc(0.4 * var(--u))); }
 
 /* Ventilador: aspas que giran despacio y, encima, la guarda de alambre (aros y
    rayos) levantada, así se ve el relieve al girar el equipo */
@@ -211,7 +252,7 @@
 }
 
 .u3-fan--blades {
-  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 + 0.06rem));
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 + calc(0.06 * var(--u))));
   background:
     radial-gradient(circle, #3a4148 0 11%, transparent 11.5%),
     conic-gradient(from 0deg,
@@ -224,10 +265,10 @@
 }
 
 .u3-fan--guard {
-  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 + 0.38rem));
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 + calc(0.38 * var(--u))));
   background:
     radial-gradient(circle, #2a2f35 0 9%, transparent 9.5%),
-    repeating-radial-gradient(circle, transparent 0 0.42rem, rgb(32 37 43 / 0.9) 0.42rem 0.5rem),
+    repeating-radial-gradient(circle, transparent 0 calc(0.42 * var(--u)), rgb(32 37 43 / 0.9) calc(0.42 * var(--u)) calc(0.5 * var(--u))),
     repeating-conic-gradient(rgb(32 37 43 / 0.85) 0 1.2deg, transparent 1.2deg 22.5deg);
   -webkit-mask: radial-gradient(circle, #000 0 69%, transparent 70%);
   mask: radial-gradient(circle, #000 0 69%, transparent 70%);
@@ -237,23 +278,23 @@
 /* Rejilla de alambre sobre los serpentines (lados y atrás), separada del
    gabinete para que tenga relieve */
 .u3-guard {
-  --gw: calc(var(--d) - 1.9rem);
+  --gw: calc(var(--d) - calc(1.9 * var(--u)));
   position: absolute;
   left: calc(50% - var(--gw) / 2);
-  top: calc(50% - (var(--h) - 2.2rem) / 2 + 0.15rem);
+  top: calc(50% - (var(--h) - calc(2.2 * var(--u))) / 2 + calc(0.15 * var(--u)));
   width: var(--gw);
-  height: calc(var(--h) - 2.2rem);
+  height: calc(var(--h) - calc(2.2 * var(--u)));
   backface-visibility: hidden;
   background:
-    repeating-linear-gradient(90deg, rgb(28 33 39 / 0.55) 0 1.6px, transparent 1.6px 0.42rem),
-    repeating-linear-gradient(0deg, rgb(28 33 39 / 0.5) 0 2px, transparent 2px 2.6rem);
+    repeating-linear-gradient(90deg, rgb(28 33 39 / 0.55) 0 1.6px, transparent 1.6px calc(0.42 * var(--u))),
+    repeating-linear-gradient(0deg, rgb(28 33 39 / 0.5) 0 2px, transparent 2px calc(2.6 * var(--u)));
 }
 
-.u3-guard--right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 + 0.16rem)); }
-.u3-guard--left  { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 + 0.16rem)); }
+.u3-guard--right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 + calc(0.16 * var(--u)))); }
+.u3-guard--left  { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 + calc(0.16 * var(--u)))); }
 .u3-guard--back  {
-  --gw: calc(var(--w) - 1.9rem);
-  transform: rotateY(180deg) translateZ(calc(var(--d) / 2 + 0.16rem));
+  --gw: calc(var(--w) - calc(1.9 * var(--u)));
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2 + calc(0.16 * var(--u))));
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Respuesta al tocar (web y panel) · js/modules/press.js
+   Se hunde un poco al presionar y vuelve con un rebote suave al soltar.
+   Va en la propiedad "scale" (aparte de "transform"), así no pisa el
+   movimiento propio de cada elemento.
+   ========================================================================== */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.is-pressed {
+  animation: press-down 0.12s var(--ease-out) forwards;
+}
+
+.is-released {
+  animation: press-up 0.45s var(--ease-spring);
+}
+
+/* Lo grande (fotos, celdas) se hunde menos que lo chico */
+:is(.jobs__btn, .bento__cell--link, .work__grid button, .admin-media__thumb, .admin-slot__preview).is-pressed {
+  animation-name: press-down-soft;
+}
+
+:is(.jobs__btn, .bento__cell--link, .work__grid button, .admin-media__thumb, .admin-slot__preview).is-released {
+  animation-name: press-up-soft;
+}
+
+@keyframes press-down { to { scale: 0.95; } }
+@keyframes press-up { from { scale: 0.95; } to { scale: 1; } }
+@keyframes press-down-soft { to { scale: 0.985; } }
+@keyframes press-up-soft { from { scale: 0.985; } to { scale: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-pressed,
+  .is-released {
+    animation: none;
+  }
+}

@@ -187,4 +187,9 @@ export function skeleton(list, { count = 3, kind = 'card' } = {}) {
 export function loaded(list) {
   list?.removeAttribute('aria-busy');
   list?.querySelectorAll('.admin-skel').forEach((s) => s.remove());
+  // Entrada escalonada solo en la primera carga (al filtrar o guardar no se repite)
+  if (!list || list.dataset.entered) return;
+  list.dataset.entered = '';
+  list.classList.add('is-entering');
+  setTimeout(() => list.classList.remove('is-entering'), 900);
 }

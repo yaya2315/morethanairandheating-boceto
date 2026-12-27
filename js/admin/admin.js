@@ -12,6 +12,7 @@ import { initMembersAdmin } from './members-admin.js';
 import { initSocialAdmin } from './social-admin.js?v=20261227c';
 import { L, lang, translatePage, initLangSwitch } from './lang.js';
 import { initInstall } from './install.js';
+import { initPress } from '../modules/press.js';
 
 // Antes de mostrar nada: el HTML fijo pasa al idioma elegido (inglés por defecto)
 translatePage();
@@ -326,6 +327,7 @@ async function openApp(user, role, dbApi) {
 async function start() {
   // App instalable: service worker y botón de instalar dentro del panel (install.js)
   initInstall();
+  initPress();
   initPasswordToggles();
   if (!isConfigured()) {
     show('unconfigured');

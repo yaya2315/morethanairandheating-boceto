@@ -52,8 +52,8 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261227c">
-  <script type="module" src="js/main.js?v=20261227b"></script>
+  <link rel="stylesheet" href="css/styles.min.css?v=20261227d">
+  <script type="module" src="js/main.js?v=20261227c"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
   <link rel="modulepreload" href="js/modules/i18n.js">
@@ -208,7 +208,8 @@
                  equipo de una foto real de nuestro trabajo (assets/img/work/unit3d-*.webp: metal,
                  etiquetas y caja eléctrica de la foto; rejilla y tapa dibujadas igual que las del
                  equipo). Gira al bajar (--p, js/modules/scrub.js), se mece despacio y se inclina
-                 hacia el cursor (js/modules/glow.js). Es decorativo: aria-hidden. -->
+                 hacia el cursor (js/modules/glow.js). Se gira arrastrándolo (js/modules/unit-drag.js).
+                 Es decorativo: aria-hidden. -->
             <div class="unit3d" aria-hidden="true">
               <div class="unit3d__turn">
                 <div class="unit3d__box">
@@ -234,6 +235,7 @@
                 </div>
               </div>
               <span class="unit3d__shadow"></span>
+              <span class="unit3d__hint">Drag to rotate</span>
             </div>
             <!-- Insignia redonda sobre la foto, como la del volante (el dato ya está en el texto: se oculta a lectores) -->
             <p class="hero__badge hero__in" style="--n:4" aria-hidden="true"><span class="hero__badge-top">Since</span><span class="hero__badge-num">1994</span></p>
@@ -541,6 +543,13 @@
                       <span class="cub__f cub__f--left"></span>
                       <span class="cub__f cub__f--top"></span>
                       <span class="cub__f cub__f--bottom"></span>
+                      <!-- Relieves del equipo viejo: base gastada, tapa con borde y esquineros -->
+                      <span class="u3b u3-base"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                      <span class="u3b u3-cap"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i><i class="u3f u3f--top"></i></span>
+                      <span class="u3b u3-post u3-post--fl"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                      <span class="u3b u3-post u3-post--fr"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                      <span class="u3b u3-post u3-post--bl"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                      <span class="u3b u3-post u3-post--br"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
                       <span class="cable3d"></span>
                     </div>
                     <div class="stand3d">
@@ -592,6 +601,17 @@
                       <span class="cub__f cub__f--left"></span>
                       <span class="cub__f cub__f--top"><span class="fan3d"></span></span>
                       <span class="cub__f cub__f--bottom"></span>
+                      <!-- Relieves del equipo nuevo (los mismos del hero, a su escala) -->
+                      <span class="u3b u3-base"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                      <span class="u3b u3-cap"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i><i class="u3f u3f--top"></i></span>
+                      <span class="u3-fan u3-fan--guard"></span>
+                      <span class="u3b u3-post u3-post--fl"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                      <span class="u3b u3-post u3-post--fr"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                      <span class="u3b u3-post u3-post--bl"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                      <span class="u3b u3-post u3-post--br"><i class="u3f u3f--front"></i><i class="u3f u3f--back"></i><i class="u3f u3f--right"></i><i class="u3f u3f--left"></i></span>
+                      <span class="u3-guard u3-guard--right"></span>
+                      <span class="u3-guard u3-guard--left"></span>
+                      <span class="u3-guard u3-guard--back"></span>
                       <span class="cable3d"></span>
                       <span class="air3d"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></span>
                     </div>

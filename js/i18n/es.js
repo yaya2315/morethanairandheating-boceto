@@ -26,6 +26,7 @@ export const ES = {
   'Call (602) 919-2703': 'Llamar al (602) 919-2703',
   'Summer': 'Verano',
   'Winter': 'Invierno',
+  'Drag to rotate': 'Arrastre para girar',
   'Inside': 'Adentro',
   'degrees Fahrenheit': 'grados Fahrenheit',
   'Checking the weather near you…': 'Revisando el clima cerca de usted…',

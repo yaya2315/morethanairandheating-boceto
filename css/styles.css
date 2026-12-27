@@ -46,5 +46,6 @@
 
 /* Movimiento: va después de las secciones para poder ajustar sus transiciones */
 @import url("components/motion.css?v=20261204a") layer(motion);
+@import url("components/press.css?v=20261227a") layer(motion);
 
 @import url("base/utilities.css?v=20261227b") layer(utilities);

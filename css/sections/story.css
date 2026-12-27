@@ -855,3 +855,48 @@
     display: none;
   }
 }
+
+
+/* --- Relieves de los equipos (las piezas .u3b / .u3-* de unit3d.css) --------
+   Base, tapa con borde, esquineros y rejillas, a la escala de cada equipo (--u).
+   Aparecen y se van con el equipo (--alpha). */
+.old3d { --u: 0.76em; }
+.new3d { --u: 0.69em; }
+
+:is(.old3d, .new3d) :is(.u3f, .u3-fan, .u3-guard) {
+  opacity: var(--alpha);
+}
+
+/* Equipo nuevo: la tapa deja ver la cara de arriba (ventilador de la foto y el
+   que gira en el paso 5); solo dibuja el aro del hueco y el borde de lámina */
+.new3d .u3-cap .u3f--top {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 39%, #8c9298 39.6% 41.5%, transparent 42%),
+    linear-gradient(var(--metal), var(--metal)) top / 100% 9% no-repeat,
+    linear-gradient(var(--metal), var(--metal)) bottom / 100% 9% no-repeat,
+    linear-gradient(var(--metal), var(--metal)) left / 7% 100% no-repeat,
+    linear-gradient(var(--metal), var(--metal)) right / 7% 100% no-repeat;
+}
+
+/* Equipo viejo: lámina galvanizada gastada, con manchas de óxido; base oxidada */
+.old3d .u3-cap { --metal: #9ea29f; }
+.old3d .u3-post { --metal: #8f938f; }
+.old3d .u3-base { --metal: #4a3f34; }
+
+.old3d .u3f {
+  background:
+    radial-gradient(circle at 22% 70%, rgb(120 72 34 / 0.35), transparent 18%),
+    radial-gradient(circle at 78% 30%, rgb(120 72 34 / 0.25), transparent 14%),
+    var(--metal);
+}
+
+.old3d .u3-cap .u3f--top {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 33%, #5d615e 33.5% 36%, transparent 36.5%),
+    repeating-linear-gradient(90deg, rgb(150 155 150 / 0.55) 0 0.12em, transparent 0.12em 0.55em) center / 66% 66% no-repeat,
+    radial-gradient(circle at 50% 50%, #23241f 0 33%, transparent 33.5%),
+    radial-gradient(circle at 30% 30%, rgb(120 72 34 / 0.3), transparent 20%),
+    radial-gradient(circle at 75% 70%, rgb(120 72 34 / 0.22), transparent 16%),
+    var(--metal);
+  -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 33.2%, transparent 33.4%), radial-gradient(circle at 50% 50%, transparent 0 33.2%, #000 33.4%);
+}

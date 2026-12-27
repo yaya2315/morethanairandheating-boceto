@@ -17,6 +17,8 @@ import { initGlow } from './modules/glow.js';
 import { initStory } from './modules/story.js';
 import { initScrub } from './modules/scrub.js';
 import { initJobs } from './modules/jobs.js';
+import { initUnitDrag } from './modules/unit-drag.js';
+import { initPress } from './modules/press.js';
 
 initLoader();
 initI18n();
@@ -35,6 +37,8 @@ initGlow();
 initStory();
 initScrub();
 initJobs();
+initUnitDrag();
+initPress();
 initConsent();
 
 document.querySelectorAll('[data-year]').forEach((el) => {

@@ -1856,3 +1856,61 @@ ul.install-mini {
   from { background-position: 120% 0, 0 0; }
   to { background-position: -120% 0, 0 0; }
 }
+
+/* ---------- Transiciones limpias ---------- */
+/* Al cambiar de pestaña, la sección nueva entra con un deslizamiento corto */
+.admin-panel:not([hidden]) {
+  animation: admin-panel-in 0.35s var(--ease-smooth) backwards;
+}
+
+/* Al cambiar de pantalla (entrar, panel) */
+.admin-screen:not([hidden]) {
+  animation: admin-fade-in 0.3s var(--ease-out) backwards;
+}
+
+/* Primera carga de cada lista: las tarjetas aparecen una tras otra */
+.is-entering > :not(.admin-skel) {
+  animation: admin-item-in 0.45s var(--ease-smooth) backwards;
+}
+
+.is-entering > :nth-child(2) { animation-delay: 40ms; }
+.is-entering > :nth-child(3) { animation-delay: 80ms; }
+.is-entering > :nth-child(4) { animation-delay: 120ms; }
+.is-entering > :nth-child(5) { animation-delay: 160ms; }
+.is-entering > :nth-child(6) { animation-delay: 200ms; }
+.is-entering > :nth-child(n + 7) { animation-delay: 240ms; }
+
+/* Mensajes de estado: aparecen deslizando en vez de saltar */
+.admin-status:not(:empty) {
+  animation: admin-fade-in 0.3s var(--ease-out) backwards;
+}
+
+@keyframes admin-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+@keyframes admin-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+}
+
+@keyframes admin-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-panel:not([hidden]),
+  .admin-screen:not([hidden]),
+  .is-entering > *,
+  .admin-status:not(:empty) {
+    animation: none;
+  }
+}
