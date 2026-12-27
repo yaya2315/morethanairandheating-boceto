@@ -8,6 +8,7 @@
    La inactividad se guarda en el navegador (localStorage): abrir la app
    instalada horas después también pide la contraseña. */
 import { ADMIN } from '../config.js';
+import { L } from './lang.js';
 
 const ACTIVE_KEY = 'mta-panel-last-active';
 const CHECK_EVERY_MS = 20 * 1000;
@@ -26,8 +27,8 @@ export function evaluateSession({ now, authTimeMs, lastActiveMs, idleMs, maxMs }
 }
 
 export const EXPIRED_MESSAGES = {
-  idle: 'Cerramos tu sesión por seguridad: estuvo mucho tiempo sin usarse. Escribe tu contraseña para volver a entrar.',
-  expired: 'Cerramos tu sesión por seguridad: ya pasó el tiempo máximo. Escribe tu contraseña para volver a entrar.',
+  idle: L('Cerramos tu sesión por seguridad: estuvo mucho tiempo sin usarse. Escribe tu contraseña para volver a entrar.', 'We signed you out for security: the panel was not used for a long time. Enter your password to sign in again.'),
+  expired: L('Cerramos tu sesión por seguridad: ya pasó el tiempo máximo. Escribe tu contraseña para volver a entrar.', 'We signed you out for security: the maximum session time has passed. Enter your password to sign in again.'),
 };
 
 function limits() {

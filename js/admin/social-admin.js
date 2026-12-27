@@ -11,32 +11,43 @@
      el panel lee multimedia.json (lo genera _plantillas/campana/calendario.js) y
      sube solo lo nuevo o lo que cambió. */
 import { say, setBusy, el, button, friendlyError } from './ui.js';
+import { L, locale } from './lang.js';
 
 const KINDS = {
   publicacion: {
-    label: 'Publicación',
-    plural: 'Publicaciones',
-    help: 'Van en el muro de la página. Llevan el texto largo: al tocar "Subir a Facebook" el texto se copia solo y solo hay que pegarlo.',
+    label: L('Publicación', 'Post'),
+    plural: L('Publicaciones', 'Posts'),
+    help: L('Van en el muro de la página. Llevan el texto largo: al tocar "Subir a Facebook" el texto se copia solo y solo hay que pegarlo.', 'They go on the page feed. They carry the long text: when you tap "Post to Facebook", the text is copied automatically and you only need to paste it.'),
     fb: 'https://business.facebook.com/latest/composer',
-    fbName: 'crear publicación',
+    fbName: L('crear publicación', 'create post'),
   },
   reel: {
     label: 'Reel',
     plural: 'Reels',
-    help: 'Videos verticales. Se suben como Reel (no como publicación normal) y llevan el texto largo, que se copia solo.',
+    help: L('Videos verticales. Se suben como Reel (no como publicación normal) y llevan el texto largo, que se copia solo.', 'Vertical videos. They are posted as a Reel (not as a regular post) and carry the long text, which is copied automatically.'),
     fb: 'https://business.facebook.com/latest/reels_composer',
-    fbName: 'crear reel',
+    fbName: L('crear reel', 'create reel'),
   },
   historia: {
-    label: 'Historia',
-    plural: 'Historias',
-    help: 'Duran 24 horas. Sin texto largo: solo se sube la imagen y se agrega el botón que dice cada una.',
+    label: L('Historia', 'Story'),
+    plural: L('Historias', 'Stories'),
+    help: L('Duran 24 horas. Sin texto largo: solo se sube la imagen y se agrega el botón que dice cada una.', 'They last 24 hours. No long text: just upload the image and add the button each one indicates.'),
     fb: 'https://business.facebook.com/latest/story_composer',
-    fbName: 'crear historia',
+    fbName: L('crear historia', 'create story'),
   },
 };
 
-const DAY = new Intl.DateTimeFormat('es', { weekday: 'short', day: 'numeric', month: 'short' });
+/* "Cómo subirla" viene en español en multimedia.json: estas son sus versiones en inglés */
+const HOW_EN = {
+  'Pegar el texto largo': 'Paste the long text',
+  'Subir como Reel y pegar el texto largo': 'Post as a Reel and paste the long text',
+  'Botón: WhatsApp': 'Button: WhatsApp',
+  'Botón: Más información → https://mtaheat.com': 'Button: Learn more → https://mtaheat.com',
+  'Sin botón': 'No button',
+};
+const howText = (how) => L(how, HOW_EN[how] || how);
+
+const DAY = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short' });
 const isPhone = () => window.matchMedia('(pointer: coarse)').matches;
 
 /** Fecha de hoy en el aparato, como AAAA-MM-DD. */
@@ -53,12 +64,12 @@ function addDays(iso, n) {
 
 /** "Hoy", "Mañana", "Atrasada · mar 9 dic" o "jue 18 dic". */
 function when(item) {
-  if (!item.date) return { text: 'Sin fecha', state: 'none' };
+  if (!item.date) return { text: L('Sin fecha', 'No date'), state: 'none' };
   const now = today();
-  if (item.date === now) return { text: 'Hoy', state: 'today' };
-  if (item.date === addDays(now, 1)) return { text: 'Mañana', state: 'soon' };
+  if (item.date === now) return { text: L('Hoy', 'Today'), state: 'today' };
+  if (item.date === addDays(now, 1)) return { text: L('Mañana', 'Tomorrow'), state: 'soon' };
   const label = DAY.format(new Date(`${item.date}T12:00:00`)).replace(/\./g, '');
-  if (item.date < now) return { text: `Atrasada · ${label}`, state: 'late' };
+  if (item.date < now) return { text: L(`Atrasada · ${label}`, `Overdue · ${label}`), state: 'late' };
   return { text: label, state: 'later' };
 }
 
@@ -74,8 +85,12 @@ const isIOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.
 const isMac = /Macintosh/.test(UA) && !isIOS;
 const PASTE_KEY = isMac ? 'Cmd + V' : 'Ctrl + V';
 const PASTE_TIP = isIOS
-  ? 'en Facebook toca donde se escribe, vuelve a tocar y elige Pegar.'
-  : 'en Facebook mantén presionado donde se escribe y toca Pegar.';
+  ? L('en Facebook toca donde se escribe, vuelve a tocar y elige Pegar.', 'in Facebook, tap where you type, tap again and choose Paste.')
+  : L('en Facebook mantén presionado donde se escribe y toca Pegar.', 'in Facebook, press and hold where you type and tap Paste.');
+// La misma indicación, sin "en Facebook" (para frases que ya lo dicen)
+const PASTE_SHORT = isIOS
+  ? L('toca donde se escribe, vuelve a tocar y elige Pegar', 'tap where you type, tap again and choose Paste')
+  : L('mantén presionado donde se escribe y toca Pegar', 'press and hold where you type and tap Paste');
 
 /** Copia con el método viejo (sirve aunque el navegador no tenga el nuevo, y en iPhone). */
 function copyLegacy(text) {
@@ -177,7 +192,7 @@ export function initSocialAdmin(ctx) {
   /** Mensaje con un enlace real para abrir la pieza (un toque de la persona). */
   function sayWithLink(note, text, item) {
     say(note, text, 'info');
-    const link = el('a', 'social-card__open', 'Abrir la pieza');
+    const link = el('a', 'social-card__open', L('Abrir la pieza', 'Open the piece'));
     link.href = item.url;
     link.target = '_blank';
     link.rel = 'noopener';
@@ -190,17 +205,17 @@ export function initSocialAdmin(ctx) {
   const saveTip = (item) => {
     if (isIOS) {
       return isVideo(item)
-        ? 'En la pestaña nueva toca el botón de compartir (el cuadro con la flecha) y elige Guardar video.'
-        : 'En la pestaña nueva mantén presionada la imagen y elige Guardar en Fotos.';
+        ? L('En la pestaña nueva toca el botón de compartir (el cuadro con la flecha) y elige Guardar video.', 'In the new tab, tap the share button (the square with the arrow) and choose Save Video.')
+        : L('En la pestaña nueva mantén presionada la imagen y elige Guardar en Fotos.', 'In the new tab, press and hold the image and choose Save to Photos.');
     }
     if (isPhone()) {
       return isVideo(item)
-        ? 'En la pestaña nueva toca los tres puntos del video y elige Descargar.'
-        : 'En la pestaña nueva mantén presionada la imagen y elige Descargar imagen.';
+        ? L('En la pestaña nueva toca los tres puntos del video y elige Descargar.', 'In the new tab, tap the three dots on the video and choose Download.')
+        : L('En la pestaña nueva mantén presionada la imagen y elige Descargar imagen.', 'In the new tab, press and hold the image and choose Download image.');
     }
     return isVideo(item)
-      ? 'En la pestaña nueva haz clic derecho en el video y elige Guardar video como.'
-      : 'En la pestaña nueva haz clic derecho en la imagen y elige Guardar imagen como.';
+      ? L('En la pestaña nueva haz clic derecho en el video y elige Guardar video como.', 'In the new tab, right-click the video and choose Save video as.')
+      : L('En la pestaña nueva haz clic derecho en la imagen y elige Guardar imagen como.', 'In the new tab, right-click the image and choose Save image as.');
   };
 
   /** El archivo listo para compartir, si ya se descargó y el celular lo acepta. */
@@ -216,10 +231,11 @@ export function initSocialAdmin(ctx) {
     const copying = item.caption ? copyText(item.caption) : Promise.resolve(false);
     window.open(item.url, '_blank', 'noopener');
     copying.then((copied) => {
-      const parts = [`Se abrió ${item.file} en otra pestaña. ${saveTip(item)}`];
-      parts.push(`Después súbela en Facebook como ${KINDS[item.kind].label.toLowerCase()}`);
-      if (item.caption) parts.push(copied ? `y pega el texto, que ya está copiado (${isPhone() ? PASTE_TIP.replace('en Facebook ', '').replace(/\.$/, '') : PASTE_KEY}).` : 'y pega el texto (botón "Copiar texto").');
-      else parts.push(item.how ? `y agrega: ${item.how}.` : '.');
+      const parts = [L(`Se abrió ${item.file} en otra pestaña. ${saveTip(item)}`, `${item.file} opened in another tab. ${saveTip(item)}`)];
+      parts.push(L(`Después súbela en Facebook como ${KINDS[item.kind].label.toLowerCase()}`, `Then post it on Facebook as a ${KINDS[item.kind].label.toLowerCase()}`));
+      const how = isPhone() ? PASTE_SHORT : PASTE_KEY;
+      if (item.caption) parts.push(copied ? L(`y pega el texto, que ya está copiado (${how}).`, `and paste the text, which is already copied (${how}).`) : L('y pega el texto (botón "Copiar texto").', 'and paste the text ("Copy text" button).'));
+      else parts.push(item.how ? L(`y agrega: ${item.how}.`, `and add: ${howText(item.how)}.`) : '.');
       if (extra) parts.push(extra);
       say(note, parts.join(' '), 'success');
     });
@@ -228,8 +244,8 @@ export function initSocialAdmin(ctx) {
   /* -------------------------------------------------------- Subir a Facebook */
 
   const textStep = (item, copied) => {
-    if (!item.caption) return item.how ? `Agrega: ${item.how}.` : '';
-    return copied ? `El texto ya está copiado: ${PASTE_TIP}` : 'Copia el texto con el botón "Copiar texto" y pégalo en Facebook.';
+    if (!item.caption) return item.how ? L(`Agrega: ${item.how}.`, `Add: ${howText(item.how)}.`) : '';
+    return copied ? L(`El texto ya está copiado: ${PASTE_TIP}`, `The text is already copied: ${PASTE_TIP}`) : L('Copia el texto con el botón "Copiar texto" y pégalo en Facebook.', 'Copy the text with the "Copy text" button and paste it in Facebook.');
   };
 
   /** Abre el menú de compartir del celular (iPhone o Android) con la pieza. */
@@ -240,12 +256,12 @@ export function initSocialAdmin(ctx) {
     const copying = item.caption ? copyText(item.caption) : Promise.resolve(false);
     try {
       await navigator.share({ files: [file] });
-      say(note, `Listo. ${textStep(item, await copying)}`, 'success');
-      btn.textContent = 'Subir a Facebook';
+      say(note, L(`Listo. ${textStep(item, await copying)}`, `Done. ${textStep(item, await copying)}`), 'success');
+      btn.textContent = L('Subir a Facebook', 'Post to Facebook');
     } catch (error) {
       if (error.name === 'AbortError') return; // la persona cerró el menú
       console.error('Multimedia:', error);
-      sayWithLink(note, 'No se pudo abrir el menú de compartir. Abre la pieza, guárdala y súbela en Facebook:', item);
+      sayWithLink(note, L('No se pudo abrir el menú de compartir. Abre la pieza, guárdala y súbela en Facebook:', 'The share menu could not be opened. Open the piece, save it and post it on Facebook:'), item);
     }
   }
 
@@ -270,20 +286,20 @@ export function initSocialAdmin(ctx) {
       }
       // Primero se descarga; después basta otro toque (el celular pide un toque para compartir)
       setBusy(btn, true);
-      say(note, 'Preparando el archivo…');
+      say(note, L('Preparando el archivo…', 'Preparing the file…'));
       try {
         await getBlob(item);
         if (!shareable(item)) {
-          sayWithLink(note, 'Este celular no deja compartir este archivo directo. Ábrelo, guárdalo y súbelo en Facebook:', item);
+          sayWithLink(note, L('Este celular no deja compartir este archivo directo. Ábrelo, guárdalo y súbelo en Facebook:', 'This phone cannot share this file directly. Open it, save it and post it on Facebook:'), item);
           return;
         }
-        btn.textContent = 'Compartir en Facebook';
+        btn.textContent = L('Compartir en Facebook', 'Share to Facebook');
         say(note, item.caption
-          ? 'Listo. Toca "Compartir en Facebook" y elige Facebook. El texto se copia en ese mismo toque.'
-          : 'Listo. Toca "Compartir en Facebook" y elige Facebook.', 'success');
+          ? L('Listo. Toca "Compartir en Facebook" y elige Facebook. El texto se copia en ese mismo toque.', 'Ready. Tap "Share to Facebook" and choose Facebook. The text is copied with that same tap.')
+          : L('Listo. Toca "Compartir en Facebook" y elige Facebook.', 'Ready. Tap "Share to Facebook" and choose Facebook.'), 'success');
       } catch (error) {
         console.error('Multimedia:', error);
-        sayWithLink(note, 'No se pudo preparar el archivo. Ábrelo, guárdalo y súbelo en Facebook:', item);
+        sayWithLink(note, L('No se pudo preparar el archivo. Ábrelo, guárdalo y súbelo en Facebook:', 'The file could not be prepared. Open it, save it and post it on Facebook:'), item);
       } finally {
         setBusy(btn, false);
       }
@@ -297,19 +313,19 @@ export function initSocialAdmin(ctx) {
     window.open(kind.fb, '_blank', 'noopener');
     const copied = await copying;
     const paste = item.caption
-      ? (copied ? `y pega el texto con ${PASTE_KEY}.` : 'y copia el texto con el botón "Copiar texto".')
-      : (item.how ? `y agrega: ${item.how}.` : '.');
+      ? (copied ? L(`y pega el texto con ${PASTE_KEY}.`, `and paste the text with ${PASTE_KEY}.`) : L('y copia el texto con el botón "Copiar texto".', 'and copy the text with the "Copy text" button.'))
+      : (item.how ? L(`y agrega: ${item.how}.`, `and add: ${howText(item.how)}.`) : '.');
     if (direct === false) {
-      sayWithLink(note, `Se abrió Facebook en "${kind.fbName}". Abre la pieza, guárdala y súbela ahí ${paste}`, item);
+      sayWithLink(note, L(`Se abrió Facebook en "${kind.fbName}". Abre la pieza, guárdala y súbela ahí ${paste}`, `Facebook opened on "${kind.fbName}". Open the piece, save it and upload it there ${paste}`), item);
       return;
     }
     setBusy(btn, true);
     try {
       saveBlob(await getBlob(item), item.file);
-      say(note, `Se abrió Facebook en "${kind.fbName}" y se descargó ${item.file}. Sube ese archivo en Facebook ${paste}`, 'success');
+      say(note, L(`Se abrió Facebook en "${kind.fbName}" y se descargó ${item.file}. Sube ese archivo en Facebook ${paste}`, `Facebook opened on "${kind.fbName}" and ${item.file} was downloaded. Upload that file on Facebook ${paste}`), 'success');
     } catch (error) {
       console.error('Multimedia:', error);
-      sayWithLink(note, `Se abrió Facebook en "${kind.fbName}". Abre la pieza, guárdala y súbela ahí ${paste}`, item);
+      sayWithLink(note, L(`Se abrió Facebook en "${kind.fbName}". Abre la pieza, guárdala y súbela ahí ${paste}`, `Facebook opened on "${kind.fbName}". Open the piece, save it and upload it there ${paste}`), item);
     } finally {
       setBusy(btn, false);
     }
@@ -329,25 +345,25 @@ export function initSocialAdmin(ctx) {
       if (ready) {
         try {
           await navigator.share({ files: [ready] });
-          say(note, 'Listo. Si elegiste Guardar, ya está en Fotos.', 'success');
-          btn.textContent = 'Descargar';
+          say(note, L('Listo. Si elegiste Guardar, ya está en Fotos.', 'Done. If you chose Save, it is now in Photos.'), 'success');
+          btn.textContent = L('Descargar', 'Download');
         } catch (error) {
-          if (error.name !== 'AbortError') sayWithLink(note, 'No se pudo abrir el menú.', item);
+          if (error.name !== 'AbortError') sayWithLink(note, L('No se pudo abrir el menú.', 'The menu could not be opened.'), item);
         }
         return;
       }
       setBusy(btn, true);
-      say(note, 'Preparando el archivo…');
+      say(note, L('Preparando el archivo…', 'Preparing the file…'));
       try {
         await getBlob(item);
         if (shareable(item)) {
-          btn.textContent = 'Guardar en Fotos';
-          say(note, `Listo. Toca "Guardar en Fotos" y elige ${isVideo(item) ? 'Guardar video' : 'Guardar imagen'}.`, 'success');
+          btn.textContent = L('Guardar en Fotos', 'Save to Photos');
+          say(note, L(`Listo. Toca "Guardar en Fotos" y elige ${isVideo(item) ? 'Guardar video' : 'Guardar imagen'}.`, `Ready. Tap "Save to Photos" and choose ${isVideo(item) ? 'Save Video' : 'Save Image'}.`), 'success');
         } else {
           sayWithLink(note, saveTip(item), item);
         }
       } catch {
-        sayWithLink(note, 'No se pudo preparar el archivo.', item);
+        sayWithLink(note, L('No se pudo preparar el archivo.', 'The file could not be prepared.'), item);
       } finally {
         setBusy(btn, false);
       }
@@ -357,10 +373,10 @@ export function initSocialAdmin(ctx) {
     try {
       saveBlob(await getBlob(item), item.file);
       say(note, isPhone()
-        ? `Se descargó ${item.file} en la carpeta Descargas del celular.`
-        : `Se descargó ${item.file}.`, 'success');
+        ? L(`Se descargó ${item.file} en la carpeta Descargas del celular.`, `${item.file} was downloaded to the phone’s Downloads folder.`)
+        : L(`Se descargó ${item.file}.`, `${item.file} was downloaded.`), 'success');
     } catch {
-      sayWithLink(note, 'No se pudo descargar directo.', item);
+      sayWithLink(note, L('No se pudo descargar directo.', 'It could not be downloaded directly.'), item);
     } finally {
       setBusy(btn, false);
     }
@@ -389,7 +405,7 @@ export function initSocialAdmin(ctx) {
       render();
     } catch (error) {
       box.checked = !done;
-      say(note, `No se pudo guardar. ${friendlyError(error)}`, 'error');
+      say(note, L(`No se pudo guardar. ${friendlyError(error)}`, `It could not be saved. ${friendlyError(error)}`), 'error');
     } finally {
       box.disabled = false;
     }
@@ -426,20 +442,20 @@ export function initSocialAdmin(ctx) {
 
     const body = el('div', 'social-card__body');
     const top = el('p', 'social-card__top');
-    top.append(el('span', 'social-card__kind', kind.label), el('span', 'social-card__date', item.done ? `Subida · ${date.text}` : date.text));
+    top.append(el('span', 'social-card__kind', kind.label), el('span', 'social-card__date', item.done ? L(`Subida · ${date.text}`, `Posted · ${date.text}`) : date.text));
     body.append(top, el('code', 'social-card__file', item.file));
-    if (item.repeat) body.append(el('p', 'social-card__note', 'Ya se usó antes: se vuelve a subir.'));
-    if (item.how) body.append(el('p', 'social-card__how', item.how));
+    if (item.repeat) body.append(el('p', 'social-card__note', L('Ya se usó antes: se vuelve a subir.', 'Used before: it is posted again.')));
+    if (item.how) body.append(el('p', 'social-card__how', howText(item.how)));
 
     if (item.caption && !compact) {
       const details = el('details', 'social-card__text');
-      details.append(el('summary', '', 'Ver texto y etiquetas'));
+      details.append(el('summary', '', L('Ver texto y etiquetas', 'See text and hashtags')));
       details.append(el('pre', '', item.caption));
       const tags = hashtags(item.caption);
       if (tags.length) {
         const chips = el('ul', 'social-card__tags');
         chips.setAttribute('role', 'list');
-        chips.setAttribute('aria-label', 'Etiquetas');
+        chips.setAttribute('aria-label', L('Etiquetas', 'Hashtags'));
         tags.forEach((tag) => chips.append(el('li', '', tag)));
         details.append(chips);
       }
@@ -451,17 +467,17 @@ export function initSocialAdmin(ctx) {
     note.setAttribute('aria-live', 'polite');
 
     const actions = el('div', 'social-card__actions');
-    const send = button('Subir a Facebook', 'btn btn--primary admin-btn--sm social-card__send');
+    const send = button(L('Subir a Facebook', 'Post to Facebook'), 'btn btn--primary admin-btn--sm social-card__send');
     send.addEventListener('click', () => sendToFacebook(item, send, note));
     actions.append(send);
     if (item.caption) {
-      const copy = button('Copiar texto');
+      const copy = button(L('Copiar texto', 'Copy text'));
       copy.addEventListener('click', async () => {
-        say(note, await copyText(item.caption) ? 'Texto copiado. Pégalo en Facebook.' : 'No se pudo copiar: abre "Ver texto y etiquetas" y cópialo a mano.', 'success');
+        say(note, await copyText(item.caption) ? L('Texto copiado. Pégalo en Facebook.', 'Text copied. Paste it in Facebook.') : L('No se pudo copiar: abre "Ver texto y etiquetas" y cópialo a mano.', 'It could not be copied: open "See text and hashtags" and copy it by hand.'), 'success');
       });
       actions.append(copy);
     }
-    const save = button('Descargar');
+    const save = button(L('Descargar', 'Download'));
     save.addEventListener('click', () => download(item, save, note));
     actions.append(save);
 
@@ -470,7 +486,7 @@ export function initSocialAdmin(ctx) {
     box.type = 'checkbox';
     box.checked = Boolean(item.done);
     box.addEventListener('change', () => setDone(item, box.checked, box, note));
-    check.append(box, document.createTextNode(' Ya la subí'));
+    check.append(box, document.createTextNode(L(' Ya la subí', ' Posted')));
     actions.append(check);
 
     body.append(actions, note);
@@ -511,16 +527,16 @@ export function initSocialAdmin(ctx) {
   showDone.addEventListener('change', render);
 
   async function load() {
-    say(status, 'Cargando las piezas…');
+    say(status, L('Cargando las piezas…', 'Loading the pieces…'));
     try {
       const snap = await fs.getDocs(fs.collection(db, 'social'));
       items = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() })).filter((i) => KINDS[i.kind]);
-      say(status, items.length ? '' : 'Todavía no hay piezas. El diseñador las agrega abajo, en "Agregar piezas nuevas".');
+      say(status, items.length ? '' : L('Todavía no hay piezas. El diseñador las agrega abajo, en "Agregar piezas nuevas".', 'There are no pieces yet. The designer adds them below, in "Add new pieces".'));
       render();
       probe().then(prefetchToday);
     } catch (error) {
       console.error('Multimedia:', error);
-      say(status, `No se pudieron cargar las piezas. ${friendlyError(error)}`, 'error');
+      say(status, L(`No se pudieron cargar las piezas. ${friendlyError(error)}`, `The pieces could not be loaded. ${friendlyError(error)}`), 'error');
     }
   }
 
@@ -557,14 +573,14 @@ export function initSocialAdmin(ctx) {
     if (!files.length) return;
     const manifestFile = files.find((f) => f.name === 'multimedia.json');
     if (!manifestFile) {
-      say(importStatus, 'No encontré multimedia.json. Elige la carpeta "redes sociales/facebook" completa.', 'error');
+      say(importStatus, L('No encontré multimedia.json. Elige la carpeta "redes sociales/facebook" completa.', 'multimedia.json was not found. Choose the complete "redes sociales/facebook" folder.'), 'error');
       return;
     }
     let entries;
     try {
       entries = (JSON.parse(await manifestFile.text()).items || []).filter(validEntry);
     } catch {
-      say(importStatus, 'multimedia.json no se pudo leer. Vuelve a generarlo con calendario.js.', 'error');
+      say(importStatus, L('multimedia.json no se pudo leer. Vuelve a generarlo con calendario.js.', 'multimedia.json could not be read. Generate it again with calendario.js.'), 'error');
       return;
     }
     // Las piezas están en la subcarpeta imagenes/
@@ -574,7 +590,7 @@ export function initSocialAdmin(ctx) {
     });
 
     folder.disabled = true;
-    say(importStatus, 'Revisando qué piezas ya están en el panel…');
+    say(importStatus, L('Revisando qué piezas ya están en el panel…', 'Checking which pieces are already in the panel…'));
     // Lista recién leída: así nunca se vuelve a subir algo que ya está,
     // aunque la lista de arriba no haya terminado de cargar.
     let known;
@@ -583,7 +599,7 @@ export function initSocialAdmin(ctx) {
       known = new Map(snap.docs.map((d) => [d.id, { id: d.id, ...d.data() }]));
     } catch (error) {
       folder.disabled = false;
-      say(importStatus, `No pude revisar las piezas que ya están. ${friendlyError(error)}`, 'error');
+      say(importStatus, L(`No pude revisar las piezas que ya están. ${friendlyError(error)}`, `The existing pieces could not be checked. ${friendlyError(error)}`), 'error');
       return;
     }
 
@@ -635,10 +651,10 @@ export function initSocialAdmin(ctx) {
     let removed = 0;
     if (stale.length) {
       const names = stale.slice(0, 6).map((i) => `• ${i.file}`).join('\n');
-      const ok = window.confirm(`Hay ${stale.length} ${stale.length === 1 ? 'pieza atrasada' : 'piezas atrasadas'} que no se subieron a Facebook y ya no están en el plan:\n\n${names}${stale.length > 6 ? '\n…' : ''}\n\n¿Las quito del panel? Las que ya marcaste como subidas no se tocan.`);
+      const ok = window.confirm(L(`Hay ${stale.length} ${stale.length === 1 ? 'pieza atrasada' : 'piezas atrasadas'} que no se subieron a Facebook y ya no están en el plan:\n\n${names}${stale.length > 6 ? '\n…' : ''}\n\n¿Las quito del panel? Las que ya marcaste como subidas no se tocan.`, `There ${stale.length === 1 ? 'is 1 overdue piece' : `are ${stale.length} overdue pieces`} that were never posted on Facebook and are no longer in the plan:\n\n${names}${stale.length > 6 ? '\n…' : ''}\n\nRemove them from the panel? Pieces you marked as posted are not touched.`));
       if (ok) {
         for (const item of stale) {
-          say(importStatus, `Quitando atrasadas: ${removed + 1} de ${stale.length}`);
+          say(importStatus, L(`Quitando atrasadas: ${removed + 1} de ${stale.length}`, `Removing overdue pieces: ${removed + 1} of ${stale.length}`));
           try {
             if (item.path) await st.deleteObject(st.ref(storage, item.path)).catch(() => {});
             await fs.deleteDoc(fs.doc(db, 'social', item.id));
@@ -649,13 +665,13 @@ export function initSocialAdmin(ctx) {
         }
       }
     }
-    const removedNote = removed ? `Se quitaron ${removed} ${removed === 1 ? 'pieza atrasada' : 'piezas atrasadas'} que no se subieron.` : '';
+    const removedNote = removed ? L(`Se quitaron ${removed} ${removed === 1 ? 'pieza atrasada' : 'piezas atrasadas'} que no se subieron.`, `${removed} overdue ${removed === 1 ? 'piece that was' : 'pieces that were'} never posted ${removed === 1 ? 'was' : 'were'} removed.`) : '';
 
     if (!work.length) {
       folder.disabled = false;
-      const parts = [`Todo al día: las ${skipped} piezas ya estaban en el panel, no se subió nada otra vez.`];
+      const parts = [L(`Todo al día: las ${skipped} piezas ya estaban en el panel, no se subió nada otra vez.`, `All up to date: the ${skipped} pieces were already in the panel, nothing was uploaded again.`)];
       if (removedNote) parts.push(removedNote);
-      if (missing.length) parts.push(`Faltan en la carpeta: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`);
+      if (missing.length) parts.push(L(`Faltan en la carpeta: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`, `Missing from the folder: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`));
       say(importStatus, parts.join(' '), 'success');
       if (removed) await load();
       return;
@@ -668,8 +684,8 @@ export function initSocialAdmin(ctx) {
       const id = docId(entry.file);
       const meta = metaOf(entry);
       say(importStatus, p.send
-        ? `Subiendo ${toSend.indexOf(p) + 1} de ${toSend.length}: ${entry.file}${skipped ? ` (${skipped} ya estaban y se saltan)` : ''}`
-        : `Actualizando ${index + 1} de ${work.length}: ${entry.file}`);
+        ? L(`Subiendo ${toSend.indexOf(p) + 1} de ${toSend.length}: ${entry.file}${skipped ? ` (${skipped} ya estaban y se saltan)` : ''}`, `Uploading ${toSend.indexOf(p) + 1} of ${toSend.length}: ${entry.file}${skipped ? ` (${skipped} already there are skipped)` : ''}`)
+        : L(`Actualizando ${index + 1} de ${work.length}: ${entry.file}`, `Updating ${index + 1} of ${work.length}: ${entry.file}`));
       try {
         let fileFields = p.stored || {};
         if (p.send) {
@@ -697,12 +713,12 @@ export function initSocialAdmin(ctx) {
     }
     progress.hidden = true;
     folder.disabled = false;
-    const parts = [`Listo: ${added} ${added === 1 ? 'nueva' : 'nuevas'}, ${changed} ${changed === 1 ? 'actualizada' : 'actualizadas'}.`];
+    const parts = [L(`Listo: ${added} ${added === 1 ? 'nueva' : 'nuevas'}, ${changed} ${changed === 1 ? 'actualizada' : 'actualizadas'}.`, `Done: ${added} new, ${changed} updated.`)];
     const same = plan.filter((p) => p.existing && !work.includes(p)).length;
-    if (same) parts.push(`${same} ya estaban igual y no se volvieron a subir.`);
+    if (same) parts.push(L(`${same} ya estaban igual y no se volvieron a subir.`, `${same} were unchanged and not uploaded again.`));
     if (removedNote) parts.push(removedNote);
-    if (failed) parts.push(`${failed} no se pudieron subir (vuelve a elegir la carpeta: solo se suben las que faltan).`);
-    if (missing.length) parts.push(`Faltan en la carpeta: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`);
+    if (failed) parts.push(L(`${failed} no se pudieron subir (vuelve a elegir la carpeta: solo se suben las que faltan).`, `${failed} could not be uploaded (choose the folder again: only the missing ones are uploaded).`));
+    if (missing.length) parts.push(L(`Faltan en la carpeta: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`, `Missing from the folder: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`));
     say(importStatus, parts.join(' '), failed ? 'error' : 'success');
     await load();
   });

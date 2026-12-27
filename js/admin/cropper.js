@@ -5,6 +5,8 @@
      del mouse o pellizcar acercan.
    - Con el teclado: flechas para mover, + y − para acercar. */
 
+import { L } from './lang.js';
+
 let dialog;
 let stage;
 let img;
@@ -183,16 +185,16 @@ export async function cropImage(file, { ratio, shape, outputs, remaining = 0 }) 
   stage.style.aspectRatio = `${ratio[0]} / ${ratio[1]}`;
   // Que quepa a lo alto en pantallas bajas sin perder la forma
   stage.style.width = `min(100%, calc(58dvh * ${ratio[0]} / ${ratio[1]}))`;
-  dialog.querySelector('[data-crop-shape]').textContent = `${shape}. Se guarda en ${main.width} × ${main.height} px.`;
+  dialog.querySelector('[data-crop-shape]').textContent = L(`${shape}. Se guarda en ${main.width} × ${main.height} px.`, `${shape}. Saved at ${main.width} × ${main.height} px.`);
   const warn = dialog.querySelector('[data-crop-warn]');
   const small = img.naturalWidth < main.width * 0.6 || img.naturalHeight < main.height * 0.6;
   warn.hidden = !small;
   warn.textContent = small
-    ? `Esta foto es chica (${img.naturalWidth} × ${img.naturalHeight} px) y puede verse borrosa. Si tienes una más grande, usa esa.`
+    ? L(`Esta foto es chica (${img.naturalWidth} × ${img.naturalHeight} px) y puede verse borrosa. Si tienes una más grande, usa esa.`, `This photo is small (${img.naturalWidth} × ${img.naturalHeight} px) and may look blurry. If you have a larger one, use it.`)
     : '';
   const skip = dialog.querySelector('[data-crop-skip]');
   skip.hidden = remaining === 0;
-  dialog.querySelector('[data-crop-count]').textContent = remaining ? `Quedan ${remaining} fotos más después de esta.` : '';
+  dialog.querySelector('[data-crop-count]').textContent = remaining ? L(`Quedan ${remaining} fotos más después de esta.`, `${remaining} more photos after this one.`) : '';
 
   state = { natW: img.naturalWidth, natH: img.naturalHeight, zoom: 1, x: 0, y: 0, stageW: 0, stageH: 0 };
   zoomInput.value = '1';

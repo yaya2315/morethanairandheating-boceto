@@ -9,7 +9,13 @@ import { initReviewsAdmin } from './reviews-admin.js';
 import { initMediaAdmin } from './media-admin.js';
 import { initPhotosAdmin } from './photos-admin.js';
 import { initMembersAdmin } from './members-admin.js';
-import { initSocialAdmin } from './social-admin.js?v=20261227a';
+import { initSocialAdmin } from './social-admin.js?v=20261227b';
+import { L, lang, translatePage, initLangSwitch } from './lang.js';
+import { initInstall } from './install.js';
+
+// Antes de mostrar nada: el HTML fijo pasa al idioma elegido (inglés por defecto)
+translatePage();
+initLangSwitch();
 
 /* Anti-clickjacking: la página no puede mostrarse dentro de un marco de otro sitio
    (GitHub Pages no deja poner la cabecera frame-ancestors; esto es el respaldo). */
@@ -78,8 +84,8 @@ function initLogin() {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const { email, password } = form.elements;
-    const emailMsg = EMAIL_OK.test(email.value.trim()) ? '' : 'Escribe tu correo.';
-    const passMsg = password.value ? '' : 'Escribe tu contraseña.';
+    const emailMsg = EMAIL_OK.test(email.value.trim()) ? '' : L('Escribe tu correo.', 'Enter your email.');
+    const passMsg = password.value ? '' : L('Escribe tu contraseña.', 'Enter your password.');
     fieldError(email, emailMsg);
     fieldError(password, passMsg);
     if (emailMsg || passMsg) {
@@ -88,7 +94,7 @@ function initLogin() {
     }
     if (Date.now() < lockedUntil) {
       const seconds = Math.ceil((lockedUntil - Date.now()) / 1000);
-      say(status, `Demasiados intentos. Espera ${seconds} segundos y vuelve a intentar.`, 'error');
+      say(status, L(`Demasiados intentos. Espera ${seconds} segundos y vuelve a intentar.`, `Too many attempts. Wait ${seconds} seconds and try again.`), 'error');
       return;
     }
     say(status, '');
@@ -122,7 +128,7 @@ function initForgot() {
     event.preventDefault();
     const { email } = form.elements;
     const value = email.value.trim();
-    const msg = EMAIL_OK.test(value) ? '' : 'Escribe el correo de tu cuenta.';
+    const msg = EMAIL_OK.test(value) ? '' : L('Escribe el correo de tu cuenta.', 'Enter the email of your account.');
     fieldError(email, msg);
     if (msg) {
       email.focus();
@@ -131,13 +137,13 @@ function initForgot() {
     say(status, '');
     setBusy(submit, true);
     try {
-      authApi.auth.languageCode = 'es';
+      authApi.auth.languageCode = lang;
       await authApi.a.sendPasswordResetEmail(authApi.auth, value, { url: PANEL_URL });
-      say(status, `Listo. Si ${value} tiene cuenta, te llega un correo con el enlace. Revisa también la carpeta de spam.`, 'success');
+      say(status, L(`Listo. Si ${value} tiene cuenta, te llega un correo con el enlace. Revisa también la carpeta de spam.`, `Done. If ${value} has an account, an email with the link is on its way. Please also check your spam folder.`), 'success');
     } catch (error) {
       // No se dice si el correo existe o no: así nadie puede averiguar cuentas
       if (error?.code === 'auth/user-not-found') {
-        say(status, `Listo. Si ${value} tiene cuenta, te llega un correo con el enlace. Revisa también la carpeta de spam.`, 'success');
+        say(status, L(`Listo. Si ${value} tiene cuenta, te llega un correo con el enlace. Revisa también la carpeta de spam.`, `Done. If ${value} has an account, an email with the link is on its way. Please also check your spam folder.`), 'success');
       } else {
         say(status, friendlyError(error), 'error');
       }
@@ -159,7 +165,7 @@ async function handleResetLink(code) {
   let email = '';
   try {
     email = await authApi.a.verifyPasswordResetCode(authApi.auth, code);
-    forText.textContent = `Para la cuenta ${email}.`;
+    forText.textContent = L(`Para la cuenta ${email}.`, `For the account ${email}.`);
   } catch (error) {
     forText.textContent = '';
     say(status, friendlyError(error), 'error');
@@ -170,8 +176,8 @@ async function handleResetLink(code) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const { password, confirm } = form.elements;
-    const passMsg = password.value.length >= 8 ? '' : 'Usa al menos 8 caracteres.';
-    const confirmMsg = !passMsg && confirm.value !== password.value ? 'Las dos contraseñas no son iguales.' : '';
+    const passMsg = password.value.length >= 8 ? '' : L('Usa al menos 8 caracteres.', 'Use at least 8 characters.');
+    const confirmMsg = !passMsg && confirm.value !== password.value ? L('Las dos contraseñas no son iguales.', 'The two passwords do not match.') : '';
     fieldError(password, passMsg);
     fieldError(confirm, confirmMsg);
     if (passMsg || confirmMsg) {
@@ -186,7 +192,7 @@ async function handleResetLink(code) {
       history.replaceState(null, '', PANEL_URL);
       document.querySelector('#login-email').value = email;
       show('login');
-      say(document.querySelector('[data-login-form] [data-form-status]'), 'Contraseña guardada. Ya puedes entrar con ella.', 'success');
+      say(document.querySelector('[data-login-form] [data-form-status]'), L('Contraseña guardada. Ya puedes entrar con ella.', 'Password saved. You can now sign in with it.'), 'success');
       document.querySelector('#login-password').focus();
     } catch (error) {
       say(status, friendlyError(error), 'error');
@@ -207,7 +213,7 @@ function initPasswordToggles() {
     const set = (visible) => {
       input.type = visible ? 'text' : 'password';
       toggle.setAttribute('aria-pressed', String(visible));
-      toggle.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
+      toggle.setAttribute('aria-label', visible ? L('Ocultar contraseña', 'Hide password') : L('Mostrar contraseña', 'Show password'));
       toggle.innerHTML = visible ? EYE_OFF : EYE; // íconos fijos, sin datos de nadie
     };
     set(false);
@@ -261,7 +267,7 @@ async function roleOf(user, { db, fs }) {
   }
 }
 
-const ROLE_LABEL = { owner: 'Dueño', developer: 'Desarrollador', member: 'Miembro' };
+const ROLE_LABEL = { owner: L('Dueño', 'Owner'), developer: L('Desarrollador', 'Developer'), member: L('Miembro', 'Member') };
 
 async function openApp(user, role, dbApi) {
   document.querySelector('[data-user-email]').textContent = user.email;
@@ -292,18 +298,9 @@ async function openApp(user, role, dbApi) {
 
 /* -------------------------------------------------------------- Arranque */
 
-/** App instalable: el service worker deja abrir el panel como app. */
-function registerApp() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
-  }
-  // Ya instalada: no hace falta invitar a instalarla
-  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (standalone) document.querySelector('[data-install-hint]')?.remove();
-}
-
 async function start() {
-  registerApp();
+  // App instalable: service worker y botón de instalar dentro del panel (install.js)
+  initInstall();
   initPasswordToggles();
   if (!isConfigured()) {
     show('unconfigured');
@@ -321,7 +318,7 @@ async function start() {
 
   const [{ app }, a, dbApi] = await Promise.all([getApp(), sdk('firebase-auth'), getDb()]);
   authApi = { auth: a.getAuth(app), a };
-  authApi.auth.languageCode = 'es';
+  authApi.auth.languageCode = lang;
 
   initLogin();
   initForgot();
@@ -386,5 +383,5 @@ async function start() {
 
 start().catch((error) => {
   console.error('Panel:', error);
-  document.querySelector('.admin-loading').textContent = 'No se pudo cargar el panel. Revisa tu conexión y recarga la página.';
+  document.querySelector('.admin-loading').textContent = L('No se pudo cargar el panel. Revisa tu conexión y recarga la página.', 'The panel could not be loaded. Check your connection and reload the page.');
 });

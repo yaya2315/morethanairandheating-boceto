@@ -46,7 +46,7 @@ Cada sección es una "página" con deslizamiento lateral, en este orden:
 ├── index.html               Página principal
 ├── privacy.html             Aviso de privacidad y cookies (inglés y español)
 ├── admin/                   Panel de administración (reseñas, galería, fotos, miembros),
-│                            instalar.html (instalarlo como app), manifiesto, íconos y sw.js
+│                            instalar.html (enlace viejo: lleva al panel), manifiesto, íconos y sw.js
 ├── 404.html                 Página de error (GitHub Pages y Firebase la usan solas)
 ├── robots.txt, sitemap.xml  Para buscadores (permitido, menos /admin/)
 ├── CNAME                    Dominio del sitio en GitHub Pages (mtaheat.com)
@@ -157,9 +157,7 @@ En `/admin/` (no aparece en buscadores). Se entra con una cuenta de Firebase Aut
 
 - **Ojo en la contraseña** para verla mientras se escribe.
 
-**App instalable:** el panel se instala como app (`admin/manifest.webmanifest`, íconos en `admin/icons/`, `admin/sw.js`). La página **`admin/instalar.html`** detecta el teléfono y muestra sus pasos: en iPhone, Safari → Compartir → Agregar a pantalla de inicio (Apple no permite un botón de instalar); en Android y computadora, un botón "Instalar Panel MTA". Tiene botones para copiar el enlace o mandarlo por WhatsApp. El service worker siempre pide la versión nueva a internet y solo usa la copia guardada sin señal.
-
-Reglas y ajustes de Firebase: `firebase/README.md`.
+**App instalable:** el panel se instala como app (`admin/manifest.webmanifest`, íconos en `admin/icons/`, `admin/sw.js`). El botón **Install app** (arriba en el panel, y en la pantalla de entrar) abre una ventana que detecta el teléfono (`js/admin/install.js`): en Android y computadora instala con un toque; en iPhone muestra los pasos de Safari → Compartir → Agregar a pantalla de inicio (Apple no permite un botón de instalar). Tiene botones para copiar el enlace o mandarlo por WhatsApp. El enlace viejo `admin/instalar.html` lleva al panel con esa ventana abierta. **Idioma:** el panel abre en inglés; los botones EN/ES de arriba lo cambian y la elección se guarda en el navegador (`js/admin/lang.js`, textos fijos en `js/admin/en.js`).md`.
 
 ## Mapa de la zona de servicio
 

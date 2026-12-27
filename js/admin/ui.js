@@ -1,4 +1,5 @@
 /* Utilidades del panel: mensajes, confirmaciones, fechas, imágenes y YouTube */
+import { L, locale } from './lang.js';
 
 /** Mensaje en una zona de estado. type: '' | success | error | info */
 export function say(el, message, type = 'info') {
@@ -28,7 +29,7 @@ export function button(label, className = 'btn btn--secondary admin-btn--sm', at
   return b;
 }
 
-const dateFmt = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+const dateFmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 export function formatDate(timestamp) {
   if (!timestamp?.toDate) return '';
@@ -61,26 +62,26 @@ export function confirmAction({ title, text, ok }) {
 export function friendlyError(error) {
   const code = error?.code || '';
   const map = {
-    'auth/invalid-credential': 'El correo o la contraseña no son correctos.',
-    'auth/wrong-password': 'El correo o la contraseña no son correctos.',
-    'auth/user-not-found': 'El correo o la contraseña no son correctos.',
-    'auth/invalid-email': 'Ese correo no es válido.',
-    'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos y vuelve a intentar.',
-    'auth/network-request-failed': 'No hay conexión. Revisa tu internet y vuelve a intentar.',
-    'auth/user-disabled': 'Esta cuenta está desactivada.',
-    'auth/expired-action-code': 'El enlace ya venció. Pide uno nuevo.',
-    'auth/invalid-action-code': 'El enlace ya se usó o no es válido. Pide uno nuevo.',
-    'auth/weak-password': 'La contraseña es muy débil. Usa al menos 8 caracteres.',
-    'auth/email-already-in-use': 'Ese correo ya tiene cuenta. Abre "La persona ya tiene cuenta" y pon su UID.',
-    'auth/admin-restricted-operation': 'Firebase no deja crear cuentas nuevas. Activa "Habilitar creación (registro)" en Authentication → Configuración → Acciones del usuario.',
-    'auth/operation-not-allowed': 'El inicio de sesión con correo y contraseña está apagado en Firebase.',
-    'permission-denied': 'No tienes permiso para hacer esto.',
-    'storage/unauthorized': 'No tienes permiso para subir archivos.',
-    'storage/quota-exceeded': 'Se llenó el espacio de Storage.',
-    'storage/canceled': 'Se canceló la subida.',
-    unavailable: 'No hay conexión con Firebase. Revisa tu internet.',
+    'auth/invalid-credential': L('El correo o la contraseña no son correctos.', 'The email or password is not correct.'),
+    'auth/wrong-password': L('El correo o la contraseña no son correctos.', 'The email or password is not correct.'),
+    'auth/user-not-found': L('El correo o la contraseña no son correctos.', 'The email or password is not correct.'),
+    'auth/invalid-email': L('Ese correo no es válido.', 'That email is not valid.'),
+    'auth/too-many-requests': L('Demasiados intentos. Espera unos minutos y vuelve a intentar.', 'Too many attempts. Wait a few minutes and try again.'),
+    'auth/network-request-failed': L('No hay conexión. Revisa tu internet y vuelve a intentar.', 'No connection. Check your internet and try again.'),
+    'auth/user-disabled': L('Esta cuenta está desactivada.', 'This account is disabled.'),
+    'auth/expired-action-code': L('El enlace ya venció. Pide uno nuevo.', 'The link has expired. Request a new one.'),
+    'auth/invalid-action-code': L('El enlace ya se usó o no es válido. Pide uno nuevo.', 'The link was already used or is not valid. Request a new one.'),
+    'auth/weak-password': L('La contraseña es muy débil. Usa al menos 8 caracteres.', 'The password is too weak. Use at least 8 characters.'),
+    'auth/email-already-in-use': L('Ese correo ya tiene cuenta. Abre "La persona ya tiene cuenta" y pon su UID.', 'That email already has an account. Open "They already have an account" and enter their UID.'),
+    'auth/admin-restricted-operation': L('Firebase no deja crear cuentas nuevas. Activa "Habilitar creación (registro)" en Authentication → Configuración → Acciones del usuario.', 'Firebase does not allow new accounts. Turn on "Enable create (sign-up)" in Authentication → Settings → User actions.'),
+    'auth/operation-not-allowed': L('El inicio de sesión con correo y contraseña está apagado en Firebase.', 'Email and password sign-in is turned off in Firebase.'),
+    'permission-denied': L('No tienes permiso para hacer esto.', 'You do not have permission to do this.'),
+    'storage/unauthorized': L('No tienes permiso para subir archivos.', 'You do not have permission to upload files.'),
+    'storage/quota-exceeded': L('Se llenó el espacio de Storage.', 'Storage is full.'),
+    'storage/canceled': L('Se canceló la subida.', 'The upload was canceled.'),
+    unavailable: L('No hay conexión con Firebase. Revisa tu internet.', 'No connection to Firebase. Check your internet.'),
   };
-  return map[code] || 'Algo salió mal. Vuelve a intentar.';
+  return map[code] || L('Algo salió mal. Vuelve a intentar.', 'Something went wrong. Please try again.');
 }
 
 /* ------------------------------------------------------------------ Imágenes */

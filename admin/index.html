@@ -72,8 +72,8 @@
     }
   </style>
   <link rel="stylesheet" href="../css/styles.min.css?v=20261204i">
-  <link rel="stylesheet" href="../css/admin.css?v=20261212b">
-  <script type="module" src="../js/admin/admin.js?v=20261227a"></script>
+  <link rel="stylesheet" href="../css/admin.css?v=20261227a">
+  <script type="module" src="../js/admin/admin.js?v=20261227b"></script>
 </head>
 <body class="admin">
   <!-- Pantalla de carga (decorativa: el estado "Cargando el panel…" lo anuncia la sección de abajo) -->
@@ -99,6 +99,16 @@
         <img src="../assets/img/logo/logo-compact.svg" width="678" height="179" alt="More Than Air and Heating LLC">
       </a>
       <p class="admin-bar__title">Panel de administración</p>
+      <div class="admin-bar__tools">
+        <button class="btn btn--secondary admin-btn--sm admin-install-btn" type="button" data-install-open hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+          Instalar app
+        </button>
+        <div class="admin-lang" role="group" aria-label="Idioma" data-lang-switch>
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+        </div>
+      </div>
       <div class="admin-bar__user" data-user-box hidden>
         <p class="admin-bar__who"><span data-user-email></span> <span class="admin-role" data-user-role></span></p>
         <button class="btn btn--secondary admin-btn--sm" type="button" data-sign-out>Salir</button>
@@ -148,7 +158,7 @@
         </form>
         <p class="admin-alt"><button class="admin-link" type="button" data-go="forgot">¿Olvidaste tu contraseña?</button></p>
       </div>
-      <p class="admin-install-hint" data-install-hint>¿Lo usas seguido? <a href="instalar.html">Instala el panel como app en tu teléfono</a></p>
+      <p class="admin-install-hint" data-install-hint hidden>¿Lo usas seguido? <button class="admin-link" type="button" data-install-open>Instala el panel como app</button></p>
     </section>
 
     <!-- Recuperar contraseña: pedir el enlace -->
@@ -428,6 +438,11 @@
         <button class="btn btn--dark" value="ok">Usar este recorte</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Instalar el panel como app (js/admin/install.js pinta los pasos según el teléfono) -->
+  <dialog class="admin-dialog admin-install" data-install-dialog aria-labelledby="install-title">
+    <div class="admin-dialog__body" data-install-body></div>
   </dialog>
 
   <!-- Confirmar acciones que no se pueden deshacer -->
