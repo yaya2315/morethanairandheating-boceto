@@ -10,7 +10,7 @@
    - Agregar piezas nuevas (diseñador): se elige la carpeta "redes sociales/facebook";
      el panel lee multimedia.json (lo genera _plantillas/campana/calendario.js) y
      sube solo lo nuevo o lo que cambió. */
-import { say, setBusy, el, button, friendlyError, skeleton, loaded } from './ui.js';
+import { say, setBusy, el, button, friendlyError, skeleton, loaded, confirmAction } from './ui.js';
 import { L, locale } from './lang.js';
 
 const KINDS = {
@@ -717,16 +717,63 @@ export function initSocialAdmin(ctx) {
       && (!entry.date || /^\d{4}-\d{2}-\d{2}$/.test(entry.date));
   }
 
+  // Sin reintentos eternos: si algo no se puede leer o subir, se avisa pronto
+  try { storage.maxUploadRetryTime = 60000; storage.maxOperationRetryTime = 20000; } catch { /* sin cambio */ }
+
+  const STALL_MS = 75000;
   function upload(path, file, type, onProgress) {
     return new Promise((resolve, reject) => {
       const task = st.uploadBytesResumable(st.ref(storage, path), file, {
         contentType: type,
         cacheControl: 'private, max-age=86400',
       });
-      task.on('state_changed', (snap) => onProgress(snap.bytesTransferred), reject, async () => {
-        resolve(await st.getDownloadURL(task.snapshot.ref));
+      // Vigilante: si en 75 s no avanza nada (el celular no logra leer el
+      // archivo de OneDrive, o se cayó la señal), se cancela y se sigue.
+      let stalled = false;
+      let timer = 0;
+      const arm = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => { stalled = true; try { task.cancel(); } catch { /* ya terminó */ } }, STALL_MS);
+      };
+      arm();
+      task.on('state_changed', (snap) => { arm(); onProgress(snap.bytesTransferred); }, (error) => {
+        clearTimeout(timer);
+        reject(stalled ? Object.assign(new Error('stalled'), { code: 'mta/stalled' }) : error);
+      }, async () => {
+        clearTimeout(timer);
+        try { resolve(await st.getDownloadURL(task.snapshot.ref)); } catch (error) { reject(error); }
       });
     });
+  }
+
+  const withTimeout = (promise, ms, code) => Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(Object.assign(new Error(code), { code })), ms)),
+  ]);
+
+  /* Hace tareas de pocas en pocas (para no lanzar 100 consultas a la vez
+     desde el celular) y avisa cuántas van. */
+  async function inBatches(list, size, fn, onStep) {
+    const out = new Array(list.length);
+    let next = 0;
+    let done = 0;
+    const worker = async () => {
+      while (next < list.length) {
+        const i = next++;
+        out[i] = await fn(list[i], i);
+        done += 1;
+        onStep?.(done);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(size, list.length) }, worker));
+    return out;
+  }
+
+  function reasonOf(error) {
+    if (error?.code === 'mta/stalled') return L('el celular no logró leer el archivo (¿OneDrive lo está descargando?) o se fue la señal', 'the phone could not read the file (is OneDrive still downloading it?) or the signal dropped');
+    if (error?.code === 'mta/read-timeout') return L('el archivo tardó demasiado en leerse', 'the file took too long to read');
+    if (error?.name === 'NotReadableError' || error?.name === 'NotFoundError') return L('el celular no dejó leer el archivo', 'the phone did not allow reading the file');
+    return friendlyError(error);
   }
 
   folder.addEventListener('change', () => {
@@ -758,11 +805,30 @@ export function initSocialAdmin(ctx) {
     return null;
   }
 
+  let importing = false;
   async function importFiles(files) {
-    if (!files.length) return;
+    if (!files.length || importing) return;
+    importing = true;
+    setPickers(true);
+    try {
+      await runImport(files);
+    } catch (error) {
+      console.error('Multimedia: la subida se detuvo', error);
+      progress.hidden = true;
+      say(importStatus, L(`La subida se detuvo: ${reasonOf(error)}. Vuelve a elegir: solo se sube lo que falta.`, `The upload stopped: ${reasonOf(error)}. Choose again: only what is missing is uploaded.`), 'error');
+      setFab('error');
+    } finally {
+      importing = false;
+      setPickers(false);
+    }
+  }
+
+  async function runImport(files) {
     queueBox.hidden = true;
     showImport();
-    const manifestFile = await findManifest(files);
+    setFab('busy');
+    say(importStatus, L(`Leyendo la lista de piezas (${files.length} ${files.length === 1 ? 'archivo elegido' : 'archivos elegidos'})…`, `Reading the list of pieces (${files.length} ${files.length === 1 ? 'file' : 'files'} chosen)…`));
+    const manifestFile = await withTimeout(findManifest(files), 45000, 'mta/read-timeout');
     if (!manifestFile) {
       // Qué llegó en realidad, para saber qué falta
       const media = files.filter((f) => TYPES[f.name.split('.').pop().toLowerCase()]).length;
@@ -777,7 +843,7 @@ export function initSocialAdmin(ctx) {
     }
     let entries;
     try {
-      entries = (JSON.parse(await manifestFile.text()).items || []).filter(validEntry);
+      entries = (JSON.parse(await withTimeout(manifestFile.text(), 45000, 'mta/read-timeout')).items || []).filter(validEntry);
     } catch {
       say(importStatus, L('multimedia.json no se pudo leer. Vuelve a generarlo con calendario.js.', 'multimedia.json could not be read. Generate it again with calendario.js.'), 'error');
       setFab('error');
@@ -789,8 +855,6 @@ export function initSocialAdmin(ctx) {
       if (/(^|\/)imagenes\//.test(f.webkitRelativePath || '') || !byName.has(f.name)) byName.set(f.name, f);
     });
 
-    setPickers(true);
-    setFab('busy');
     say(importStatus, L('Revisando qué piezas ya están en el panel…', 'Checking which pieces are already in the panel…'));
     // Lista recién leída: así nunca se vuelve a subir algo que ya está,
     // aunque la lista de arriba no haya terminado de cargar.
@@ -799,13 +863,12 @@ export function initSocialAdmin(ctx) {
       const snap = await fs.getDocs(fs.collection(db, 'social'));
       known = new Map(snap.docs.map((d) => [d.id, { id: d.id, ...d.data() }]));
     } catch (error) {
-      setPickers(false);
       setFab('error');
       say(importStatus, L(`No pude revisar las piezas que ya están. ${friendlyError(error)}`, `The existing pieces could not be checked. ${friendlyError(error)}`), 'error');
       return;
     }
 
-    const plan = await Promise.all(entries.map(async (entry) => {
+    const plan = await inBatches(entries, 6, async (entry) => {
       const file = byName.get(entry.file);
       const existing = known.get(docId(entry.file));
       const path = `social/${entry.file}`;
@@ -814,13 +877,15 @@ export function initSocialAdmin(ctx) {
       if (file && !existing) {
         try {
           const ref = st.ref(storage, path);
-          const m = await st.getMetadata(ref);
-          if (m.size === file.size) stored = { url: await st.getDownloadURL(ref), path, size: m.size, contentType: m.contentType };
+          const m = await withTimeout(st.getMetadata(ref), 25000, 'mta/meta-timeout');
+          if (m.size === file.size) stored = { url: await withTimeout(st.getDownloadURL(ref), 25000, 'mta/meta-timeout'), path, size: m.size, contentType: m.contentType };
         } catch { /* no está: se sube */ }
       }
       const send = Boolean(file && !stored && (!existing || existing.size !== file.size));
       return { entry, file, existing, stored, send };
-    }));
+    }, (n) => {
+      if (n % 3 === 0 || n === entries.length) say(importStatus, L(`Revisando piezas: ${n} de ${entries.length}…`, `Checking pieces: ${n} of ${entries.length}…`));
+    });
     const missing = plan.filter((p) => !p.file && !p.existing).map((p) => p.entry.file);
     const metaOf = (entry) => ({
       file: entry.file,
@@ -843,6 +908,7 @@ export function initSocialAdmin(ctx) {
     let added = 0;
     let changed = 0;
     let failed = 0;
+    let firstReason = '';
 
     /* Atrasadas que nunca se subieron a Facebook y ya no están en el plan nuevo:
        se quitan del panel (ficha y archivo) para que no estorben. Las marcadas
@@ -852,8 +918,13 @@ export function initSocialAdmin(ctx) {
     const stale = [...known.values()].filter((i) => !i.done && !inPlan.has(i.id) && i.date && i.date < now);
     let removed = 0;
     if (stale.length) {
-      const names = stale.slice(0, 6).map((i) => `• ${i.file}`).join('\n');
-      const ok = window.confirm(L(`Hay ${stale.length} ${stale.length === 1 ? 'pieza atrasada' : 'piezas atrasadas'} que no se subieron a Facebook y ya no están en el plan:\n\n${names}${stale.length > 6 ? '\n…' : ''}\n\n¿Las quito del panel? Las que ya marcaste como subidas no se tocan.`, `There ${stale.length === 1 ? 'is 1 overdue piece' : `are ${stale.length} overdue pieces`} that were never posted on Facebook and are no longer in the plan:\n\n${names}${stale.length > 6 ? '\n…' : ''}\n\nRemove them from the panel? Pieces you marked as posted are not touched.`));
+      const names = stale.slice(0, 6).map((i) => i.file).join(', ') + (stale.length > 6 ? '…' : '');
+      // Ventana propia del panel (el aviso del sistema puede quedar oculto en la app instalada)
+      const ok = await confirmAction({
+        title: L(`¿Quito ${stale.length} ${stale.length === 1 ? 'pieza atrasada' : 'piezas atrasadas'}?`, `Remove ${stale.length} overdue ${stale.length === 1 ? 'piece' : 'pieces'}?`),
+        text: L(`No se subieron a Facebook y ya no están en el plan: ${names}. Las que ya marcaste como subidas no se tocan.`, `They were never posted on Facebook and are no longer in the plan: ${names}. Pieces you marked as posted are not touched.`),
+        ok: L('Quitar', 'Remove'),
+      });
       if (ok) {
         for (const item of stale) {
           say(importStatus, L(`Quitando atrasadas: ${removed + 1} de ${stale.length}`, `Removing overdue pieces: ${removed + 1} of ${stale.length}`));
@@ -870,7 +941,6 @@ export function initSocialAdmin(ctx) {
     const removedNote = removed ? L(`Se quitaron ${removed} ${removed === 1 ? 'pieza atrasada' : 'piezas atrasadas'} que no se subieron.`, `${removed} overdue ${removed === 1 ? 'piece that was' : 'pieces that were'} never posted ${removed === 1 ? 'was' : 'were'} removed.`) : '';
 
     if (!work.length) {
-      setPickers(false);
       const parts = [L(`Todo al día: las ${skipped} piezas ya estaban en el panel, no se subió nada otra vez.`, `All up to date: the ${skipped} pieces were already in the panel, nothing was uploaded again.`)];
       if (removedNote) parts.push(removedNote);
       if (missing.length) parts.push(L(`No vinieron en lo que elegiste: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`, `Not in what you chose: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`));
@@ -922,17 +992,17 @@ export function initSocialAdmin(ctx) {
       } catch (error) {
         console.error('Multimedia:', entry.file, error);
         failed += 1;
+        if (!firstReason) firstReason = `${entry.file}: ${reasonOf(error)}`;
         setRow(row, 'error');
       }
       queueCount(rows);
     }
     progress.hidden = true;
-    setPickers(false);
     const parts = [L(`Listo: ${added} ${added === 1 ? 'nueva' : 'nuevas'}, ${changed} ${changed === 1 ? 'actualizada' : 'actualizadas'}.`, `Done: ${added} new, ${changed} updated.`)];
     const same = plan.filter((p) => p.existing && !work.includes(p)).length;
     if (same) parts.push(L(`${same} ya estaban igual y no se volvieron a subir.`, `${same} were unchanged and not uploaded again.`));
     if (removedNote) parts.push(removedNote);
-    if (failed) parts.push(L(`${failed} no se pudieron subir (vuelve a elegirlas: solo se suben las que faltan).`, `${failed} could not be uploaded (choose them again: only the missing ones are uploaded).`));
+    if (failed) parts.push(L(`${failed} no se pudieron subir (vuelve a elegirlas: solo se suben las que faltan). Motivo de la primera: ${firstReason}.`, `${failed} could not be uploaded (choose them again: only the missing ones are uploaded). Reason for the first: ${firstReason}.`));
     if (missing.length) parts.push(L(`No vinieron en lo que elegiste: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`, `Not in what you chose: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`));
     say(importStatus, parts.join(' '), failed ? 'error' : 'success');
     setFab(failed ? 'error' : 'done');
