@@ -72,7 +72,7 @@
     }
   </style>
   <link rel="stylesheet" href="../css/styles.min.css?v=20261227d">
-  <link rel="stylesheet" href="../css/admin.css?v=20261227f">
+  <link rel="stylesheet" href="../css/admin.css?v=20261227g">
   <script type="module" src="../js/admin/admin.js?v=20261227f"></script>
 </head>
 <body class="admin">
@@ -237,6 +237,15 @@
         </div>
       </nav>
 
+      <!-- Botón flotante de Multimedia: elegir la carpeta desde cualquier punto -->
+      <button class="social-fab" type="button" data-social-fab data-state="idle" aria-label="Subir piezas nuevas" title="Subir piezas nuevas">
+        <svg class="social-fab__ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="social-fab__track" cx="32" cy="32" r="28"/><circle class="social-fab__bar" cx="32" cy="32" r="28" pathLength="100" data-social-fab-bar/></svg>
+        <svg class="social-fab__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2V17a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V9.6a2.5 2.5 0 0 0-2.5-2.5h-5.4L10.8 5H6a2.5 2.5 0 0 0-2.5 2.5Z"/><path d="M12 16.2v-5.6"/><path d="m9.6 12.8 2.4-2.4 2.4 2.4"/></svg>
+        <span class="social-fab__pct" aria-hidden="true" data-social-fab-pct></span>
+        <svg class="social-fab__done" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4.2 4.2 8.8-9.2"/></svg>
+        <svg class="social-fab__fail" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6.5v7"/><path d="M12 17.6v.1"/></svg>
+      </button>
+
       <!-- Reseñas -->
       <div class="admin-panel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0">
         <div class="admin-panel__head">
@@ -359,7 +368,7 @@
         <ul class="social-grid" role="list" data-social-list></ul>
         <p class="admin-empty" data-social-empty hidden>No hay piezas pendientes en esta zona.</p>
 
-        <details class="admin-card social-import">
+        <details class="admin-card social-import" data-social-import>
           <summary class="admin-h2">Agregar piezas nuevas (diseñador)</summary>
           <p class="admin-muted">Elige la carpeta <code>redes sociales/facebook</code> completa. El panel lee <code>multimedia.json</code> y sube solo las piezas nuevas o las que cambiaron, con su fecha y su texto. Las que ya están se saltan solas, así que puedes elegir la carpeta completa cada vez que haya piezas nuevas. Las atrasadas que no se subieron y ya no están en el plan se quitan (te pregunta antes). Lo que ya está marcado como subido se respeta.</p>
           <label class="admin-file">

@@ -37,6 +37,7 @@ export const EN = {
   'Fotos del sitio': 'Site photos',
   'Multimedia': 'Media',
   'Cola de subida': 'Upload queue',
+  'Subir piezas nuevas': 'Upload new pieces',
   'Miembros': 'Members',
   'Las reseñas nuevas no salen en el sitio hasta que las apruebas.': 'New reviews do not appear on the site until you approve them.',
   'Actualizar': 'Refresh',

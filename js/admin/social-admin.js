@@ -551,7 +551,51 @@ export function initSocialAdmin(ctx) {
   const queueBox = panel.querySelector('[data-social-queue]');
   const queueHead = panel.querySelector('[data-social-queue-head]');
   const queueList = panel.querySelector('[data-social-queue-list]');
+  const importBox = panel.querySelector('[data-social-import]');
   let queueUrls = [];
+
+  /* Botón flotante: abre el selector de carpeta; mientras sube muestra el
+     avance en un anillo y, al tocarlo, lleva a la cola. */
+  const fab = document.querySelector('[data-social-fab]');
+  const fabBar = fab?.querySelector('[data-social-fab-bar]');
+  const fabPct = fab?.querySelector('[data-social-fab-pct]');
+  const fabLabel = L('Subir piezas nuevas', 'Upload new pieces');
+  let fabTimer = 0;
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  function setFab(state, pct = null) {
+    if (!fab) return;
+    clearTimeout(fabTimer);
+    fab.dataset.state = state;
+    fab.toggleAttribute('data-indeterminate', state === 'busy' && pct === null);
+    if (state === 'busy') {
+      const value = pct === null ? null : Math.max(0, Math.min(100, Math.round(pct)));
+      fabBar.style.strokeDashoffset = value === null ? '' : String(100 - value);
+      fabPct.textContent = value === null ? '' : `${value}%`;
+      const label = value === null
+        ? L('Revisando la carpeta… Toca para ver la cola', 'Checking the folder… Tap to see the queue')
+        : L(`Subiendo piezas: ${value} %. Toca para ver la cola`, `Uploading pieces: ${value}%. Tap to see the queue`);
+      fab.setAttribute('aria-label', label);
+      fab.title = label;
+      return;
+    }
+    fabBar.style.strokeDashoffset = '';
+    fabPct.textContent = '';
+    const label = state === 'done' ? L('Listo', 'Done') : state === 'error' ? L('Hubo un problema: toca para ver', 'There was a problem: tap to see') : fabLabel;
+    fab.setAttribute('aria-label', label);
+    fab.title = label;
+    if (state === 'done' || state === 'error') fabTimer = setTimeout(() => setFab('idle'), state === 'done' ? 3200 : 6000);
+  }
+  function showImport(target = importBox) {
+    importBox.open = true;
+    target.scrollIntoView({ block: target === importBox ? 'start' : 'center', behavior: smooth() });
+  }
+  fab?.addEventListener('click', () => {
+    const state = fab.dataset.state;
+    if (state === 'busy') { showImport(queueBox.hidden ? importStatus : queueBox); return; }
+    if (state === 'error') { setFab('idle'); showImport(importStatus); return; }
+    importBox.open = true;
+    folder.click();
+  });
 
   /* Cola visible: una fila por pieza que se va a subir o actualizar, con su
      miniatura y su estado (en cola → subiendo con % → lista). */
@@ -651,9 +695,11 @@ export function initSocialAdmin(ctx) {
     folder.value = '';
     if (!files.length) return;
     queueBox.hidden = true;
+    showImport();
     const manifestFile = files.find((f) => f.name === 'multimedia.json');
     if (!manifestFile) {
       say(importStatus, L('No encontré multimedia.json. Elige la carpeta "redes sociales/facebook" completa.', 'multimedia.json was not found. Choose the complete "redes sociales/facebook" folder.'), 'error');
+      setFab('error');
       return;
     }
     let entries;
@@ -661,6 +707,7 @@ export function initSocialAdmin(ctx) {
       entries = (JSON.parse(await manifestFile.text()).items || []).filter(validEntry);
     } catch {
       say(importStatus, L('multimedia.json no se pudo leer. Vuelve a generarlo con calendario.js.', 'multimedia.json could not be read. Generate it again with calendario.js.'), 'error');
+      setFab('error');
       return;
     }
     // Las piezas están en la subcarpeta imagenes/
@@ -670,6 +717,7 @@ export function initSocialAdmin(ctx) {
     });
 
     folder.disabled = true;
+    setFab('busy');
     say(importStatus, L('Revisando qué piezas ya están en el panel…', 'Checking which pieces are already in the panel…'));
     // Lista recién leída: así nunca se vuelve a subir algo que ya está,
     // aunque la lista de arriba no haya terminado de cargar.
@@ -679,6 +727,7 @@ export function initSocialAdmin(ctx) {
       known = new Map(snap.docs.map((d) => [d.id, { id: d.id, ...d.data() }]));
     } catch (error) {
       folder.disabled = false;
+      setFab('error');
       say(importStatus, L(`No pude revisar las piezas que ya están. ${friendlyError(error)}`, `The existing pieces could not be checked. ${friendlyError(error)}`), 'error');
       return;
     }
@@ -753,12 +802,14 @@ export function initSocialAdmin(ctx) {
       if (removedNote) parts.push(removedNote);
       if (missing.length) parts.push(L(`Faltan en la carpeta: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`, `Missing from the folder: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`));
       say(importStatus, parts.join(' '), 'success');
+      setFab('done');
       if (removed) await load();
       return;
     }
 
     progress.hidden = false;
     progress.value = 0;
+    setFab('busy', 0);
     const rows = buildQueue(work);
     queueCount(rows);
     for (const [index, p] of work.entries()) {
@@ -779,6 +830,7 @@ export function initSocialAdmin(ctx) {
           const before = sentBytes;
           const url = await upload(path, p.file, type, (b) => {
             progress.value = Math.round(((before + b) / total) * 100);
+            setFab('busy', progress.value);
             setRow(row, 'active', Math.min(100, Math.round((b / p.file.size) * 100)));
           });
           sentBytes += p.file.size;
@@ -793,6 +845,7 @@ export function initSocialAdmin(ctx) {
           changed += 1;
         }
         setRow(row, 'done');
+        if (!toSend.length) setFab('busy', ((index + 1) / work.length) * 100);
       } catch (error) {
         console.error('Multimedia:', entry.file, error);
         failed += 1;
@@ -809,6 +862,7 @@ export function initSocialAdmin(ctx) {
     if (failed) parts.push(L(`${failed} no se pudieron subir (vuelve a elegir la carpeta: solo se suben las que faltan).`, `${failed} could not be uploaded (choose the folder again: only the missing ones are uploaded).`));
     if (missing.length) parts.push(L(`Faltan en la carpeta: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`, `Missing from the folder: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}.`));
     say(importStatus, parts.join(' '), failed ? 'error' : 'success');
+    setFab(failed ? 'error' : 'done');
     await load();
   });
 

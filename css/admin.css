@@ -1914,3 +1914,178 @@ ul.install-mini {
     animation: none;
   }
 }
+
+/* ------------------------------------------- Botón flotante (Multimedia) */
+/* Siempre a mano en la esquina, encima de la barra de secciones. Solo se ve
+   con Multimedia abierta. Mientras sube, un anillo muestra el avance. */
+.social-fab {
+  position: fixed;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: calc(max(var(--space-3), env(safe-area-inset-bottom)) + 4.75rem);
+  z-index: 21;
+  display: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--orange-700);
+  color: #fff;
+  box-shadow:
+    0 14px 28px -10px rgb(194 65 12 / 0.6),
+    0 2px 6px rgb(15 42 74 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.22);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.22s var(--ease-spring),
+    background-color 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+.admin-screen:has(#panel-social:not([hidden])) .social-fab {
+  display: grid;
+  animation: social-fab-in 0.42s var(--ease-spring) backwards;
+}
+
+.admin-main:has(#panel-social:not([hidden])) {
+  padding-bottom: calc(11rem + env(safe-area-inset-bottom));
+}
+
+.social-fab > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.3s var(--ease-spring);
+}
+
+.social-fab:hover {
+  background: var(--orange-800);
+}
+
+.social-fab:active {
+  transform: scale(0.9);
+}
+
+.social-fab:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.social-fab__ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 3.2;
+  opacity: 0;
+}
+
+.social-fab__track {
+  stroke: rgb(255 255 255 / 0.28);
+}
+
+.social-fab__bar {
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.35s linear;
+}
+
+.social-fab__pct {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  opacity: 0;
+}
+
+.social-fab__done,
+.social-fab__fail {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+/* Subiendo */
+.social-fab[data-state="busy"] .social-fab__icon {
+  opacity: 0;
+  transform: scale(0.5) translateY(-6px);
+}
+
+.social-fab[data-state="busy"] .social-fab__ring,
+.social-fab[data-state="busy"] .social-fab__pct {
+  opacity: 1;
+}
+
+/* Revisando (todavía sin porcentaje): el anillo gira */
+.social-fab[data-state="busy"][data-indeterminate] .social-fab__ring {
+  animation: social-fab-spin 0.9s linear infinite;
+}
+
+.social-fab[data-state="busy"][data-indeterminate] .social-fab__bar {
+  stroke-dashoffset: 72;
+  transition: none;
+}
+
+/* Terminado */
+.social-fab[data-state="done"] {
+  background: var(--success-ink);
+  box-shadow: 0 14px 28px -10px rgb(19 92 46 / 0.6), 0 2px 6px rgb(15 42 74 / 0.14);
+}
+
+.social-fab[data-state="error"] {
+  background: var(--danger);
+  box-shadow: 0 14px 28px -10px rgb(180 35 24 / 0.6), 0 2px 6px rgb(15 42 74 / 0.14);
+}
+
+.social-fab[data-state="done"] .social-fab__icon,
+.social-fab[data-state="error"] .social-fab__icon {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.social-fab[data-state="done"] .social-fab__done,
+.social-fab[data-state="error"] .social-fab__fail {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes social-fab-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) translateY(1rem);
+  }
+}
+
+@keyframes social-fab-spin {
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+/* En pantallas anchas la barra queda al centro: el botón baja a su altura */
+@media (min-width: 40em) {
+  .social-fab {
+    right: max(var(--space-6), env(safe-area-inset-right));
+    bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  }
+
+  .admin-main:has(#panel-social:not([hidden])) {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-fab,
+  .social-fab > *,
+  .social-fab__bar {
+    transition: none;
+  }
+
+  .admin-screen:has(#panel-social:not([hidden])) .social-fab,
+  .social-fab[data-state="busy"][data-indeterminate] .social-fab__ring {
+    animation: none;
+  }
+}
