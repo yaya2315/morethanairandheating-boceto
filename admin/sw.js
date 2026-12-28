@@ -4,7 +4,7 @@
    - Guarda una copia de lo que carga para abrir la app aunque no haya señal
      (sin señal no se puede guardar nada, pero la app abre y lo avisa).
    - No toca las peticiones a Firebase ni a otros dominios. */
-const CACHE = 'mta-panel-v1';
+const CACHE = 'mta-panel-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.add('./')).then(() => self.skipWaiting()));
@@ -30,8 +30,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Los archivos del panel se piden revalidando con el servidor (respuesta
+  // corta si no cambiaron): así nunca se usa un archivo viejo que el
+  // navegador tenía guardado con el mismo nombre.
+  const fresh = request.mode === 'navigate' ? fetch(request) : fetch(request, { cache: 'no-cache' });
   event.respondWith(
-    fetch(request)
+    fresh
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
