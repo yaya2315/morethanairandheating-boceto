@@ -72,7 +72,7 @@
     }
   </style>
   <link rel="stylesheet" href="../css/styles.min.css?v=20261227d">
-  <link rel="stylesheet" href="../css/admin.css?v=20261227g">
+  <link rel="stylesheet" href="../css/admin.css?v=20261227h">
   <script type="module" src="../js/admin/admin.js?v=20261227f"></script>
 </head>
 <body class="admin">
@@ -375,6 +375,11 @@
             <input class="visually-hidden" type="file" webkitdirectory multiple data-social-folder>
             <span class="btn btn--dark" aria-hidden="true">Elegir carpeta</span>
             <span class="admin-file__text">La carpeta "facebook", con imagenes/ y multimedia.json</span>
+          </label>
+          <label class="admin-file social-import__files">
+            <input class="visually-hidden" type="file" multiple data-social-files>
+            <span class="btn btn--secondary" aria-hidden="true">Elegir archivos</span>
+            <span class="admin-file__text">En el celular: en "Abrir desde" elige OneDrive o donde estén las piezas, entra a facebook/imagenes, mantén presionada una pieza y toca "Seleccionar todo". Ahí también está multimedia.json.</span>
           </label>
           <progress class="admin-progress" max="100" value="0" data-social-progress hidden></progress>
           <div class="social-queue" data-social-queue hidden>

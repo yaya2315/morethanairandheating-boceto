@@ -9,7 +9,7 @@ import { initReviewsAdmin } from './reviews-admin.js';
 import { initMediaAdmin } from './media-admin.js';
 import { initPhotosAdmin } from './photos-admin.js';
 import { initMembersAdmin } from './members-admin.js';
-import { initSocialAdmin } from './social-admin.js?v=20261227d';
+import { initSocialAdmin } from './social-admin.js?v=20261227e';
 import { L, lang, translatePage, initLangSwitch } from './lang.js';
 import { initInstall } from './install.js';
 import { initPress } from '../modules/press.js';

@@ -81,6 +81,8 @@ export const EN = {
   'completa. El panel lee': 'folder. The panel reads',
   'y sube solo las piezas nuevas o las que cambiaron, con su fecha y su texto. Las que ya están se saltan solas, así que puedes elegir la carpeta completa cada vez que haya piezas nuevas. Las atrasadas que no se subieron y ya no están en el plan se quitan (te pregunta antes). Lo que ya está marcado como subido se respeta.': 'and uploads only the new or changed pieces, with their date and text. Pieces already in the panel are skipped, so you can choose the whole folder every time there are new pieces. Overdue pieces that were never posted and are no longer in the plan are removed (it asks first). Anything marked as posted is kept.',
   'Elegir carpeta': 'Choose folder',
+  'Elegir archivos': 'Choose files',
+  'En el celular: en "Abrir desde" elige OneDrive o donde estén las piezas, entra a facebook/imagenes, mantén presionada una pieza y toca "Seleccionar todo". Ahí también está multimedia.json.': 'On a phone: under "Open from", choose OneDrive or wherever the pieces are, open facebook/imagenes, press and hold one piece and tap "Select all". multimedia.json is there too.',
   'La carpeta "facebook", con imagenes/ y multimedia.json': 'The "facebook" folder, with imagenes/ and multimedia.json',
   'Miembros del panel': 'Panel members',
   'Solo tú, como dueño, puedes agregar o quitar miembros. Un miembro modera reseñas y edita la galería y las fotos, pero no ve esta sección.': 'Only you, as the owner, can add or remove members. A member moderates reviews and edits the gallery and photos, but does not see this section.',

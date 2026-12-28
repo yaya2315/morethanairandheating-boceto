@@ -2089,3 +2089,7 @@ ul.install-mini {
     animation: none;
   }
 }
+
+.social-import__files {
+  margin-top: var(--space-3);
+}
