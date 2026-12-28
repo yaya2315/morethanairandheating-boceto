@@ -28,6 +28,31 @@ const SET_MAX = 90;
 // Escala del arco: 75 de 100 = arco de 270°
 const toArc = (temp, min, max) => clamp01((temp - min) / (max - min)) * 75;
 
+/* Color del dial según la temperatura elegida con el punto: azul en lo frío,
+   aguamarina, un blanco tibio en medio, ámbar y naranja brasa en lo caliente. Va por escalones de color
+   para no pasar por tonos lodosos. f: 0 = 50 °F … 1 = 90 °F. */
+const RAMP = [
+  [0, [59, 130, 246]],
+  [0.25, [34, 184, 207]],
+  [0.45, [143, 211, 232]],
+  [0.53, [236, 240, 238]],
+  [0.62, [255, 196, 107]],
+  [0.78, [255, 138, 61]],
+  [1, [232, 70, 30]],
+];
+const rampColor = (f) => {
+  const x = clamp01(f);
+  let i = 1;
+  while (i < RAMP.length - 1 && x > RAMP[i][0]) i += 1;
+  const [f0, c0] = RAMP[i - 1];
+  const [f1, c1] = RAMP[i];
+  const k = (x - f0) / (f1 - f0 || 1);
+  return `rgb(${c0.map((v, n) => Math.round(v + (c1[n] - v) * k)).join(' ')})`;
+};
+// Desde aquí hacia arriba, el resto del sitio toma los colores de verano
+// (76 °F, la muestra de verano, queda cálida; 70 °F, la de invierno, fría)
+const WARM_FROM = 73;
+
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function initThermostat() {
@@ -71,6 +96,17 @@ export function initThermostat() {
       knob.setAttribute('aria-valuenow', String(temp));
       knob.setAttribute('aria-valuetext', `${temp} ${t('degrees Fahrenheit')}`);
     }
+  };
+
+  const dialColor = (temp) => {
+    if (temp == null) {
+      thermo.style.removeProperty('--arc-1');
+      thermo.style.removeProperty('--arc-2');
+      return;
+    }
+    const f = (temp - SET_MIN) / (SET_MAX - SET_MIN);
+    thermo.style.setProperty('--arc-1', rampColor(f - 0.35));
+    thermo.style.setProperty('--arc-2', rampColor(f));
   };
 
   const press = (season) => {
@@ -124,6 +160,7 @@ export function initThermostat() {
     const data = SEASONS[season];
     const from = Number(value.textContent) || data.inside;
     press(season);
+    dialColor(null);
     label.textContent = t('Inside');
     setArc(toArc(data.inside, 50, 90));
     countTo(from, data.inside);
@@ -140,6 +177,7 @@ export function initThermostat() {
     // nombre largo no cabe dentro del arco en el celular
     label.textContent = t('Outside');
     backBtn.hidden = true;
+    dialColor(null);
 
     const hot = data.temp >= coolFrom;
     press(hot ? 'summer' : 'winter');
@@ -166,6 +204,12 @@ export function initThermostat() {
     label.textContent = t('Inside');
     value.textContent = String(temp);
     setArc(toArc(temp, SET_MIN, SET_MAX));
+    // El dial cambia de color con cada grado; el sitio, al cruzar a calor o frío
+    dialColor(temp);
+    const warm = temp >= WARM_FROM;
+    press(warm ? 'summer' : 'winter');
+    caption.textContent = t(warm ? SEASONS.summer.caption : SEASONS.winter.caption);
+    setClimate(warm ? SEASONS.summer.mix : SEASONS.winter.mix);
     backBtn.hidden = !weather;
   };
 
