@@ -52,7 +52,7 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261227d">
+  <link rel="stylesheet" href="css/styles.min.css?v=20261227e">
   <script type="module" src="js/main.js?v=20261227c"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
@@ -1275,7 +1275,9 @@
         </button>
       </div>
       <figure class="viewer__figure">
-        <img data-viewer-img alt="">
+        <div class="viewer__frame" data-viewer-frame>
+          <img data-viewer-img alt="">
+        </div>
         <figcaption class="viewer__caption" data-viewer-caption></figcaption>
       </figure>
       <button class="viewer__btn viewer__btn--prev" type="button" data-viewer-step="-1" aria-label="Previous photo">

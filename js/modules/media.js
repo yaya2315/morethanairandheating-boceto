@@ -211,7 +211,31 @@ function bounceIn(el, dir) {
 /** Espera a que la foto nueva esté lista para pintarse (máximo 1.5 s). */
 function imageReady(img) {
   const ready = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
-  return Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
+  // Si tarda, entra ya el skeleton del marco y la foto aparece cuando llegue
+  return Promise.race([ready, new Promise((r) => setTimeout(r, 350))]);
+}
+
+let viewerLoad = 0; // la última foto pedida; una que llega tarde no cambia el marco
+
+/** Pone la foto en el marco: muestra el skeleton hasta que la foto termina de cargar. */
+function loadIntoFrame(img, item) {
+  const frame = img.closest('[data-viewer-frame]');
+  const token = ++viewerLoad;
+  const ratio = (w, h) => (w > 0 && h > 0 ? (w / h).toFixed(4) : null);
+  frame?.style.setProperty('--ar', ratio(item.width, item.height) || '1.3333');
+  frame?.removeAttribute('data-loaded');
+  frame?.removeAttribute('data-error');
+  const done = () => {
+    if (token !== viewerLoad || !frame) return;
+    const real = ratio(img.naturalWidth, img.naturalHeight);
+    if (real) frame.style.setProperty('--ar', real);
+    frame.setAttribute('data-loaded', '');
+  };
+  img.onload = done;
+  // Si la foto no llega, el marco queda quieto (sin brillo) en vez de mostrar un ícono roto
+  img.onerror = () => { if (token === viewerLoad) frame?.setAttribute('data-error', ''); };
+  img.src = item.src;
+  if (img.complete && img.naturalWidth) done();
 }
 
 /* El visor muestra una lista de fotos: las de la galería de Servicios o las de
@@ -233,10 +257,10 @@ function showInViewer() {
   if (!dialog || !item) return;
   const img = dialog.querySelector('[data-viewer-img]');
   const text = item.text();
-  img.src = item.src;
   img.width = item.width;
   img.height = item.height;
   img.alt = text;
+  loadIntoFrame(img, item);
   const captionEl = dialog.querySelector('[data-viewer-caption]');
   captionEl.textContent = text;
   const meta = item.meta?.();
