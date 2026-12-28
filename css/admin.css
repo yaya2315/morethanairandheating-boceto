@@ -2093,3 +2093,96 @@ ul.install-mini {
 .social-import__files {
   margin-top: var(--space-3);
 }
+
+/* Menú del botón flotante (celular): Carpeta completa o Archivos sueltos */
+.social-fab-menu {
+  position: fixed;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: calc(max(var(--space-3), env(safe-area-inset-bottom)) + 4.75rem + 4.25rem);
+  z-index: 22;
+  display: grid;
+  justify-items: end;
+  gap: var(--space-2);
+}
+
+.social-fab-menu[hidden] {
+  display: none;
+}
+
+.social-fab-menu__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.15rem 0 1rem;
+  border: 1px solid rgb(255 255 255 / 0.8);
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.9);
+  color: var(--navy-900, #0F2A4A);
+  font: inherit;
+  font-weight: 600;
+  box-shadow: 0 14px 30px -12px rgb(15 42 74 / 0.4), 0 2px 6px rgb(15 42 74 / 0.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s var(--ease-spring), background-color 0.2s var(--ease-out);
+  animation: social-fab-item-in 0.32s var(--ease-spring) backwards;
+}
+
+.social-fab-menu__item:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.social-fab-menu__item svg {
+  color: var(--orange-700);
+}
+
+.social-fab-menu__item:active {
+  transform: scale(0.95);
+}
+
+.social-fab-menu__item:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@keyframes social-fab-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.9);
+  }
+}
+
+.social-fab__close {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.social-fab[aria-expanded="true"] {
+  background: var(--navy-900, #0F2A4A);
+}
+
+.social-fab[aria-expanded="true"] .social-fab__icon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+.social-fab[aria-expanded="true"] .social-fab__close {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 40em) {
+  .social-fab-menu {
+    right: max(var(--space-6), env(safe-area-inset-right));
+    bottom: calc(max(var(--space-3), env(safe-area-inset-bottom)) + 4.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-fab-menu__item {
+    animation: none;
+    transition: none;
+  }
+}

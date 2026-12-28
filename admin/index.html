@@ -72,7 +72,7 @@
     }
   </style>
   <link rel="stylesheet" href="../css/styles.min.css?v=20261227d">
-  <link rel="stylesheet" href="../css/admin.css?v=20261227h">
+  <link rel="stylesheet" href="../css/admin.css?v=20261227i">
   <script type="module" src="../js/admin/admin.js?v=20261227f"></script>
 </head>
 <body class="admin">
@@ -237,12 +237,24 @@
         </div>
       </nav>
 
-      <!-- Botón flotante de Multimedia: elegir la carpeta desde cualquier punto -->
+      <!-- Botón flotante de Multimedia: elegir la carpeta desde cualquier punto.
+           En el celular abre un menú corto: Carpeta o Archivos. -->
+      <div class="social-fab-menu" id="social-fab-menu" data-social-fab-menu hidden>
+        <button class="social-fab-menu__item" type="button" data-pick="folder">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2V17a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V9.6a2.5 2.5 0 0 0-2.5-2.5h-5.4L10.8 5H6a2.5 2.5 0 0 0-2.5 2.5Z"/></svg>
+          <span>Carpeta completa</span>
+        </button>
+        <button class="social-fab-menu__item" type="button" data-pick="files">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8Z"/><path d="M14 3.5V8h4.5"/><path d="M9 13h6"/><path d="M9 16.5h4"/></svg>
+          <span>Archivos sueltos</span>
+        </button>
+      </div>
       <button class="social-fab" type="button" data-social-fab data-state="idle" aria-label="Subir piezas nuevas" title="Subir piezas nuevas">
         <svg class="social-fab__ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="social-fab__track" cx="32" cy="32" r="28"/><circle class="social-fab__bar" cx="32" cy="32" r="28" pathLength="100" data-social-fab-bar/></svg>
         <svg class="social-fab__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2V17a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5V9.6a2.5 2.5 0 0 0-2.5-2.5h-5.4L10.8 5H6a2.5 2.5 0 0 0-2.5 2.5Z"/><path d="M12 16.2v-5.6"/><path d="m9.6 12.8 2.4-2.4 2.4 2.4"/></svg>
         <span class="social-fab__pct" aria-hidden="true" data-social-fab-pct></span>
         <svg class="social-fab__done" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4.2 4.2 8.8-9.2"/></svg>
+        <svg class="social-fab__close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11"/><path d="M17.5 6.5l-11 11"/></svg>
         <svg class="social-fab__fail" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6.5v7"/><path d="M12 17.6v.1"/></svg>
       </button>
 

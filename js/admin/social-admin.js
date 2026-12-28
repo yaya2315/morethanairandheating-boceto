@@ -567,6 +567,7 @@ export function initSocialAdmin(ctx) {
   function setFab(state, pct = null) {
     if (!fab) return;
     clearTimeout(fabTimer);
+    if (state !== 'idle' && fabMenu && !fabMenu.hidden) setMenu(false);
     fab.dataset.state = state;
     fab.toggleAttribute('data-indeterminate', state === 'busy' && pct === null);
     if (state === 'busy') {
@@ -591,15 +592,48 @@ export function initSocialAdmin(ctx) {
     importBox.open = true;
     target.scrollIntoView({ block: target === importBox ? 'start' : 'center', behavior: smooth() });
   }
+  /* En el celular el botón abre un menú corto (Carpeta completa / Archivos
+     sueltos): según el teléfono y la app, a veces solo se puede una de las
+     dos. En la computadora abre directo el selector de carpeta. */
+  const fabMenu = document.querySelector('[data-social-fab-menu]');
+  function setMenu(open) {
+    if (!fabMenu) return;
+    fabMenu.hidden = !open;
+    fab.setAttribute('aria-expanded', String(open));
+    if (open) {
+      fab.setAttribute('aria-controls', 'social-fab-menu');
+      fab.setAttribute('aria-label', L('Cerrar', 'Close'));
+      fab.title = L('Cerrar', 'Close');
+      fabMenu.querySelector('button')?.focus({ preventScroll: true });
+    } else {
+      fab.setAttribute('aria-label', fabLabel);
+      fab.title = fabLabel;
+    }
+  }
+  function pick(kind) {
+    setMenu(false);
+    importBox.open = true;
+    (kind === 'files' && filesInput ? filesInput : folder).click();
+  }
+  fabMenu?.addEventListener('click', (event) => {
+    const item = event.target.closest('[data-pick]');
+    if (item) pick(item.dataset.pick);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (fabMenu && !fabMenu.hidden && !fabMenu.contains(event.target) && !fab.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && fabMenu && !fabMenu.hidden) { setMenu(false); fab.focus(); }
+  });
+  // Al salir de Multimedia el menú se cierra
+  document.querySelectorAll('.admin-tab').forEach((tab) => tab.addEventListener('click', () => setMenu(false)));
   fab?.addEventListener('click', () => {
     const state = fab.dataset.state;
     if (state === 'busy') { showImport(queueBox.hidden ? importStatus : queueBox); return; }
     if (state === 'error') { setFab('idle'); showImport(importStatus); return; }
-    importBox.open = true;
-    // En el celular no siempre se puede elegir una carpeta completa (OneDrive
-    // no lo permite): ahí se abre el selector de archivos ("Abrir desde").
-    const phone = matchMedia('(pointer: coarse)').matches;
-    (phone && filesInput ? filesInput : folder).click();
+    if (fabMenu && !fabMenu.hidden) { setMenu(false); return; }
+    if (matchMedia('(pointer: coarse)').matches && fabMenu && filesInput) { setMenu(true); return; }
+    pick('folder');
   });
 
   /* Cola visible: una fila por pieza que se va a subir o actualizar, con su
