@@ -212,6 +212,8 @@ export const ES = {
   'Send request': 'Enviar solicitud',
   'Choose the service you need.': 'Elija el servicio que necesita.',
   'Enter your name.': 'Escriba su nombre.',
+  'Enter your name using letters only.': 'Escriba su nombre solo con letras.',
+  'Enter your name using letters only (at least 2).': 'Escriba su nombre solo con letras (al menos 2).',
   'Enter a phone number we can call, with area code.': 'Escriba un teléfono al que podamos llamar, con código de área.',
   'Enter a valid email, or leave it empty.': 'Escriba un correo válido, o déjelo vacío.',
   // Enviar la solicitud por WhatsApp o correo

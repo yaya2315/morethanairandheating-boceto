@@ -747,7 +747,7 @@
             <form class="form" id="review-form" novalidate data-review-form aria-labelledby="review-form-title">
               <div class="field">
                 <label class="field__label" for="review-name">Your name</label>
-                <input class="input" id="review-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="review-name-error">
+                <input class="input" id="review-name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" required minlength="2" maxlength="60" aria-describedby="review-name-error">
                 <p class="field__error" id="review-name-error"></p>
               </div>
 
@@ -1189,7 +1189,7 @@
               <div class="qf__details" data-qf-details>
                 <div class="field">
                   <label class="field__label" for="quote-name">Your name</label>
-                  <input class="input" id="quote-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="quote-name-error">
+                  <input class="input" id="quote-name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" aria-describedby="quote-name-error">
                   <span class="field__ok" aria-hidden="true"></span>
                   <p class="field__error" id="quote-name-error"></p>
                 </div>

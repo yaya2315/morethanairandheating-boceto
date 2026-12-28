@@ -13,7 +13,7 @@ import { SITE } from '../config.js';
 import { goTo } from './router.js';
 import { t } from './i18n.js';
 import { cleanText } from './sanitize.js';
-import { setFieldError, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, validateOnBlur, flash } from './form-utils.js';
+import { setFieldError, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, validateOnBlur, flash, isPersonName, lettersOnly } from './form-utils.js';
 
 // Pregunta de cada paso (name del grupo de botones) y su mensaje si falta
 const STEPS = [
@@ -33,7 +33,7 @@ const LINK_TO_NEED = {
 
 // Cada función devuelve el mensaje de error, o '' si el campo está bien
 const VALIDATORS = {
-  name: (field) => (field.value.trim().length > 1 ? '' : t('Enter your name.')),
+  name: (field) => (isPersonName(field.value) ? '' : t('Enter your name using letters only.')),
   phone: (field) => {
     if (foreignCode(field.value)) return t('We only accept US phone numbers (+1).');
     return usDigits(field.value) ? '' : t('Enter a US phone number: 10 digits with area code.');
@@ -421,6 +421,8 @@ export function initQuoteForm() {
   validateOnBlur(form, VALIDATORS);
 
   // Teléfono: le da formato (602) 555-0123 mientras escribe
+  lettersOnly(form.elements.name);
+
   form.elements.phone.addEventListener('input', (event) => {
     const field = event.target;
     const atEnd = field.selectionStart === field.value.length;

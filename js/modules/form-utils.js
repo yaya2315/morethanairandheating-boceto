@@ -24,6 +24,40 @@ export function setFieldError(field, message) {
   if (errorEl) errorEl.textContent = message || '';
 }
 
+/* Nombres: solo letras (con acentos y ñ), espacios, apóstrofo, guion y punto
+   ("María José", "O'Brien", "Jean-Luc", "Jr."). Nada de números ni símbolos. */
+const NAME_BAD = /[^\p{L}\p{M}\s'’.-]/gu;
+
+/** true si el texto es un nombre de persona: empieza con letra y tiene al menos 2 letras. */
+export function isPersonName(value) {
+  const text = String(value || '').trim();
+  return /^[\p{L}\p{M}][\p{L}\p{M}\s'’.-]*$/u.test(text) && (text.match(/\p{L}/gu) || []).length >= 2;
+}
+
+/** El campo de nombre no deja escribir ni pegar números o símbolos: se quitan al
+    momento y el campo vibra en rojo para que se note. Respeta el texto que el
+    teclado del celular está armando (predictivo) y lo limpia al terminar. */
+export function lettersOnly(field) {
+  if (!field) return;
+  const clean = () => {
+    const before = field.value;
+    const after = before.replace(NAME_BAD, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' ');
+    if (after === before) return;
+    const caret = field.selectionStart ?? after.length;
+    field.value = after;
+    const pos = Math.max(0, caret - (before.length - after.length));
+    try { field.setSelectionRange(pos, pos); } catch { /* algunos tipos no lo permiten */ }
+    flash(field, 'bad');
+  };
+  field.addEventListener('input', (event) => { if (!event.isComposing) clean(); });
+  field.addEventListener('compositionend', clean);
+  // Al salir del campo: sin espacios, guiones ni apóstrofos sueltos en las orillas
+  field.addEventListener('change', () => {
+    const tidy = field.value.replace(/\s+[-'’]+(?=\s|$)/g, '').replace(/^[\s'’.-]+|[\s'’-]+$/g, '').replace(/\s{2,}/g, ' ');
+    if (tidy !== field.value) field.value = tidy;
+  });
+}
+
 /** Estado de envío del botón (spinner + aria-busy). */
 export function setBusy(button, busy) {
   if (!button) return;

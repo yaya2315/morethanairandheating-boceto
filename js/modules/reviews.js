@@ -13,13 +13,13 @@ import { REVIEWS } from '../config.js';
 import { isConfigured, getDb, getAppCheckToken } from './firebase.js';
 import { t, getLang } from './i18n.js';
 import { cleanText } from './sanitize.js';
-import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, isOffline, validateOnBlur } from './form-utils.js';
+import { setFieldError, setBusy, setStatus, clearStatus, focusFirstInvalid, looksLikeSpam, isOffline, validateOnBlur, isPersonName, lettersOnly } from './form-utils.js';
 
 const NAME_MAX = 60;
 const COMMENT_MAX = 1000;
 
 const REVIEW_VALIDATORS = {
-  name: (field) => (cleanText(field.value, NAME_MAX).length >= 2 ? '' : t('Enter your name (at least 2 letters).')),
+  name: (field) => (isPersonName(cleanText(field.value, NAME_MAX)) ? '' : t('Enter your name using letters only (at least 2).')),
   comment: (field) =>
     (cleanText(field.value, COMMENT_MAX, { multiline: true }).length >= 10 ? '' : t('Write at least 10 characters about your service.')),
 };
@@ -201,6 +201,7 @@ function initForm(form) {
   const ratingError = form.querySelector('#review-rating-error');
 
   validateOnBlur(form, REVIEW_VALIDATORS);
+  lettersOnly(form.elements.name);
 
   // Quita el error en cuanto la persona corrige el campo
   form.addEventListener('input', (event) => {
