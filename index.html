@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- csp:start (lo escribe tools/build_csp.py; no editar a mano) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1YyhfaxBj6Z7BwwS9Pd62GDVbdTYuRkrulBRuQWUHMw=' https://www.gstatic.com https://www.googletagmanager.com https://unpkg.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com/ccm/collect; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://firebaseappcheck.googleapis.com https://api.open-meteo.com https://ipwho.is https://api.bigdatacloud.net https://*.cloudfunctions.net https://*.a.run.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com/g/collect https://www.google.com/ccm/collect; frame-src https://www.youtube-nocookie.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1YyhfaxBj6Z7BwwS9Pd62GDVbdTYuRkrulBRuQWUHMw=' https://www.gstatic.com https://www.googletagmanager.com https://unpkg.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://unpkg.com https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com/ccm/collect; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://firebaseappcheck.googleapis.com https://tiles.openfreemap.org https://api.open-meteo.com https://ipwho.is https://api.bigdatacloud.net https://*.cloudfunctions.net https://*.a.run.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com/g/collect https://www.google.com/ccm/collect; frame-src https://www.youtube-nocookie.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self' blob:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <!-- csp:end -->
   <script>document.documentElement.classList.add("js","is-loading");setTimeout(function(){document.documentElement.classList.remove("is-loading")},5000)</script>
@@ -52,7 +52,7 @@
 
   <link rel="preload" as="image" href="assets/img/logo/logo-compact.svg" type="image/svg+xml">
   <!-- Un solo CSS ya combinado (se genera con tools/build_css.py desde css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.min.css?v=20261227e">
+  <link rel="stylesheet" href="css/styles.min.css?v=20261228a">
   <script type="module" src="js/main.js?v=20261227c"></script>
   <!-- Los módulos se piden en paralelo desde el inicio, no uno tras otro -->
   <link rel="modulepreload" href="js/modules/loader.js">
@@ -994,13 +994,14 @@
         </div>
         <div class="wave" aria-hidden="true"></div>
       </header>
-      <div class="section section--wash view__body">
+      <div class="section section--wash view__body area-body">
+      <!-- Mapa: MapLibre GL JS + OpenFreeMap, sin clave (js/modules/service-map.js).
+           Ocupa todo el ancho de la sección, pegado al encabezado. Se carga al verse -->
+      <figure class="area-map">
+        <div class="area-map__canvas" data-service-map role="region" aria-label="Map of our service area"></div>
+      </figure>
       <div class="container area-layout">
-        <!-- Mapa: Leaflet + OpenStreetMap (js/modules/service-map.js). Se carga al verse -->
-        <figure class="area-map" data-reveal>
-          <div class="area-map__canvas" data-service-map role="region" aria-label="Map of our service area"></div>
-          <figcaption class="area-map__caption">Approximate area. The circles mark each city and its surroundings.</figcaption>
-        </figure>
+        <p class="area-map__caption" data-reveal>Approximate area. The circles mark each city and its surroundings.</p>
         <div class="area-card" data-reveal>
           <ul class="area-list" role="list">
             <li class="area-chip">Phoenix</li>

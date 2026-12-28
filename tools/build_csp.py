@@ -49,24 +49,24 @@ RECAPTCHA_FRAME = ['https://www.google.com/recaptcha/', 'https://recaptcha.googl
 
 PROFILES = {
     # Sitio público: Firebase (reseñas, galería), Analytics tras el consentimiento,
-    # mapa (Leaflet + OpenStreetMap), clima, videos de YouTube sin cookies y App Check
+    # mapa (MapLibre + OpenFreeMap; su worker nace de un blob:), clima, videos de YouTube sin cookies y App Check
     'public': {
         'default-src': ["'self'"],
         'script-src': ["'self'", '{hashes}', 'https://www.gstatic.com', 'https://www.googletagmanager.com', 'https://unpkg.com'] + RECAPTCHA_SCRIPT,
         'style-src': ["'self'", "'unsafe-inline'", 'https://unpkg.com'],
-        'img-src': ["'self'", 'data:', 'blob:', 'https://firebasestorage.googleapis.com', 'https://tile.openstreetmap.org',
-                    'https://*.tile.openstreetmap.org', 'https://unpkg.com', 'https://i.ytimg.com',
+        'img-src': ["'self'", 'data:', 'blob:', 'https://firebasestorage.googleapis.com',
+                    'https://unpkg.com', 'https://i.ytimg.com',
                     'https://*.google-analytics.com', 'https://*.googletagmanager.com', 'https://www.google.com/ccm/collect'],
         'font-src': ["'self'"],
         'connect-src': ["'self'", 'https://firestore.googleapis.com', 'https://firebaseappcheck.googleapis.com',
-                        'https://api.open-meteo.com', 'https://ipwho.is', 'https://api.bigdatacloud.net',
+                        'https://tiles.openfreemap.org', 'https://api.open-meteo.com', 'https://ipwho.is', 'https://api.bigdatacloud.net',
                         'https://*.cloudfunctions.net', 'https://*.a.run.app'] + GOOGLE_ANALYTICS_CONNECT,
         'frame-src': ['https://www.youtube-nocookie.com'] + RECAPTCHA_FRAME,
         'object-src': ["'none'"],
         'base-uri': ["'self'"],
         'form-action': ["'self'"],
         'manifest-src': ["'self'"],
-        'worker-src': ["'self'"],
+        'worker-src': ["'self'", 'blob:'],
     },
     # Panel de administración: sin mapa, sin Analytics, sin YouTube; Auth y Storage de Firebase
     'admin': {

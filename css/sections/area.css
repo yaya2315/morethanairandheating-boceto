@@ -1,57 +1,58 @@
-/* Zona de servicio: mapa + lista de ciudades en una tarjeta */
-.area-layout {
-  display: grid;
-  gap: var(--space-5);
+/* Zona de servicio: mapa a todo el ancho de la sección (pegado al encabezado)
+   y, debajo, la lista de ciudades en una tarjeta */
+.area-body {
+  padding-top: 0; /* el mapa queda pegado a la franja del encabezado, sin hueco */
 }
 
-@media (min-width: 60em) {
-  .area-layout {
-    /* 12 columnas: mapa en 7, lista de ciudades en 5 */
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--grid-gap);
-    align-items: stretch;
-  }
-
-  .area-layout > :first-child {
-    grid-column: 1 / 8;
-  }
-
-  .area-layout > :last-child {
-    grid-column: 8 / 13;
-  }
+.area-layout {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
 }
 
 .area-map {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  gap: var(--space-2);
   margin: 0;
 }
 
+/* Lienzo del mapa: de borde a borde, sin esquinas ni marco que lo corten */
 .area-map__canvas {
   position: relative;
-  z-index: 0; /* los paneles de Leaflet no se suben sobre el encabezado fijo */
-  min-height: 20rem;
+  z-index: 0; /* los paneles del mapa no se suben sobre el encabezado fijo */
+  width: 100%;
+  height: clamp(22rem, 62vh, 36rem);
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  /* Mientras carga: rejilla tenue del color del sitio, no un hueco blanco */
+  border-block: 1px solid var(--line);
+  /* Mientras carga: rejilla tenue con un brillo que pasa (skeleton), no un hueco blanco */
   background:
     linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
     linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
-    var(--surface-alt);
-  box-shadow: var(--shadow-md);
+    #F6F3EE;
+}
+
+.area-map__canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%) 0 0 / 220% 100%;
+  animation: map-shimmer 1.6s linear infinite;
+}
+
+.area-map__canvas.is-ready::before,
+.area-map__canvas.is-failed::before {
+  display: none;
+}
+
+@keyframes map-shimmer {
+  from { background-position: 120% 0; }
+  to   { background-position: -120% 0; }
 }
 
 @media (min-width: 60em) {
   .area-map__canvas {
-    min-height: 26rem;
+    height: clamp(26rem, 68vh, 40rem);
   }
-}
-
-/* Calles un poco menos saturadas, para que se lean las zonas */
-.area-map__canvas .leaflet-tile-pane {
-  filter: saturate(0.55) contrast(0.95);
 }
 
 .area-map__canvas.is-failed::after {
@@ -64,94 +65,142 @@
   font-size: var(--fs-sm);
 }
 
-/* Leaflet trae su propia tipografía: aquí se usa la del sitio (solo dos familias) */
-/* Leaflet carga su hoja sin capas (@layer) y le gana a estas reglas, por eso llevan !important */
-.area-map__canvas.leaflet-container {
+/* MapLibre trae su propia tipografía: aquí se usa la del sitio.
+   Su hoja va sin capas (@layer) y le gana a estas reglas, por eso llevan !important */
+.area-map__canvas.maplibregl-map {
   font-family: var(--font) !important;
 }
 
-/* Crédito de OpenStreetMap (obligatorio) y rótulos de las ciudades, con aire para el texto */
-.area-map__canvas .leaflet-control-attribution {
-  padding: 0.5rem 0.75rem !important;
-  font-size: var(--fs-xs);
-}
-
-.area-map__canvas .leaflet-tooltip {
-  padding: 0.375rem 0.75rem !important;
-}
-
-/* Los botones + y − de Leaflet traen "Lucida Console": aquí también la fuente del sitio */
-.area-map__canvas .leaflet-bar a {
+/* Crédito de OpenFreeMap / OpenMapTiles / OpenStreetMap: obligatorio y siempre visible */
+.area-map__canvas .maplibregl-ctrl-attrib {
+  margin: 0 !important;
+  padding: 0.25rem 0.625rem !important;
+  border-radius: var(--r-sm) 0 0 0;
+  background: rgb(255 255 255 / 0.88) !important;
+  color: var(--text-muted);
   font-family: var(--font) !important;
-  width: 2.75rem;
-  height: 2.75rem;
-  line-height: 2.75rem;
+  font-size: var(--fs-xs) !important;
+  line-height: 1.4 !important;
+}
+
+.area-map__canvas .maplibregl-ctrl-attrib a {
   color: var(--ink);
 }
 
-/* Nombre de cada ciudad sobre su punto */
-.area-map__label {
-  padding: 2px var(--space-2);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-pill);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: var(--fs-sm);
+/* Botones + y − con el tamaño de toque del sitio */
+.area-map__canvas .maplibregl-ctrl-group {
+  margin: var(--space-4) var(--space-4) 0 0 !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.area-map__canvas .maplibregl-ctrl-group button {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+}
+
+/* Aviso de los gestos cooperativos ("use dos dedos…") con la letra del sitio */
+.area-map__canvas .maplibregl-cooperative-gesture-screen {
+  background: rgb(15 42 74 / 0.62) !important;
+  font-family: var(--font) !important;
+  font-size: var(--fs-base) !important;
   font-weight: var(--fw-medium);
 }
 
-.area-map__label::before {
-  display: none;
+/* Marcador propio: círculo blanco con el logo, anillo fino y sombra en el suelo.
+   MapLibre coloca .map-pin con transform: la caída se anima en los hijos */
+.map-pin {
+  --pin: 3.5rem;
+  width: var(--pin);
+  height: var(--pin);
+  pointer-events: none;
 }
 
-/* Escena del mapa (js/modules/service-map.js): al verse, las zonas crecen una
-   tras otra desde Phoenix hacia el oeste (--d = orden en la ola), luego "salta"
-   el punto de cada ciudad y aparece su nombre. Las zonas y puntos son trazos SVG
-   de Leaflet: crecen desde su propio centro (transform-box). Los nombres solo
-   cambian de opacidad, porque Leaflet los coloca con transform. */
+.map-pin__body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(15 42 74 / 0.12), 0 10px 22px -8px rgb(15 42 74 / 0.45);
+}
+
+.map-pin__body img {
+  width: 76%;
+  height: auto;
+}
+
+/* Sombra elíptica en el suelo: crece cuando el marcador se acerca */
+.map-pin__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -0.55rem;
+  z-index: 0;
+  width: 70%;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: rgb(15 42 74 / 0.32);
+  filter: blur(2px);
+  translate: -50% 0;
+}
+
+/* Onda que se abre una vez al tocar el suelo */
+.map-pin__ring {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 2px solid var(--orange-500, #F26B1D);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@media (max-width: 40em) {
+  .map-pin {
+    --pin: 2.875rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .area-map__canvas .area-map__zone,
-  .area-map__canvas .area-map__dot {
-    transform-box: fill-box;
-    transform-origin: center;
+  .map-pin__body {
+    animation: pin-drop 1s both;
   }
 
-  .area-map__canvas.is-ready:not(.is-live) :is(.area-map__zone, .area-map__dot, .area-map__label) {
-    opacity: 0;
+  .map-pin__shadow {
+    animation: pin-shadow 1s both;
   }
 
-  .area-map__canvas.is-live .area-map__zone {
-    animation: zone-grow 1.2s var(--ease-smooth) both;
-    animation-delay: calc(var(--d, 0) * 160ms);
-  }
-
-  .area-map__canvas.is-live .area-map__dot {
-    animation: dot-pop 0.6s var(--ease-spring) both;
-    animation-delay: calc(var(--d, 0) * 160ms + 450ms);
-  }
-
-  .area-map__canvas.is-live .area-map__label {
-    animation: label-in 0.5s var(--ease-out) both;
-    animation-delay: calc(var(--d, 0) * 160ms + 600ms);
+  .map-pin__ring {
+    animation: pin-ring 0.9s var(--ease-out) 0.48s both;
   }
 }
 
-@keyframes zone-grow {
-  from { scale: 0; opacity: 0; }
-  40%  { opacity: 1; }
-  to   { scale: 1; opacity: 1; }
+/* Cae acelerando, aplasta un poco al tocar y da dos rebotes que se apagan */
+@keyframes pin-drop {
+  0%   { translate: 0 -16rem; scale: 1; opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  12%  { opacity: 1; }
+  45%  { translate: 0 0; scale: 1.08 0.9; animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  62%  { translate: 0 -1.6rem; scale: 0.97 1.03; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  76%  { translate: 0 0; scale: 1.04 0.95; animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  86%  { translate: 0 -0.45rem; scale: 1; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  100% { translate: 0 0; scale: 1; opacity: 1; }
 }
 
-@keyframes dot-pop {
-  from { scale: 0; opacity: 0; }
-  to   { scale: 1; opacity: 1; }
+@keyframes pin-shadow {
+  0%   { scale: 0.25; opacity: 0; }
+  45%  { scale: 1.1; opacity: 1; }
+  62%  { scale: 0.75; opacity: 0.7; }
+  76%  { scale: 1.05; opacity: 1; }
+  86%  { scale: 0.92; }
+  100% { scale: 1; opacity: 1; }
 }
 
-@keyframes label-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+@keyframes pin-ring {
+  from { scale: 1; opacity: 0.85; }
+  to   { scale: 2.4; opacity: 0; }
 }
 
 .area-map__caption {
