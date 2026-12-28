@@ -740,13 +740,38 @@ export function initSocialAdmin(ctx) {
     importFiles(files);
   });
 
+  /* La lista de piezas. En el celular puede llegar con otro nombre
+     ("multimedia (1).json", sin extensión o con otro tipo), así que también
+     se prueba cualquier archivo que no sea pieza y se lea como la lista. */
+  async function findManifest(files) {
+    const exact = files.find((f) => f.name === 'multimedia.json');
+    if (exact) return exact;
+    const candidates = files
+      .filter((f) => f.size < 5e6 && !TYPES[f.name.split('.').pop().toLowerCase()])
+      .sort((a, b) => Number(/multimedia|\.json$/i.test(b.name)) - Number(/multimedia|\.json$/i.test(a.name)));
+    for (const f of candidates) {
+      try {
+        const data = JSON.parse(await f.text());
+        if (data && Array.isArray(data.items)) return f;
+      } catch { /* no es la lista */ }
+    }
+    return null;
+  }
+
   async function importFiles(files) {
     if (!files.length) return;
     queueBox.hidden = true;
     showImport();
-    const manifestFile = files.find((f) => f.name === 'multimedia.json');
+    const manifestFile = await findManifest(files);
     if (!manifestFile) {
-      say(importStatus, L('No encontré multimedia.json. En la computadora elige la carpeta "redes sociales/facebook" completa; en el celular selecciona también multimedia.json, que está dentro de facebook/imagenes.', 'multimedia.json was not found. On a computer, choose the complete "redes sociales/facebook" folder; on a phone, also select multimedia.json, which is inside facebook/imagenes.'), 'error');
+      // Qué llegó en realidad, para saber qué falta
+      const media = files.filter((f) => TYPES[f.name.split('.').pop().toLowerCase()]).length;
+      const others = files.filter((f) => !TYPES[f.name.split('.').pop().toLowerCase()]).map((f) => f.name).slice(0, 4);
+      const got = L(
+        `Llegaron ${files.length} ${files.length === 1 ? 'archivo' : 'archivos'}: ${media} ${media === 1 ? 'pieza' : 'piezas'}${others.length ? ` y ${others.join(', ')}` : ' y ningún otro archivo'}.`,
+        `${files.length} ${files.length === 1 ? 'file' : 'files'} arrived: ${media} ${media === 1 ? 'piece' : 'pieces'}${others.length ? ` and ${others.join(', ')}` : ' and no other file'}.`,
+      );
+      say(importStatus, `${L('No encontré multimedia.json.', 'multimedia.json was not found.')} ${got} ${L('En la computadora elige la carpeta "redes sociales/facebook" completa; en el celular, dentro de facebook/imagenes, marca también multimedia.json (si no aparece, todavía no termina de sincronizarse en OneDrive).', 'On a computer, choose the complete "redes sociales/facebook" folder; on a phone, inside facebook/imagenes, also select multimedia.json (if it is not listed, OneDrive has not finished syncing it yet).')}`, 'error');
       setFab('error');
       return;
     }
